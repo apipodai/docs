@@ -1,0 +1,187 @@
+openapi: 3.1.0
+info:
+  title: MAGI-2 Lite 图生视频 API
+  version: 1.0.0
+  description: Sand AI MAGI-2 低价渠道图生视频，支持首帧与可选尾帧输入，单次生成 4-30 秒固定 1080p 原生有声视频。在 APIPod 中，公开模型 ID 为 magi-2-lite-i2v。
+servers:
+  - url: https://api.apipod.ai
+    description: 生产环境
+paths:
+  /v1/videos/generations:
+    post:
+      summary: 创建视频生成任务
+      description: Sand AI MAGI-2 低价渠道图生视频，支持 1-2 张 JPG/PNG 首尾帧图片，平均耗时约 700 秒。公开模型 ID 为 magi-2-lite-i2v。
+      operationId: create-magi-2-lite-magi-2-lite-i2v
+      tags:
+        - MAGI-2 Lite 图生视频
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              title: MAGI-2 Lite 图生视频
+              properties:
+                model:
+                  type: string
+                  title: 模型 ID
+                  description: APIPod 公开模型 ID。
+                  const: magi-2-lite-i2v
+                prompt:
+                  type: string
+                  title: 提示词
+                  description: 必填，最多 8000 个字符；可用 @Image1、@Image2 分别引用首帧与尾帧。
+                  minLength: 1
+                  maxLength: 8000
+                image_urls:
+                  type: array
+                  title: 首尾帧图片
+                  description: 必填，1-2 个公开 HTTPS JPG/PNG 图片地址（首帧必填、第二张为可选尾帧；要求短边 ≥300 px、长边 ≤6000 px、宽高比 0.4-2.5）。
+                  items:
+                    type: string
+                    description: 公开 HTTPS JPG/PNG 图片地址。
+                  minItems: 1
+                  maxItems: 2
+                duration:
+                  type: integer
+                  title: 时长（秒）
+                  description: 输出视频秒数，取值 4-30，默认 5。
+                  minimum: 4
+                  maximum: 30
+                  default: 5
+                resolution:
+                  type: string
+                  title: 分辨率
+                  description: 输出分辨率，固定为 1080p。
+                  enum:
+                    - 1080p
+                  default: 1080p
+                aspect_ratio:
+                  type: string
+                  title: 画幅
+                  description: 可选输出视频宽高比。
+                  enum:
+                    - 21:9
+                    - 16:9
+                    - 4:3
+                    - 1:1
+                    - 3:4
+                    - 9:16
+                callback_url:
+                  type: string
+                  title: 回调地址
+                  description: 可选，任务终态 Webhook 回调地址。
+              required:
+                - model
+                - prompt
+                - image_urls
+            example:
+              model: magi-2-lite-i2v
+              prompt: 从 @Image1 缓慢推进镜头，晨光掠过桌面最终定格在 @Image2
+              image_urls:
+                - https://cdn.example.com/studio-start.png
+                - https://cdn.example.com/studio-end.png
+              duration: 8
+              resolution: 1080p
+              aspect_ratio: "16:9"
+      responses:
+        "200":
+          description: 任务已受理
+          content:
+            application/json:
+              schema:
+                type: object
+                title: 任务提交响应
+                properties:
+                  code:
+                    type: integer
+                  data:
+                    type: object
+                    properties:
+                      task_id:
+                        type: string
+                        description: 生成任务 ID
+                  message:
+                    type: string
+                required:
+                  - code
+                  - message
+                  - data
+              example:
+                code: 200
+                message: success
+                data:
+                  task_id: vid_task_01JEXAMPLE
+      x-codeSamples:
+        - lang: Shell
+          label: cURL
+          source: >-
+            curl https://api.apipod.ai/v1/videos/generations \
+              -H "Authorization: Bearer $APIPOD_API_KEY" \
+              -H "Content-Type: application/json" \
+              -d '{
+              "model": "magi-2-lite-i2v",
+              "prompt": "从 @Image1 缓慢推进镜头，晨光掠过桌面最终定格在 @Image2",
+              "image_urls": [
+                "https://cdn.example.com/studio-start.png",
+                "https://cdn.example.com/studio-end.png"
+              ],
+              "duration": 8,
+              "resolution": "1080p",
+              "aspect_ratio": "16:9"
+            }'
+        - lang: Python
+          label: Python
+          source: >-
+            import os
+            import requests
+
+            response = requests.post(
+                "https://api.apipod.ai/v1/videos/generations",
+                headers={
+                    "Authorization": f"Bearer {os.environ['APIPOD_API_KEY']}",
+                    "Content-Type": "application/json",
+                },
+                json={
+                    "model": "magi-2-lite-i2v",
+                    "prompt": "从 @Image1 缓慢推进镜头，晨光掠过桌面",
+                    "image_urls": ["https://cdn.example.com/studio-start.png"],
+                    "duration": 8,
+                    "resolution": "1080p",
+                },
+                timeout=60,
+            )
+            response.raise_for_status()
+            print(response.json())
+        - lang: JavaScript
+          label: Node.js
+          source: >-
+            const response = await fetch("https://api.apipod.ai/v1/videos/generations", {
+              method: "POST",
+              headers: {
+                Authorization: `Bearer ${process.env.APIPOD_API_KEY}`,
+                "Content-Type": "application/json",
+              },
+              body: JSON.stringify({
+                model: "magi-2-lite-i2v",
+                prompt: "从 @Image1 缓慢推进镜头，晨光掠过桌面",
+                image_urls: ["https://cdn.example.com/studio-start.png"],
+                duration: 8,
+                resolution: "1080p",
+              }),
+            });
+
+            if (!response.ok) {
+              throw new Error(`APIPod request failed: ${response.status} ${await response.text()}`);
+            }
+
+            console.log(await response.json());
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: APIPod API key
+      description: 在 Authorization 请求头中使用 Bearer Token 传递 APIPod API Key。

@@ -1,0 +1,9 @@
+---
+title: "HeyGen Avatar 6 Reference Video to Video"
+description: "Animate an animated or illustrated character from a reference video into a 1080p or 2K talking video lip-synced to your speech audio, with an optional character photo."
+openapi: "api-reference/openapi/heygen-avatar--heygen-avatar-6-v2v.yaml POST /v1/videos/generations"
+---
+
+<Note>
+Pass exactly 1 public HTTPS reference video of an animated or illustrated character in `video_urls` (videos of real people are not supported) and 1 public HTTPS speech audio URL in `audio_urls`, plus up to 1 optional reference photo of the same character in `image_urls`. Output supports `1080p` (default) or `2k` with duration following the input speech audio. Omit `duration` and `generate_audio`.
+</Note>

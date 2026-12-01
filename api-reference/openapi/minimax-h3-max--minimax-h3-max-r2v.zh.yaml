@@ -1,0 +1,219 @@
+openapi: 3.1.0
+info:
+  title: MiniMax H3 Max 参考生视频 API
+  version: 1.0.0
+  description: 调用 fal 后训练版 MiniMax H3 Max 多模态参考生视频模型，组合最多 12 个图片、视频与音频参考素材生成 1–15 秒、480P / 768P / 1080P 高一致性视频。在 APIPod 中，公开模型 ID 为 minimax-h3-max-r2v。
+servers:
+  - url: https://api.apipod.ai
+    description: 生产环境
+paths:
+  /v1/videos/generations:
+    post:
+      summary: 创建生成任务
+      description: 组合最多 12 个图/视频/音频参考素材（提示词中按 Image 1、Video 1、Audio 1 引用），不支持首尾帧。公开模型 ID 为 minimax-h3-max-r2v。
+      operationId: create-minimax-h3-max-minimax-h3-max-r2v
+      tags:
+        - MiniMax H3 Max 参考生视频
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              title: MiniMax H3 Max 参考生视频
+              properties:
+                model:
+                  type: string
+                  title: 模型 ID
+                  description: APIPod 公开模型 ID。
+                  const: minimax-h3-max-r2v
+                prompt:
+                  type: string
+                  title: 提示词
+                  description: 按模态与顺序引用素材（如 Image 1、Image 2、Video 1、Audio 1），最长 7,000 字符。
+                  minLength: 1
+                  maxLength: 7000
+                image_urls:
+                  type: array
+                  title: 参考图片列表
+                  description: 主体/风格参考图片 URL；图/视频/音频总计不超过 12 个。
+                  items:
+                    type: string
+                  maxItems: 12
+                video_urls:
+                  type: array
+                  title: 参考视频列表
+                  description: 动作/参考视频 URL（单段 2–15 秒，总时长 ≤15 秒）。
+                  items:
+                    type: string
+                  maxItems: 12
+                audio_urls:
+                  type: array
+                  title: 参考音频列表
+                  description: 参考音频 URL（单段 2–15 秒，总时长 ≤15 秒）；与 target_audio_url 互斥。
+                  items:
+                    type: string
+                  maxItems: 12
+                target_audio_url:
+                  type: string
+                  title: 锁定音轨 URL
+                  description: 可选音频地址（≥2 秒，最大 15 MB），原样替换成片音轨；不可与参考音频 audio_urls 同用。
+                duration:
+                  type: integer
+                  title: 视频时长
+                  description: 视频时长（1–15 秒，默认 5 秒）。提供 target_audio_url 时至少 2 秒。
+                  minimum: 1
+                  maximum: 15
+                  default: 5
+                resolution:
+                  type: string
+                  title: 分辨率
+                  description: 原生 480P / 768P 或 1080P 精修输出。
+                  enum:
+                    - 480P
+                    - 768P
+                    - 1080P
+                  default: 768P
+                aspect_ratio:
+                  type: string
+                  title: 画幅比例
+                  description: 默认 adaptive 跟随参考素材比例。
+                  enum:
+                    - adaptive
+                    - 21:9
+                    - 16:9
+                    - 4:3
+                    - 1:1
+                    - 3:4
+                    - 9:16
+                  default: adaptive
+                prompt_expansion_mode:
+                  type: string
+                  title: 提示词扩写档位
+                  description: disabled 跳过扩写；balanced 约 1 秒轻度扩写；quality 最长约 30 秒深度扩写。
+                  enum:
+                    - disabled
+                    - balanced
+                    - quality
+                  default: balanced
+                seed:
+                  type: integer
+                  title: 随机种子
+                  description: 可选随机种子。
+                callback_url:
+                  type: string
+                  title: 回调地址
+                  description: 可选 Webhook 回调地址。
+              required:
+                - model
+                - prompt
+            example:
+              model: minimax-h3-max-r2v
+              prompt: Image 1 is the female protagonist. Image 2 is her small dog. Keep both consistent as they walk through a sunlit garden.
+              image_urls:
+                - https://cdn.example.com/protagonist.jpg
+                - https://cdn.example.com/dog.jpg
+              duration: 5
+              resolution: 768P
+              aspect_ratio: adaptive
+              prompt_expansion_mode: balanced
+      responses:
+        "200":
+          description: 任务已受理
+          content:
+            application/json:
+              schema:
+                type: object
+                title: 任务提交响应
+                properties:
+                  code:
+                    type: integer
+                  data:
+                    type: object
+                    properties:
+                      task_id:
+                        type: string
+                        description: 异步任务 ID
+                  message:
+                    type: string
+                required:
+                  - code
+                  - message
+                  - data
+              example:
+                code: 200
+                message: success
+                data:
+                  task_id: vid_task_01JEXAMPLE
+      x-codeSamples:
+        - lang: Shell
+          label: cURL
+          source: |-
+            curl https://api.apipod.ai/v1/videos/generations \
+              -H "Authorization: Bearer $APIPOD_API_KEY" \
+              -H "Content-Type: application/json" \
+              -d '{
+              "model": "minimax-h3-max-r2v",
+              "prompt": "Image 1 is the female protagonist. Image 2 is her small dog. Keep both consistent as they walk through a sunlit garden.",
+              "image_urls": [
+                "https://cdn.example.com/protagonist.jpg",
+                "https://cdn.example.com/dog.jpg"
+              ],
+              "duration": 5,
+              "resolution": "768P",
+              "aspect_ratio": "adaptive",
+              "prompt_expansion_mode": "balanced"
+            }'
+        - lang: Python
+          label: Python
+          source: |-
+            import os, requests
+
+            res = requests.post(
+                "https://api.apipod.ai/v1/videos/generations",
+                headers={"Authorization": f"Bearer {os.environ['APIPOD_API_KEY']}"},
+                json={
+                    "model": "minimax-h3-max-r2v",
+                    "prompt": "Image 1 is the female protagonist. Image 2 is her small dog. Keep both consistent as they walk through a sunlit garden.",
+                    "image_urls": [
+                        "https://cdn.example.com/protagonist.jpg",
+                        "https://cdn.example.com/dog.jpg",
+                    ],
+                    "duration": 5,
+                    "resolution": "768P",
+                    "aspect_ratio": "adaptive",
+                    "prompt_expansion_mode": "balanced",
+                },
+            )
+            print(res.json())
+        - lang: JavaScript
+          label: JavaScript
+          source: |-
+            const res = await fetch("https://api.apipod.ai/v1/videos/generations", {
+              method: "POST",
+              headers: {
+                Authorization: `Bearer ${process.env.APIPOD_API_KEY}`,
+                "Content-Type": "application/json",
+              },
+              body: JSON.stringify({
+                model: "minimax-h3-max-r2v",
+                prompt: "Image 1 is the female protagonist. Image 2 is her small dog. Keep both consistent as they walk through a sunlit garden.",
+                image_urls: [
+                  "https://cdn.example.com/protagonist.jpg",
+                  "https://cdn.example.com/dog.jpg",
+                ],
+                duration: 5,
+                resolution: "768P",
+                aspect_ratio: "adaptive",
+                prompt_expansion_mode: "balanced",
+              }),
+            });
+            console.log(await res.json());
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      description: APIPod API Key (`sk-...`)

@@ -1,0 +1,9 @@
+---
+title: "MiniMax H3 Max Lip Sync"
+description: "单张人像图加 5 秒至 15 分钟音频生成精准对口型视频，支持 480P / 768P / 1080P / 2K 输出及可选语音转写辅助。"
+openapi: "api-reference/openapi/minimax-h3-max--minimax-h3-max-lip-sync.zh.yaml POST /v1/videos/generations"
+---
+
+<Note>
+在 `image_urls` 中传入恰好 1 张人像图（宽高比 0.4–2.5），在 `audio_urls` 中传入恰好 1 段音频（5 秒至 15 分钟）。支持 `480P`、`768P`（默认）、`1080P` 与 `2K` 分辨率，以及可选 `enable_transcription`（默认 `true`，歌唱/音乐/笑声建议关闭）和 `seed`（`0–2147483647`）。请省略 `duration`、`aspect_ratio` 和 `target_audio_url`。超过 15 秒的成片自动适用 1.2x 倍率，提交时探测音频时长预扣，完成后按实际成片时长多退少补。
+</Note>

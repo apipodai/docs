@@ -1,0 +1,187 @@
+openapi: 3.1.0
+info:
+  title: MiniMax H3 Max Image to Video API
+  version: 1.0.0
+  description: Animate a first frame, an end-only last frame, or a first+last keyframe pair into 1-15s video at 480P, 768P, or 1080P with optional target_audio_url soundtrack pinning. In APIPod, the public model ID is minimax-h3-max-i2v.
+servers:
+  - url: https://api.apipod.ai
+    description: Production
+paths:
+  /v1/videos/generations:
+    post:
+      summary: Create Generation Task
+      description: Generate 1-15s video from a first frame, end-only last frame, or first+last keyframe pair. Output aspect ratio follows the input frame. Public model ID is minimax-h3-max-i2v.
+      operationId: create-minimax-h3-max-minimax-h3-max-i2v
+      tags:
+        - MiniMax H3 Max Image to Video
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              title: MiniMax H3 Max Image to Video
+              properties:
+                model:
+                  type: string
+                  title: Model ID
+                  description: Public APIPod model ID.
+                  const: minimax-h3-max-i2v
+                prompt:
+                  type: string
+                  title: Prompt
+                  description: Text prompt guiding motion and transitions (1-7,000 characters).
+                  minLength: 1
+                  maxLength: 7000
+                image_urls:
+                  type: array
+                  title: First / Last Frame URLs
+                  description: 1 image for first-frame animation, or 2 images for first+last keyframe control.
+                  items:
+                    type: string
+                  minItems: 1
+                  maxItems: 2
+                first_frame_image:
+                  type: string
+                  title: First Frame Image
+                  description: Explicit first frame URL (alternative to image_urls[0]).
+                last_frame_image:
+                  type: string
+                  title: Last Frame Image
+                  description: Explicit last frame URL. May be provided alone for end-only keyframe generation.
+                duration:
+                  type: integer
+                  title: Duration
+                  description: Video length in seconds (1-15). Use at least 2s when target_audio_url is provided.
+                  minimum: 1
+                  maximum: 15
+                  default: 5
+                resolution:
+                  type: string
+                  title: Resolution
+                  description: Native 480P/768P generation resolution or 1080P latent refinement.
+                  enum:
+                    - 480P
+                    - 768P
+                    - 1080P
+                  default: 768P
+                prompt_expansion_mode:
+                  type: string
+                  title: Prompt Expansion Mode
+                  description: disabled skips prompt expansion; balanced rewrites in ~1s; quality spends up to ~30s on a richer prompt.
+                  enum:
+                    - disabled
+                    - balanced
+                    - quality
+                  default: balanced
+                target_audio_url:
+                  type: string
+                  title: Target Audio URL
+                  description: Optional audio clip (>=2s, max 15 MB) pinned as the output soundtrack.
+                seed:
+                  type: integer
+                  title: Seed
+                  description: Optional random seed.
+                callback_url:
+                  type: string
+                  title: Callback URL
+                  description: Optional webhook URL to receive task completion notifications.
+              required:
+                - model
+                - prompt
+            example:
+              model: minimax-h3-max-i2v
+              prompt: The camera slowly pulls back from the scene as clouds drift overhead.
+              image_urls:
+                - https://cdn.example.com/first-frame.jpg
+              duration: 5
+              resolution: 1080P
+              prompt_expansion_mode: disabled
+      responses:
+        "200":
+          description: Task accepted
+          content:
+            application/json:
+              schema:
+                type: object
+                title: Task Submit Response
+                properties:
+                  code:
+                    type: integer
+                  data:
+                    type: object
+                    properties:
+                      task_id:
+                        type: string
+                        description: generation task id
+                  message:
+                    type: string
+                required:
+                  - code
+                  - message
+                  - data
+              example:
+                code: 200
+                message: success
+                data:
+                  task_id: vid_task_01JEXAMPLE
+      x-codeSamples:
+        - lang: Shell
+          label: cURL
+          source: |-
+            curl https://api.apipod.ai/v1/videos/generations \
+              -H "Authorization: Bearer $APIPOD_API_KEY" \
+              -H "Content-Type: application/json" \
+              -d '{
+              "model": "minimax-h3-max-i2v",
+              "prompt": "The camera slowly pulls back from the scene as clouds drift overhead.",
+              "image_urls": ["https://cdn.example.com/first-frame.jpg"],
+              "duration": 5,
+              "resolution": "1080P",
+              "prompt_expansion_mode": "disabled"
+            }'
+        - lang: Python
+          label: Python
+          source: |-
+            import os, requests
+
+            res = requests.post(
+                "https://api.apipod.ai/v1/videos/generations",
+                headers={"Authorization": f"Bearer {os.environ['APIPOD_API_KEY']}"},
+                json={
+                    "model": "minimax-h3-max-i2v",
+                    "prompt": "The camera slowly pulls back from the scene as clouds drift overhead.",
+                    "image_urls": ["https://cdn.example.com/first-frame.jpg"],
+                    "duration": 5,
+                    "resolution": "1080P",
+                    "prompt_expansion_mode": "disabled",
+                },
+            )
+            print(res.json())
+        - lang: JavaScript
+          label: JavaScript
+          source: |-
+            const res = await fetch("https://api.apipod.ai/v1/videos/generations", {
+              method: "POST",
+              headers: {
+                Authorization: `Bearer ${process.env.APIPOD_API_KEY}`,
+                "Content-Type": "application/json",
+              },
+              body: JSON.stringify({
+                model: "minimax-h3-max-i2v",
+                prompt: "The camera slowly pulls back from the scene as clouds drift overhead.",
+                image_urls: ["https://cdn.example.com/first-frame.jpg"],
+                duration: 5,
+                resolution: "1080P",
+                prompt_expansion_mode: "disabled",
+              }),
+            });
+            console.log(await res.json());
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      description: APIPod API Key (`sk-...`)

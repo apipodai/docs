@@ -1,0 +1,167 @@
+openapi: 3.1.0
+info:
+  title: MiniMax H3 Max Lip Sync API
+  version: 1.0.0
+  description: Generate lip-synced talking video from 1 portrait image and 1 supplied audio track (5 seconds up to 15 minutes) at 480P, 768P, 1080P, or 2K, with optional transcription guidance. In APIPod, the public model ID is minimax-h3-max-lip-sync.
+servers:
+  - url: https://api.apipod.ai
+    description: Production
+paths:
+  /v1/videos/generations:
+    post:
+      summary: Create Generation Task
+      description: Synchronize mouth movements on 1 portrait image to 1 audio clip (5s–15min) at 480P–2K. Omit duration and aspect_ratio. Public model ID is minimax-h3-max-lip-sync.
+      operationId: create-minimax-h3-max-minimax-h3-max-lip-sync
+      tags:
+        - MiniMax H3 Max Lip Sync
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              title: MiniMax H3 Max Lip Sync
+              properties:
+                model:
+                  type: string
+                  title: Model ID
+                  description: Public APIPod model ID.
+                  const: minimax-h3-max-lip-sync
+                image_urls:
+                  type: array
+                  title: Portrait Image
+                  description: Required. Exactly 1 public HTTPS image URL (aspect ratio between 0.4 and 2.5).
+                  items:
+                    type: string
+                  minItems: 1
+                  maxItems: 1
+                audio_urls:
+                  type: array
+                  title: Speech Audio
+                  description: Required. Exactly 1 public HTTPS audio URL (5 seconds up to 15 minutes). Sets the output video duration.
+                  items:
+                    type: string
+                  minItems: 1
+                  maxItems: 1
+                resolution:
+                  type: string
+                  title: Resolution
+                  description: Output resolution (480P, 768P, 1080P, or 2K).
+                  enum:
+                    - 480P
+                    - 768P
+                    - 1080P
+                    - 2K
+                  default: 768P
+                enable_transcription:
+                  type: boolean
+                  title: Enable Transcription
+                  description: Transcribe supplied audio to guide lip sync. Disable for singing, music, laughter, or non-speech audio.
+                  default: true
+                seed:
+                  type: integer
+                  title: Seed
+                  description: Optional random seed (0 to 2147483647).
+                  minimum: 0
+                  maximum: 2147483647
+                callback_url:
+                  type: string
+                  title: Callback URL
+                  description: Optional webhook URL to receive task completion notifications.
+              required:
+                - model
+                - image_urls
+                - audio_urls
+            example:
+              model: minimax-h3-max-lip-sync
+              image_urls:
+                - https://cdn.example.com/portrait.jpg
+              audio_urls:
+                - https://cdn.example.com/speech-10s.mp3
+              resolution: 2K
+              enable_transcription: true
+      responses:
+        "200":
+          description: Task accepted
+          content:
+            application/json:
+              schema:
+                type: object
+                title: Task Submit Response
+                properties:
+                  code:
+                    type: integer
+                  data:
+                    type: object
+                    properties:
+                      task_id:
+                        type: string
+                        description: generation task id
+                  message:
+                    type: string
+                required:
+                  - code
+                  - message
+                  - data
+              example:
+                code: 200
+                message: success
+                data:
+                  task_id: vid_task_01JEXAMPLE
+      x-codeSamples:
+        - lang: Shell
+          label: cURL
+          source: |-
+            curl https://api.apipod.ai/v1/videos/generations \
+              -H "Authorization: Bearer $APIPOD_API_KEY" \
+              -H "Content-Type: application/json" \
+              -d '{
+              "model": "minimax-h3-max-lip-sync",
+              "image_urls": ["https://cdn.example.com/portrait.jpg"],
+              "audio_urls": ["https://cdn.example.com/speech-10s.mp3"],
+              "resolution": "2K",
+              "enable_transcription": true
+            }'
+        - lang: Python
+          label: Python
+          source: |-
+            import os, requests
+
+            res = requests.post(
+                "https://api.apipod.ai/v1/videos/generations",
+                headers={"Authorization": f"Bearer {os.environ['APIPOD_API_KEY']}"},
+                json={
+                    "model": "minimax-h3-max-lip-sync",
+                    "image_urls": ["https://cdn.example.com/portrait.jpg"],
+                    "audio_urls": ["https://cdn.example.com/speech-10s.mp3"],
+                    "resolution": "2K",
+                    "enable_transcription": True,
+                },
+            )
+            print(res.json())
+        - lang: JavaScript
+          label: JavaScript
+          source: |-
+            const res = await fetch("https://api.apipod.ai/v1/videos/generations", {
+              method: "POST",
+              headers: {
+                Authorization: `Bearer ${process.env.APIPOD_API_KEY}`,
+                "Content-Type": "application/json",
+              },
+              body: JSON.stringify({
+                model: "minimax-h3-max-lip-sync",
+                image_urls: ["https://cdn.example.com/portrait.jpg"],
+                audio_urls: ["https://cdn.example.com/speech-10s.mp3"],
+                resolution: "2K",
+                enable_transcription: true,
+              }),
+            });
+            console.log(await res.json());
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      description: APIPod API Key (`sk-...`)

@@ -1,0 +1,9 @@
+---
+title: "MiniMax H3 Max Reference to Video"
+description: "多模态参考生视频：组合最多 12 个图片、视频与音频素材生成 1–15 秒、480P / 768P / 1080P 高一致性视频。"
+openapi: "api-reference/openapi/minimax-h3-max--minimax-h3-max-r2v.zh.yaml POST /v1/videos/generations"
+---
+
+<Note>
+通过 `image_urls`、`video_urls`（单段 2–15 秒、总时长 ≤15 秒）与 `audio_urls`（单段 2–15 秒、总时长 ≤15 秒）传入合计不超过 12 个参考素材，并在 `prompt` 中按顺序以 `Image 1`、`Video 1`、`Audio 1` 引用。`target_audio_url` 与参考音频 `audio_urls` 互斥且要求 `duration >= 2`。不支持首尾帧（请改用 `minimax-h3-max-i2v`）。每次请求默认包含 4,096 个参考 token，超出部分在任务完成时自动结算。
+</Note>

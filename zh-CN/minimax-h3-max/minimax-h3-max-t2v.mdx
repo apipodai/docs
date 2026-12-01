@@ -1,0 +1,9 @@
+---
+title: "MiniMax H3 Max Text to Video"
+description: "fal 后训练版 MiniMax H3 文生视频，支持 1–15 秒、480P / 768P / 1080P 输出、三档提示词扩写与可选锁定音轨。"
+openapi: "api-reference/openapi/minimax-h3-max--minimax-h3-max-t2v.zh.yaml POST /v1/videos/generations"
+---
+
+<Note>
+必填 `prompt`（≤7,000 字符），可选 `duration`（`1–15` 秒，默认 `5`）、`resolution`（`480P` / `768P` / `1080P`，默认 `768P`）、`aspect_ratio`（默认 `16:9`）、`prompt_expansion_mode`（`disabled` / `balanced` / `quality`）与可选 `target_audio_url`（锁定成片音轨，要求 `duration >= 2`）。不支持 `negative_prompt` 或参考媒体。
+</Note>

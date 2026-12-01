@@ -1,0 +1,9 @@
+---
+title: "MiniMax H3 Max Image to Video"
+description: "Animate a first frame, an end-only last frame, or a first+last keyframe pair into 1-15s video at 480P, 768P, or 1080P."
+openapi: "api-reference/openapi/minimax-h3-max--minimax-h3-max-i2v.yaml POST /v1/videos/generations"
+---
+
+<Note>
+Provide 1–2 frames via `image_urls` (`[first, optional last]`) or explicit `first_frame_image` / `last_frame_image` (end-only `last_frame_image` is supported). Output aspect ratio automatically follows the input frame—omit `aspect_ratio`. Supports `480P` / `768P` / `1080P`, `duration` `1–15`, and optional `target_audio_url` (`duration >= 2`).
+</Note>

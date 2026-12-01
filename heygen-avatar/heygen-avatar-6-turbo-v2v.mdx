@@ -1,0 +1,9 @@
+---
+title: "HeyGen Avatar 6 Turbo Reference Video to Video"
+description: "Lower-cost HeyGen Avatar 6 Turbo tier: animate an animated or illustrated character from a reference video with speech audio at 1080p or 2K."
+openapi: "api-reference/openapi/heygen-avatar--heygen-avatar-6-turbo-v2v.yaml POST /v1/videos/generations"
+---
+
+<Note>
+Lower-cost Turbo tier for reference-video character lip sync: pass exactly 1 public HTTPS reference video of an animated or illustrated character in `video_urls` (videos of real people are not supported) and 1 speech audio URL in `audio_urls`, plus up to 1 optional reference photo in `image_urls`. Output supports `1080p` (default) or `2k` with duration following the speech audio. Omit `duration` and `generate_audio`.
+</Note>

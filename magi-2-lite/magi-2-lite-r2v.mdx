@@ -1,0 +1,9 @@
+---
+title: "MAGI-2 Lite Reference to Video"
+description: "Budget-friendly Sand AI MAGI-2 Reference to Video route accepting up to 20 multimodal references (images, videos, and audio) to generate 4-30 second 1080p native audio-video clips."
+openapi: "api-reference/openapi/magi-2-lite--magi-2-lite-r2v.yaml POST /v1/videos/generations"
+---
+
+<Note>
+Combine 1–20 public HTTPS references across `image_urls` (`0–10` **JPG/PNG**, short side `≥300 px`, long side `≤6000 px`, aspect ratio `0.4–2.5`), `video_urls` (`0–5`), and `audio_urls` (`0–5`). Reference items in order as `@Image1`, `@Video1`, and `@Audio1`. Fixed **1080p** output; typical generation time is **~700 seconds**.
+</Note>

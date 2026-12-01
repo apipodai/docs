@@ -1,0 +1,9 @@
+---
+title: "MiniMax H3 Max Reference to Video"
+description: "Multimodal Reference to Video combining up to 12 reference images, videos, and audio clips at 480P, 768P, or 1080P."
+openapi: "api-reference/openapi/minimax-h3-max--minimax-h3-max-r2v.yaml POST /v1/videos/generations"
+---
+
+<Note>
+Combine up to 12 total files across `image_urls`, `video_urls` (2–15s each, combined ≤15s), and `audio_urls` (2–15s each, combined ≤15s), citing them in `prompt` as `Image 1`, `Video 1`, `Audio 1`, etc. `target_audio_url` cannot be combined with `audio_urls` and requires `duration >= 2`. First/last frame fields are not supported here (use `minimax-h3-max-i2v`). Each request includes 4,096 reference tokens; excess usage is reconciled upon completion.
+</Note>

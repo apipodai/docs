@@ -1,0 +1,9 @@
+---
+title: "MAGI-2 Lite 图生视频"
+description: "Sand AI MAGI-2 低价渠道图生视频，支持首帧与可选尾帧输入，单次生成 4-30 秒 1080p 原生有声视频。"
+openapi: "api-reference/openapi/magi-2-lite--magi-2-lite-i2v.zh.yaml POST /v1/videos/generations"
+---
+
+<Note>
+`image_urls` 需传 1–2 个公开 HTTPS **JPG / PNG** 图片地址（首帧必填、尾帧可选，要求短边 `≥300 px`、长边 `≤6000 px`、宽高比 `0.4–2.5`），提示词中可用 `@Image1`、`@Image2` 引用。固定 **1080p** 原生有声输出，平均生成耗时约 **700 秒**。
+</Note>

@@ -1,0 +1,9 @@
+---
+title: "MAGI-2 Lite Text to Video"
+description: "Budget-friendly Sand AI MAGI-2 Text to Video route generating 4-30 second 1080p native audio-video clips from prompts up to 8000 characters across six aspect ratios."
+openapi: "api-reference/openapi/magi-2-lite--magi-2-lite-t2v.yaml POST /v1/videos/generations"
+---
+
+<Note>
+MAGI-2 Lite is the budget-friendly route for Sand AI MAGI-2 at fixed **1080p** with synchronized native audio (`generate_audio` toggle is not exposed). Typical generation time is **~700 seconds** (~12 minutes). Use `callback_url` or patient polling on `GET /v1/videos/status/{task_id}`.
+</Note>

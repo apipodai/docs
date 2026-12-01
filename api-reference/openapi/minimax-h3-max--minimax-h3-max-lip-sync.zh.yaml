@@ -1,8 +1,8 @@
 openapi: 3.1.0
 info:
-  title: HeyGen Avatar 6 Turbo API
+  title: MiniMax H3 Max 对口型视频 API
   version: 1.0.0
-  description: 用一张人像照片和一段语音生成 1080p 对口型数字人视频，画幅跟随照片、时长跟随音频，可用最多 1200 字符的提示词控制动作与表情。在 APIPod 中的公开模型 ID 为 heygen-avatar-6-turbo。
+  description: 根据单张人像照片与 5 秒至 15 分钟音频生成精准同步口型的视频，支持 480P / 768P / 1080P / 2K 输出与可选语音转写辅助。在 APIPod 中，公开模型 ID 为 minimax-h3-max-lip-sync。
 servers:
   - url: https://api.apipod.ai
     description: 生产环境
@@ -10,10 +10,10 @@ paths:
   /v1/videos/generations:
     post:
       summary: 创建生成任务
-      description: 传入 1 张人像照片与 1 段语音，输出 1080p 对口型视频。画幅跟随照片（auto），时长跟随输入音频；可选 prompt（最多 1200 字符）描述动作与表情。公开模型 ID 为 heygen-avatar-6-turbo。
-      operationId: create-heygen-avatar-heygen-avatar-6-turbo
+      description: 传入 1 张人像图与 1 段 5 秒至 15 分钟音频生成对口型视频；成片时长跟随输入音频，请省略 duration 与 aspect_ratio。公开模型 ID 为 minimax-h3-max-lip-sync。
+      operationId: create-minimax-h3-max-minimax-h3-max-lip-sync
       tags:
-        - HeyGen Avatar 6 Turbo
+        - MiniMax H3 Max 对口型视频
       security:
         - bearerAuth: []
       requestBody:
@@ -22,59 +22,66 @@ paths:
           application/json:
             schema:
               type: object
-              title: HeyGen Avatar 6 Turbo
+              title: MiniMax H3 Max 对口型视频
               properties:
                 model:
                   type: string
                   title: 模型 ID
                   description: APIPod 公开模型 ID。
-                  const: heygen-avatar-6-turbo
+                  const: minimax-h3-max-lip-sync
                 image_urls:
                   type: array
-                  title: 人像照片
-                  description: 必填。恰好 1 张公开 HTTPS 人像照片地址，输出画幅自动跟随该照片。
+                  title: 人像图片
+                  description: 必填，恰好 1 张公开 HTTPS 人像图片 URL（宽高比需在 0.4 至 2.5 之间）。
                   items:
                     type: string
-                    description: 公开 HTTPS 人像照片地址。
                   minItems: 1
                   maxItems: 1
                 audio_urls:
                   type: array
-                  title: 驱动语音
-                  description: 必填。恰好 1 段公开 HTTPS 语音文件地址（WAV/MP3/M4A），成片时长跟随该音频。
+                  title: 音频轨道
+                  description: 必填，恰好 1 段公开 HTTPS 音频 URL（5 秒至 15 分钟），决定输出视频时长。
                   items:
                     type: string
-                    description: 公开 HTTPS 语音文件地址。
                   minItems: 1
                   maxItems: 1
-                prompt:
-                  type: string
-                  title: 动作与表情提示词
-                  description: 可选。最多 1200 字符，用于描述人物姿态、手势动作与面部表情。
-                  maxLength: 1200
                 resolution:
                   type: string
                   title: 分辨率
-                  description: 输出视频分辨率（固定 1080p）。
+                  description: 输出分辨率（480P / 768P / 1080P / 2K）。
                   enum:
-                    - 1080p
-                  default: 1080p
+                    - 480P
+                    - 768P
+                    - 1080P
+                    - 2K
+                  default: 768P
+                enable_transcription:
+                  type: boolean
+                  title: 启用语音转写辅助
+                  description: 默认开启，通过语音转写辅助口型对齐；若音频包含大量歌唱、音乐或非人声建议关闭。
+                  default: true
+                seed:
+                  type: integer
+                  title: 随机种子
+                  description: 可选随机种子（0 至 2147483647）。
+                  minimum: 0
+                  maximum: 2147483647
                 callback_url:
                   type: string
                   title: 回调地址
-                  description: 可选。任务完成后接收异步通知的 Webhook 地址。
+                  description: 可选 Webhook 回调地址。
               required:
                 - model
                 - image_urls
                 - audio_urls
             example:
-              model: heygen-avatar-6-turbo
+              model: minimax-h3-max-lip-sync
               image_urls:
-                - https://cdn.example.com/portrait.png
+                - https://cdn.example.com/portrait.jpg
               audio_urls:
-                - https://cdn.example.com/speech.wav
-              prompt: Face the camera and use small, natural hand gestures while speaking.
-              resolution: 1080p
+                - https://cdn.example.com/speech-10s.mp3
+              resolution: 2K
+              enable_transcription: true
       responses:
         "200":
           description: 任务已受理
@@ -91,7 +98,7 @@ paths:
                     properties:
                       task_id:
                         type: string
-                        description: 生成任务 ID
+                        description: 异步任务 ID
                   message:
                     type: string
                 required:
@@ -111,11 +118,11 @@ paths:
               -H "Authorization: Bearer $APIPOD_API_KEY" \
               -H "Content-Type: application/json" \
               -d '{
-              "model": "heygen-avatar-6-turbo",
-              "image_urls": ["https://cdn.example.com/portrait.png"],
-              "audio_urls": ["https://cdn.example.com/speech.wav"],
-              "prompt": "Face the camera and use small, natural hand gestures while speaking.",
-              "resolution": "1080p"
+              "model": "minimax-h3-max-lip-sync",
+              "image_urls": ["https://cdn.example.com/portrait.jpg"],
+              "audio_urls": ["https://cdn.example.com/speech-10s.mp3"],
+              "resolution": "2K",
+              "enable_transcription": true
             }'
         - lang: Python
           label: Python
@@ -126,11 +133,11 @@ paths:
                 "https://api.apipod.ai/v1/videos/generations",
                 headers={"Authorization": f"Bearer {os.environ['APIPOD_API_KEY']}"},
                 json={
-                    "model": "heygen-avatar-6-turbo",
-                    "image_urls": ["https://cdn.example.com/portrait.png"],
-                    "audio_urls": ["https://cdn.example.com/speech.wav"],
-                    "prompt": "Face the camera and use small, natural hand gestures while speaking.",
-                    "resolution": "1080p",
+                    "model": "minimax-h3-max-lip-sync",
+                    "image_urls": ["https://cdn.example.com/portrait.jpg"],
+                    "audio_urls": ["https://cdn.example.com/speech-10s.mp3"],
+                    "resolution": "2K",
+                    "enable_transcription": True,
                 },
             )
             print(res.json())
@@ -144,11 +151,11 @@ paths:
                 "Content-Type": "application/json",
               },
               body: JSON.stringify({
-                model: "heygen-avatar-6-turbo",
-                image_urls: ["https://cdn.example.com/portrait.png"],
-                audio_urls: ["https://cdn.example.com/speech.wav"],
-                prompt: "Face the camera and use small, natural hand gestures while speaking.",
-                resolution: "1080p",
+                model: "minimax-h3-max-lip-sync",
+                image_urls: ["https://cdn.example.com/portrait.jpg"],
+                audio_urls: ["https://cdn.example.com/speech-10s.mp3"],
+                resolution: "2K",
+                enable_transcription: true,
               }),
             });
             console.log(await res.json());
@@ -157,4 +164,4 @@ components:
     bearerAuth:
       type: http
       scheme: bearer
-      description: APIPod API 密钥（`sk-...`）
+      description: APIPod API Key (`sk-...`)

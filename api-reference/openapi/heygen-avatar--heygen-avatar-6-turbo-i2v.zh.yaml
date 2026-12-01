@@ -1,8 +1,8 @@
 openapi: 3.1.0
 info:
-  title: HeyGen Avatar IV API
+  title: HeyGen Avatar 6 Turbo 图生视频 API
   version: 1.0.0
-  description: 用一张人像照片和逐字口播稿生成 720p 有声数字人视频，成片时长由稿件和合成语音决定。在 APIPod 中的公开模型 ID 为 heygen-avatar-iv。
+  description: 高性价比 HeyGen Avatar 6 Turbo 图生视频档位：用一张人像照片和一段语音生成 1080p 或 2K 对口型数字人视频，支持动作提示词与动作幅度控制。在 APIPod 中的公开模型 ID 为 heygen-avatar-6-turbo-i2v。
 servers:
   - url: https://api.apipod.ai
     description: 生产环境
@@ -10,10 +10,10 @@ paths:
   /v1/videos/generations:
     post:
       summary: 创建生成任务
-      description: 传入 1 张人像照片与逐字口播稿，生成 720p 有声 MP4 视频。请省略 duration 与 generate_audio，最终按实测输出秒数结算。公开模型 ID 为 heygen-avatar-iv。
-      operationId: create-heygen-avatar-heygen-avatar-iv
+      description: 传入 1 张人像照片与 1 段语音，输出 1080p 或 2K 对口型视频。画幅跟随照片，时长跟随输入音频；可选 prompt 与 motion_expressiveness 控制动作与表情。公开模型 ID 为 heygen-avatar-6-turbo-i2v。
+      operationId: create-heygen-avatar-heygen-avatar-6-turbo-i2v
       tags:
-        - HeyGen Avatar IV
+        - HeyGen Avatar 6 Turbo 图生视频
       security:
         - bearerAuth: []
       requestBody:
@@ -22,47 +22,51 @@ paths:
           application/json:
             schema:
               type: object
-              title: HeyGen Avatar IV
+              title: HeyGen Avatar 6 Turbo 图生视频
               properties:
                 model:
                   type: string
                   title: 模型 ID
                   description: APIPod 公开模型 ID。
-                  const: heygen-avatar-iv
+                  const: heygen-avatar-6-turbo-i2v
                 image_urls:
                   type: array
                   title: 人像照片
-                  description: 必填。恰好 1 张公开 HTTPS 人像照片地址。
+                  description: 必填。恰好 1 张公开 HTTPS 人像照片地址，输出画幅自动跟随该照片。
                   items:
                     type: string
                     description: 公开 HTTPS 人像照片地址。
                   minItems: 1
                   maxItems: 1
+                audio_urls:
+                  type: array
+                  title: 驱动语音
+                  description: 必填。恰好 1 段公开 HTTPS 语音文件地址（MP3/WAV/M4A），成片时长跟随该音频。
+                  items:
+                    type: string
+                    description: 公开 HTTPS 语音文件地址。
+                  minItems: 1
+                  maxItems: 1
                 prompt:
                   type: string
-                  title: 口播稿
-                  description: 必填。需要数字人逐字念出的口播脚本，成片时长由稿件与合成语音自动决定。
-                  minLength: 1
-                  maxLength: 8000
-                aspect_ratio:
+                  title: 动作与表情提示词
+                  description: 可选。用于描述人物姿态、手势动作与面部表情。
+                motion_expressiveness:
                   type: string
-                  title: 画幅
-                  description: 输出视频宽高比（默认 16:9）。
+                  title: 动作幅度
+                  description: 可选。选择 less 可减少手势幅度并呈现更沉稳的表情；与 prompt 重叠时以 prompt 为准。
                   enum:
-                    - "16:9"
-                    - "9:16"
-                    - "4:5"
-                    - "5:4"
-                    - "1:1"
-                    - auto
-                  default: "16:9"
+                    - default
+                    - less
+                  default: default
                 resolution:
                   type: string
                   title: 分辨率
-                  description: 输出视频分辨率（固定 720p）。
+                  description: 输出视频分辨率（1080p 或 2k）。
                   enum:
-                    - 720p
-                  default: 720p
+                    - 1080p
+                    - 2k
+                  default: 1080p
                 callback_url:
                   type: string
                   title: 回调地址
@@ -70,14 +74,16 @@ paths:
               required:
                 - model
                 - image_urls
-                - prompt
+                - audio_urls
             example:
-              model: heygen-avatar-iv
+              model: heygen-avatar-6-turbo-i2v
               image_urls:
                 - https://cdn.example.com/portrait.png
-              prompt: Welcome to the team. Here is what to expect on your first day.
-              aspect_ratio: "16:9"
-              resolution: 720p
+              audio_urls:
+                - https://cdn.example.com/speech.mp3
+              prompt: Face the camera and use small, natural hand gestures while speaking.
+              motion_expressiveness: default
+              resolution: 1080p
       responses:
         "200":
           description: 任务已受理
@@ -114,11 +120,12 @@ paths:
               -H "Authorization: Bearer $APIPOD_API_KEY" \
               -H "Content-Type: application/json" \
               -d '{
-              "model": "heygen-avatar-iv",
+              "model": "heygen-avatar-6-turbo-i2v",
               "image_urls": ["https://cdn.example.com/portrait.png"],
-              "prompt": "Welcome to the team. Here is what to expect on your first day.",
-              "aspect_ratio": "16:9",
-              "resolution": "720p"
+              "audio_urls": ["https://cdn.example.com/speech.mp3"],
+              "prompt": "Face the camera and use small, natural hand gestures while speaking.",
+              "motion_expressiveness": "default",
+              "resolution": "1080p"
             }'
         - lang: Python
           label: Python
@@ -129,11 +136,12 @@ paths:
                 "https://api.apipod.ai/v1/videos/generations",
                 headers={"Authorization": f"Bearer {os.environ['APIPOD_API_KEY']}"},
                 json={
-                    "model": "heygen-avatar-iv",
+                    "model": "heygen-avatar-6-turbo-i2v",
                     "image_urls": ["https://cdn.example.com/portrait.png"],
-                    "prompt": "Welcome to the team. Here is what to expect on your first day.",
-                    "aspect_ratio": "16:9",
-                    "resolution": "720p",
+                    "audio_urls": ["https://cdn.example.com/speech.mp3"],
+                    "prompt": "Face the camera and use small, natural hand gestures while speaking.",
+                    "motion_expressiveness": "default",
+                    "resolution": "1080p",
                 },
             )
             print(res.json())
@@ -147,11 +155,12 @@ paths:
                 "Content-Type": "application/json",
               },
               body: JSON.stringify({
-                model: "heygen-avatar-iv",
+                model: "heygen-avatar-6-turbo-i2v",
                 image_urls: ["https://cdn.example.com/portrait.png"],
-                prompt: "Welcome to the team. Here is what to expect on your first day.",
-                aspect_ratio: "16:9",
-                resolution: "720p",
+                audio_urls: ["https://cdn.example.com/speech.mp3"],
+                prompt: "Face the camera and use small, natural hand gestures while speaking.",
+                motion_expressiveness: "default",
+                resolution: "1080p",
               }),
             });
             console.log(await res.json());

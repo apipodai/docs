@@ -1,8 +1,8 @@
 openapi: 3.1.0
 info:
-  title: HeyGen Avatar IV API
+  title: HeyGen Avatar 6 Turbo Image to Video API
   version: 1.0.0
-  description: Generate a 720p narrated talking-avatar MP4 video from a single portrait photo and verbatim spoken script. Output duration is determined by the script and synthesized speech. In APIPod, the public model ID is heygen-avatar-iv.
+  description: "Lower-cost HeyGen Avatar 6 Turbo tier: generate a 1080p or 2K audio-driven lip-sync avatar video from 1 portrait photo and 1 speech audio track, with optional motion prompts and expressiveness control. In APIPod, the public model ID is heygen-avatar-6-turbo-i2v."
 servers:
   - url: https://api.apipod.ai
     description: Production
@@ -10,10 +10,10 @@ paths:
   /v1/videos/generations:
     post:
       summary: Create Generation Task
-      description: Generate a 720p narrated talking-avatar video from 1 portrait photo and a spoken script. Omit duration and generate_audio; final cost settles on actual output seconds. Public model ID is heygen-avatar-iv.
-      operationId: create-heygen-avatar-heygen-avatar-iv
+      description: Animate 1 portrait photo with 1 speech audio URL at 1080p or 2K. Framing follows the photo and duration follows the audio. Optional prompt and motion_expressiveness guide gestures and expressions. Public model ID is heygen-avatar-6-turbo-i2v.
+      operationId: create-heygen-avatar-heygen-avatar-6-turbo-i2v
       tags:
-        - HeyGen Avatar IV
+        - HeyGen Avatar 6 Turbo Image to Video
       security:
         - bearerAuth: []
       requestBody:
@@ -22,47 +22,51 @@ paths:
           application/json:
             schema:
               type: object
-              title: HeyGen Avatar IV
+              title: HeyGen Avatar 6 Turbo Image to Video
               properties:
                 model:
                   type: string
                   title: Model ID
                   description: Public APIPod model ID.
-                  const: heygen-avatar-iv
+                  const: heygen-avatar-6-turbo-i2v
                 image_urls:
                   type: array
                   title: Portrait Photo
-                  description: Required. Exactly 1 public HTTPS portrait photo URL.
+                  description: Required. Exactly 1 public HTTPS portrait photo URL. Output framing follows this image.
                   items:
                     type: string
                     description: Public HTTPS portrait photo URL.
                   minItems: 1
                   maxItems: 1
+                audio_urls:
+                  type: array
+                  title: Speech Audio
+                  description: Required. Exactly 1 public HTTPS speech audio URL (MP3/WAV/M4A). Output duration follows this audio track.
+                  items:
+                    type: string
+                    description: Public HTTPS speech audio URL.
+                  minItems: 1
+                  maxItems: 1
                 prompt:
                   type: string
-                  title: Spoken Script
-                  description: Required. The exact text script for the avatar to speak verbatim. Output duration depends on script length and synthesized voice.
-                  minLength: 1
-                  maxLength: 8000
-                aspect_ratio:
+                  title: Motion Prompt
+                  description: Optional direction describing posture, hand gestures, and facial expressions.
+                motion_expressiveness:
                   type: string
-                  title: Aspect Ratio
-                  description: Output video aspect ratio (default 16:9).
+                  title: Motion Expressiveness
+                  description: Amount of motion. Use less for fewer, smaller gestures and calmer expressions. prompt takes precedence where they overlap.
                   enum:
-                    - "16:9"
-                    - "9:16"
-                    - "4:5"
-                    - "5:4"
-                    - "1:1"
-                    - auto
-                  default: "16:9"
+                    - default
+                    - less
+                  default: default
                 resolution:
                   type: string
                   title: Resolution
-                  description: Output resolution (720p).
+                  description: Output resolution (1080p or 2k).
                   enum:
-                    - 720p
-                  default: 720p
+                    - 1080p
+                    - 2k
+                  default: 1080p
                 callback_url:
                   type: string
                   title: Callback URL
@@ -70,14 +74,16 @@ paths:
               required:
                 - model
                 - image_urls
-                - prompt
+                - audio_urls
             example:
-              model: heygen-avatar-iv
+              model: heygen-avatar-6-turbo-i2v
               image_urls:
                 - https://cdn.example.com/portrait.png
-              prompt: Welcome to the team. Here is what to expect on your first day.
-              aspect_ratio: "16:9"
-              resolution: 720p
+              audio_urls:
+                - https://cdn.example.com/speech.mp3
+              prompt: Face the camera and use small, natural hand gestures while speaking.
+              motion_expressiveness: default
+              resolution: 1080p
       responses:
         "200":
           description: Task accepted
@@ -114,11 +120,12 @@ paths:
               -H "Authorization: Bearer $APIPOD_API_KEY" \
               -H "Content-Type: application/json" \
               -d '{
-              "model": "heygen-avatar-iv",
+              "model": "heygen-avatar-6-turbo-i2v",
               "image_urls": ["https://cdn.example.com/portrait.png"],
-              "prompt": "Welcome to the team. Here is what to expect on your first day.",
-              "aspect_ratio": "16:9",
-              "resolution": "720p"
+              "audio_urls": ["https://cdn.example.com/speech.mp3"],
+              "prompt": "Face the camera and use small, natural hand gestures while speaking.",
+              "motion_expressiveness": "default",
+              "resolution": "1080p"
             }'
         - lang: Python
           label: Python
@@ -129,11 +136,12 @@ paths:
                 "https://api.apipod.ai/v1/videos/generations",
                 headers={"Authorization": f"Bearer {os.environ['APIPOD_API_KEY']}"},
                 json={
-                    "model": "heygen-avatar-iv",
+                    "model": "heygen-avatar-6-turbo-i2v",
                     "image_urls": ["https://cdn.example.com/portrait.png"],
-                    "prompt": "Welcome to the team. Here is what to expect on your first day.",
-                    "aspect_ratio": "16:9",
-                    "resolution": "720p",
+                    "audio_urls": ["https://cdn.example.com/speech.mp3"],
+                    "prompt": "Face the camera and use small, natural hand gestures while speaking.",
+                    "motion_expressiveness": "default",
+                    "resolution": "1080p",
                 },
             )
             print(res.json())
@@ -147,11 +155,12 @@ paths:
                 "Content-Type": "application/json",
               },
               body: JSON.stringify({
-                model: "heygen-avatar-iv",
+                model: "heygen-avatar-6-turbo-i2v",
                 image_urls: ["https://cdn.example.com/portrait.png"],
-                prompt: "Welcome to the team. Here is what to expect on your first day.",
-                aspect_ratio: "16:9",
-                resolution: "720p",
+                audio_urls: ["https://cdn.example.com/speech.mp3"],
+                prompt: "Face the camera and use small, natural hand gestures while speaking.",
+                motion_expressiveness: "default",
+                resolution: "1080p",
               }),
             });
             console.log(await res.json());

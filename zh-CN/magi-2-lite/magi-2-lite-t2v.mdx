@@ -1,0 +1,9 @@
+---
+title: "MAGI-2 Lite 文生视频"
+description: "Sand AI MAGI-2 低价渠道文生视频，固定 1080p 输出，支持最长 8000 字提示词与 4-30 秒时长、六种画幅选择。"
+openapi: "api-reference/openapi/magi-2-lite--magi-2-lite-t2v.zh.yaml POST /v1/videos/generations"
+---
+
+<Note>
+MAGI-2 Lite 是 Sand AI MAGI-2 的低价渠道版本，固定输出 **1080p** 原生有声视频（不开放 `generate_audio` 开关），平均生成耗时约 **700 秒**（约 12 分钟）。建议配置 `callback_url` 回调或轮询 `GET /v1/videos/status/{task_id}`。
+</Note>

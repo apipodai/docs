@@ -1,0 +1,172 @@
+openapi: 3.1.0
+info:
+  title: HeyGen Avatar 6 Image to Video API
+  version: 1.0.0
+  description: Animate a portrait photo into a 1080p or 2K talking video lip-synced to a supplied speech track, with optional motion prompts and expressiveness control. In APIPod, the public model ID is heygen-avatar-6-i2v.
+servers:
+  - url: https://api.apipod.ai
+    description: Production
+paths:
+  /v1/videos/generations:
+    post:
+      summary: Create Generation Task
+      description: Animate 1 portrait photo with 1 speech audio URL at 1080p or 2K. Duration follows the input speech audio. Optional prompt and motion_expressiveness guide gestures and expressions. Public model ID is heygen-avatar-6-i2v.
+      operationId: create-heygen-avatar-heygen-avatar-6-i2v
+      tags:
+        - HeyGen Avatar 6 Image to Video
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              title: HeyGen Avatar 6 Image to Video
+              properties:
+                model:
+                  type: string
+                  title: Model ID
+                  description: Public APIPod model ID.
+                  const: heygen-avatar-6-i2v
+                image_urls:
+                  type: array
+                  title: Portrait Photo
+                  description: Required. Exactly 1 public HTTPS photo URL of the person to animate.
+                  items:
+                    type: string
+                    description: Public HTTPS portrait photo URL.
+                  minItems: 1
+                  maxItems: 1
+                audio_urls:
+                  type: array
+                  title: Speech Audio
+                  description: Required. Exactly 1 public HTTPS speech audio URL (MP3/WAV/M4A). Sets the output video length.
+                  items:
+                    type: string
+                    description: Public HTTPS speech audio URL.
+                  minItems: 1
+                  maxItems: 1
+                prompt:
+                  type: string
+                  title: Motion Prompt
+                  description: Optional direction for the avatar's motion, gestures, and facial expression.
+                motion_expressiveness:
+                  type: string
+                  title: Motion Expressiveness
+                  description: Amount of motion. Use less for fewer, smaller gestures and calmer expressions. prompt takes precedence where they overlap.
+                  enum:
+                    - default
+                    - less
+                  default: default
+                resolution:
+                  type: string
+                  title: Resolution
+                  description: Output resolution (1080p or 2k).
+                  enum:
+                    - 1080p
+                    - 2k
+                  default: 1080p
+                callback_url:
+                  type: string
+                  title: Callback URL
+                  description: Optional webhook URL to receive task completion notifications.
+              required:
+                - model
+                - image_urls
+                - audio_urls
+            example:
+              model: heygen-avatar-6-i2v
+              image_urls:
+                - https://cdn.example.com/portrait.png
+              audio_urls:
+                - https://cdn.example.com/speech.mp3
+              prompt: Face the camera and use small, natural hand gestures while speaking.
+              motion_expressiveness: default
+              resolution: 1080p
+      responses:
+        "200":
+          description: Task accepted
+          content:
+            application/json:
+              schema:
+                type: object
+                title: Task Submit Response
+                properties:
+                  code:
+                    type: integer
+                  data:
+                    type: object
+                    properties:
+                      task_id:
+                        type: string
+                        description: generation task id
+                  message:
+                    type: string
+                required:
+                  - code
+                  - message
+                  - data
+              example:
+                code: 200
+                message: success
+                data:
+                  task_id: vid_task_01JEXAMPLE
+      x-codeSamples:
+        - lang: Shell
+          label: cURL
+          source: |-
+            curl https://api.apipod.ai/v1/videos/generations \
+              -H "Authorization: Bearer $APIPOD_API_KEY" \
+              -H "Content-Type: application/json" \
+              -d '{
+              "model": "heygen-avatar-6-i2v",
+              "image_urls": ["https://cdn.example.com/portrait.png"],
+              "audio_urls": ["https://cdn.example.com/speech.mp3"],
+              "prompt": "Face the camera and use small, natural hand gestures while speaking.",
+              "motion_expressiveness": "default",
+              "resolution": "1080p"
+            }'
+        - lang: Python
+          label: Python
+          source: |-
+            import os, requests
+
+            res = requests.post(
+                "https://api.apipod.ai/v1/videos/generations",
+                headers={"Authorization": f"Bearer {os.environ['APIPOD_API_KEY']}"},
+                json={
+                    "model": "heygen-avatar-6-i2v",
+                    "image_urls": ["https://cdn.example.com/portrait.png"],
+                    "audio_urls": ["https://cdn.example.com/speech.mp3"],
+                    "prompt": "Face the camera and use small, natural hand gestures while speaking.",
+                    "motion_expressiveness": "default",
+                    "resolution": "1080p",
+                },
+            )
+            print(res.json())
+        - lang: JavaScript
+          label: JavaScript
+          source: |-
+            const res = await fetch("https://api.apipod.ai/v1/videos/generations", {
+              method: "POST",
+              headers: {
+                Authorization: `Bearer ${process.env.APIPOD_API_KEY}`,
+                "Content-Type": "application/json",
+              },
+              body: JSON.stringify({
+                model: "heygen-avatar-6-i2v",
+                image_urls: ["https://cdn.example.com/portrait.png"],
+                audio_urls: ["https://cdn.example.com/speech.mp3"],
+                prompt: "Face the camera and use small, natural hand gestures while speaking.",
+                motion_expressiveness: "default",
+                resolution: "1080p",
+              }),
+            });
+            console.log(await res.json());
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      description: APIPod API Key (`sk-...`)

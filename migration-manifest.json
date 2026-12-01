@@ -5686,15 +5686,15 @@
       }
     },
     {
-      "slug": "heygen-avatar/heygen-avatar-6-turbo",
-      "title": "HeyGen Avatar 6 Turbo",
-      "legacy": "/heygen-avatar/heygen-avatar-6-turbo",
+      "slug": "heygen-avatar/heygen-avatar-6-i2v",
+      "title": "HeyGen Avatar 6 Image to Video",
+      "legacy": "/heygen-avatar/heygen-avatar-6-i2v",
       "schema": true,
-      "modelId": "heygen-avatar-6-turbo",
+      "modelId": "heygen-avatar-6-i2v",
       "classifications": [
         "image_to_video"
       ],
-      "source": "localhost:8080/public/schemas/heygen-avatar-6-turbo",
+      "source": "localhost:8080/public/schemas/heygen-avatar-6-i2v",
       "modelInfo": {
         "providerId": "heygen",
         "inputTypes": [
@@ -5707,28 +5707,30 @@
         ],
         "lifecycle": "ga",
         "displayName": {
-          "en": "HeyGen Avatar 6 Turbo",
-          "zh": "HeyGen Avatar 6 Turbo"
+          "en": "HeyGen Avatar 6 Image to Video",
+          "zh": "HeyGen Avatar 6 图生视频"
         }
       },
       "introduction": {
-        "en": "HeyGen Avatar 6 Turbo generates a 1080p audio-driven lip-sync avatar video from 1 portrait photo and 1 speech audio track, with optional motion prompts up to 1200 characters. In APIPod, the public model ID is heygen-avatar-6-turbo.",
-        "zh": "HeyGen Avatar 6 Turbo 用一张人像照片和一段语音生成 1080p 对口型数字人视频，画幅跟随照片、时长跟随音频，可用提示词控制动作与表情。在 APIPod 中，公开模型 ID 为 heygen-avatar-6-turbo。"
+        "en": "HeyGen Avatar 6 Image to Video animates a portrait photo into a 1080p or 2K talking video lip-synced to your speech audio, with optional motion prompts and expressiveness control. In APIPod, the public model ID is heygen-avatar-6-i2v.",
+        "zh": "HeyGen Avatar 6 图生视频用一张人像照片和一段语音生成 1080p 或 2K 旗舰对口型数字人视频，支持动作提示词与动作幅度控制。在 APIPod 中，公开模型 ID 为 heygen-avatar-6-i2v。"
       }
     },
     {
-      "slug": "heygen-avatar/heygen-avatar-iv",
-      "title": "HeyGen Avatar IV",
-      "legacy": "/heygen-avatar/heygen-avatar-iv",
+      "slug": "heygen-avatar/heygen-avatar-6-v2v",
+      "title": "HeyGen Avatar 6 Reference Video to Video",
+      "legacy": "/heygen-avatar/heygen-avatar-6-v2v",
       "schema": true,
-      "modelId": "heygen-avatar-iv",
+      "modelId": "heygen-avatar-6-v2v",
       "classifications": [
-        "image_to_video"
+        "video_to_video"
       ],
-      "source": "localhost:8080/public/schemas/heygen-avatar-iv",
+      "source": "localhost:8080/public/schemas/heygen-avatar-6-v2v",
       "modelInfo": {
         "providerId": "heygen",
         "inputTypes": [
+          "video",
+          "audio",
           "image",
           "text"
         ],
@@ -5737,13 +5739,200 @@
         ],
         "lifecycle": "ga",
         "displayName": {
-          "en": "HeyGen Avatar IV",
-          "zh": "HeyGen Avatar IV"
+          "en": "HeyGen Avatar 6 Reference Video to Video",
+          "zh": "HeyGen Avatar 6 参考视频生视频"
         }
       },
       "introduction": {
-        "en": "HeyGen Avatar IV generates a 720p narrated talking-avatar MP4 video from 1 portrait photo and a verbatim spoken script. Output duration is determined by the script and synthesized voice. In APIPod, the public model ID is heygen-avatar-iv.",
-        "zh": "HeyGen Avatar IV 用一张人像照片和口播稿生成 720p 有声数字人视频，成片时长由稿件和合成语音决定。在 APIPod 中，公开模型 ID 为 heygen-avatar-iv。"
+        "en": "HeyGen Avatar 6 Reference Video to Video animates an animated or illustrated character from a reference video into a 1080p or 2K talking video lip-synced to your speech audio, with an optional reference photo. In APIPod, the public model ID is heygen-avatar-6-v2v.",
+        "zh": "HeyGen Avatar 6 参考视频生视频基于动画或插画角色参考视频（不支持真人视频）与语音生成 1080p 或 2K 对口型视频，可选附带同角色参考照。在 APIPod 中，公开模型 ID 为 heygen-avatar-6-v2v。"
+      }
+    },
+    {
+      "slug": "heygen-avatar/heygen-avatar-6-turbo-i2v",
+      "title": "HeyGen Avatar 6 Turbo Image to Video",
+      "legacy": "/heygen-avatar/heygen-avatar-6-turbo-i2v",
+      "schema": true,
+      "modelId": "heygen-avatar-6-turbo-i2v",
+      "classifications": [
+        "image_to_video"
+      ],
+      "source": "localhost:8080/public/schemas/heygen-avatar-6-turbo-i2v",
+      "modelInfo": {
+        "providerId": "heygen",
+        "inputTypes": [
+          "image",
+          "audio",
+          "text"
+        ],
+        "outputTypes": [
+          "video"
+        ],
+        "lifecycle": "ga",
+        "displayName": {
+          "en": "HeyGen Avatar 6 Turbo Image to Video",
+          "zh": "HeyGen Avatar 6 Turbo 图生视频"
+        }
+      },
+      "introduction": {
+        "en": "Lower-cost HeyGen Avatar 6 Turbo tier generates a 1080p or 2K audio-driven lip-sync avatar video from 1 portrait photo and 1 speech audio track, with optional motion prompts and expressiveness control. In APIPod, the public model ID is heygen-avatar-6-turbo-i2v.",
+        "zh": "高性价比 HeyGen Avatar 6 Turbo 图生视频档位用一张人像照片和一段语音生成 1080p 或 2K 对口型数字人视频，支持动作提示词与动作幅度控制。在 APIPod 中，公开模型 ID 为 heygen-avatar-6-turbo-i2v。"
+      }
+    },
+    {
+      "slug": "heygen-avatar/heygen-avatar-6-turbo-v2v",
+      "title": "HeyGen Avatar 6 Turbo Reference Video to Video",
+      "legacy": "/heygen-avatar/heygen-avatar-6-turbo-v2v",
+      "schema": true,
+      "modelId": "heygen-avatar-6-turbo-v2v",
+      "classifications": [
+        "video_to_video"
+      ],
+      "source": "localhost:8080/public/schemas/heygen-avatar-6-turbo-v2v",
+      "modelInfo": {
+        "providerId": "heygen",
+        "inputTypes": [
+          "video",
+          "audio",
+          "image",
+          "text"
+        ],
+        "outputTypes": [
+          "video"
+        ],
+        "lifecycle": "ga",
+        "displayName": {
+          "en": "HeyGen Avatar 6 Turbo Reference Video to Video",
+          "zh": "HeyGen Avatar 6 Turbo 参考视频生视频"
+        }
+      },
+      "introduction": {
+        "en": "Lower-cost HeyGen Avatar 6 Turbo tier animates an animated or illustrated character from a reference video into a 1080p or 2K talking video lip-synced to your speech audio, with an optional reference photo. In APIPod, the public model ID is heygen-avatar-6-turbo-v2v.",
+        "zh": "高性价比 HeyGen Avatar 6 Turbo 参考视频档位基于动画或插画角色参考视频（不支持真人视频）与语音生成 1080p 或 2K 对口型视频，可选附带同角色参考照。在 APIPod 中，公开模型 ID 为 heygen-avatar-6-turbo-v2v。"
+      }
+    },
+    {
+      "slug": "minimax-h3-max/minimax-h3-max-t2v",
+      "title": "MiniMax H3 Max Text to Video",
+      "legacy": "/minimax-h3-max/minimax-h3-max-t2v",
+      "schema": true,
+      "modelId": "minimax-h3-max-t2v",
+      "classifications": [
+        "text_to_video"
+      ],
+      "source": "localhost:8080/public/schemas/minimax-h3-max-t2v",
+      "modelInfo": {
+        "providerId": "fal",
+        "inputTypes": [
+          "text",
+          "audio"
+        ],
+        "outputTypes": [
+          "video"
+        ],
+        "lifecycle": "ga",
+        "displayName": {
+          "en": "MiniMax H3 Max Text to Video",
+          "zh": "MiniMax H3 Max 文生视频"
+        }
+      },
+      "introduction": {
+        "en": "MiniMax H3 Max is fal's post-trained variant of MiniMax H3 tuned for stronger prompt adherence and aesthetics. Text to Video generates 1-15s videos at 480P, 768P, or 1080P with optional soundtrack pinning and disabled/balanced/quality prompt expansion. In APIPod, the public model ID is minimax-h3-max-t2v.",
+        "zh": "MiniMax H3 Max 是 fal 后训练版的 MiniMax H3，具备更强的提示词遵循与美学表现。文生视频支持 1–15 秒、480P / 768P / 1080P 输出、三档提示词扩写及可选 target_audio_url 锁定音轨。在 APIPod 中，公开模型 ID 为 minimax-h3-max-t2v。"
+      }
+    },
+    {
+      "slug": "minimax-h3-max/minimax-h3-max-i2v",
+      "title": "MiniMax H3 Max Image to Video",
+      "legacy": "/minimax-h3-max/minimax-h3-max-i2v",
+      "schema": true,
+      "modelId": "minimax-h3-max-i2v",
+      "classifications": [
+        "image_to_video"
+      ],
+      "source": "localhost:8080/public/schemas/minimax-h3-max-i2v",
+      "modelInfo": {
+        "providerId": "fal",
+        "inputTypes": [
+          "text",
+          "image",
+          "audio"
+        ],
+        "outputTypes": [
+          "video"
+        ],
+        "lifecycle": "ga",
+        "displayName": {
+          "en": "MiniMax H3 Max Image to Video",
+          "zh": "MiniMax H3 Max 图生视频"
+        }
+      },
+      "introduction": {
+        "en": "MiniMax H3 Max Image to Video animates a first frame, an end-only last frame, or a first+last keyframe pair into 1-15s videos at 480P, 768P, or 1080P with optional soundtrack pinning. In APIPod, the public model ID is minimax-h3-max-i2v.",
+        "zh": "MiniMax H3 Max 图生视频支持首帧、单尾帧或首尾关键帧控制，生成 1–15 秒、480P / 768P / 1080P 视频，输出画幅跟随输入帧，并支持可选 target_audio_url 锁定音轨。在 APIPod 中，公开模型 ID 为 minimax-h3-max-i2v。"
+      }
+    },
+    {
+      "slug": "minimax-h3-max/minimax-h3-max-r2v",
+      "title": "MiniMax H3 Max Reference to Video",
+      "legacy": "/minimax-h3-max/minimax-h3-max-r2v",
+      "schema": true,
+      "modelId": "minimax-h3-max-r2v",
+      "classifications": [
+        "image_to_video",
+        "video_to_video"
+      ],
+      "source": "localhost:8080/public/schemas/minimax-h3-max-r2v",
+      "modelInfo": {
+        "providerId": "fal",
+        "inputTypes": [
+          "text",
+          "image",
+          "video",
+          "audio"
+        ],
+        "outputTypes": [
+          "video"
+        ],
+        "lifecycle": "ga",
+        "displayName": {
+          "en": "MiniMax H3 Max Reference to Video",
+          "zh": "MiniMax H3 Max 参考生视频"
+        }
+      },
+      "introduction": {
+        "en": "MiniMax H3 Max Reference to Video combines up to 12 multimodal reference images, videos, and audio clips to generate 1-15s consistent videos at 480P, 768P, or 1080P. In APIPod, the public model ID is minimax-h3-max-r2v.",
+        "zh": "MiniMax H3 Max 参考生视频支持最多 12 个图片、视频与音频多模态参考素材，生成 1–15 秒、480P / 768P / 1080P 高一致性视频。在 APIPod 中，公开模型 ID 为 minimax-h3-max-r2v。"
+      }
+    },
+    {
+      "slug": "minimax-h3-max/minimax-h3-max-lip-sync",
+      "title": "MiniMax H3 Max Lip Sync",
+      "legacy": "/minimax-h3-max/minimax-h3-max-lip-sync",
+      "schema": true,
+      "modelId": "minimax-h3-max-lip-sync",
+      "classifications": [
+        "image_to_video"
+      ],
+      "source": "localhost:8080/public/schemas/minimax-h3-max-lip-sync",
+      "modelInfo": {
+        "providerId": "fal",
+        "inputTypes": [
+          "image",
+          "audio"
+        ],
+        "outputTypes": [
+          "video"
+        ],
+        "lifecycle": "ga",
+        "displayName": {
+          "en": "MiniMax H3 Max Lip Sync",
+          "zh": "MiniMax H3 Max 对口型视频"
+        }
+      },
+      "introduction": {
+        "en": "MiniMax H3 Max Lip Sync animates a portrait image synchronized to an audio clip (5 seconds to 15 minutes) at 480P, 768P, 1080P, or 2K, with optional transcription guidance. In APIPod, the public model ID is minimax-h3-max-lip-sync.",
+        "zh": "MiniMax H3 Max 对口型模型根据单张人像照片与 5 秒至 15 分钟音频生成精准同步口型的视频，支持 480P / 768P / 1080P / 2K 输出及可选语音转写辅助。在 APIPod 中，公开模型 ID 为 minimax-h3-max-lip-sync。"
       }
     }
   ]

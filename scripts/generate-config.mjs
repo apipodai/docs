@@ -134,6 +134,16 @@ const apiGroups = [
         slugs: ["magi-2/magi-2-t2v", "magi-2/magi-2-i2v", "magi-2/magi-2-r2v"],
       },
       {
+        en: "MAGI-2 Lite",
+        zh: "MAGI-2 Lite",
+        icon: "film",
+        slugs: [
+          "magi-2-lite/magi-2-lite-t2v",
+          "magi-2-lite/magi-2-lite-i2v",
+          "magi-2-lite/magi-2-lite-r2v",
+        ],
+      },
+      {
         en: "Genjutsu",
         zh: "Genjutsu",
         icon: "wand-sparkles",
@@ -148,8 +158,10 @@ const apiGroups = [
         zh: "HeyGen Avatar",
         icon: "user-round",
         slugs: [
-          "heygen-avatar/heygen-avatar-6-turbo",
-          "heygen-avatar/heygen-avatar-iv",
+          "heygen-avatar/heygen-avatar-6-i2v",
+          "heygen-avatar/heygen-avatar-6-v2v",
+          "heygen-avatar/heygen-avatar-6-turbo-i2v",
+          "heygen-avatar/heygen-avatar-6-turbo-v2v",
         ],
       },
       {
@@ -194,6 +206,17 @@ const apiGroups = [
         ],
       },
       { en: "MiniMax H3", zh: "MiniMax H3", icon: "scan", prefix: "minimax-h3/" },
+      {
+        en: "MiniMax H3 Max",
+        zh: "MiniMax H3 Max",
+        icon: "flame",
+        slugs: [
+          "minimax-h3-max/minimax-h3-max-t2v",
+          "minimax-h3-max/minimax-h3-max-i2v",
+          "minimax-h3-max/minimax-h3-max-r2v",
+          "minimax-h3-max/minimax-h3-max-lip-sync",
+        ],
+      },
       {
         en: "Wan Video",
         zh: "Wan Video",
@@ -337,6 +360,14 @@ const redirects = [
   { source: "/en/seedance/doubao-seedance-1-0-pro-fast-t2v", destination: "/seedance/seedance-1-0-pro-fast-t2v", permanent: true },
   { source: "/zh/seedance/doubao-seedance-1-0-pro-fast-t2v", destination: "/zh-CN/seedance/seedance-1-0-pro-fast-t2v", permanent: true },
   { source: "/zh-CN/seedance/doubao-seedance-1-0-pro-fast-t2v", destination: "/zh-CN/seedance/seedance-1-0-pro-fast-t2v", permanent: true },
+  { source: "/heygen-avatar/heygen-avatar-iv", destination: "/heygen-avatar/heygen-avatar-6-i2v", permanent: true },
+  { source: "/en/heygen-avatar/heygen-avatar-iv", destination: "/heygen-avatar/heygen-avatar-6-i2v", permanent: true },
+  { source: "/zh/heygen-avatar/heygen-avatar-iv", destination: "/zh-CN/heygen-avatar/heygen-avatar-6-i2v", permanent: true },
+  { source: "/zh-CN/heygen-avatar/heygen-avatar-iv", destination: "/zh-CN/heygen-avatar/heygen-avatar-6-i2v", permanent: true },
+  { source: "/heygen-avatar/heygen-avatar-6-turbo", destination: "/heygen-avatar/heygen-avatar-6-turbo-i2v", permanent: true },
+  { source: "/en/heygen-avatar/heygen-avatar-6-turbo", destination: "/heygen-avatar/heygen-avatar-6-turbo-i2v", permanent: true },
+  { source: "/zh/heygen-avatar/heygen-avatar-6-turbo", destination: "/zh-CN/heygen-avatar/heygen-avatar-6-turbo-i2v", permanent: true },
+  { source: "/zh-CN/heygen-avatar/heygen-avatar-6-turbo", destination: "/zh-CN/heygen-avatar/heygen-avatar-6-turbo-i2v", permanent: true },
   ...manifest.pages
     .map((page) => ({ source: page.legacy, destination: `/${page.slug}`, permanent: true }))
     .filter((redirect) => redirect.source !== redirect.destination),

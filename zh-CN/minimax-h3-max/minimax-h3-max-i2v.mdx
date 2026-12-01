@@ -1,0 +1,9 @@
+---
+title: "MiniMax H3 Max Image to Video"
+description: "通过首帧、单尾帧或首尾关键帧生成 1–15 秒、480P / 768P / 1080P 视频，画幅跟随输入帧，支持锁定音轨。"
+openapi: "api-reference/openapi/minimax-h3-max--minimax-h3-max-i2v.zh.yaml POST /v1/videos/generations"
+---
+
+<Note>
+通过 `image_urls`（1–2 张，按首帧/尾帧顺序）或显式 `first_frame_image` / `last_frame_image`（支持单独传入 `last_frame_image` 仅尾帧生成）提供输入图。输出画幅跟随输入帧，请省略 `aspect_ratio`。支持 `480P` / `768P` / `1080P`、`duration` `1–15` 秒及可选 `target_audio_url`（要求 `duration >= 2`）。
+</Note>

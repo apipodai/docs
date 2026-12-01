@@ -1,0 +1,9 @@
+---
+title: "HeyGen Avatar 6 Reference Video to Video"
+description: "基于动画或插画角色参考视频与语音生成 1080p 或 2K 旗舰对口型数字人视频，可选附带同角色参考照。"
+openapi: "api-reference/openapi/heygen-avatar--heygen-avatar-6-v2v.zh.yaml POST /v1/videos/generations"
+---
+
+<Note>
+在 `video_urls` 中传入恰好 1 段公开 HTTPS 动画或插画角色参考视频（不支持真人视频），在 `audio_urls` 中传入恰好 1 段语音文件，可选在 `image_urls` 中附带 1 张同角色参考照。分辨率支持 `1080p`（默认）与 `2k`，时长跟随输入音频。请省略 `duration` 和 `generate_audio`。
+</Note>

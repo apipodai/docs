@@ -1,8 +1,8 @@
 openapi: 3.1.0
 info:
-  title: HeyGen Avatar 6 Turbo API
+  title: HeyGen Avatar 6 Reference Video to Video API
   version: 1.0.0
-  description: Generate a 1080p audio-driven lip-sync avatar video from 1 portrait photo and 1 speech audio track, with optional motion prompts up to 1200 characters. In APIPod, the public model ID is heygen-avatar-6-turbo.
+  description: Animate an animated or illustrated character from a reference video into a 1080p or 2K talking video lip-synced to a supplied speech track, with an optional reference photo of the same character. Real-person videos are not supported. In APIPod, the public model ID is heygen-avatar-6-v2v.
 servers:
   - url: https://api.apipod.ai
     description: Production
@@ -10,10 +10,10 @@ paths:
   /v1/videos/generations:
     post:
       summary: Create Generation Task
-      description: Animate 1 portrait photo with 1 speech audio URL at 1080p. Framing follows the photo (auto) and duration follows the audio. Optional prompt (up to 1200 characters) guides gestures and expressions. Public model ID is heygen-avatar-6-turbo.
-      operationId: create-heygen-avatar-heygen-avatar-6-turbo
+      description: Supply 1 animated or illustrated character reference video in video_urls (no real people), 1 speech audio URL in audio_urls, and up to 1 optional character reference photo in image_urls. Output is 1080p or 2K with duration following the speech audio. Public model ID is heygen-avatar-6-v2v.
+      operationId: create-heygen-avatar-heygen-avatar-6-v2v
       tags:
-        - HeyGen Avatar 6 Turbo
+        - HeyGen Avatar 6 Reference Video to Video
       security:
         - bearerAuth: []
       requestBody:
@@ -22,42 +22,58 @@ paths:
           application/json:
             schema:
               type: object
-              title: HeyGen Avatar 6 Turbo
+              title: HeyGen Avatar 6 Reference Video to Video
               properties:
                 model:
                   type: string
                   title: Model ID
                   description: Public APIPod model ID.
-                  const: heygen-avatar-6-turbo
-                image_urls:
+                  const: heygen-avatar-6-v2v
+                video_urls:
                   type: array
-                  title: Portrait Photo
-                  description: Required. Exactly 1 public HTTPS portrait photo URL. Output framing follows this image.
+                  title: Reference Character Video
+                  description: Required. Exactly 1 public HTTPS reference video URL of an animated or illustrated character (videos of real people are not supported).
                   items:
                     type: string
-                    description: Public HTTPS portrait photo URL.
+                    description: Public HTTPS reference character video URL.
                   minItems: 1
                   maxItems: 1
                 audio_urls:
                   type: array
                   title: Speech Audio
-                  description: Required. Exactly 1 public HTTPS speech audio URL (WAV/MP3/M4A). Output duration follows this audio track.
+                  description: Required. Exactly 1 public HTTPS speech audio URL (MP3/WAV/M4A). Sets the output video length.
                   items:
                     type: string
                     description: Public HTTPS speech audio URL.
                   minItems: 1
                   maxItems: 1
+                image_urls:
+                  type: array
+                  title: Reference Character Photo
+                  description: Optional. Up to 1 public HTTPS reference photo URL of the same character.
+                  items:
+                    type: string
+                    description: Public HTTPS character reference photo URL.
+                  maxItems: 1
                 prompt:
                   type: string
-                  title: Motion & Expression Prompt
-                  description: Optional text direction up to 1200 characters describing posture, hand gestures, and facial expressions.
-                  maxLength: 1200
+                  title: Motion Prompt
+                  description: Optional direction for the avatar's motion, gestures, and facial expression.
+                motion_expressiveness:
+                  type: string
+                  title: Motion Expressiveness
+                  description: Amount of motion. Use less for fewer, smaller gestures and calmer expressions. prompt takes precedence where they overlap.
+                  enum:
+                    - default
+                    - less
+                  default: default
                 resolution:
                   type: string
                   title: Resolution
-                  description: Output resolution (1080p).
+                  description: Output resolution (1080p or 2k).
                   enum:
                     - 1080p
+                    - 2k
                   default: 1080p
                 callback_url:
                   type: string
@@ -65,15 +81,18 @@ paths:
                   description: Optional webhook URL to receive task completion notifications.
               required:
                 - model
-                - image_urls
+                - video_urls
                 - audio_urls
             example:
-              model: heygen-avatar-6-turbo
-              image_urls:
-                - https://cdn.example.com/portrait.png
+              model: heygen-avatar-6-v2v
+              video_urls:
+                - https://cdn.example.com/animated-character.mp4
               audio_urls:
-                - https://cdn.example.com/speech.wav
-              prompt: Face the camera and use small, natural hand gestures while speaking.
+                - https://cdn.example.com/speech.mp3
+              image_urls:
+                - https://cdn.example.com/character-ref.png
+              prompt: Keep gestures lively and expressive while talking.
+              motion_expressiveness: default
               resolution: 1080p
       responses:
         "200":
@@ -111,10 +130,10 @@ paths:
               -H "Authorization: Bearer $APIPOD_API_KEY" \
               -H "Content-Type: application/json" \
               -d '{
-              "model": "heygen-avatar-6-turbo",
-              "image_urls": ["https://cdn.example.com/portrait.png"],
-              "audio_urls": ["https://cdn.example.com/speech.wav"],
-              "prompt": "Face the camera and use small, natural hand gestures while speaking.",
+              "model": "heygen-avatar-6-v2v",
+              "video_urls": ["https://cdn.example.com/animated-character.mp4"],
+              "audio_urls": ["https://cdn.example.com/speech.mp3"],
+              "prompt": "Keep gestures lively and expressive while talking.",
               "resolution": "1080p"
             }'
         - lang: Python
@@ -126,10 +145,10 @@ paths:
                 "https://api.apipod.ai/v1/videos/generations",
                 headers={"Authorization": f"Bearer {os.environ['APIPOD_API_KEY']}"},
                 json={
-                    "model": "heygen-avatar-6-turbo",
-                    "image_urls": ["https://cdn.example.com/portrait.png"],
-                    "audio_urls": ["https://cdn.example.com/speech.wav"],
-                    "prompt": "Face the camera and use small, natural hand gestures while speaking.",
+                    "model": "heygen-avatar-6-v2v",
+                    "video_urls": ["https://cdn.example.com/animated-character.mp4"],
+                    "audio_urls": ["https://cdn.example.com/speech.mp3"],
+                    "prompt": "Keep gestures lively and expressive while talking.",
                     "resolution": "1080p",
                 },
             )
@@ -144,10 +163,10 @@ paths:
                 "Content-Type": "application/json",
               },
               body: JSON.stringify({
-                model: "heygen-avatar-6-turbo",
-                image_urls: ["https://cdn.example.com/portrait.png"],
-                audio_urls: ["https://cdn.example.com/speech.wav"],
-                prompt: "Face the camera and use small, natural hand gestures while speaking.",
+                model: "heygen-avatar-6-v2v",
+                video_urls: ["https://cdn.example.com/animated-character.mp4"],
+                audio_urls: ["https://cdn.example.com/speech.mp3"],
+                prompt: "Keep gestures lively and expressive while talking.",
                 resolution: "1080p",
               }),
             });

@@ -1,0 +1,9 @@
+---
+title: "HeyGen Avatar 6 Turbo Reference Video to Video"
+description: "高性价比 HeyGen Avatar 6 Turbo 参考视频生视频档位：基于动画或插画角色参考视频与语音生成 1080p 或 2K 对口型视频。"
+openapi: "api-reference/openapi/heygen-avatar--heygen-avatar-6-turbo-v2v.zh.yaml POST /v1/videos/generations"
+---
+
+<Note>
+高性价比 Turbo 档位：在 `video_urls` 中传入恰好 1 段公开 HTTPS 动画或插画角色参考视频（不支持真人视频），在 `audio_urls` 中传入恰好 1 段语音文件，可选在 `image_urls` 中附带 1 张同角色参考照。输出支持 `1080p`（默认）与 `2k`，时长跟随输入音频。请省略 `duration` 和 `generate_audio`。
+</Note>

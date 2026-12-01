@@ -1,0 +1,9 @@
+---
+title: "HeyGen Avatar 6 Turbo Image to Video"
+description: "Lower-cost HeyGen Avatar 6 Turbo tier: animate a portrait photo with speech audio into a 1080p or 2K lip-sync talking video."
+openapi: "api-reference/openapi/heygen-avatar--heygen-avatar-6-turbo-i2v.yaml POST /v1/videos/generations"
+---
+
+<Note>
+Pass exactly 1 public HTTPS portrait photo in `image_urls` and 1 public HTTPS speech audio URL in `audio_urls`. `prompt` (optional motion & expression direction) and `motion_expressiveness` (`default` / `less`) are optional. Output resolution supports `1080p` (default) or `2k`, with aspect ratio following the photo and duration following the speech audio. Omit `duration` and `generate_audio`.
+</Note>

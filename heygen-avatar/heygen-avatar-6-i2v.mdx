@@ -1,0 +1,9 @@
+---
+title: "HeyGen Avatar 6 Image to Video"
+description: "Animate a portrait photo into a 1080p or 2K talking video lip-synced to your speech audio, with optional motion prompts and expressiveness control."
+openapi: "api-reference/openapi/heygen-avatar--heygen-avatar-6-i2v.yaml POST /v1/videos/generations"
+---
+
+<Note>
+Pass exactly 1 public HTTPS portrait photo in `image_urls` and 1 public HTTPS speech audio URL in `audio_urls`. `prompt` (optional motion & expression direction) and `motion_expressiveness` (`default` / `less`) are optional. Output resolution supports `1080p` (default) or `2k`, with duration following the input speech audio. Omit `duration` and `generate_audio`.
+</Note>

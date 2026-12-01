@@ -1,0 +1,219 @@
+openapi: 3.1.0
+info:
+  title: MiniMax H3 Max Reference to Video API
+  version: 1.0.0
+  description: Multimodal Reference to Video combining up to 12 reference images, videos, and audio clips at 480P, 768P, or 1080P. In APIPod, the public model ID is minimax-h3-max-r2v.
+servers:
+  - url: https://api.apipod.ai
+    description: Production
+paths:
+  /v1/videos/generations:
+    post:
+      summary: Create Generation Task
+      description: Combine up to 12 total reference images, videos, and audio clips cited as Image 1, Video 1, Audio 1 in prompt. Public model ID is minimax-h3-max-r2v.
+      operationId: create-minimax-h3-max-minimax-h3-max-r2v
+      tags:
+        - MiniMax H3 Max Reference to Video
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              title: MiniMax H3 Max Reference to Video
+              properties:
+                model:
+                  type: string
+                  title: Model ID
+                  description: Public APIPod model ID.
+                  const: minimax-h3-max-r2v
+                prompt:
+                  type: string
+                  title: Prompt
+                  description: Refer to assets by modality and 1-based order (Image 1, Image 2, Video 1, Audio 1).
+                  minLength: 1
+                  maxLength: 7000
+                image_urls:
+                  type: array
+                  title: Reference Images
+                  description: Subject/style reference image URLs. Combined images, videos, and audios must be <= 12.
+                  items:
+                    type: string
+                  maxItems: 12
+                video_urls:
+                  type: array
+                  title: Reference Videos
+                  description: Motion/reference video URLs (2-15s each, combined <= 15s).
+                  items:
+                    type: string
+                  maxItems: 12
+                audio_urls:
+                  type: array
+                  title: Reference Audios
+                  description: Reference audio URLs (2-15s each, combined <= 15s). Mutually exclusive with target_audio_url.
+                  items:
+                    type: string
+                  maxItems: 12
+                target_audio_url:
+                  type: string
+                  title: Target Audio URL
+                  description: Optional audio clip (>=2s, max 15 MB) pinned as the output soundtrack. Cannot be combined with audio_urls.
+                duration:
+                  type: integer
+                  title: Duration
+                  description: Video length in seconds (1-15). Use at least 2s when target_audio_url is provided.
+                  minimum: 1
+                  maximum: 15
+                  default: 5
+                resolution:
+                  type: string
+                  title: Resolution
+                  description: Native 480P/768P generation resolution or 1080P latent refinement.
+                  enum:
+                    - 480P
+                    - 768P
+                    - 1080P
+                  default: 768P
+                aspect_ratio:
+                  type: string
+                  title: Aspect Ratio
+                  description: Output aspect ratio. Default adaptive follows reference assets.
+                  enum:
+                    - adaptive
+                    - 21:9
+                    - 16:9
+                    - 4:3
+                    - 1:1
+                    - 3:4
+                    - 9:16
+                  default: adaptive
+                prompt_expansion_mode:
+                  type: string
+                  title: Prompt Expansion Mode
+                  description: disabled skips prompt expansion; balanced rewrites in ~1s; quality spends up to ~30s on a richer prompt.
+                  enum:
+                    - disabled
+                    - balanced
+                    - quality
+                  default: balanced
+                seed:
+                  type: integer
+                  title: Seed
+                  description: Optional random seed.
+                callback_url:
+                  type: string
+                  title: Callback URL
+                  description: Optional webhook URL to receive task completion notifications.
+              required:
+                - model
+                - prompt
+            example:
+              model: minimax-h3-max-r2v
+              prompt: Image 1 is the female protagonist. Image 2 is her small dog. Keep both consistent as they walk through a sunlit garden.
+              image_urls:
+                - https://cdn.example.com/protagonist.jpg
+                - https://cdn.example.com/dog.jpg
+              duration: 5
+              resolution: 768P
+              aspect_ratio: adaptive
+              prompt_expansion_mode: balanced
+      responses:
+        "200":
+          description: Task accepted
+          content:
+            application/json:
+              schema:
+                type: object
+                title: Task Submit Response
+                properties:
+                  code:
+                    type: integer
+                  data:
+                    type: object
+                    properties:
+                      task_id:
+                        type: string
+                        description: generation task id
+                  message:
+                    type: string
+                required:
+                  - code
+                  - message
+                  - data
+              example:
+                code: 200
+                message: success
+                data:
+                  task_id: vid_task_01JEXAMPLE
+      x-codeSamples:
+        - lang: Shell
+          label: cURL
+          source: |-
+            curl https://api.apipod.ai/v1/videos/generations \
+              -H "Authorization: Bearer $APIPOD_API_KEY" \
+              -H "Content-Type: application/json" \
+              -d '{
+              "model": "minimax-h3-max-r2v",
+              "prompt": "Image 1 is the female protagonist. Image 2 is her small dog. Keep both consistent as they walk through a sunlit garden.",
+              "image_urls": [
+                "https://cdn.example.com/protagonist.jpg",
+                "https://cdn.example.com/dog.jpg"
+              ],
+              "duration": 5,
+              "resolution": "768P",
+              "aspect_ratio": "adaptive",
+              "prompt_expansion_mode": "balanced"
+            }'
+        - lang: Python
+          label: Python
+          source: |-
+            import os, requests
+
+            res = requests.post(
+                "https://api.apipod.ai/v1/videos/generations",
+                headers={"Authorization": f"Bearer {os.environ['APIPOD_API_KEY']}"},
+                json={
+                    "model": "minimax-h3-max-r2v",
+                    "prompt": "Image 1 is the female protagonist. Image 2 is her small dog. Keep both consistent as they walk through a sunlit garden.",
+                    "image_urls": [
+                        "https://cdn.example.com/protagonist.jpg",
+                        "https://cdn.example.com/dog.jpg",
+                    ],
+                    "duration": 5,
+                    "resolution": "768P",
+                    "aspect_ratio": "adaptive",
+                    "prompt_expansion_mode": "balanced",
+                },
+            )
+            print(res.json())
+        - lang: JavaScript
+          label: JavaScript
+          source: |-
+            const res = await fetch("https://api.apipod.ai/v1/videos/generations", {
+              method: "POST",
+              headers: {
+                Authorization: `Bearer ${process.env.APIPOD_API_KEY}`,
+                "Content-Type": "application/json",
+              },
+              body: JSON.stringify({
+                model: "minimax-h3-max-r2v",
+                prompt: "Image 1 is the female protagonist. Image 2 is her small dog. Keep both consistent as they walk through a sunlit garden.",
+                image_urls: [
+                  "https://cdn.example.com/protagonist.jpg",
+                  "https://cdn.example.com/dog.jpg",
+                ],
+                duration: 5,
+                resolution: "768P",
+                aspect_ratio: "adaptive",
+                prompt_expansion_mode: "balanced",
+              }),
+            });
+            console.log(await res.json());
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      description: APIPod API Key (`sk-...`)

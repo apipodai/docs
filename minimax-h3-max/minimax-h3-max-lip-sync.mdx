@@ -1,0 +1,9 @@
+---
+title: "MiniMax H3 Max Lip Sync"
+description: "Synchronize a portrait image to a speech or music audio clip (5 seconds to 15 minutes) at 480P, 768P, 1080P, or 2K."
+openapi: "api-reference/openapi/minimax-h3-max--minimax-h3-max-lip-sync.yaml POST /v1/videos/generations"
+---
+
+<Note>
+Pass exactly 1 image in `image_urls` (aspect ratio 0.4–2.5) and 1 audio clip in `audio_urls` (5 seconds up to 15 minutes). Supports `480P`, `768P` (default), `1080P`, and `2K`, plus optional `enable_transcription` (default `true`; disable for singing or non-speech audio) and `seed` (`0–2147483647`). Omit `duration`, `aspect_ratio`, and `target_audio_url`. Videos over 15 seconds automatically carry a 1.2x multiplier, pre-charged by probed audio length and reconciled on completion.
+</Note>
