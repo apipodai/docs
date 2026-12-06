@@ -1,6 +1,6 @@
 {
   "source": "https://docs.apipod.ai",
-  "generatedAt": "2026-11-18T00:01:07.721Z",
+  "generatedAt": "2026-12-06T10:34:53.857Z",
   "sitemapCount": 93,
   "sourcePaths": [
     "/kling-3.0/kling-3.0-t2v",
@@ -97,7 +97,7 @@
     "/16809456d0",
     "/16809458d0"
   ],
-  "publicPageCount": 177,
+  "publicPageCount": 196,
   "schemaOnlyCount": 36,
   "schemaPaths": [
     "/14024404d0",
@@ -5933,6 +5933,154 @@
       "introduction": {
         "en": "MiniMax H3 Max Lip Sync animates a portrait image synchronized to an audio clip (5 seconds to 15 minutes) at 480P, 768P, 1080P, or 2K, with optional transcription guidance. In APIPod, the public model ID is minimax-h3-max-lip-sync.",
         "zh": "MiniMax H3 Max 对口型模型根据单张人像照片与 5 秒至 15 分钟音频生成精准同步口型的视频，支持 480P / 768P / 1080P / 2K 输出及可选语音转写辅助。在 APIPod 中，公开模型 ID 为 minimax-h3-max-lip-sync。"
+      }
+    },
+    {
+      "slug": "seedream/5-5-image-to-image",
+      "title": "Seedream 5.5 Edit",
+      "legacy": "/seedream/5-5-image-to-image",
+      "schema": true,
+      "modelId": "seedream-5.5-edit",
+      "classifications": [
+        "image_to_image"
+      ],
+      "source": "localhost:8080/public/schemas/seedream-5.5-edit",
+      "modelInfo": {
+        "providerId": "bytedance",
+        "inputTypes": [
+          "text",
+          "image"
+        ],
+        "outputTypes": [
+          "image"
+        ],
+        "lifecycle": "ga",
+        "displayName": {
+          "en": "Seedream 5.5 Edit",
+          "zh": "Seedream 5.5 编辑"
+        }
+      },
+      "introduction": {
+        "en": "Seedream 5.5 Edit is the reference-guided editing mode supporting 1–10 reference images, 100-round editing stability, native RGBA PNG, and 1K–2K output. In APIPod, the public model ID is seedream-5.5-edit. It supports image generation and editing, accepts text and image inputs, and returns results through asynchronous image tasks.",
+        "zh": "Seedream 5.5 Edit 是 Seedream 5.5 的参考图编辑模式，支持 1–10 张参考图、百轮像素保真编辑、原生 RGBA 透明通道以及 1K/1.5K/2K 输出。在 APIPod 中，公开模型 ID 为 seedream-5.5-edit，支持图片生成与编辑；接受文本、图片输入，并通过异步图片任务返回结果。"
+      }
+    },
+    {
+      "slug": "seedream/5-5-layer",
+      "title": "Seedream 5.5 Layer",
+      "legacy": "/seedream/5-5-layer",
+      "schema": true,
+      "modelId": "seedream-5.5-layer",
+      "classifications": [
+        "image_to_image"
+      ],
+      "source": "localhost:8080/public/schemas/seedream-5.5-layer",
+      "modelInfo": {
+        "providerId": "bytedance",
+        "inputTypes": [
+          "text",
+          "image"
+        ],
+        "outputTypes": [
+          "image"
+        ],
+        "lifecycle": "ga",
+        "displayName": {
+          "en": "Seedream 5.5 Layer",
+          "zh": "Seedream 5.5 图层拆分"
+        }
+      },
+      "introduction": {
+        "en": "Seedream 5.5 Layer decomposes one image into a base image and up to 100 transparent PNG layers (max_images 2–100) with optional <bbox> targeting. In APIPod, the public model ID is seedream-5.5-layer. It supports image generation and editing, accepts text and image inputs, and returns results through asynchronous image tasks.",
+        "zh": "Seedream 5.5 图层拆分可将 1 张设计图拆成底图和最多 100 个透明 PNG 图层（通过 max_images 指定 2–100，默认 30），支持使用可选 <bbox> 坐标精确定位文字或主体。在 APIPod 中，公开模型 ID 为 seedream-5.5-layer，支持图片生成与编辑；接受文本、图片输入，并通过异步图片任务返回结果。"
+      }
+    },
+    {
+      "slug": "seedream/5-5-spicy-image-to-image",
+      "title": "Seedream 5.5 Spicy Edit",
+      "legacy": "/seedream/5-5-spicy-image-to-image",
+      "schema": true,
+      "modelId": "seedream-5.5-spicy-edit",
+      "classifications": [
+        "image_to_image"
+      ],
+      "source": "localhost:8080/public/schemas/seedream-5.5-spicy-edit",
+      "modelInfo": {
+        "providerId": "bytedance",
+        "inputTypes": [
+          "text",
+          "image"
+        ],
+        "outputTypes": [
+          "image"
+        ],
+        "lifecycle": "ga",
+        "displayName": {
+          "en": "Seedream 5.5 Spicy Edit",
+          "zh": "Seedream 5.5 Spicy Edit"
+        }
+      },
+      "introduction": {
+        "en": "Seedream 5.5 Spicy Edit is APIPod's relaxed-moderation editing route (18+, region-restricted) supporting 1–10 reference images, native RGBA PNG, and 1K–2K output. In APIPod, the public model ID is seedream-5.5-spicy-edit. It supports image generation and editing, accepts text and image inputs, and returns results through asynchronous image tasks.",
+        "zh": "Seedream 5.5 Spicy Edit 是 APIPod 为 Seedream 5.5 提供的放宽审核参考图编辑路由（18+、地区受限），支持 1–10 张参考图、原生 RGBA 透明通道和 1K/1.5K/2K 输出。在 APIPod 中，公开模型 ID 为 seedream-5.5-spicy-edit，支持图片生成与编辑；接受文本、图片输入，并通过异步图片任务返回结果。"
+      }
+    },
+    {
+      "slug": "seedream/5-5-spicy-text-to-image",
+      "title": "Seedream 5.5 Spicy",
+      "legacy": "/seedream/5-5-spicy-text-to-image",
+      "schema": true,
+      "modelId": "seedream-5.5-spicy",
+      "classifications": [
+        "text_to_image"
+      ],
+      "source": "localhost:8080/public/schemas/seedream-5.5-spicy",
+      "modelInfo": {
+        "providerId": "bytedance",
+        "inputTypes": [
+          "text"
+        ],
+        "outputTypes": [
+          "image"
+        ],
+        "lifecycle": "ga",
+        "displayName": {
+          "en": "Seedream 5.5 Spicy",
+          "zh": "Seedream 5.5 Spicy"
+        }
+      },
+      "introduction": {
+        "en": "Seedream 5.5 Spicy is APIPod's relaxed-moderation text-to-image route (18+, region-restricted) with native RGBA PNG, 15 aspect ratios, and 1K–2K output. In APIPod, the public model ID is seedream-5.5-spicy. It supports text-to-image, accepts text inputs, and returns results through asynchronous image tasks.",
+        "zh": "Seedream 5.5 Spicy 是 APIPod 为 Seedream 5.5 提供的放宽审核文生图路由（18+、地区受限），与标准版共享完全一致的公开契约，支持原生 RGBA 透明通道、15 种画幅和 1K/1.5K/2K 输出。在 APIPod 中，公开模型 ID 为 seedream-5.5-spicy，支持文生图；接受文本输入，并通过异步图片任务返回结果。"
+      }
+    },
+    {
+      "slug": "seedream/5-5-text-to-image",
+      "title": "Seedream 5.5",
+      "legacy": "/seedream/5-5-text-to-image",
+      "schema": true,
+      "modelId": "seedream-5.5",
+      "classifications": [
+        "text_to_image"
+      ],
+      "source": "localhost:8080/public/schemas/seedream-5.5",
+      "modelInfo": {
+        "providerId": "bytedance",
+        "inputTypes": [
+          "text"
+        ],
+        "outputTypes": [
+          "image"
+        ],
+        "lifecycle": "ga",
+        "displayName": {
+          "en": "Seedream 5.5 Text to Image",
+          "zh": "Seedream 5.5 文生图"
+        }
+      },
+      "introduction": {
+        "en": "Seedream 5.5 is ByteDance's latest image model with native RGBA transparent PNG output, 15 aspect ratios, and 1K/1.5K/2K resolution tiers. In APIPod, the public model ID is seedream-5.5. It supports text-to-image, accepts text inputs, and returns results through asynchronous image tasks.",
+        "zh": "Seedream 5.5 是字节跳动新一代图片生成模型，原生支持 RGBA 透明背景 PNG 输出、15 种画幅比例以及 1K/1.5K/2K 分辨率档位。在 APIPod 中，公开模型 ID 为 seedream-5.5，支持文生图；接受文本输入，并通过异步图片任务返回结果。"
       }
     }
   ]

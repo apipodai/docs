@@ -1,7 +1,9 @@
 # APIPod Documentation
 
 This repository contains the bilingual Mintlify documentation published at
-[`https://docs.apipod.ai`](https://docs.apipod.ai). English is the default
+[`https://www.apipod.ai/docs`](https://www.apipod.ai/docs) (via Cloudflare Worker
+reverse proxy to `apipod.mintlify.site`; legacy `https://docs.apipod.ai` 301-redirects
+here). English is the default
 language and lives at the repository root without a URL prefix. Simplified
 Chinese content lives under `zh-CN/` and is published with the `/zh-CN` URL
 prefix. Both languages use the same navigation and page structure.

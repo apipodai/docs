@@ -50,6 +50,8 @@ const apiGroups = [
           { en: "Seedream V5.0 Lite", zh: "Seedream V5.0 Lite", slugs: ["seedream/5-0-lite-text-to-image", "seedream/5-0-lite-image-to-image"] },
           { en: "Seedream V5.0 Pro", zh: "Seedream V5.0 Pro", slugs: ["seedream/5-0-pro-text-to-image", "seedream/5-0-pro-image-to-image", "seedream/5-0-pro-layer"] },
           { en: "Seedream V5.0 Flash", zh: "Seedream V5.0 Flash", slugs: ["seedream/5-0-flash-text-to-image", "seedream/5-0-flash-image-to-image", "seedream/5-0-flash-layer"] },
+          // Seedream 5.5 spicy 版不对中国大陆地区开放，与其它 spicy 系列一致不进导航，仅保留直链文档页。
+          { en: "Seedream V5.5", zh: "Seedream V5.5", slugs: ["seedream/5-5-text-to-image", "seedream/5-5-image-to-image", "seedream/5-5-layer"] },
         ],
       },
       {
@@ -368,6 +370,14 @@ const redirects = [
   { source: "/en/heygen-avatar/heygen-avatar-6-turbo", destination: "/heygen-avatar/heygen-avatar-6-turbo-i2v", permanent: true },
   { source: "/zh/heygen-avatar/heygen-avatar-6-turbo", destination: "/zh-CN/heygen-avatar/heygen-avatar-6-turbo-i2v", permanent: true },
   { source: "/zh-CN/heygen-avatar/heygen-avatar-6-turbo", destination: "/zh-CN/heygen-avatar/heygen-avatar-6-turbo-i2v", permanent: true },
+  { source: "/seedream/5-5-image-editing", destination: "/seedream/5-5-image-to-image", permanent: true },
+  { source: "/en/seedream/5-5-image-editing", destination: "/seedream/5-5-image-to-image", permanent: true },
+  { source: "/zh/seedream/5-5-image-editing", destination: "/zh-CN/seedream/5-5-image-to-image", permanent: true },
+  { source: "/zh-CN/seedream/5-5-image-editing", destination: "/zh-CN/seedream/5-5-image-to-image", permanent: true },
+  { source: "/seedream/5-5-layer-decomposition", destination: "/seedream/5-5-layer", permanent: true },
+  { source: "/en/seedream/5-5-layer-decomposition", destination: "/seedream/5-5-layer", permanent: true },
+  { source: "/zh/seedream/5-5-layer-decomposition", destination: "/zh-CN/seedream/5-5-layer", permanent: true },
+  { source: "/zh-CN/seedream/5-5-layer-decomposition", destination: "/zh-CN/seedream/5-5-layer", permanent: true },
   ...manifest.pages
     .map((page) => ({ source: page.legacy, destination: `/${page.slug}`, permanent: true }))
     .filter((redirect) => redirect.source !== redirect.destination),
@@ -416,7 +426,7 @@ const config = {
   seo: { indexing: "navigable" },
   contextual: { options: ["copy", "view", "chatgpt", "claude", "cursor"] },
   redirects,
-  footer: { socials: { github: "https://github.com/APIPod" } }
+  footer: { socials: { github: "https://github.com/geniuspath" } }
 };
 
 await fs.writeFile(path.join(root, "docs.json"), `${JSON.stringify(config, null, 2)}\n`);

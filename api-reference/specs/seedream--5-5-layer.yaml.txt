@@ -1,0 +1,291 @@
+{
+  "openapi": "3.0.4",
+  "info": {
+    "title": "Seedream 5.5 Layer",
+    "version": "1.0.0",
+    "x-apipod-metadata": {
+      "modelId": "seedream-5.5-layer",
+      "modelType": "image",
+      "provider": "bytedance"
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "apiKeyAuth": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "Authorization",
+        "description": "APIPod API Key"
+      }
+    },
+    "schemas": {
+      "Input": {
+        "type": "object",
+        "title": "Seedream 5.5 Layer",
+        "properties": {
+          "image_url": {
+            "type": "string",
+            "title": "Image Url",
+            "description": "Publicly accessible URL of the image to decompose into a base image and up to max_images transparent PNG layers.",
+            "x-apipod-ui": {
+              "component": "single-image"
+            }
+          },
+          "max_images": {
+            "type": "integer",
+            "title": "Max Images",
+            "description": "Upper bound of decomposed layers (2-100, default 30). Billing counts max_images regardless of the actual layer count.",
+            "default": 30,
+            "minimum": 2,
+            "maximum": 100,
+            "x-apipod-ui": {
+              "component": "slider"
+            }
+          },
+          "model": {
+            "type": "string",
+            "title": "Model ID",
+            "description": "模型标识符",
+            "x-apipod-ui": {
+              "component": "hidden",
+              "value": "{modelId}"
+            }
+          },
+          "output_format": {
+            "type": "string",
+            "title": "Output format",
+            "enum": [
+              "png",
+              "jpeg"
+            ],
+            "default": "png",
+            "x-apipod-ui": {
+              "component": "button-group"
+            }
+          },
+          "prompt": {
+            "type": "string",
+            "title": "Prompt",
+            "description": "Describe the layers to extract; use <bbox>x1 y1 x2 y2</bbox> (0-1000 normalized) to target text or subjects.",
+            "default": "",
+            "minLength": 0,
+            "maxLength": 2000,
+            "x-apipod-ui": {
+              "component": "textarea"
+            }
+          },
+          "resolution": {
+            "type": "string",
+            "title": "Resolution",
+            "description": "Output resolution tier, layers are always transparent PNG.",
+            "enum": [
+              "1K",
+              "1.5K",
+              "2K"
+            ],
+            "default": "1K",
+            "x-apipod-ui": {
+              "component": "button-group"
+            }
+          }
+        },
+        "required": [
+          "model",
+          "image_url"
+        ],
+        "x-apipod-order-properties": [
+          "model",
+          "image_url",
+          "prompt",
+          "max_images",
+          "resolution",
+          "output_format"
+        ],
+        "x-apipod-examples": [
+          {
+            "id": "ex_796cf7d2",
+            "name": "layer compose demo",
+            "values": {
+              "image_url": "https://s.apipod.ai/images/2026/11/11/3d6490ee-c256-41c8-85c5-4d584603949c.png",
+              "max_images": 6,
+              "output_format": "png",
+              "prompt": " ",
+              "resolution": "1K"
+            },
+            "output": {
+              "media": [
+                "https://s.apipod.ai/images/2026/11/11/74b5213b-189c-4ce5-a31b-ef0f8a738978.png",
+                "https://s.apipod.ai/images/2026/11/11/c53a92e7-b72e-4576-b623-f1083c9b4f4f.png",
+                "https://s.apipod.ai/images/2026/11/11/c8bd975b-e7a1-4a1d-a065-f0dbb8fb5975.png",
+                "https://s.apipod.ai/images/2026/11/11/087a9e27-2040-45b3-9614-860671315be6.png",
+                "https://s.apipod.ai/images/2026/11/11/ee3bcb37-cdd0-4b6c-b133-12af39de5eb0.png",
+                "https://s.apipod.ai/images/2026/11/11/8b91e6c7-f8ee-4b7c-b413-464519a3da48.png"
+              ]
+            }
+          }
+        ]
+      },
+      "Output": {
+        "type": "",
+        "x-apipod-display": {
+          "component": "image"
+        }
+      },
+      "SubmitResponse": {
+        "type": "object",
+        "title": "Task Submit Response",
+        "description": "Standard response for task submission",
+        "properties": {
+          "code": {
+            "type": "integer"
+          },
+          "data": {
+            "type": "object",
+            "title": "Task Submit Data",
+            "description": "Data content for task submission",
+            "properties": {
+              "task_id": {
+                "type": "string",
+                "description": "generatation task id"
+              }
+            }
+          },
+          "message": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "code",
+          "message",
+          "data"
+        ]
+      },
+      "TaskStatusResponse": {
+        "type": "object",
+        "title": "Task Status Response",
+        "description": "Standard response for task status polling",
+        "properties": {
+          "code": {
+            "type": "integer"
+          },
+          "data": {
+            "type": "object",
+            "title": "Task Status Data",
+            "description": "Data content for task status",
+            "properties": {
+              "completed_at": {
+                "type": "integer",
+                "description": "completed timestamp"
+              },
+              "result": {
+                "type": "array",
+                "description": "generated image url list",
+                "items": {
+                  "type": "string",
+                  "description": "image url"
+                }
+              },
+              "status": {
+                "type": "string",
+                "description": "task status",
+                "enum": [
+                  "pending",
+                  "processing",
+                  "completed",
+                  "failed"
+                ]
+              },
+              "task_id": {
+                "type": "string",
+                "description": "generatation task id"
+              }
+            }
+          },
+          "message": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "code",
+          "message",
+          "data"
+        ]
+      }
+    }
+  },
+  "paths": {
+    "/v1/images/generations": {
+      "post": {
+        "summary": "image API",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Input"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SubmitResponse"
+                }
+              }
+            }
+          }
+        },
+        "x-apipod-mode": "async",
+        "x-apipod-async": {
+          "taskIdField": "data.task_id",
+          "statusPath": "/v1/images/status/{task_id}",
+          "polling": {
+            "interval": 2000,
+            "maxAttempts": 300,
+            "statusField": "data.status",
+            "outputField": "data.result",
+            "completedValues": [
+              "completed"
+            ],
+            "failedValues": [
+              "failed",
+              "error"
+            ]
+          }
+        }
+      }
+    },
+    "/v1/images/status/{task_id}": {
+      "get": {
+        "summary": "Seedream 5.5 Layer Task Status",
+        "parameters": [
+          {
+            "name": "task_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Task status",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TaskStatusResponse"
+                }
+              }
+            }
+          }
+        },
+        "x-apipod-mode": "async-status"
+      }
+    }
+  }
+}

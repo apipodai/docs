@@ -191,7 +191,7 @@ function configuredSchema(spec, source, page, { request = false } = {}) {
   return schema;
 }
 
-const IMAGE_RESULT_DESCRIPTION = "Generated image results returned after completion. Items are URL strings; models that return per-image metadata, such as layer decomposition (seedream-5.0-pro-layer / seedream-5.0-flash-layer), return objects with the URL and metadata instead.";
+const IMAGE_RESULT_DESCRIPTION = "Generated image results returned after completion. Items are URL strings; models that return per-image metadata, such as layer decomposition (seedream-5.0-pro-layer / seedream-5.0-flash-layer / seedream-5.5-layer), return objects with the URL and metadata instead.";
 const string = (description, extra = {}) => ({ type: "string", description, ...extra });
 const integer = (description, extra = {}) => ({ type: "integer", description, ...extra });
 const strings = (description, extra = {}) => ({ type: "array", items: { type: "string" }, description, ...extra });
@@ -420,6 +420,16 @@ const zhDescriptionTranslations = {
   "Unix completion timestamp in seconds.": "任务完成时间，Unix 秒级时间戳。",
   "Up to three subject or style reference images.": "最多三张主体或风格参考图片。",
   "Video aspect ratio.": "视频宽高比。",
+  "Output aspect ratio, one of 15 supported values.": "输出宽高比，支持 15 种画幅比例。",
+  "Optional output aspect ratio; omit to keep the first reference image ratio. One of 15 supported values.": "可选输出宽高比；省略时沿用首张参考图比例。支持 15 种画幅比例。",
+  "auto (default), transparent, or opaque. transparent returns an image with an alpha channel and needs png.": "背景模式：auto（默认）、transparent（透明背景）或 opaque（不透明）。选择 transparent 会返回带透明通道的 RGBA 图片，需搭配 png 输出格式。",
+  "Output resolution tier.": "输出分辨率档位（1K / 1.5K / 2K）。",
+  "Output resolution tier, layers are always transparent PNG.": "底图输出分辨率档位（1K / 1.5K / 2K）；拆出的图层固定为透明 PNG。",
+  "1-10 reference images (public URL).": "1 至 10 张参考图片（可公开访问的 URL）。",
+  "Describe the content of the image to be edit.": "描述需要编辑的图片内容与修改指令。",
+  "Publicly accessible URL of the image to decompose into a base image and up to max_images transparent PNG layers.": "待拆分为底图和最多 max_images 个透明 PNG 图层的图片 URL（需可公开访问）。",
+  "Upper bound of decomposed layers (2-100, default 30). Billing counts max_images regardless of the actual layer count.": "拆分图层的数量上限（2–100，默认 30）。计费按 max_images 计算，与实际拆出的图层数无关。",
+  "Describe the layers to extract; use <bbox>x1 y1 x2 y2</bbox> (0-1000 normalized) to target text or subjects.": "可选。描述要拆出的主体或文字；可使用 <bbox>x1 y1 x2 y2</bbox>（0–1000 归一化坐标）精确定位目标元素。",
 };
 
 function localizedSchema(schema, language, context = "request") {
@@ -717,7 +727,14 @@ async function readSourceSpec(slug) {
   throw new Error(`Source OpenAPI snapshot missing for ${slug}`);
 }
 
-for (const page of manifest.pages.filter((item) => item.schema && !item.handwritten && !item.slug.startsWith("query-"))) {
+const syncOnlyPrefixes = (process.env.SYNC_ONLY || "").split(",").map((item) => item.trim()).filter(Boolean);
+const inSyncScope = (modelID) => !syncOnlyPrefixes.length || syncOnlyPrefixes.some((prefix) => String(modelID || "").startsWith(prefix));
+
+const targetModelPages = manifest.pages.filter(
+  (item) => item.schema && !item.handwritten && !item.slug.startsWith("query-") && inSyncScope(item.modelId)
+);
+
+for (const page of targetModelPages) {
   const spec = await readSourceSpec(page.slug);
   const found = operation(spec);
   const mintlifySpecName = `${page.slug.replaceAll("/", "--")}.yaml`;
@@ -777,6 +794,6 @@ for (const page of manifest.pages.filter((item) => item.slug.startsWith("query-"
   await fs.writeFile(path.join(root, `zh-CN/${page.slug}.mdx`), addOpenAPI(queryPage(page, "zh", await queryPageSections(page, "zh")), zhMintlifySpecName));
 }
 
-const modelPageCount = manifest.pages.filter((item) => item.schema && !item.handwritten && !item.slug.startsWith("query-")).length;
+const modelPageCount = targetModelPages.length;
 const taskPageCount = manifest.pages.filter((item) => item.slug.startsWith("query-")).length;
 console.log(`Enhanced ${modelPageCount} model pages and ${taskPageCount} task-query pages with localized English and Simplified Chinese OpenAPI sources.`);

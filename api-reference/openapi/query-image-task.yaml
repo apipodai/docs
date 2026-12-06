@@ -63,8 +63,8 @@ paths:
                         description: Generated image results returned after completion. Items are URL
                           strings; models that return per-image metadata, such
                           as layer decomposition (seedream-5.0-pro-layer /
-                          seedream-5.0-flash-layer), return objects with the URL
-                          and metadata instead.
+                          seedream-5.0-flash-layer / seedream-5.5-layer), return
+                          objects with the URL and metadata instead.
                         items:
                           oneOf:
                             - type: string
