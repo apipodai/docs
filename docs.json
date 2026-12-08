@@ -447,6 +447,16 @@
                     ]
                   },
                   {
+                    "group": "MiniMax H3 Lite",
+                    "icon": "zap",
+                    "pages": [
+                      "minimax-h3-lite/minimax-h3-lite",
+                      "minimax-h3-lite/minimax-h3-lite-t2v",
+                      "minimax-h3-lite/minimax-h3-lite-i2v",
+                      "minimax-h3-lite/minimax-h3-lite-r2v"
+                    ]
+                  },
+                  {
                     "group": "MiniMax H3 Max",
                     "icon": "flame",
                     "pages": [
@@ -979,6 +989,16 @@
                     ]
                   },
                   {
+                    "group": "MiniMax H3 Lite",
+                    "icon": "zap",
+                    "pages": [
+                      "zh-CN/minimax-h3-lite/minimax-h3-lite",
+                      "zh-CN/minimax-h3-lite/minimax-h3-lite-t2v",
+                      "zh-CN/minimax-h3-lite/minimax-h3-lite-i2v",
+                      "zh-CN/minimax-h3-lite/minimax-h3-lite-r2v"
+                    ]
+                  },
+                  {
                     "group": "MiniMax H3 Max",
                     "icon": "flame",
                     "pages": [
@@ -1498,7 +1518,15 @@
       "api-reference/openapi/seedream--5-5-spicy-text-to-image.yaml",
       "api-reference/openapi/seedream--5-5-spicy-text-to-image.zh.yaml",
       "api-reference/openapi/seedream--5-5-text-to-image.yaml",
-      "api-reference/openapi/seedream--5-5-text-to-image.zh.yaml"
+      "api-reference/openapi/seedream--5-5-text-to-image.zh.yaml",
+      "api-reference/openapi/minimax-h3-lite--minimax-h3-lite.yaml",
+      "api-reference/openapi/minimax-h3-lite--minimax-h3-lite.zh.yaml",
+      "api-reference/openapi/minimax-h3-lite--minimax-h3-lite-t2v.yaml",
+      "api-reference/openapi/minimax-h3-lite--minimax-h3-lite-t2v.zh.yaml",
+      "api-reference/openapi/minimax-h3-lite--minimax-h3-lite-i2v.yaml",
+      "api-reference/openapi/minimax-h3-lite--minimax-h3-lite-i2v.zh.yaml",
+      "api-reference/openapi/minimax-h3-lite--minimax-h3-lite-r2v.yaml",
+      "api-reference/openapi/minimax-h3-lite--minimax-h3-lite-r2v.zh.yaml"
     ],
     "playground": {
       "display": "interactive",
@@ -3730,6 +3758,46 @@
     {
       "source": "/zh/seedream/5-5-text-to-image",
       "destination": "/zh-CN/seedream/5-5-text-to-image",
+      "permanent": true
+    },
+    {
+      "source": "/en/minimax-h3-lite/minimax-h3-lite",
+      "destination": "/minimax-h3-lite/minimax-h3-lite",
+      "permanent": true
+    },
+    {
+      "source": "/zh/minimax-h3-lite/minimax-h3-lite",
+      "destination": "/zh-CN/minimax-h3-lite/minimax-h3-lite",
+      "permanent": true
+    },
+    {
+      "source": "/en/minimax-h3-lite/minimax-h3-lite-t2v",
+      "destination": "/minimax-h3-lite/minimax-h3-lite-t2v",
+      "permanent": true
+    },
+    {
+      "source": "/zh/minimax-h3-lite/minimax-h3-lite-t2v",
+      "destination": "/zh-CN/minimax-h3-lite/minimax-h3-lite-t2v",
+      "permanent": true
+    },
+    {
+      "source": "/en/minimax-h3-lite/minimax-h3-lite-i2v",
+      "destination": "/minimax-h3-lite/minimax-h3-lite-i2v",
+      "permanent": true
+    },
+    {
+      "source": "/zh/minimax-h3-lite/minimax-h3-lite-i2v",
+      "destination": "/zh-CN/minimax-h3-lite/minimax-h3-lite-i2v",
+      "permanent": true
+    },
+    {
+      "source": "/en/minimax-h3-lite/minimax-h3-lite-r2v",
+      "destination": "/minimax-h3-lite/minimax-h3-lite-r2v",
+      "permanent": true
+    },
+    {
+      "source": "/zh/minimax-h3-lite/minimax-h3-lite-r2v",
+      "destination": "/zh-CN/minimax-h3-lite/minimax-h3-lite-r2v",
       "permanent": true
     },
     {

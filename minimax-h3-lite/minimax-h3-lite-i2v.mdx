@@ -1,0 +1,20 @@
+---
+title: "MiniMax H3 Lite Image to Video"
+description: "High-speed, low-cost image-to-video powered by post-trained MiniMax H3 Lite: animate first frame, end-only last frame, or first+last keyframes with optional reference images (≤ 9 total) at 480p / 768P / 1080p / 2K up to 30s."
+openapi: "api-reference/openapi/minimax-h3-lite--minimax-h3-lite-i2v.yaml POST /v1/videos/generations"
+---
+
+<Note>
+**Image-to-Video (`minimax-h3-lite-i2v`)**: Supports first-frame only, end-only `last_frame_image`, or first+last keyframes via `first_frame_image` / `last_frame_image` or `image_urls`, optionally stacked with `reference_images` (≤ 9 images total). When a first or last frame is supplied, `aspect_ratio` defaults to `adaptive` to follow the input frame. Supports `480p` / `768P` (`4–30s`) and `1080p` / `2K` (`4–15s`), `fast_mode`, and `context_ir_enabled`.
+</Note>
+
+### Pricing
+
+| Resolution | 4–15s Standard (`fast_mode: false`) | 16–30s Standard (2×) | Priority Queue (`fast_mode: true`) |
+| --- | --- | --- | --- |
+| `480p` | `$0.0116 / s` | `$0.0232 / s` | 2× total (stacks with 16–30s) |
+| `768P` (default) | `$0.0149 / s` | `$0.0298 / s` | 2× total (stacks with 16–30s) |
+| `1080p` | `$0.0232 / s` | Not supported (max 15s) | 2× total |
+| `2K` | `$0.0248 / s` | Not supported (max 15s) | 2× total |
+
+- **Reference images**: First 5 images free; images 6–9 billed at `$0.0189 / image` (scaled by 16–30s and/or `fast_mode` multipliers).

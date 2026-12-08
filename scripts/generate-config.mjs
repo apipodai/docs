@@ -209,6 +209,17 @@ const apiGroups = [
       },
       { en: "MiniMax H3", zh: "MiniMax H3", icon: "scan", prefix: "minimax-h3/" },
       {
+        en: "MiniMax H3 Lite",
+        zh: "MiniMax H3 Lite",
+        icon: "zap",
+        slugs: [
+          "minimax-h3-lite/minimax-h3-lite",
+          "minimax-h3-lite/minimax-h3-lite-t2v",
+          "minimax-h3-lite/minimax-h3-lite-i2v",
+          "minimax-h3-lite/minimax-h3-lite-r2v",
+        ],
+      },
+      {
         en: "MiniMax H3 Max",
         zh: "MiniMax H3 Max",
         icon: "flame",

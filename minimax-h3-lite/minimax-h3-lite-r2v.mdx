@@ -1,0 +1,22 @@
+---
+title: "MiniMax H3 Lite Reference to Video"
+description: "High-speed, low-cost multimodal reference-to-video powered by post-trained MiniMax H3 Lite: combine up to 9 reference images, 3 reference videos, and 3 audio clips (or keyframes + reference images) at 480p / 768P / 1080p / 2K up to 30s."
+openapi: "api-reference/openapi/minimax-h3-lite--minimax-h3-lite-r2v.yaml POST /v1/videos/generations"
+---
+
+<Note>
+**Reference-to-Video (`minimax-h3-lite-r2v`)**: Combine up to 9 reference images (`image_urls` / `reference_images`), 3 reference videos (`video_urls`), and 3 reference audio clips (`audio_urls`). Alternatively, pair `first_frame_image` / `last_frame_image` with `reference_images` (≤ 9 images total) — note that first/last frames cannot be mixed with `video_urls` or `audio_urls`. Supports `480p` / `768P` (`4–30s`) and `1080p` / `2K` (`4–15s`), `fast_mode`, and `context_ir_enabled`.
+</Note>
+
+### Pricing
+
+| Resolution | 4–15s Standard (`fast_mode: false`) | 16–30s Standard (2×) | Priority Queue (`fast_mode: true`) |
+| --- | --- | --- | --- |
+| `480p` | `$0.0116 / s` | `$0.0232 / s` | 2× total (stacks with 16–30s) |
+| `768P` (default) | `$0.0149 / s` | `$0.0298 / s` | 2× total (stacks with 16–30s) |
+| `1080p` | `$0.0232 / s` | Not supported (max 15s) | 2× total |
+| `2K` | `$0.0248 / s` | Not supported (max 15s) | 2× total |
+
+- **Reference videos (`video_urls`)**: Billed by input video duration × output resolution per-second rate (scaled by 16–30s and/or `fast_mode` multipliers when applicable).
+- **Reference images**: First 5 images free; images 6–9 billed at `$0.0189 / image` (scaled by 16–30s and/or `fast_mode` multipliers).
+- **Reference audio (`audio_urls`)**: Free.
