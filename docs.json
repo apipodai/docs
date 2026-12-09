@@ -93,7 +93,8 @@
                       "nano-banana/nano-banana-2",
                       "nano-banana/nano-banana-2-lite",
                       "nano-banana/nano-banana-pro",
-                      "nano-banana/nano-banana-2.1"
+                      "nano-banana/nano-banana-2.1",
+                      "nano-banana/nano-banana-3"
                     ]
                   },
                   {
@@ -467,6 +468,20 @@
                     ]
                   },
                   {
+                    "group": "HappyWan Lite",
+                    "icon": "sparkles",
+                    "pages": [
+                      "happywan-lite/happywan-lite"
+                    ]
+                  },
+                  {
+                    "group": "HappyWan Prime Lite",
+                    "icon": "zap",
+                    "pages": [
+                      "happywan-prime-lite/happywan-prime-lite"
+                    ]
+                  },
+                  {
                     "group": "Wan Video",
                     "icon": "cloud",
                     "pages": [
@@ -635,7 +650,8 @@
                       "zh-CN/nano-banana/nano-banana-2",
                       "zh-CN/nano-banana/nano-banana-2-lite",
                       "zh-CN/nano-banana/nano-banana-pro",
-                      "zh-CN/nano-banana/nano-banana-2.1"
+                      "zh-CN/nano-banana/nano-banana-2.1",
+                      "zh-CN/nano-banana/nano-banana-3"
                     ]
                   },
                   {
@@ -1009,6 +1025,20 @@
                     ]
                   },
                   {
+                    "group": "HappyWan Lite",
+                    "icon": "sparkles",
+                    "pages": [
+                      "zh-CN/happywan-lite/happywan-lite"
+                    ]
+                  },
+                  {
+                    "group": "HappyWan Prime Lite",
+                    "icon": "zap",
+                    "pages": [
+                      "zh-CN/happywan-prime-lite/happywan-prime-lite"
+                    ]
+                  },
+                  {
                     "group": "Wan Video",
                     "icon": "cloud",
                     "pages": [
@@ -1165,6 +1195,8 @@
       "api-reference/openapi/nano-banana--nano-banana-pro.zh.yaml",
       "api-reference/openapi/nano-banana--nano-banana-2.1.yaml",
       "api-reference/openapi/nano-banana--nano-banana-2.1.zh.yaml",
+      "api-reference/openapi/nano-banana--nano-banana-3.yaml",
+      "api-reference/openapi/nano-banana--nano-banana-3.zh.yaml",
       "api-reference/openapi/seedream--4-5-text-to-image.yaml",
       "api-reference/openapi/seedream--4-5-text-to-image.zh.yaml",
       "api-reference/openapi/seedream--4-5-image-to-image.yaml",
@@ -1526,7 +1558,11 @@
       "api-reference/openapi/minimax-h3-lite--minimax-h3-lite-i2v.yaml",
       "api-reference/openapi/minimax-h3-lite--minimax-h3-lite-i2v.zh.yaml",
       "api-reference/openapi/minimax-h3-lite--minimax-h3-lite-r2v.yaml",
-      "api-reference/openapi/minimax-h3-lite--minimax-h3-lite-r2v.zh.yaml"
+      "api-reference/openapi/minimax-h3-lite--minimax-h3-lite-r2v.zh.yaml",
+      "api-reference/openapi/happywan-lite--happywan-lite.yaml",
+      "api-reference/openapi/happywan-lite--happywan-lite.zh.yaml",
+      "api-reference/openapi/happywan-prime-lite--happywan-prime-lite.yaml",
+      "api-reference/openapi/happywan-prime-lite--happywan-prime-lite.zh.yaml"
     ],
     "playground": {
       "display": "interactive",
@@ -1786,6 +1822,11 @@
       "permanent": true
     },
     {
+      "source": "/nano-banana-3/nano-banana-3",
+      "destination": "/nano-banana/nano-banana-3",
+      "permanent": true
+    },
+    {
       "source": "/seedance/seedance-2-0-mini-i2v",
       "destination": "/seedance/2-0-mini-image-to-video",
       "permanent": true
@@ -1988,6 +2029,16 @@
     {
       "source": "/zh/nano-banana/nano-banana-2.1",
       "destination": "/zh-CN/nano-banana/nano-banana-2.1",
+      "permanent": true
+    },
+    {
+      "source": "/en/nano-banana/nano-banana-3",
+      "destination": "/nano-banana/nano-banana-3",
+      "permanent": true
+    },
+    {
+      "source": "/zh/nano-banana/nano-banana-3",
+      "destination": "/zh-CN/nano-banana/nano-banana-3",
       "permanent": true
     },
     {
@@ -3798,6 +3849,26 @@
     {
       "source": "/zh/minimax-h3-lite/minimax-h3-lite-r2v",
       "destination": "/zh-CN/minimax-h3-lite/minimax-h3-lite-r2v",
+      "permanent": true
+    },
+    {
+      "source": "/en/happywan-lite/happywan-lite",
+      "destination": "/happywan-lite/happywan-lite",
+      "permanent": true
+    },
+    {
+      "source": "/zh/happywan-lite/happywan-lite",
+      "destination": "/zh-CN/happywan-lite/happywan-lite",
+      "permanent": true
+    },
+    {
+      "source": "/en/happywan-prime-lite/happywan-prime-lite",
+      "destination": "/happywan-prime-lite/happywan-prime-lite",
+      "permanent": true
+    },
+    {
+      "source": "/zh/happywan-prime-lite/happywan-prime-lite",
+      "destination": "/zh-CN/happywan-prime-lite/happywan-prime-lite",
       "permanent": true
     },
     {

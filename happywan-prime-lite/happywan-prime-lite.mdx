@@ -1,0 +1,18 @@
+---
+title: "HappyWan Prime Lite"
+description: "HappyWan Prime Lite is a flat-rate All-in-One 720p special edition of HappyWan Prime at $1.50 per video across 4–45s duration, first/last frames, and up to 50 images, 10 videos, and 10 audios."
+openapi: "api-reference/openapi/happywan-prime-lite--happywan-prime-lite.yaml POST /v1/videos/generations"
+---
+
+<Note>
+**All-in-One Entry Point (`happywan-prime-lite`)**: Single 720p model ID covering text-to-video, first/last-frame image-to-video, and multimodal reference generation (`50` images, `10` videos, `10` audios) at a flat `$1.50` per video. Supports `prompt` (required, 1–25,000 chars), `duration` (`4–45s`, default `5`), `resolution` (`720p` only), and `aspect_ratio` (`16:9` default, `9:16`, `1:1`, `4:3`, `3:4`, `21:9`). `first_frame_image` / `last_frame_image` are mutually exclusive with `image_urls` (`last_frame_image` requires `first_frame_image`), and all media URLs must be publicly accessible `http(s)` links with matching `Content-Type`.
+</Note>
+
+### Pricing
+
+| Output Resolution | Duration Range | Flat Price per Video | Reference Media |
+| --- | --- | --- | --- |
+| `720p` (only) | `4–45s` | `$1.50 / video` | Included (up to 50 images, 10 videos, 10 audios) |
+
+- **Reference media guidelines**: When using `image_urls`, reference each image sequentially as `@图1`…`@图N` in `prompt`. When using `first_frame_image` / `last_frame_image`, do not include `@图N` in `prompt`.
+- **Need `480p` / `1080p` output or lower cost on short 4–10s clips?** See [HappyWan Lite](/happywan-lite/happywan-lite) (per-second billing from `$0.03/s`).

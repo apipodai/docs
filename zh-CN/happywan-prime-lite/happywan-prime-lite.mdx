@@ -1,0 +1,18 @@
+---
+title: "HappyWan Prime Lite"
+description: "HappyWan Prime Lite 是 HappyWan Prime 的按次一口价 All-in-One 特价版，固定 720p 输出与 $1.50 / 条定价，支持 4–45 秒时长、首尾帧及最多 50 图 / 10 视频 / 10 音频参考。"
+openapi: "api-reference/openapi/happywan-prime-lite--happywan-prime-lite.zh.yaml POST /v1/videos/generations"
+---
+
+<Note>
+**All-in-One 全能统一入口（`happywan-prime-lite`）**：单一 720p 模型 ID 覆盖文生视频、首尾帧图生视频与多模态参考生视频（最多 `50` 张图片、`10` 段视频、`10` 段音频），按次固定 `$1.50 / 条`。必填 `prompt`（1–25,000 字符），支持 `duration`（`4–45` 秒，默认 `5`）、`resolution`（仅 `720p`）与 `aspect_ratio`（`16:9` 默认、`9:16`、`1:1`、`4:3`、`3:4`、`21:9`）。首尾帧（`first_frame_image` / `last_frame_image`）与参考图（`image_urls`）互斥，且 `last_frame_image` 必须搭配 `first_frame_image` 使用；素材须为可公网访问的 `http(s)` 地址并返回正确的 `Content-Type`。
+</Note>
+
+### 计费说明
+
+| 输出分辨率 | 支持时长范围 | 按次固定单价 | 参考素材 |
+| --- | --- | --- | --- |
+| `720p`（仅支持 720p） | `4–45 秒` | `$1.50 / 条` | 全包（最多 50 图 / 10 视频 / 10 音频） |
+
+- **参考图与首尾帧提示词规范**：使用 `image_urls` 参考图时，请在 `prompt` 中按顺序以 `@图1`…`@图N` 一一对应引用；使用 `first_frame_image` / `last_frame_image` 首尾帧时，请勿在 `prompt` 中写 `@图N`。
+- **需要 `480p` / `1080p` 分辨率或 4–10 秒短视频按秒计费？** 可选用 [HappyWan Lite](/zh-CN/happywan-lite/happywan-lite)（按输出时长官方 6 折，`$0.03/s` 起）。

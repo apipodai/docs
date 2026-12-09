@@ -231,6 +231,18 @@ const apiGroups = [
         ],
       },
       {
+        en: "HappyWan Lite",
+        zh: "HappyWan Lite",
+        icon: "sparkles",
+        slugs: ["happywan-lite/happywan-lite"],
+      },
+      {
+        en: "HappyWan Prime Lite",
+        zh: "HappyWan Prime Lite",
+        icon: "zap",
+        slugs: ["happywan-prime-lite/happywan-prime-lite"],
+      },
+      {
         en: "Wan Video",
         zh: "Wan Video",
         icon: "cloud",

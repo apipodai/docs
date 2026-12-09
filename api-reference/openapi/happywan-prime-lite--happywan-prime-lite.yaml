@@ -1,0 +1,306 @@
+openapi: 3.1.0
+info:
+  title: HappyWan Prime Lite API
+  version: 1.0.0
+  description: >-
+    HappyWan Prime Lite is a flat-rate All-in-One special edition of HappyWan
+    Prime priced at $1.50 per generation regardless of clip length (4-45s) or
+    reference media volume. A single endpoint (public model ID:
+    happywan-prime-lite) delivers 720p output across text-to-video,
+    first/last-frame image-to-video, and multimodal reference generation with
+    up to 50 images, 10 videos, and 10 audio clips.
+servers:
+  - url: https://api.apipod.ai
+    description: Production
+paths:
+  /v1/videos/generations:
+    post:
+      summary: Create Generation Task
+      description: >-
+        All-in-one entry point for HappyWan Prime Lite (public model ID:
+        happywan-prime-lite). Outputs 720p video with 4-45s duration and
+        supports text-to-video, first/last-frame image-to-video, and up to 50
+        reference images, 10 reference videos, and 10 reference audio clips.
+        First/last frames (first_frame_image / last_frame_image) are mutually
+        exclusive with reference images (image_urls), and last_frame_image must
+        be paired with first_frame_image. Billed at a flat $1.50 per video.
+      operationId: create-happywan-prime-lite-happywan-prime-lite
+      tags:
+        - HappyWan Prime Lite
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              title: HappyWan Prime Lite
+              properties:
+                model:
+                  type: string
+                  title: Model ID
+                  description: Public APIPod model ID.
+                  const: happywan-prime-lite
+                prompt:
+                  type: string
+                  title: Prompt
+                  description: >-
+                    Text description of the video scene and motion (required,
+                    1-25,000 characters). When using image_urls as references,
+                    cite them in order as @图1..@图N (do not cite @图N when using
+                    first_frame_image/last_frame_image).
+                  minLength: 1
+                  maxLength: 25000
+                resolution:
+                  type: string
+                  title: Resolution
+                  description: Fixed 720p output resolution ($1.50 flat per generation).
+                  enum:
+                    - 720p
+                  default: 720p
+                duration:
+                  type: integer
+                  title: Duration
+                  description: >-
+                    Output video duration in seconds (4-45s, default 5). Flat
+                    $1.50 per generation regardless of duration.
+                  minimum: 4
+                  maximum: 45
+                  default: 5
+                aspect_ratio:
+                  type: string
+                  title: Aspect Ratio
+                  description: Output aspect ratio (default 16:9).
+                  enum:
+                    - 16:9
+                    - 9:16
+                    - 1:1
+                    - 4:3
+                    - 3:4
+                    - 21:9
+                  default: 16:9
+                first_frame_image:
+                  type: string
+                  title: First Frame Image
+                  description: >-
+                    Optional explicit first frame public image URL. Mutually
+                    exclusive with image_urls (reference images). Do not cite
+                    @图N in prompt when using first/last frames.
+                last_frame_image:
+                  type: string
+                  title: Last Frame Image
+                  description: >-
+                    Optional explicit last frame public image URL. Must be
+                    paired with first_frame_image and cannot be combined with
+                    image_urls.
+                image_urls:
+                  type: array
+                  title: Reference Images
+                  description: >-
+                    Optional reference image public URLs (up to 50 images;
+                    mutually exclusive with first_frame_image /
+                    last_frame_image). URLs must be publicly accessible with
+                    image/* Content-Type.
+                  maxItems: 50
+                  items:
+                    type: string
+                video_urls:
+                  type: array
+                  title: Reference Videos
+                  description: >-
+                    Optional reference video public URLs (up to 10 clips;
+                    included in the flat $1.50 fee). URLs must be publicly
+                    accessible with video/* Content-Type.
+                  maxItems: 10
+                  items:
+                    type: string
+                audio_urls:
+                  type: array
+                  title: Reference Audios
+                  description: >-
+                    Optional reference audio public URLs (up to 10 clips). URLs
+                    must be publicly accessible with audio/* Content-Type.
+                  maxItems: 10
+                  items:
+                    type: string
+                callback_url:
+                  type: string
+                  title: Callback URL
+                  description: Optional webhook URL to receive task completion notifications.
+              required:
+                - model
+                - prompt
+            example:
+              model: happywan-prime-lite
+              prompt: A sleek robotic explorer glides through a neon-lit canyon during a light rainstorm, dynamic aerial tracking shot with glowing droplets in slow motion.
+              resolution: 720p
+              duration: 15
+              aspect_ratio: 16:9
+      responses:
+        "200":
+          description: Task accepted
+          content:
+            application/json:
+              schema:
+                type: object
+                title: Task Submit Response
+                description: Standard response for task submission
+                properties:
+                  code:
+                    type: integer
+                  data:
+                    type: object
+                    title: Task Submit Data
+                    description: Data content for task submission
+                    properties:
+                      task_id:
+                        type: string
+                        description: generation task id
+                  message:
+                    type: string
+                required:
+                  - code
+                  - message
+                  - data
+              example:
+                code: 200
+                message: success
+                data:
+                  task_id: vid_task_01JEXAMPLE
+      x-codeSamples:
+        - lang: Shell
+          label: cURL
+          source: |-
+            curl https://api.apipod.ai/v1/videos/generations \
+              -H "Authorization: Bearer $APIPOD_API_KEY" \
+              -H "Content-Type: application/json" \
+              -d '{
+              "model": "happywan-prime-lite",
+              "prompt": "A sleek robotic explorer glides through a neon-lit canyon during a light rainstorm, dynamic aerial tracking shot with glowing droplets in slow motion.",
+              "resolution": "720p",
+              "duration": 15,
+              "aspect_ratio": "16:9"
+            }'
+        - lang: Python
+          label: Python
+          source: |-
+            import os
+            import requests
+
+            payload = {
+                "model": "happywan-prime-lite",
+                "prompt": "A sleek robotic explorer glides through a neon-lit canyon during a light rainstorm, dynamic aerial tracking shot with glowing droplets in slow motion.",
+                "resolution": "720p",
+                "duration": 15,
+                "aspect_ratio": "16:9",
+            }
+
+            response = requests.post(
+                "https://api.apipod.ai/v1/videos/generations",
+                headers={
+                    "Authorization": f"Bearer {os.environ['APIPOD_API_KEY']}",
+                    "Content-Type": "application/json",
+                },
+                json=payload,
+                timeout=60,
+            )
+            response.raise_for_status()
+            print(response.json())
+        - lang: Go
+          label: Go
+          source: |-
+            package main
+
+            import (
+                "bytes"
+                "encoding/json"
+                "fmt"
+                "net/http"
+                "os"
+            )
+
+            func main() {
+                payload := map[string]any{
+                    "model":        "happywan-prime-lite",
+                    "prompt":       "A sleek robotic explorer glides through a neon-lit canyon during a light rainstorm, dynamic aerial tracking shot with glowing droplets in slow motion.",
+                    "resolution":   "720p",
+                    "duration":     15,
+                    "aspect_ratio": "16:9",
+                }
+                body, err := json.Marshal(payload)
+                if err != nil {
+                    panic(err)
+                }
+
+                req, err := http.NewRequest(http.MethodPost, "https://api.apipod.ai/v1/videos/generations", bytes.NewReader(body))
+                if err != nil {
+                    panic(err)
+                }
+                req.Header.Set("Authorization", "Bearer "+os.Getenv("APIPOD_API_KEY"))
+                req.Header.Set("Content-Type", "application/json")
+
+                resp, err := http.DefaultClient.Do(req)
+                if err != nil {
+                    panic(err)
+                }
+                defer resp.Body.Close()
+                fmt.Println(resp.Status)
+            }
+        - lang: Rust
+          label: Rust
+          source: |-
+            use reqwest::Client;
+            use serde_json::json;
+            use std::env;
+
+            #[tokio::main]
+            async fn main() -> Result<(), Box<dyn std::error::Error>> {
+                let payload = json!({
+                    "model": "happywan-prime-lite",
+                    "prompt": "A sleek robotic explorer glides through a neon-lit canyon during a light rainstorm, dynamic aerial tracking shot with glowing droplets in slow motion.",
+                    "resolution": "720p",
+                    "duration": 15,
+                    "aspect_ratio": "16:9"
+                });
+                let response = Client::new()
+                    .post("https://api.apipod.ai/v1/videos/generations")
+                    .bearer_auth(env::var("APIPOD_API_KEY")?)
+                    .json(&payload)
+                    .send()
+                    .await?
+                    .error_for_status()?;
+
+                println!("{}", response.text().await?);
+                Ok(())
+            }
+        - lang: JavaScript
+          label: JavaScript
+          source: |-
+            const response = await fetch("https://api.apipod.ai/v1/videos/generations", {
+              method: "POST",
+              headers: {
+                Authorization: `Bearer ${process.env.APIPOD_API_KEY}`,
+                "Content-Type": "application/json",
+              },
+              body: JSON.stringify({
+                model: "happywan-prime-lite",
+                prompt: "A sleek robotic explorer glides through a neon-lit canyon during a light rainstorm, dynamic aerial tracking shot with glowing droplets in slow motion.",
+                resolution: "720p",
+                duration: 15,
+                aspect_ratio: "16:9",
+              }),
+            });
+
+            if (!response.ok) {
+              throw new Error(`APIPod request failed: ${response.status} ${await response.text()}`);
+            }
+
+            console.log(await response.json());
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: APIPod API key
+      description: Use your APIPod API key as a Bearer token in the Authorization header.

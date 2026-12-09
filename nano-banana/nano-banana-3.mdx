@@ -1,0 +1,17 @@
+---
+title: "Nano Banana 3"
+description: "Google DeepMind's next-generation image generation and precision editing model (gemini-nano-banana-3): 1K-8K output, native RGBA transparency, 3-6 layer decomposition, editable layered SVG, direct 8K upsampling, and binary hard mask editing."
+openapi: "api-reference/openapi/nano-banana--nano-banana-3.yaml POST /v1/images/generations"
+---
+
+<Note>
+**Full Official Native Compatibility (`nano-banana-3`)**: Supports `resolution` (`1K` default / `2K` / `4K` / `8K`; `512px` is not supported), 14 official aspect ratios plus `auto`, up to 14 reference images (`image_urls`), `background` (`auto` / `opaque` / `transparent` for native RGBA PNG), `task` (`svg_layering` for editable layered SVG + PNG preview, or `upscale` for direct 1–14 image upsampling with optional `prompt`), `mask_url` (binary black/white PNG hard mask paired with `image_urls[0]` as `BASE_IMAGE`), `thinking_level` (`minimal` / `medium` / `high`), and `google_search` / `image_search` grounding.
+</Note>
+
+### Key Parameter Rules
+
+- **Native RGBA transparency**: Set `background: "transparent"` with PNG output (`output_format: "png"` or omitted). Combining `background: "transparent"` with `output_format: "jpeg"` returns `400`. For 3–6 layer decomposition, keep `background: "auto"` so Layer 0 remains an opaque inpainted background.
+- **Editable layered SVG (`task: "svg_layering"`)**: Returns both an editable `.svg` (`image/svg+xml` with live `<text>` and `<g>` groups) and a flattened `.png` preview URL in the completed task result array. Cannot be combined with `mask_url` or `output_format: "jpeg"`.
+- **Direct upsampling (`task: "upscale"`)**: Requires 1–14 images in `image_urls` and allows omitting `prompt`. Cannot be combined with `mask_url`.
+- **Binary hard mask editing (`mask_url`)**: Requires at least one base image in `image_urls` (`image_urls[0]` is automatically marked as `BASE_IMAGE` and `mask_url` as `MASK`). White pixels are edited while black pixels stay strictly locked. Total input images including the mask must not exceed 14.
+- **Multi-asset outputs**: Single-call layer decomposition, multi-object cutouts, and `svg_layering` return multiple artifact URLs in order when polling `GET /v1/images/status/{task_id}`.

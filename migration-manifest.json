@@ -97,7 +97,7 @@
     "/16809456d0",
     "/16809458d0"
   ],
-  "publicPageCount": 196,
+  "publicPageCount": 203,
   "schemaOnlyCount": 36,
   "schemaPaths": [
     "/14024404d0",
@@ -729,6 +729,37 @@
         "zh": "Nano Banana 2.1 是 Google 基于 Gemini 3.6 Flash 打造的新一代 Nano Banana 2 图片生成与编辑模型，写实度、视觉设计、文字渲染与多轮编辑中的角色一致性全面提升。在 APIPod 中，公开模型 ID 为 nano-banana-2.1，支持 1K、2K、4K 分辨率（不支持 512px 档）；接受文本与最多 14 张参考图输入，并通过异步图片任务返回结果。"
       },
       "source": "localhost:8080/public/schemas/nano-banana-2.1"
+    },
+    {
+      "slug": "nano-banana/nano-banana-3",
+      "title": "Nano Banana 3",
+      "legacy": "/nano-banana-3/nano-banana-3",
+      "schema": true,
+      "modelId": "nano-banana-3",
+      "classifications": [
+        "text_to_image",
+        "image_to_image"
+      ],
+      "modelInfo": {
+        "providerId": "google",
+        "inputTypes": [
+          "text",
+          "image"
+        ],
+        "outputTypes": [
+          "image"
+        ],
+        "lifecycle": "ga",
+        "displayName": {
+          "en": "Nano Banana 3",
+          "zh": "Nano Banana 3"
+        }
+      },
+      "introduction": {
+        "en": "Nano Banana 3 is Google DeepMind's next-generation image generation and precision editing model (gemini-nano-banana-3). In APIPod, the public model ID is nano-banana-3. It supports 1K, 2K, 4K, and 8K outputs across 14 aspect ratios (512px is not supported), native RGBA transparent PNGs, single-call 3-6 full-canvas layer decomposition, object & visual-markup segmentation, dense visual perception, editable layered SVG (task=svg_layering), direct 1-14 image upsampling (task=upscale), binary hard mask editing, configurable thinking_level, and Google Web & Image Search grounding.",
+        "zh": "Nano Banana 3 是 Google DeepMind 推出的新一代专业图像生成与精准编辑模型（gemini-nano-banana-3）。在 APIPod 中，公开模型 ID 为 nano-banana-3，支持 1K、2K、4K、8K 四档分辨率与 14 种官方画幅（不支持 512px），支持原生 RGBA 透明底 PNG、单次 3–6 层全画布图层拆解、目标与红框标选抠图、密集视觉感知、可编辑分层 SVG（task=svg_layering）、1–14 图直出超分（task=upscale）、二值硬蒙版编辑、三档视觉思考深度与 Google 网页/图片搜索增强。"
+      },
+      "source": "localhost:8080/public/schemas/nano-banana-3"
     },
     {
       "slug": "seedream/4-5-text-to-image",
@@ -6207,6 +6238,76 @@
       "introduction": {
         "en": "MiniMax H3 Lite Reference to Video combines up to 9 reference images, 3 reference videos, and 3 reference audio clips—or keyframes plus reference images—at 480p, 768P, 1080p, or 2K up to 30s. In APIPod, the public model ID is minimax-h3-lite-r2v.",
         "zh": "MiniMax H3 Lite 参考生视频支持最多 9 张参考图、3 段参考视频与 3 段参考音频（或首尾帧叠加参考图），覆盖 480p / 768P（4–30 秒）与 1080p / 2K（4–15 秒）高速低价批量生成。在 APIPod 中，公开模型 ID 为 minimax-h3-lite-r2v。"
+      }
+    },
+    {
+      "slug": "happywan-lite/happywan-lite",
+      "title": "HappyWan Lite",
+      "legacy": "/happywan-lite/happywan-lite",
+      "schema": true,
+      "modelId": "happywan-lite",
+      "classifications": [
+        "text_to_video",
+        "image_to_video",
+        "video_to_video"
+      ],
+      "source": "localhost:8080/public/schemas/happywan-lite",
+      "modelInfo": {
+        "providerId": "alibaba",
+        "seriesId": "happywan-lite",
+        "inputTypes": [
+          "text",
+          "image",
+          "video",
+          "audio"
+        ],
+        "outputTypes": [
+          "video"
+        ],
+        "lifecycle": "ga",
+        "displayName": {
+          "en": "HappyWan Lite",
+          "zh": "HappyWan Lite 特价全能版"
+        }
+      },
+      "introduction": {
+        "en": "HappyWan Lite is a value-priced All-in-One video model at 40% off official per-second rates ($0.03/s at 480p, $0.06/s at 720p, $0.12/s at 1080p) supporting 4-45s duration, first/last frames, and up to 50 images, 10 videos, and 10 audios. In APIPod, the public model ID is happywan-lite.",
+        "zh": "HappyWan Lite 是 HappyWan 的官方 6 折 All-in-One 特价版（480p $0.03/s、720p $0.06/s、1080p $0.12/s），支持 4–45 秒时长、首尾帧及最多 50 图 / 10 视频 / 10 音频参考。在 APIPod 中，公开模型 ID 为 happywan-lite。"
+      }
+    },
+    {
+      "slug": "happywan-prime-lite/happywan-prime-lite",
+      "title": "HappyWan Prime Lite",
+      "legacy": "/happywan-prime-lite/happywan-prime-lite",
+      "schema": true,
+      "modelId": "happywan-prime-lite",
+      "classifications": [
+        "text_to_video",
+        "image_to_video",
+        "video_to_video"
+      ],
+      "source": "localhost:8080/public/schemas/happywan-prime-lite",
+      "modelInfo": {
+        "providerId": "alibaba",
+        "seriesId": "happywan-prime-lite",
+        "inputTypes": [
+          "text",
+          "image",
+          "video",
+          "audio"
+        ],
+        "outputTypes": [
+          "video"
+        ],
+        "lifecycle": "ga",
+        "displayName": {
+          "en": "HappyWan Prime Lite",
+          "zh": "HappyWan Prime Lite 一口价全能版"
+        }
+      },
+      "introduction": {
+        "en": "HappyWan Prime Lite is a flat-rate All-in-One 720p special edition of HappyWan Prime priced at $1.50 per video across 4-45s duration, first/last frames, and up to 50 images, 10 videos, and 10 audios. In APIPod, the public model ID is happywan-prime-lite.",
+        "zh": "HappyWan Prime Lite 是 HappyWan Prime 的按次一口价 All-in-One 特价版，固定 720p 输出与 $1.50 / 条定价，支持 4–45 秒时长、首尾帧及最多 50 图 / 10 视频 / 10 音频参考。在 APIPod 中，公开模型 ID 为 happywan-prime-lite。"
       }
     }
   ]

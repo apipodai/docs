@@ -1,0 +1,17 @@
+---
+title: "Nano Banana 3"
+description: "Google DeepMind 新一代专业图像生成与精准编辑模型（gemini-nano-banana-3）：支持 1K–8K 分辨率、原生 RGBA 透明通道、3–6 层全画布拆解、可编辑分层 SVG、8K 直出超分与二值硬蒙版局部重绘。"
+openapi: "api-reference/openapi/nano-banana--nano-banana-3.zh.yaml POST /v1/images/generations"
+---
+
+<Note>
+**完整兼容官方原生能力（`nano-banana-3`）**：支持 `resolution`（`1K` 默认 / `2K` / `4K` / `8K`，不支持 `512px`）、官方全部 14 种画幅与 `auto`、最多 14 张参考图（`image_urls`）、`background`（`auto` / `opaque` / `transparent` 原生 RGBA 透明 PNG）、`task`（`svg_layering` 输出可编辑分层 SVG + PNG 预览图；`upscale` 支持 1–14 图直出超分且可省略 `prompt`）、`mask_url`（配合 `image_urls[0]` 作为 `BASE_IMAGE` 进行二值硬蒙版像素保护重绘）、`thinking_level`（`minimal` / `medium` / `high`）以及 `google_search` / `image_search` 双搜索增强。
+</Note>
+
+### 参数约束与使用说明
+
+- **原生 RGBA 透明背景**：设置 `background: "transparent"` 并使用 PNG 输出（`output_format: "png"` 或省略）；与 `output_format: "jpeg"` 组合会直接返回 `400`。执行 3–6 层图层拆解时请保持 `background: "auto"`，避免 Layer 0 背景被镂空。
+- **可编辑分层 SVG（`task: "svg_layering"`）**：任务完成后会在结果数组中按顺序返回可编辑 `.svg`（`image/svg+xml`，含实时 `<text>` 与 `<g>` 组）和一张平铺 `.png` 预览图。不可与 `mask_url` 或 `output_format: "jpeg"` 组合。
+- **直接超分（`task: "upscale"`）**：需在 `image_urls` 中提供 1–14 张待超分图片，此时可省略 `prompt`；不可与 `mask_url` 组合。
+- **二值硬蒙版重绘（`mask_url`）**：需至少提供 1 张底图（`image_urls[0]` 自动标注为 `BASE_IMAGE`，`mask_url` 标注为 `MASK`），白色区域改写、黑色区域像素严格锁定；参考图与蒙版合计不超过 14 张。
+- **多产物返回**：单次图层拆解、多目标批量抠图以及 `svg_layering` 会在轮询 `GET /v1/images/status/{task_id}` 时按顺序返回全部产物 URL。

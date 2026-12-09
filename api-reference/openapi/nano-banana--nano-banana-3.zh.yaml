@@ -1,0 +1,342 @@
+openapi: 3.1.0
+info:
+  title: Nano Banana 3 API
+  version: 1.0.0
+  description: Nano Banana 3 是 Google DeepMind 推出的新一代专业图像生成与精准编辑模型（gemini-nano-banana-3）。在
+    APIPod 中，公开模型 ID 为 nano-banana-3，底层完全兼容 Google 官方原生 generateContent
+    协议。支持 1K、2K、4K、8K 四档分辨率与 14 种官方画幅（不支持 512px），支持原生 RGBA 透明底 PNG、单次 3–6
+    层全画布图层拆解、单/多目标与红框标选抠图、可提示密集视觉感知、可编辑分层 SVG（task=svg_layering）、1–14
+    张图直出超分（task=upscale）、二值硬蒙版像素锁定编辑（mask_url + image_urls[0]）、三档视觉思考深度（thinking_level）以及
+    Google 网页与图片搜索增强。
+servers:
+  - url: https://api.apipod.ai
+    description: 生产环境
+paths:
+  /v1/images/generations:
+    post:
+      summary: 创建生成任务
+      description: Nano Banana 3 是 Google DeepMind 推出的新一代专业图像生成与精准编辑模型（gemini-nano-banana-3）。在
+        APIPod 中，公开模型 ID 为 nano-banana-3，底层完全兼容 Google 官方原生 generateContent
+        协议。支持 1K、2K、4K、8K 四档分辨率与 14 种官方画幅（不支持 512px），支持原生 RGBA 透明底 PNG、单次
+        3–6 层全画布图层拆解、单/多目标与红框标选抠图、可提示密集视觉感知、可编辑分层
+        SVG（task=svg_layering）、1–14 张图直出超分（task=upscale）、二值硬蒙版像素锁定编辑（mask_url +
+        image_urls[0]）、三档视觉思考深度（thinking_level）以及 Google 网页与图片搜索增强。
+      operationId: create-nano-banana-nano-banana-3
+      tags:
+        - Nano Banana 3
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              title: Nano Banana 3
+              properties:
+                model:
+                  type: string
+                  title: Model ID
+                  description: APIPod 公开模型 ID。
+                  const: nano-banana-3
+                prompt:
+                  type: string
+                  title: Prompt
+                  description: 图像生成、编辑、图层拆解、目标分割、密集视觉感知或矢量 SVG 的提示词；最大长度 32,000 字符。仅在 task=upscale 时可省略。
+                image_urls:
+                  type: array
+                  title: Reference Images
+                  description: 最多 14 张参考图 URL 或 base64 data URI（单张 ≤ 20MB）。传入 mask_url 时，image_urls[0] 会自动标注为底图（BASE_IMAGE）；task=upscale 时必填（1–14 张）。
+                  items:
+                    type: string
+                mask_url:
+                  type: string
+                  title: Hard Mask URL
+                  description: 可选的二值黑白 PNG 硬蒙版（URL 或 base64 data URI，需与 image_urls[0] 同尺寸）。白色区域可修改，黑色区域像素严格锁定不变；需配合 image_urls 使用，不可与 task=upscale 或 task=svg_layering 组合。
+                resolution:
+                  type: string
+                  title: Resolution
+                  description: 输出分辨率档位（1K / 2K / 4K / 8K），不支持 512px。
+                  enum:
+                    - 1K
+                    - 2K
+                    - 4K
+                    - 8K
+                  default: 1K
+                quality:
+                  type: string
+                  title: Quality (兼容别名)
+                  description: 兼容旧客户端的分辨率别名（1K / 2K / 4K / 8K）；同时传 resolution 与 quality 时以 resolution 为准。
+                  enum:
+                    - 1K
+                    - 2K
+                    - 4K
+                    - 8K
+                aspect_ratio:
+                  type: string
+                  title: Aspect Ratio
+                  description: 输出宽高比，覆盖官方全部 14 种比例（含 1:4 / 4:1 / 1:8 / 8:1 超宽横幅）或 auto 自动跟随模型/参考图。
+                  enum:
+                    - auto
+                    - 1:1
+                    - 1:4
+                    - 1:8
+                    - 2:3
+                    - 3:2
+                    - 3:4
+                    - 4:1
+                    - 4:3
+                    - 4:5
+                    - 5:4
+                    - 8:1
+                    - 9:16
+                    - 16:9
+                    - 21:9
+                  default: auto
+                background:
+                  type: string
+                  title: Background
+                  description: 背景透明模式。设为 transparent 可输出原生 32 位 RGBA 透明底 PNG（不可与 output_format=jpeg 同时使用）；图层拆解时建议保持 auto 以保留 Layer 0 不透明背景。
+                  enum:
+                    - auto
+                    - opaque
+                    - transparent
+                output_format:
+                  type: string
+                  title: Output Format
+                  description: 位图输出容器格式（png 或 jpeg）。透明背景与图层拆解请使用 png；jpeg 不可与 background=transparent 或 task=svg_layering 组合。
+                  enum:
+                    - png
+                    - jpeg
+                task:
+                  type: string
+                  title: Specialized Task
+                  description: 可选专项任务模式。svg_layering 输出可编辑分层矢量 SVG（image/svg+xml，含实时 <text> 与 <g> 组）及一张 PNG 预览图；upscale 将 1–14 张参考图无损构图直接超分至 2K / 4K / 8K。
+                  enum:
+                    - svg_layering
+                    - upscale
+                thinking_level:
+                  type: string
+                  title: Thinking Level
+                  description: 渲染前的视觉思考深度（minimal / medium / high）。
+                  enum:
+                    - minimal
+                    - medium
+                    - high
+                google_search:
+                  type: boolean
+                  title: Google Web Search
+                  description: 是否启用 Google 网页搜索增强，用于补充实时事实视觉上下文。
+                image_search:
+                  type: boolean
+                  title: Google Image Search
+                  description: 是否启用 Google 图片搜索增强，用于检索真实世界视觉参考。
+                callback_url:
+                  type: string
+                  title: Callback URL
+                  description: 可选的 Webhook 回调地址，异步任务完成或失败时自动通知。
+              required:
+                - model
+            example:
+              model: nano-banana-3
+              prompt: A brass steampunk compass game icon with crisp silhouette edges,
+                zero white outline, zero outer glow, and zero drop shadow.
+              resolution: 2K
+              aspect_ratio: 1:1
+              background: transparent
+              output_format: png
+              thinking_level: high
+      responses:
+        "200":
+          description: 任务已受理
+          content:
+            application/json:
+              schema:
+                type: object
+                title: Task Submit Response
+                description: 任务提交标准响应
+                properties:
+                  code:
+                    type: integer
+                    description: HTTP 状态码。
+                  data:
+                    type: object
+                    title: Task Submit Data
+                    description: 响应数据。
+                    properties:
+                      task_id:
+                        type: string
+                        description: 用于查询任务状态的 APIPod 任务 ID。
+                  message:
+                    type: string
+                    description: 响应消息。
+                required:
+                  - code
+                  - message
+                  - data
+              example:
+                code: 200
+                message: success
+                data:
+                  task_id: img_task_01JEXAMPLE
+      x-codeSamples:
+        - lang: Shell
+          label: cURL
+          source: >-
+            curl https://api.apipod.ai/v1/images/generations \
+              -H "Authorization: Bearer $APIPOD_API_KEY" \
+              -H "Content-Type: application/json" \
+              -d '{
+              "model": "nano-banana-3",
+              "prompt": "A brass steampunk compass game icon with crisp silhouette edges, zero white outline, zero outer glow, and zero drop shadow.",
+              "resolution": "2K",
+              "aspect_ratio": "1:1",
+              "background": "transparent",
+              "output_format": "png",
+              "thinking_level": "high"
+            }'
+        - lang: Python
+          label: Python
+          source: >-
+            import os
+
+            import requests
+
+
+            payload = {
+              "model": "nano-banana-3",
+              "prompt": "A brass steampunk compass game icon with crisp silhouette edges, zero white outline, zero outer glow, and zero drop shadow.",
+              "resolution": "2K",
+              "aspect_ratio": "1:1",
+              "background": "transparent",
+              "output_format": "png",
+              "thinking_level": "high"
+            }
+
+
+            response = requests.post(
+                "https://api.apipod.ai/v1/images/generations",
+                headers={
+                    "Authorization": f"Bearer {os.environ['APIPOD_API_KEY']}",
+                    "Content-Type": "application/json",
+                },
+                json=payload,
+                timeout=60,
+            )
+
+            response.raise_for_status()
+
+            print(response.json())
+        - lang: Go
+          label: Go
+          source: >-
+            package main
+
+
+            import (
+                "bytes"
+                "encoding/json"
+                "fmt"
+                "net/http"
+                "os"
+            )
+
+
+            func main() {
+                payload := map[string]any{
+                    "model":          "nano-banana-3",
+                    "prompt":         "A brass steampunk compass game icon with crisp silhouette edges, zero white outline, zero outer glow, and zero drop shadow.",
+                    "resolution":     "2K",
+                    "aspect_ratio":   "1:1",
+                    "background":     "transparent",
+                    "output_format":  "png",
+                    "thinking_level": "high",
+                }
+                body, err := json.Marshal(payload)
+                if err != nil {
+                    panic(err)
+                }
+
+                req, err := http.NewRequest(http.MethodPost, "https://api.apipod.ai/v1/images/generations", bytes.NewReader(body))
+                if err != nil {
+                    panic(err)
+                }
+                req.Header.Set("Authorization", "Bearer "+os.Getenv("APIPOD_API_KEY"))
+                req.Header.Set("Content-Type", "application/json")
+
+                resp, err := http.DefaultClient.Do(req)
+                if err != nil {
+                    panic(err)
+                }
+                defer resp.Body.Close()
+                fmt.Println(resp.Status)
+            }
+        - lang: Rust
+          label: Rust
+          source: >-
+            use reqwest::Client;
+
+            use serde_json::json;
+
+            use std::env;
+
+
+            #[tokio::main]
+
+            async fn main() -> Result<(), Box<dyn std::error::Error>> {
+                let payload = json!({
+                    "model": "nano-banana-3",
+                    "prompt": "A brass steampunk compass game icon with crisp silhouette edges, zero white outline, zero outer glow, and zero drop shadow.",
+                    "resolution": "2K",
+                    "aspect_ratio": "1:1",
+                    "background": "transparent",
+                    "output_format": "png",
+                    "thinking_level": "high"
+                });
+                let response = Client::new()
+                    .post("https://api.apipod.ai/v1/images/generations")
+                    .bearer_auth(env::var("APIPOD_API_KEY")?)
+                    .json(&payload)
+                    .send()
+                    .await?
+                    .error_for_status()?;
+
+                println!("{}", response.text().await?);
+                Ok(())
+            }
+        - lang: JavaScript
+          label: JavaScript
+          source: >-
+            const response = await
+            fetch("https://api.apipod.ai/v1/images/generations", {
+              method: "POST",
+              headers: {
+                Authorization: `Bearer ${process.env.APIPOD_API_KEY}`,
+                "Content-Type": "application/json",
+              },
+              body: JSON.stringify({
+                model: "nano-banana-3",
+                prompt:
+                  "A brass steampunk compass game icon with crisp silhouette edges, zero white outline, zero outer glow, and zero drop shadow.",
+                resolution: "2K",
+                aspect_ratio: "1:1",
+                background: "transparent",
+                output_format: "png",
+                thinking_level: "high",
+              }),
+            });
+
+
+            if (!response.ok) {
+              throw new Error(`APIPod request failed: ${response.status} ${await response.text()}`);
+            }
+
+
+            console.log(await response.json());
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: APIPod API key
+      description: 在 Authorization 请求头中使用您的 APIPod API Key 作为 Bearer 令牌。

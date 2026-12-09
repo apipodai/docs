@@ -1,0 +1,20 @@
+---
+title: "HappyWan Lite"
+description: "HappyWan Lite 是 HappyWan 的官方 6 折 All-in-One 特价版（480p $0.03/s、720p $0.06/s、1080p $0.12/s），支持 4–45 秒时长、首尾帧及最多 50 图 / 10 视频 / 10 音频参考。"
+openapi: "api-reference/openapi/happywan-lite--happywan-lite.zh.yaml POST /v1/videos/generations"
+---
+
+<Note>
+**All-in-One 全能统一入口（`happywan-lite`）**：单一模型 ID 覆盖文生视频、首尾帧图生视频与多模态参考生视频（最多 `50` 张图片、`10` 段视频、`10` 段音频）。必填 `prompt`（1–25,000 字符），支持 `duration`（`4–45` 秒，默认 `5`）、`resolution`（`480p` / `720p` 默认 / `1080p`）与 `aspect_ratio`（`16:9` 默认、`9:16`、`1:1`、`4:3`、`3:4`、`21:9`）。首尾帧（`first_frame_image` / `last_frame_image`）与参考图（`image_urls`）互斥，且 `last_frame_image` 必须搭配 `first_frame_image` 使用；素材须为可公网访问的 `http(s)` 地址并返回正确的 `Content-Type`。
+</Note>
+
+### 计费说明
+
+| 输出分辨率 | 按输出秒数单价（官方 6 折） | 参考视频输入 |
+| --- | --- | --- |
+| `480p` | `$0.03 / 秒` | 不额外按秒收费 |
+| `720p`（默认） | `$0.06 / 秒` | 不额外按秒收费 |
+| `1080p` | `$0.12 / 秒` | 不额外按秒收费 |
+
+- **参考图与首尾帧提示词规范**：使用 `image_urls` 参考图时，请在 `prompt` 中按顺序以 `@图1`…`@图N` 一一对应引用；使用 `first_frame_image` / `last_frame_image` 首尾帧时，请勿在 `prompt` 中写 `@图N`。
+- **15–45 秒长视频想要更低一口价？** 可选用按次计费的 [HappyWan Prime Lite](/zh-CN/happywan-prime-lite/happywan-prime-lite)（720p 固定 `$1.50 / 条`）。

@@ -1,0 +1,293 @@
+openapi: 3.1.0
+info:
+  title: HappyWan Lite API
+  version: 1.0.0
+  description: >-
+    HappyWan Lite 是 HappyWan 的高性价比 All-in-One 特价版，按输出时长官方 6 折计费：480p
+    $0.03/s、720p $0.06/s（默认）、1080p $0.12/s，参考视频不额外按秒收费。单一入口（公开模型 ID：
+    happywan-lite）即可覆盖文生视频、首尾帧图生视频及最多 50 图 / 10 视频 / 10 音频的多模态参考生视频，支持
+    4–45 秒时长与 6 种画幅。
+servers:
+  - url: https://api.apipod.ai
+    description: 生产环境
+paths:
+  /v1/videos/generations:
+    post:
+      summary: 创建生成任务
+      description: >-
+        HappyWan Lite 全能（All-in-One）统一入口（公开模型 ID：happywan-lite），覆盖文生视频、首尾帧图生视频与
+        多模态参考生视频（最多 50 图 / 10 视频 / 10 音频），支持 480p / 720p（默认）/ 1080p 分辨率与 4–45 秒时长。
+        首尾帧（first_frame_image / last_frame_image）与参考图（image_urls）互斥，且 last_frame_image
+        必须与 first_frame_image 搭配使用。仅按输出秒数官方 6 折计费（480p $0.03/s、720p $0.06/s、1080p $0.12/s）。
+      operationId: create-happywan-lite-happywan-lite
+      tags:
+        - HappyWan Lite
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              title: HappyWan Lite
+              properties:
+                model:
+                  type: string
+                  title: 模型 ID
+                  description: APIPod 公开模型 ID。
+                  const: happywan-lite
+                prompt:
+                  type: string
+                  title: 提示词
+                  description: >-
+                    视频场景与运镜描述（必填，1–25,000 字符）。使用 image_urls 作为参考图时建议在提示词中按顺序以
+                    @图1…@图N 引用；使用首尾帧（first_frame_image / last_frame_image）时不要写 @图N。
+                  minLength: 1
+                  maxLength: 25000
+                resolution:
+                  type: string
+                  title: 分辨率
+                  description: >-
+                    输出分辨率（默认 720p）。按输出秒数计费（官方 6 折）：480p $0.03/s、720p $0.06/s、1080p
+                    $0.12/s。
+                  enum:
+                    - 480p
+                    - 720p
+                    - 1080p
+                  default: 720p
+                duration:
+                  type: integer
+                  title: 视频时长
+                  description: 输出视频时长，单位为秒（支持 4–45 秒，默认 5）。
+                  minimum: 4
+                  maximum: 45
+                  default: 5
+                aspect_ratio:
+                  type: string
+                  title: 画幅比例
+                  description: 输出画幅比例（默认 16:9）。
+                  enum:
+                    - 16:9
+                    - 9:16
+                    - 1:1
+                    - 4:3
+                    - 3:4
+                    - 21:9
+                  default: 16:9
+                first_frame_image:
+                  type: string
+                  title: 首帧图片 URL
+                  description: >-
+                    可选，显式指定首帧公网图片 URL。与 image_urls（参考图）互斥；使用首尾帧时提示词中不要写 @图N。
+                last_frame_image:
+                  type: string
+                  title: 尾帧图片 URL
+                  description: >-
+                    可选，显式指定尾帧公网图片 URL。必须配合 first_frame_image 使用，且不可与 image_urls 混用。
+                image_urls:
+                  type: array
+                  title: 参考图片列表
+                  description: >-
+                    可选，参考图片公网 URL 列表（最多 50 张，与首尾帧字段互斥）。链接须公网可直接访问且返回 image/*
+                    Content-Type。
+                  maxItems: 50
+                  items:
+                    type: string
+                video_urls:
+                  type: array
+                  title: 参考视频列表
+                  description: >-
+                    可选，参考视频公网 URL 列表（最多 10 段，参考视频不额外按秒收费）。链接须公网可直接访问且返回 video/*
+                    Content-Type。
+                  maxItems: 10
+                  items:
+                    type: string
+                audio_urls:
+                  type: array
+                  title: 参考音频列表
+                  description: >-
+                    可选，参考音频公网 URL 列表（最多 10 段）。链接须公网可直接访问且返回 audio/* Content-Type。
+                  maxItems: 10
+                  items:
+                    type: string
+                callback_url:
+                  type: string
+                  title: 回调 URL
+                  description: 可选，任务完成后的 Webhook 回调通知地址。
+              required:
+                - model
+                - prompt
+            example:
+              model: happywan-lite
+              prompt: 黄昏薄雾中，一位旅人缓步走过灯笼点亮的古石桥，镜头平稳前推，河面倒映出暖黄色光影。
+              resolution: 720p
+              duration: 5
+              aspect_ratio: 16:9
+      responses:
+        "200":
+          description: 任务已受理
+          content:
+            application/json:
+              schema:
+                type: object
+                title: 任务提交响应
+                description: 视频生成任务提交的标准响应结构
+                properties:
+                  code:
+                    type: integer
+                  data:
+                    type: object
+                    title: 任务提交数据
+                    description: 任务提交返回的数据主体
+                    properties:
+                      task_id:
+                        type: string
+                        description: 生成任务 ID
+                  message:
+                    type: string
+                required:
+                  - code
+                  - message
+                  - data
+              example:
+                code: 200
+                message: success
+                data:
+                  task_id: vid_task_01JEXAMPLE
+      x-codeSamples:
+        - lang: Shell
+          label: cURL
+          source: |-
+            curl https://api.apipod.ai/v1/videos/generations \
+              -H "Authorization: Bearer $APIPOD_API_KEY" \
+              -H "Content-Type: application/json" \
+              -d '{
+              "model": "happywan-lite",
+              "prompt": "黄昏薄雾中，一位旅人缓步走过灯笼点亮的古石桥，镜头平稳前推，河面倒映出暖黄色光影。",
+              "resolution": "720p",
+              "duration": 5,
+              "aspect_ratio": "16:9"
+            }'
+        - lang: Python
+          label: Python
+          source: |-
+            import os
+            import requests
+
+            payload = {
+                "model": "happywan-lite",
+                "prompt": "黄昏薄雾中，一位旅人缓步走过灯笼点亮的古石桥，镜头平稳前推，河面倒映出暖黄色光影。",
+                "resolution": "720p",
+                "duration": 5,
+                "aspect_ratio": "16:9",
+            }
+
+            response = requests.post(
+                "https://api.apipod.ai/v1/videos/generations",
+                headers={
+                    "Authorization": f"Bearer {os.environ['APIPOD_API_KEY']}",
+                    "Content-Type": "application/json",
+                },
+                json=payload,
+                timeout=60,
+            )
+            response.raise_for_status()
+            print(response.json())
+        - lang: Go
+          label: Go
+          source: |-
+            package main
+
+            import (
+                "bytes"
+                "encoding/json"
+                "fmt"
+                "net/http"
+                "os"
+            )
+
+            func main() {
+                payload := map[string]any{
+                    "model":        "happywan-lite",
+                    "prompt":       "黄昏薄雾中，一位旅人缓步走过灯笼点亮的古石桥，镜头平稳前推，河面倒映出暖黄色光影。",
+                    "resolution":   "720p",
+                    "duration":     5,
+                    "aspect_ratio": "16:9",
+                }
+                body, err := json.Marshal(payload)
+                if err != nil {
+                    panic(err)
+                }
+
+                req, err := http.NewRequest(http.MethodPost, "https://api.apipod.ai/v1/videos/generations", bytes.NewReader(body))
+                if err != nil {
+                    panic(err)
+                }
+                req.Header.Set("Authorization", "Bearer "+os.Getenv("APIPOD_API_KEY"))
+                req.Header.Set("Content-Type", "application/json")
+
+                resp, err := http.DefaultClient.Do(req)
+                if err != nil {
+                    panic(err)
+                }
+                defer resp.Body.Close()
+                fmt.Println(resp.Status)
+            }
+        - lang: Rust
+          label: Rust
+          source: |-
+            use reqwest::Client;
+            use serde_json::json;
+            use std::env;
+
+            #[tokio::main]
+            async fn main() -> Result<(), Box<dyn std::error::Error>> {
+                let payload = json!({
+                    "model": "happywan-lite",
+                    "prompt": "黄昏薄雾中，一位旅人缓步走过灯笼点亮的古石桥，镜头平稳前推，河面倒映出暖黄色光影。",
+                    "resolution": "720p",
+                    "duration": 5,
+                    "aspect_ratio": "16:9"
+                });
+                let response = Client::new()
+                    .post("https://api.apipod.ai/v1/videos/generations")
+                    .bearer_auth(env::var("APIPOD_API_KEY")?)
+                    .json(&payload)
+                    .send()
+                    .await?
+                    .error_for_status()?;
+
+                println!("{}", response.text().await?);
+                Ok(())
+            }
+        - lang: JavaScript
+          label: JavaScript
+          source: |-
+            const response = await fetch("https://api.apipod.ai/v1/videos/generations", {
+              method: "POST",
+              headers: {
+                Authorization: `Bearer ${process.env.APIPOD_API_KEY}`,
+                "Content-Type": "application/json",
+              },
+              body: JSON.stringify({
+                model: "happywan-lite",
+                prompt: "黄昏薄雾中，一位旅人缓步走过灯笼点亮的古石桥，镜头平稳前推，河面倒映出暖黄色光影。",
+                resolution: "720p",
+                duration: 5,
+                aspect_ratio: "16:9",
+              }),
+            });
+
+            if (!response.ok) {
+              throw new Error(`APIPod 请求失败: ${response.status} ${await response.text()}`);
+            }
+
+            console.log(await response.json());
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: APIPod API Key
+      description: 在 Authorization 请求头中使用 Bearer 方式传入 APIPod API Key。
