@@ -10,10 +10,10 @@ info:
     references). Generate 15s clips in under 40s at 480p, 768P, 1080p, or 2K
     with extended 4-30s single-shot duration. Public model ID:
     minimax-h3-lite-r2v. Standard 4-15s pricing: 480p $0.0116/s, 768P $0.0149/s,
-    1080p $0.0232/s, 2K $0.0248/s; 16-30s (480p/768P only) is 2x; fast_mode=true
-    is 2x (stacks with 16-30s); reference videos are billed by input duration x
-    output resolution rate; first 5 reference images are free and images 6-9 are
-    $0.0189 each (scaled by active multipliers); reference audio is free.
+    1080p $0.0232/s, 2K $0.0248/s; 16-30s (480p/768P only) is 2x; reference
+    videos are billed by input duration x output resolution rate; first 5
+    reference images are free and images 6-9 are $0.0189 each (scaled by the
+    16-30s 2x multiplier when applicable); reference audio is free.
 servers:
   - url: https://api.apipod.ai
     description: Production
@@ -58,8 +58,8 @@ paths:
                   description: >-
                     Subject/style reference image URLs (total images across all
                     image fields <= 9). First 5 reference images are free;
-                    images 6-9 are $0.0189 each (scaled by 16-30s / fast_mode
-                    multipliers).
+                    images 6-9 are $0.0189 each (scaled by the 16-30s 2x
+                    multiplier when applicable).
                   maxItems: 9
                   items:
                     type: string
@@ -71,7 +71,7 @@ paths:
                     fields <= 9). Can be combined with first_frame_image /
                     last_frame_image when no video_urls or audio_urls are
                     present. First 5 free; images 6-9 billed at $0.0189 each
-                    (scaled by active multipliers).
+                    (scaled by the 16-30s 2x multiplier when applicable).
                   maxItems: 9
                   items:
                     type: string
@@ -95,8 +95,8 @@ paths:
                   description: >-
                     Reference video URLs (up to 3 clips). Cannot be mixed with
                     first_frame_image / last_frame_image. Billed by input video
-                    duration x output resolution per-second rate (scaled by
-                    16-30s / fast_mode multipliers).
+                    duration x output resolution per-second rate (scaled by the
+                    16-30s 2x multiplier when applicable).
                   maxItems: 3
                   items:
                     type: string
@@ -109,15 +109,6 @@ paths:
                   maxItems: 3
                   items:
                     type: string
-                role:
-                  type: string
-                  title: Role
-                  description: >-
-                    Optional interpretation override for image_urls
-                    (reference_images or first_last_frame).
-                  enum:
-                    - reference_images
-                    - first_last_frame
                 resolution:
                   type: string
                   title: Resolution
@@ -156,19 +147,13 @@ paths:
                     - 3:4
                     - 9:16
                   default: adaptive
-                fast_mode:
-                  type: boolean
-                  title: Fast Mode
-                  description: >-
-                    Enable the high-speed priority queue. Billed at 2x standard
-                    pricing (stacks with the 16-30s 2x multiplier).
-                  default: false
                 context_ir_enabled:
                   type: boolean
                   title: Context IR Enabled
                   description: >-
-                    Optional toggle for multimodal context enhancement. Omit to
-                    use the platform default setting.
+                    Enable multimodal context enhancement. Enabled by default;
+                    explicitly set to false to disable.
+                  default: true
                 callback_url:
                   type: string
                   title: Callback URL
@@ -187,7 +172,6 @@ paths:
               resolution: 768P
               duration: 10
               aspect_ratio: adaptive
-              fast_mode: false
       responses:
         "200":
           description: Task accepted
@@ -238,8 +222,7 @@ paths:
               ],
               "resolution": "768P",
               "duration": 10,
-              "aspect_ratio": "adaptive",
-              "fast_mode": false
+              "aspect_ratio": "adaptive"
             }'
         - lang: Python
           label: Python
@@ -260,7 +243,6 @@ paths:
                 "resolution": "768P",
                 "duration": 10,
                 "aspect_ratio": "adaptive",
-                "fast_mode": False,
             }
 
             response = requests.post(
@@ -301,7 +283,6 @@ paths:
                     "resolution":   "768P",
                     "duration":     10,
                     "aspect_ratio": "adaptive",
-                    "fast_mode":    false,
                 }
                 body, err := json.Marshal(payload)
                 if err != nil {
@@ -343,8 +324,7 @@ paths:
                     ],
                     "resolution": "768P",
                     "duration": 10,
-                    "aspect_ratio": "adaptive",
-                    "fast_mode": false
+                    "aspect_ratio": "adaptive"
                 });
                 let response = Client::new()
                     .post("https://api.apipod.ai/v1/videos/generations")
@@ -379,7 +359,6 @@ paths:
                 resolution: "768P",
                 duration: 10,
                 aspect_ratio: "adaptive",
-                fast_mode: false,
               }),
             });
 

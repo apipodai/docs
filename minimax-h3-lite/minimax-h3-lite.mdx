@@ -5,18 +5,18 @@ openapi: "api-reference/openapi/minimax-h3-lite--minimax-h3-lite.yaml POST /v1/v
 ---
 
 <Note>
-**All-in-One Entry Point (`minimax-h3-lite`)**: Automatically infers text-to-video, first/last frame image-to-video, or multimodal reference-to-video from your inputs (or pin `image_urls` behavior explicitly via `role`). Supports `prompt` (1–4,000 chars), `resolution` (`480p` / `768P` default / `1080p` / `2K`), `duration` (`4–30s` for `480p`/`768P`, `4–15s` for `1080p`/`2K`, default `5`), `aspect_ratio` (must not be `adaptive` for pure text-to-video; follows input frame when first/last frame is supplied), `fast_mode`, and `context_ir_enabled`. First/last frames can be combined with `reference_images` (≤ 9 images total) but cannot be mixed with `video_urls` or `audio_urls`.
+**All-in-One Entry Point (`minimax-h3-lite`)**: Automatically routes text-to-video, first/last frame image-to-video, or multimodal reference-to-video directly from your input fields (`first_frame_image` / `last_frame_image` for keyframes; `image_urls` / `reference_images` for reference images). Supports `prompt` (1–4,000 chars), `resolution` (`480p` / `768P` default / `1080p` / `2K`), `duration` (`4–30s` for `480p`/`768P`, `4–15s` for `1080p`/`2K`, default `5`), `aspect_ratio` (must not be `adaptive` for pure text-to-video; follows input frame when first/last frame is supplied), and `context_ir_enabled` (default `true`, set to `false` to disable). First/last frames can be combined with `image_urls` / `reference_images` (≤ 9 images total) but cannot be mixed with `video_urls` or `audio_urls`.
 </Note>
 
 ### Pricing
 
-| Resolution | 4–15s Standard (`fast_mode: false`) | 16–30s Standard (2×) | Priority Queue (`fast_mode: true`) |
-| --- | --- | --- | --- |
-| `480p` | `$0.0116 / s` | `$0.0232 / s` | 2× total (stacks with 16–30s) |
-| `768P` (default) | `$0.0149 / s` | `$0.0298 / s` | 2× total (stacks with 16–30s) |
-| `1080p` | `$0.0232 / s` | Not supported (max 15s) | 2× total |
-| `2K` | `$0.0248 / s` | Not supported (max 15s) | 2× total |
+| Resolution | 4–15s Standard | 16–30s (2×) |
+| --- | --- | --- |
+| `480p` | `$0.0116 / s` | `$0.0232 / s` |
+| `768P` (default) | `$0.0149 / s` | `$0.0298 / s` |
+| `1080p` | `$0.0232 / s` | Not supported (max 15s) |
+| `2K` | `$0.0248 / s` | Not supported (max 15s) |
 
-- **Reference videos (`video_urls`)**: Billed by input video duration × output resolution per-second rate (scaled by 16–30s and/or `fast_mode` multipliers when applicable).
-- **Reference images**: First 5 images free; images 6–9 billed at `$0.0189 / image` (scaled by 16–30s and/or `fast_mode` multipliers).
+- **Reference videos (`video_urls`)**: Billed by input video duration × output resolution per-second rate (scaled by the 16–30s 2× multiplier when applicable).
+- **Reference images**: First 5 images free; images 6–9 billed at `$0.0189 / image` (scaled by the 16–30s 2× multiplier when applicable).
 - **Reference audio (`audio_urls`)**: Free.

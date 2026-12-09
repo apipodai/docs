@@ -6144,8 +6144,8 @@
         }
       },
       "introduction": {
-        "en": "MiniMax H3 Lite is a post-trained high-speed, low-cost edition of MiniMax H3: generate 15s videos in under 40s across 480p, 768P, 1080p, and 2K with extended 4-30s single-shot duration. The all-in-one entry point minimax-h3-lite automatically infers text-to-video, first/last frame, or multimodal reference workflows.",
-        "zh": "MiniMax H3 Lite 是基于 MiniMax H3 后训练的高速低价版本，支持 15 秒视频不到 40 秒极速出片、全网低价批量生成，覆盖 480p / 768P / 1080p / 2K 分辨率与 4–30 秒超长单镜生成。全能统一入口 minimax-h3-lite 自动按输入素材推断文生、首尾帧或全模态参考场景。"
+        "en": "MiniMax H3 Lite is a post-trained high-speed, low-cost edition of MiniMax H3: generate 15s videos in under 40s across 480p/768P (4-30s) and 1080p/2K (4-15s). The all-in-one entry point minimax-h3-lite routes text-to-video, first/last frame, or multimodal reference workflows directly from your input fields.",
+        "zh": "MiniMax H3 Lite 是基于 MiniMax H3 后训练的高速低价版本，支持 15 秒视频不到 40 秒极速出片、全网低价批量生成，覆盖 480p / 768P（4–30 秒）与 1080p / 2K（4–15 秒）。全能统一入口 minimax-h3-lite 直接由输入字段区分文生、首尾帧与全模态参考场景。"
       }
     },
     {
@@ -6174,7 +6174,7 @@
       },
       "introduction": {
         "en": "MiniMax H3 Lite Text to Video generates 4-30s videos (480p/768P) or 4-15s videos (1080p/2K) from text prompts at high speed and low cost, producing 15s clips in under 40s. In APIPod, the public model ID is minimax-h3-lite-t2v.",
-        "zh": "MiniMax H3 Lite 文生视频基于 MiniMax H3 后训练优化，支持 15 秒视频不到 40 秒极速出片、480p / 768P（4–30 秒）与 1080p / 2K（4–15 秒）输出及极速优先队列。在 APIPod 中，公开模型 ID 为 minimax-h3-lite-t2v。"
+        "zh": "MiniMax H3 Lite 文生视频基于 MiniMax H3 后训练优化，支持 15 秒视频不到 40 秒极速出片，覆盖 480p / 768P（4–30 秒）与 1080p / 2K（4–15 秒）低价批量输出。在 APIPod 中，公开模型 ID 为 minimax-h3-lite-t2v。"
       }
     },
     {
@@ -6203,7 +6203,7 @@
         }
       },
       "introduction": {
-        "en": "MiniMax H3 Lite Image to Video animates a first frame, an end-only last frame, or a first+last keyframe pair—optionally stacked with reference images (<= 9 images total)—at 480p, 768P, 1080p, or 2K up to 30s. In APIPod, the public model ID is minimax-h3-lite-i2v.",
+        "en": "MiniMax H3 Lite Image to Video animates a first frame, an end-only last frame, or a first+last keyframe pair—optionally stacked with reference images (<= 9 images total)—at 480p/768P (4-30s) or 1080p/2K (4-15s). In APIPod, the public model ID is minimax-h3-lite-i2v.",
         "zh": "MiniMax H3 Lite 图生视频支持仅首帧、仅尾帧、首尾双帧并可叠加参考图（总图片 ≤ 9 张），覆盖 480p / 768P（4–30 秒）与 1080p / 2K（4–15 秒）高速低价生成。在 APIPod 中，公开模型 ID 为 minimax-h3-lite-i2v。"
       }
     },
@@ -6236,7 +6236,7 @@
         }
       },
       "introduction": {
-        "en": "MiniMax H3 Lite Reference to Video combines up to 9 reference images, 3 reference videos, and 3 reference audio clips—or keyframes plus reference images—at 480p, 768P, 1080p, or 2K up to 30s. In APIPod, the public model ID is minimax-h3-lite-r2v.",
+        "en": "MiniMax H3 Lite Reference to Video combines up to 9 reference images, 3 reference videos, and 3 reference audio clips—or keyframes plus reference images—at 480p/768P (4-30s) or 1080p/2K (4-15s). In APIPod, the public model ID is minimax-h3-lite-r2v.",
         "zh": "MiniMax H3 Lite 参考生视频支持最多 9 张参考图、3 段参考视频与 3 段参考音频（或首尾帧叠加参考图），覆盖 480p / 768P（4–30 秒）与 1080p / 2K（4–15 秒）高速低价批量生成。在 APIPod 中，公开模型 ID 为 minimax-h3-lite-r2v。"
       }
     },

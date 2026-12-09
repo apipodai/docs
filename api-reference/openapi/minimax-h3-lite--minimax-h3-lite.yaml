@@ -10,10 +10,10 @@ info:
     it automatically infers text-to-video, first/last frame image-to-video, or
     multimodal reference-to-video from your inputs. Pricing (4-15s standard):
     480p $0.0116/s, 768P $0.0149/s, 1080p $0.0232/s, 2K $0.0248/s; 16-30s (480p
-    and 768P only) is 2x; fast_mode=true priority queue is 2x (stacks with
-    16-30s); reference videos are billed by input duration x output resolution
-    rate; first 5 reference images are free and images 6-9 are $0.0189 each
-    (scaled by active multipliers); reference audio is free.
+    and 768P only) is 2x; reference videos are billed by input duration x output
+    resolution rate; first 5 reference images are free and images 6-9 are
+    $0.0189 each (scaled by the 16-30s 2x multiplier when applicable); reference
+    audio is free.
 servers:
   - url: https://api.apipod.ai
     description: Production
@@ -25,10 +25,10 @@ paths:
         All-in-one entry point for MiniMax H3 Lite (public model ID:
         minimax-h3-lite). Automatically infers text-to-video, first/last frame
         image-to-video, or multimodal reference-to-video based on supplied
-        media. Supports 480p/768P (4-30s) and 1080p/2K (4-15s), optional
-        fast_mode priority queue (2x), and context_ir_enabled multimodal context
-        enhancement. First/last frames may be combined with reference_images (up
-        to 9 images total) but cannot be mixed with video_urls or audio_urls.
+        media. Supports 480p/768P (4-30s) and 1080p/2K (4-15s), and
+        context_ir_enabled multimodal context enhancement (default true).
+        First/last frames may be combined with reference_images (up to 9 images
+        total) but cannot be mixed with video_urls or audio_urls.
       operationId: create-minimax-h3-lite-minimax-h3-lite
       tags:
         - MiniMax H3 Lite
@@ -92,19 +92,13 @@ paths:
                     - 3:4
                     - 9:16
                   default: adaptive
-                fast_mode:
-                  type: boolean
-                  title: Fast Mode
-                  description: >-
-                    Enable the high-speed priority queue. Billed at 2x standard
-                    pricing (stacks with the 16-30s 2x multiplier).
-                  default: false
                 context_ir_enabled:
                   type: boolean
                   title: Context IR Enabled
                   description: >-
-                    Optional toggle for multimodal context enhancement. Omit to
-                    use the platform default setting.
+                    Enable multimodal context enhancement. Enabled by default;
+                    explicitly set to false to disable.
+                  default: true
                 first_frame_image:
                   type: string
                   title: First Frame Image
@@ -122,14 +116,13 @@ paths:
                     Cannot be mixed with video_urls or audio_urls.
                 image_urls:
                   type: array
-                  title: Image URLs
+                  title: Reference Image URLs
                   description: >-
-                    Image URLs (up to 9 total images across all image fields).
-                    When role is omitted: 1-2 images with no other media act as
-                    first/last frames; >2 images or images alongside
-                    video_urls/audio_urls act as reference images. First 5
-                    reference images are free; images 6-9 are $0.0189 each
-                    (scaled by 16-30s / fast_mode multipliers).
+                    Reference image URLs (up to 9 total images including
+                    first_frame_image / last_frame_image). Use first_frame_image
+                    and last_frame_image for keyframe control. First 5 reference
+                    images are free; images 6-9 are $0.0189 each (scaled by the
+                    16-30s 2x multiplier when applicable).
                   maxItems: 9
                   items:
                     type: string
@@ -140,7 +133,8 @@ paths:
                     Explicit reference image URLs for subject/style consistency.
                     Can be stacked with first_frame_image / last_frame_image (up
                     to 9 total images). First 5 reference images are free;
-                    images 6-9 are $0.0189 each (scaled by active multipliers).
+                    images 6-9 are $0.0189 each (scaled by the 16-30s 2x
+                    multiplier when applicable).
                   maxItems: 9
                   items:
                     type: string
@@ -150,8 +144,8 @@ paths:
                   description: >-
                     Reference video URLs (up to 3 clips). Cannot be mixed with
                     first_frame_image / last_frame_image. Billed by input video
-                    duration x output resolution rate (scaled by active
-                    multipliers).
+                    duration x output resolution rate (scaled by the 16-30s 2x
+                    multiplier when applicable).
                   maxItems: 3
                   items:
                     type: string
@@ -164,17 +158,6 @@ paths:
                   maxItems: 3
                   items:
                     type: string
-                role:
-                  type: string
-                  title: Role
-                  description: >-
-                    Explicitly specify how image_urls are interpreted:
-                    first_last_frame treats image_urls as first + optional last
-                    frame (cannot mix with video_urls/audio_urls);
-                    reference_images treats all image_urls as reference images.
-                  enum:
-                    - reference_images
-                    - first_last_frame
                 callback_url:
                   type: string
                   title: Callback URL
@@ -188,7 +171,6 @@ paths:
               resolution: 768P
               duration: 15
               aspect_ratio: 16:9
-              fast_mode: false
       responses:
         "200":
           description: Task accepted
@@ -232,8 +214,7 @@ paths:
               "prompt": "A golden retriever sprints across a misty sunrise beach as ocean waves catch the warm morning light, smooth cinematic tracking shot.",
               "resolution": "768P",
               "duration": 15,
-              "aspect_ratio": "16:9",
-              "fast_mode": false
+              "aspect_ratio": "16:9"
             }'
         - lang: Python
           label: Python
@@ -247,7 +228,6 @@ paths:
                 "resolution": "768P",
                 "duration": 15,
                 "aspect_ratio": "16:9",
-                "fast_mode": False,
             }
 
             response = requests.post(
@@ -281,7 +261,6 @@ paths:
                     "resolution":   "768P",
                     "duration":     15,
                     "aspect_ratio": "16:9",
-                    "fast_mode":    false,
                 }
                 body, err := json.Marshal(payload)
                 if err != nil {
@@ -316,8 +295,7 @@ paths:
                     "prompt": "A golden retriever sprints across a misty sunrise beach as ocean waves catch the warm morning light, smooth cinematic tracking shot.",
                     "resolution": "768P",
                     "duration": 15,
-                    "aspect_ratio": "16:9",
-                    "fast_mode": false
+                    "aspect_ratio": "16:9"
                 });
                 let response = Client::new()
                     .post("https://api.apipod.ai/v1/videos/generations")
@@ -345,7 +323,6 @@ paths:
                 resolution: "768P",
                 duration: 15,
                 aspect_ratio: "16:9",
-                fast_mode: false,
               }),
             });
 

@@ -5,9 +5,8 @@ info:
   description: >-
     MiniMax H3 Lite 是基于 MiniMax H3 后训练的高速低价版本，支持 15 秒视频不到 40 秒极速出片、全网低价批量生成，覆盖
     480p / 768P / 1080p / 2K 分辨率与 4–30 秒超长单镜生成。本接口为文生视频专用入口（公开模型 ID：
-    minimax-h3-lite-t2v）。计费口径（4–15s 标准模式）：480p $0.0116/s、768P $0.0149/s、1080p
-    $0.0232/s、2K $0.0248/s；16–30s（仅 480p/768P 支持）单价 × 2；fast_mode=true 极速优先队列总价
-    × 2（可与 16–30s 叠加）。
+    minimax-h3-lite-t2v）。计费口径（4–15s 标准单价）：480p $0.0116/s、768P $0.0149/s、1080p
+    $0.0232/s、2K $0.0248/s；16–30s（仅 480p/768P 支持）单价 × 2。
 servers:
   - url: https://api.apipod.ai
     description: 生产环境
@@ -17,8 +16,7 @@ paths:
       summary: 创建生成任务
       description: >-
         MiniMax H3 Lite 文生视频专用入口（公开模型 ID：minimax-h3-lite-t2v）。支持 480p/768P（4–30
-        秒）与 1080p/2K（4–15 秒）、显式画幅比例（纯文生不可为 adaptive）、fast_mode 极速优先队列（2×）与
-        context_ir_enabled。
+        秒）与 1080p/2K（4–15 秒）、显式画幅比例（纯文生不可为 adaptive）与 context_ir_enabled（默认开启）。
       operationId: create-minimax-h3-lite-minimax-h3-lite-t2v
       tags:
         - MiniMax H3 Lite 文生视频
@@ -76,16 +74,11 @@ paths:
                     - 3:4
                     - 9:16
                   default: 16:9
-                fast_mode:
-                  type: boolean
-                  title: 极速优先模式
-                  description: >-
-                    默认 false。设为 true 启用极速优先队列，总价为标准模式的 2×（可与 16–30s 倍率叠加）。
-                  default: false
                 context_ir_enabled:
                   type: boolean
                   title: 多模态上下文增强
-                  description: 可选布尔值，控制多模态上下文增强开关；缺省沿用平台默认配置。
+                  description: 控制多模态上下文增强开关，默认开启（true）；如需关闭可显式设为 false。
+                  default: true
                 callback_url:
                   type: string
                   title: 回调地址
@@ -99,7 +92,6 @@ paths:
               resolution: 768P
               duration: 15
               aspect_ratio: 16:9
-              fast_mode: false
       responses:
         "200":
           description: 任务已受理
@@ -145,8 +137,7 @@ paths:
               "prompt": "A sleek bullet train glides along an elevated coastal viaduct at dusk, warm city lights reflecting off calm water, wide cinematic shot.",
               "resolution": "768P",
               "duration": 15,
-              "aspect_ratio": "16:9",
-              "fast_mode": false
+              "aspect_ratio": "16:9"
             }'
         - lang: Python
           label: Python
@@ -160,7 +151,6 @@ paths:
                 "resolution": "768P",
                 "duration": 15,
                 "aspect_ratio": "16:9",
-                "fast_mode": False,
             }
 
             response = requests.post(
@@ -194,7 +184,6 @@ paths:
                     "resolution":   "768P",
                     "duration":     15,
                     "aspect_ratio": "16:9",
-                    "fast_mode":    false,
                 }
                 body, err := json.Marshal(payload)
                 if err != nil {
@@ -229,8 +218,7 @@ paths:
                     "prompt": "A sleek bullet train glides along an elevated coastal viaduct at dusk, warm city lights reflecting off calm water, wide cinematic shot.",
                     "resolution": "768P",
                     "duration": 15,
-                    "aspect_ratio": "16:9",
-                    "fast_mode": false
+                    "aspect_ratio": "16:9"
                 });
                 let response = Client::new()
                     .post("https://api.apipod.ai/v1/videos/generations")
@@ -258,7 +246,6 @@ paths:
                 resolution: "768P",
                 duration: 15,
                 aspect_ratio: "16:9",
-                fast_mode: false,
               }),
             });
 

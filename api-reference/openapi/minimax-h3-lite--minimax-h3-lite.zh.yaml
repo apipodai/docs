@@ -5,10 +5,10 @@ info:
   description: >-
     MiniMax H3 Lite 是基于 MiniMax H3 后训练的高速低价版本，支持 15 秒视频不到 40 秒极速出片、全网低价批量生成，覆盖
     480p / 768P / 1080p / 2K 分辨率与 4–30 秒超长单镜生成。本接口为 All-in-One 全能统一入口（公开模型 ID：
-    minimax-h3-lite），自动按输入素材推断文生视频、首尾帧图生视频或全模态参考生视频。计费口径（4–15s 标准模式）：480p
+    minimax-h3-lite），自动按输入素材推断文生视频、首尾帧图生视频或全模态参考生视频。计费口径（4–15s 标准单价）：480p
     $0.0116/s、768P $0.0149/s、1080p $0.0232/s、2K $0.0248/s；16–30s（仅 480p/768P
-    支持）单价 × 2；fast_mode=true 极速优先队列总价 × 2（可与 16–30s 叠加）；参考视频按输入时长 ×
-    输出分辨率单价计费；参考图片前 5 张免费，第 6–9 张 $0.0189/张（同等按倍率缩放）；参考音频免费。
+    支持）单价 × 2；参考视频按输入时长 × 输出分辨率单价计费；参考图片前 5 张免费，第 6–9 张 $0.0189/张（16–30s 同等按 2×
+    倍率缩放）；参考音频免费。
 servers:
   - url: https://api.apipod.ai
     description: 生产环境
@@ -17,10 +17,9 @@ paths:
     post:
       summary: 创建生成任务
       description: >-
-        MiniMax H3 Lite 全能统一入口（公开模型 ID：minimax-h3-lite），按输入素材自动推断文生、首尾帧或全模态参考模式，
-        也可通过 role 显式指定 image_urls 语义。支持 480p/768P（4–30 秒）与 1080p/2K（4–15
-        秒）、fast_mode 极速优先队列（2×）及 context_ir_enabled 多模态上下文增强。首尾帧可叠加
-        reference_images（总图片 ≤ 9 张），但首尾帧不可与参考视频或参考音频混用。
+        MiniMax H3 Lite 全能统一入口（公开模型 ID：minimax-h3-lite），直接由输入字段区分文生、首尾帧或全模态参考模式：
+        first_frame_image / last_frame_image 控制首尾帧，image_urls / reference_images 作为参考图。支持 480p/768P（4–30 秒）与 1080p/2K（4–15
+        秒）及 context_ir_enabled 多模态上下文增强（默认开启）。首尾帧可叠加参考图（总图片 ≤ 9 张），但首尾帧不可与参考视频或参考音频混用。
       operationId: create-minimax-h3-lite-minimax-h3-lite
       tags:
         - MiniMax H3 Lite
@@ -80,16 +79,11 @@ paths:
                     - 3:4
                     - 9:16
                   default: adaptive
-                fast_mode:
-                  type: boolean
-                  title: 极速优先模式
-                  description: >-
-                    默认 false。设为 true 启用极速优先队列，总价为标准模式的 2×（可与 16–30s 倍率叠加）。
-                  default: false
                 context_ir_enabled:
                   type: boolean
                   title: 多模态上下文增强
-                  description: 可选布尔值，控制多模态上下文增强开关；缺省沿用平台默认配置。
+                  description: 控制多模态上下文增强开关，默认开启（true）；如需关闭可显式设为 false。
+                  default: true
                 first_frame_image:
                   type: string
                   title: 首帧图片 URL
@@ -104,11 +98,11 @@ paths:
                     组合（总图片 ≤ 9 张），不可与 video_urls 或 audio_urls 混用。
                 image_urls:
                   type: array
-                  title: 图片 URL 列表
+                  title: 参考图片列表
                   description: >-
-                    图片 URL 列表（与首尾帧及 reference_images 合计 ≤ 9 张）。未传 role 时自动推断：仅传 1–2
-                    张图且无其他媒体默认作为首/尾帧；超过 2 张或同时传入视频/音频时作为参考图。参考图前 5 张免费，第 6–9 张
-                    $0.0189/张（同等按倍率缩放）。
+                    参考图片 URL 列表（与首尾帧及 reference_images 合计 ≤ 9 张）；首尾帧请使用
+                    first_frame_image / last_frame_image 指定。参考图前 5 张免费，第 6–9 张
+                    $0.0189/张（16–30s 同等按 2× 倍率缩放）。
                   maxItems: 9
                   items:
                     type: string
@@ -117,7 +111,7 @@ paths:
                   title: 参考图片列表
                   description: >-
                     显式主体/风格参考图片 URL 列表，可叠加于首/尾帧之上（与所有图片字段合计 ≤ 9 张）。前 5 张免费，第 6–9 张
-                    $0.0189/张（16–30s 或 fast_mode 同等按倍率缩放）。
+                    $0.0189/张（16–30s 同等按 2× 倍率缩放）。
                   maxItems: 9
                   items:
                     type: string
@@ -126,7 +120,7 @@ paths:
                   title: 参考视频列表
                   description: >-
                     参考视频 URL 列表（最多 3 段），不可与首/尾帧混用。按输入参考视频时长 ×
-                    输出分辨率单价计费（同等适用 16–30s / fast_mode 倍率）。
+                    输出分辨率单价计费（16–30s 同样适用 2× 倍率）。
                   maxItems: 3
                   items:
                     type: string
@@ -137,15 +131,6 @@ paths:
                   maxItems: 3
                   items:
                     type: string
-                role:
-                  type: string
-                  title: 图片语义角色
-                  description: >-
-                    显式指定 image_urls 语义：first_last_frame 表示按首/尾帧解析（不可与视频/音频混用）；
-                    reference_images 表示全部按参考图解析。缺省时自动按输入素材推断。
-                  enum:
-                    - reference_images
-                    - first_last_frame
                 callback_url:
                   type: string
                   title: 回调地址
@@ -159,7 +144,6 @@ paths:
               resolution: 768P
               duration: 15
               aspect_ratio: 16:9
-              fast_mode: false
       responses:
         "200":
           description: 任务已受理
@@ -205,8 +189,7 @@ paths:
               "prompt": "A golden retriever sprints across a misty sunrise beach as ocean waves catch the warm morning light, smooth cinematic tracking shot.",
               "resolution": "768P",
               "duration": 15,
-              "aspect_ratio": "16:9",
-              "fast_mode": false
+              "aspect_ratio": "16:9"
             }'
         - lang: Python
           label: Python
@@ -220,7 +203,6 @@ paths:
                 "resolution": "768P",
                 "duration": 15,
                 "aspect_ratio": "16:9",
-                "fast_mode": False,
             }
 
             response = requests.post(
@@ -254,7 +236,6 @@ paths:
                     "resolution":   "768P",
                     "duration":     15,
                     "aspect_ratio": "16:9",
-                    "fast_mode":    false,
                 }
                 body, err := json.Marshal(payload)
                 if err != nil {
@@ -289,8 +270,7 @@ paths:
                     "prompt": "A golden retriever sprints across a misty sunrise beach as ocean waves catch the warm morning light, smooth cinematic tracking shot.",
                     "resolution": "768P",
                     "duration": 15,
-                    "aspect_ratio": "16:9",
-                    "fast_mode": false
+                    "aspect_ratio": "16:9"
                 });
                 let response = Client::new()
                     .post("https://api.apipod.ai/v1/videos/generations")
@@ -318,7 +298,6 @@ paths:
                 resolution: "768P",
                 duration: 15,
                 aspect_ratio: "16:9",
-                fast_mode: false,
               }),
             });
 

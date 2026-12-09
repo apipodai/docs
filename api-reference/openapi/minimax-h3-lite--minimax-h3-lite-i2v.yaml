@@ -9,9 +9,9 @@ info:
     images total). Generate 15s clips in under 40s across 480p, 768P, 1080p, and
     2K with extended 4-30s single-shot duration. Public model ID:
     minimax-h3-lite-i2v. Standard 4-15s pricing: 480p $0.0116/s, 768P $0.0149/s,
-    1080p $0.0232/s, 2K $0.0248/s; 16-30s (480p/768P only) is 2x; fast_mode=true
-    is 2x (stacks with 16-30s); first 5 reference images are free and images 6-9
-    are $0.0189 each (scaled by active multipliers).
+    1080p $0.0232/s, 2K $0.0248/s; 16-30s (480p/768P only) is 2x; first 5
+    reference images are free and images 6-9 are $0.0189 each (scaled by the
+    16-30s 2x multiplier when applicable).
 servers:
   - url: https://api.apipod.ai
     description: Production
@@ -79,19 +79,11 @@ paths:
                     Optional subject/style reference images stacked with the
                     first/last frames (total images across all image fields <=
                     9). First 5 reference images are free; images 6-9 are
-                    $0.0189 each (scaled by 16-30s / fast_mode multipliers).
+                    $0.0189 each (scaled by the 16-30s 2x multiplier when
+                    applicable).
                   maxItems: 9
                   items:
                     type: string
-                role:
-                  type: string
-                  title: Role
-                  description: >-
-                    Optional interpretation override for image_urls
-                    (first_last_frame or reference_images).
-                  enum:
-                    - first_last_frame
-                    - reference_images
                 resolution:
                   type: string
                   title: Resolution
@@ -130,19 +122,13 @@ paths:
                     - 3:4
                     - 9:16
                   default: adaptive
-                fast_mode:
-                  type: boolean
-                  title: Fast Mode
-                  description: >-
-                    Enable the high-speed priority queue. Billed at 2x standard
-                    pricing (stacks with the 16-30s 2x multiplier).
-                  default: false
                 context_ir_enabled:
                   type: boolean
                   title: Context IR Enabled
                   description: >-
-                    Optional toggle for multimodal context enhancement. Omit to
-                    use the platform default setting.
+                    Enable multimodal context enhancement. Enabled by default;
+                    explicitly set to false to disable.
+                  default: true
                 callback_url:
                   type: string
                   title: Callback URL
@@ -158,7 +144,6 @@ paths:
               resolution: 1080p
               duration: 5
               aspect_ratio: adaptive
-              fast_mode: false
       responses:
         "200":
           description: Task accepted
@@ -204,8 +189,7 @@ paths:
               "last_frame_image": "https://cdn.example.com/last-frame.jpg",
               "resolution": "1080p",
               "duration": 5,
-              "aspect_ratio": "adaptive",
-              "fast_mode": false
+              "aspect_ratio": "adaptive"
             }'
         - lang: Python
           label: Python
@@ -221,7 +205,6 @@ paths:
                 "resolution": "1080p",
                 "duration": 5,
                 "aspect_ratio": "adaptive",
-                "fast_mode": False,
             }
 
             response = requests.post(
@@ -257,7 +240,6 @@ paths:
                     "resolution":        "1080p",
                     "duration":          5,
                     "aspect_ratio":      "adaptive",
-                    "fast_mode":         false,
                 }
                 body, err := json.Marshal(payload)
                 if err != nil {
@@ -294,8 +276,7 @@ paths:
                     "last_frame_image": "https://cdn.example.com/last-frame.jpg",
                     "resolution": "1080p",
                     "duration": 5,
-                    "aspect_ratio": "adaptive",
-                    "fast_mode": false
+                    "aspect_ratio": "adaptive"
                 });
                 let response = Client::new()
                     .post("https://api.apipod.ai/v1/videos/generations")
@@ -325,7 +306,6 @@ paths:
                 resolution: "1080p",
                 duration: 5,
                 aspect_ratio: "adaptive",
-                fast_mode: false,
               }),
             });
 

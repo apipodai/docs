@@ -8,8 +8,7 @@ info:
     clips in under 40 seconds across 480p, 768P, 1080p, and 2K with extended
     4-30s single-shot duration. Public model ID: minimax-h3-lite-t2v. Standard
     4-15s pricing: 480p $0.0116/s, 768P $0.0149/s, 1080p $0.0232/s, 2K
-    $0.0248/s; 16-30s (480p/768P only) is 2x; fast_mode=true priority queue is
-    2x (stacks with 16-30s).
+    $0.0248/s; 16-30s (480p/768P only) is 2x.
 servers:
   - url: https://api.apipod.ai
     description: Production
@@ -21,7 +20,7 @@ paths:
         Dedicated text-to-video entry point for MiniMax H3 Lite (public model
         ID: minimax-h3-lite-t2v). Supports 480p/768P (4-30s) and 1080p/2K
         (4-15s), explicit aspect ratios (adaptive is not permitted for pure
-        text-to-video), fast_mode priority queue (2x), and context_ir_enabled.
+        text-to-video), and context_ir_enabled (default true).
       operationId: create-minimax-h3-lite-minimax-h3-lite-t2v
       tags:
         - MiniMax H3 Lite Text to Video
@@ -83,19 +82,13 @@ paths:
                     - 3:4
                     - 9:16
                   default: 16:9
-                fast_mode:
-                  type: boolean
-                  title: Fast Mode
-                  description: >-
-                    Enable the high-speed priority queue. Billed at 2x standard
-                    pricing (stacks with the 16-30s 2x multiplier).
-                  default: false
                 context_ir_enabled:
                   type: boolean
                   title: Context IR Enabled
                   description: >-
-                    Optional toggle for multimodal context enhancement. Omit to
-                    use the platform default setting.
+                    Enable multimodal context enhancement. Enabled by default;
+                    explicitly set to false to disable.
+                  default: true
                 callback_url:
                   type: string
                   title: Callback URL
@@ -109,7 +102,6 @@ paths:
               resolution: 768P
               duration: 15
               aspect_ratio: 16:9
-              fast_mode: false
       responses:
         "200":
           description: Task accepted
@@ -153,8 +145,7 @@ paths:
               "prompt": "A sleek bullet train glides along an elevated coastal viaduct at dusk, warm city lights reflecting off calm water, wide cinematic shot.",
               "resolution": "768P",
               "duration": 15,
-              "aspect_ratio": "16:9",
-              "fast_mode": false
+              "aspect_ratio": "16:9"
             }'
         - lang: Python
           label: Python
@@ -168,7 +159,6 @@ paths:
                 "resolution": "768P",
                 "duration": 15,
                 "aspect_ratio": "16:9",
-                "fast_mode": False,
             }
 
             response = requests.post(
@@ -202,7 +192,6 @@ paths:
                     "resolution":   "768P",
                     "duration":     15,
                     "aspect_ratio": "16:9",
-                    "fast_mode":    false,
                 }
                 body, err := json.Marshal(payload)
                 if err != nil {
@@ -237,8 +226,7 @@ paths:
                     "prompt": "A sleek bullet train glides along an elevated coastal viaduct at dusk, warm city lights reflecting off calm water, wide cinematic shot.",
                     "resolution": "768P",
                     "duration": 15,
-                    "aspect_ratio": "16:9",
-                    "fast_mode": false
+                    "aspect_ratio": "16:9"
                 });
                 let response = Client::new()
                     .post("https://api.apipod.ai/v1/videos/generations")
@@ -266,7 +254,6 @@ paths:
                 resolution: "768P",
                 duration: 15,
                 aspect_ratio: "16:9",
-                fast_mode: false,
               }),
             });
 
