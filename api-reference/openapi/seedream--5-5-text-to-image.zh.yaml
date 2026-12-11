@@ -3,7 +3,7 @@ info:
   title: Seedream 5.5 API
   version: 1.0.0
   description: Seedream 5.5 是字节跳动新一代图片生成模型，原生支持 RGBA 透明背景 PNG 输出、15 种画幅比例以及
-    1K/1.5K/2K 分辨率档位。在 APIPod 中，公开模型 ID 为
+    1K/1.5K/2K/3K 分辨率档位。在 APIPod 中，公开模型 ID 为
     seedream-5.5，支持文生图；接受文本输入，并通过异步图片任务返回结果。
 servers:
   - url: https://api.apipod.ai
@@ -13,7 +13,7 @@ paths:
     post:
       summary: 创建生成任务
       description: Seedream 5.5 是字节跳动新一代图片生成模型，原生支持 RGBA 透明背景 PNG 输出、15 种画幅比例以及
-        1K/1.5K/2K 分辨率档位。在 APIPod 中，公开模型 ID 为
+        1K/1.5K/2K/3K 分辨率档位。在 APIPod 中，公开模型 ID 为
         seedream-5.5，支持文生图；接受文本输入，并通过异步图片任务返回结果。
       operationId: create-seedream-5-5-text-to-image
       tags:
@@ -40,11 +40,12 @@ paths:
                 resolution:
                   type: string
                   title: Resolution
-                  description: 输出分辨率档位（1K / 1.5K / 2K）。
+                  description: 输出分辨率档位（1K / 1.5K / 2K / 3K）。
                   enum:
                     - 1K
                     - 1.5K
                     - 2K
+                    - 3K
                   default: 1K
                 aspect_ratio:
                   type: string

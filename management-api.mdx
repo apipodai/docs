@@ -1,0 +1,135 @@
+---
+title: "Management API"
+description: "Automate account balance checks and terminal task cleanup with scoped Management Tokens."
+icon: "sliders-horizontal"
+---
+
+The APIPod **Management API** is designed for server-side account automation (such as monitoring remaining balance or cleaning up terminal task records and generated media assets).
+
+<Note>
+  Management API endpoints require an **APIPod Management Token** (`apipod_mgt_...`), which is separate from model API keys (`sk-...`). Management tokens cannot be used to call model generation endpoints.
+</Note>
+
+## Creating a Management Token
+
+1. Open [APIPod Console → Account](https://www.apipod.ai/console/account) and locate the **Management Tokens** section.
+2. Click **Create token**, enter a descriptive name, and select the scopes you need:
+   - `balance:read` — Read current account balance.
+   - `tasks:delete` — Delete terminal task records and optionally delete generated image/video assets.
+3. Copy and store the full token (`apipod_mgt_...`) in a server-side secret manager. It is shown only once.
+
+## Authentication & Rate Limits
+
+Send the management token in the `Authorization` header as a Bearer token:
+
+```http
+Authorization: Bearer <APIPOD_MANAGEMENT_TOKEN>
+```
+
+Management API endpoints share a rate-limit budget of **60 requests/minute per token** and **120 requests/minute per account** across all `/management/v1/*` routes.
+
+---
+
+## Get Account Balance
+
+`GET /management/v1/balance`
+
+Required scope: `balance:read`
+
+### Request
+
+```bash
+curl --request GET \
+  "https://api.apipod.ai/management/v1/balance" \
+  --header "Authorization: Bearer $APIPOD_MANAGEMENT_TOKEN"
+```
+
+### Response
+
+```json
+{
+  "code": 200,
+  "message": "success",
+  "data": {
+    "object": "balance",
+    "currency": "USD",
+    "available": 12.345,
+    "updated_at": "2026-07-25T00:11:03Z"
+  }
+}
+```
+
+---
+
+## Delete a Task Record
+
+`DELETE /management/v1/tasks/{id}`
+
+Required scope: `tasks:delete`
+
+Deletes a terminal task record belonging to your account. You can pass either the `task_id` (UUID) returned by generation endpoints or the internal `request_id` (including synchronous request IDs). Tasks that are currently `pending` or `processing` cannot be deleted and return `409 Conflict`.
+
+### Query Parameters
+
+| Parameter | Type | Default | Description |
+| --- | --- | --- | --- |
+| `delete_assets` | `boolean` | `false` | When `true` and the task is `completed` with unexpired assets, also deletes generated image or video files stored in APIPod managed object storage. You may alternatively pass `{"delete_assets": true}` in a JSON request body. |
+
+### Request (keep generated assets)
+
+```bash
+curl --request DELETE \
+  "https://api.apipod.ai/management/v1/tasks/$TASK_ID" \
+  --header "Authorization: Bearer $APIPOD_MANAGEMENT_TOKEN"
+```
+
+### Request (also delete generated assets)
+
+```bash
+curl --request DELETE \
+  "https://api.apipod.ai/management/v1/tasks/$TASK_ID?delete_assets=true" \
+  --header "Authorization: Bearer $APIPOD_MANAGEMENT_TOKEN"
+```
+
+### Response
+
+```json
+{
+  "code": 200,
+  "message": "success",
+  "data": {
+    "object": "task_deletion",
+    "deleted": true,
+    "request_id": "2c9d7a90-8e4c-4a62-9f35-44e5c8f11e02",
+    "task_id": "7f3c9b12-4a8e-4d10-9c21-8e5a1b2c3d4e",
+    "assets_deleted": 1
+  }
+}
+```
+
+### Behavior & Side Effects
+
+- Deletion is irreversible from your account view: the task disappears from the Console task list, Studio gallery, and `GET /v1/tasks/{id}` (which will return `404 Not Found`).
+- `assets_deleted` counts only objects deleted from APIPod's managed object storage (R2/OSS). Upstream provider URLs or external URLs are not deleted, and CDN edge caches may take a short time to expire.
+
+### Common Errors
+
+Error responses follow the standard envelope:
+
+```json
+{
+  "code": 409,
+  "message": "Cannot delete a pending or processing task"
+}
+```
+
+| HTTP Status | Meaning |
+| --- | --- |
+| `400 Bad Request` | Missing task ID or invalid `delete_assets` parameter |
+| `401 Unauthorized` | Missing, invalid, or revoked management token |
+| `403 Forbidden` | Token lacks the required scope (e.g. `tasks:delete`), or the account is suspended/inactive |
+| `404 Not Found` | Task record does not exist, was already deleted, or belongs to another account |
+| `409 Conflict` | Task is still `pending` or `processing` and cannot be deleted yet |
+| `429 Too Many Requests` | Management API rate limit exceeded (`60/min` per token, `120/min` per account) |
+| `500 Internal Server Error` | Unexpected server error |
+| `503 Service Unavailable` | `delete_assets=true` was requested, but managed object storage is not configured |

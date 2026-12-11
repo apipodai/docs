@@ -66,8 +66,9 @@ paths:
                 duration:
                   type: integer
                   title: Duration
-                  description: 视频时长，单位为秒。 最小值：4。 最大值：30。
+                  description: "视频时长，单位为秒。样片阶段支持 4-30（默认 4），或 -1（自动时长，需在 video_urls 中携带至少 1 个参考视频用于视频编辑/延长）；成片阶段不可传入（自动复用样片时长）。"
                   enum:
+                    - -1
                     - 4
                     - 5
                     - 6

@@ -90,10 +90,12 @@ paths:
                 duration:
                   type: integer
                   title: Duration
-                  description: "Draft stage: output duration in seconds, 4-30 (default 4);
-                    duration=-1 is not supported. Final stage: not allowed - the
-                    draft duration is reused and billed."
+                  description: "Draft stage: output duration in seconds, 4-30 (default 4), or -1
+                    (auto duration, requires at least one reference video in video_urls for video
+                    edit/extend). Final stage: not allowed - the draft duration is reused and
+                    billed."
                   enum:
+                    - -1
                     - 4
                     - 5
                     - 6
@@ -122,7 +124,6 @@ paths:
                     - 29
                     - 30
                   default: 4
-                  minimum: 4
                   maximum: 30
                 aspect_ratio:
                   type: string

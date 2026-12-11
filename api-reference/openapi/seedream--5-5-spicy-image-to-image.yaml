@@ -4,7 +4,7 @@ info:
   version: 1.0.0
   description: Seedream 5.5 Spicy Edit is APIPod's relaxed-moderation editing
     route (18+, region-restricted) supporting 1–10 reference images, native RGBA
-    PNG, and 1K–2K output. In APIPod, the public model ID is
+    PNG, and 1K–3K output. In APIPod, the public model ID is
     seedream-5.5-spicy-edit. It supports image generation and editing, accepts
     text and image inputs, and returns results through asynchronous image tasks.
 servers:
@@ -16,7 +16,7 @@ paths:
       summary: Create Generation Task
       description: Seedream 5.5 Spicy Edit is APIPod's relaxed-moderation editing
         route (18+, region-restricted) supporting 1–10 reference images, native
-        RGBA PNG, and 1K–2K output. In APIPod, the public model ID is
+        RGBA PNG, and 1K–3K output. In APIPod, the public model ID is
         seedream-5.5-spicy-edit. It supports image generation and editing,
         accepts text and image inputs, and returns results through asynchronous
         image tasks.
@@ -68,6 +68,7 @@ paths:
                     - 1K
                     - 1.5K
                     - 2K
+                    - 3K
                   default: 1K
                 aspect_ratio:
                   type: string

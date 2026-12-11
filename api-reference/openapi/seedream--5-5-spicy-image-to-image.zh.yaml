@@ -3,7 +3,7 @@ info:
   title: Seedream 5.5 Spicy Edit API
   version: 1.0.0
   description: Seedream 5.5 Spicy Edit 是 APIPod 为 Seedream 5.5
-    提供的放宽审核参考图编辑路由（18+、地区受限），支持 1–10 张参考图、原生 RGBA 透明通道和 1K/1.5K/2K 输出。在 APIPod
+    提供的放宽审核参考图编辑路由（18+、地区受限），支持 1–10 张参考图、原生 RGBA 透明通道和 1K/1.5K/2K/3K 输出。在 APIPod
     中，公开模型 ID 为 seedream-5.5-spicy-edit，支持图片生成与编辑；接受文本、图片输入，并通过异步图片任务返回结果。
 servers:
   - url: https://api.apipod.ai
@@ -13,7 +13,7 @@ paths:
     post:
       summary: 创建生成任务
       description: Seedream 5.5 Spicy Edit 是 APIPod 为 Seedream 5.5
-        提供的放宽审核参考图编辑路由（18+、地区受限），支持 1–10 张参考图、原生 RGBA 透明通道和 1K/1.5K/2K 输出。在
+        提供的放宽审核参考图编辑路由（18+、地区受限），支持 1–10 张参考图、原生 RGBA 透明通道和 1K/1.5K/2K/3K 输出。在
         APIPod 中，公开模型 ID 为
         seedream-5.5-spicy-edit，支持图片生成与编辑；接受文本、图片输入，并通过异步图片任务返回结果。
       operationId: create-seedream-5-5-spicy-image-to-image
@@ -57,11 +57,12 @@ paths:
                 resolution:
                   type: string
                   title: Resolution
-                  description: 输出分辨率档位（1K / 1.5K / 2K）。
+                  description: 输出分辨率档位（1K / 1.5K / 2K / 3K）。
                   enum:
                     - 1K
                     - 1.5K
                     - 2K
+                    - 3K
                   default: 1K
                 aspect_ratio:
                   type: string

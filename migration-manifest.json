@@ -5992,8 +5992,8 @@
         }
       },
       "introduction": {
-        "en": "Seedream 5.5 Edit is the reference-guided editing mode supporting 1–10 reference images, 100-round editing stability, native RGBA PNG, and 1K–2K output. In APIPod, the public model ID is seedream-5.5-edit. It supports image generation and editing, accepts text and image inputs, and returns results through asynchronous image tasks.",
-        "zh": "Seedream 5.5 Edit 是 Seedream 5.5 的参考图编辑模式，支持 1–10 张参考图、百轮像素保真编辑、原生 RGBA 透明通道以及 1K/1.5K/2K 输出。在 APIPod 中，公开模型 ID 为 seedream-5.5-edit，支持图片生成与编辑；接受文本、图片输入，并通过异步图片任务返回结果。"
+        "en": "Seedream 5.5 Edit is the reference-guided editing mode supporting 1–10 reference images, 100-round editing stability, native RGBA PNG, and 1K–3K output. In APIPod, the public model ID is seedream-5.5-edit. It supports image generation and editing, accepts text and image inputs, and returns results through asynchronous image tasks.",
+        "zh": "Seedream 5.5 Edit 是 Seedream 5.5 的参考图编辑模式，支持 1–10 张参考图、百轮像素保真编辑、原生 RGBA 透明通道以及 1K/1.5K/2K/3K 输出。在 APIPod 中，公开模型 ID 为 seedream-5.5-edit，支持图片生成与编辑；接受文本、图片输入，并通过异步图片任务返回结果。"
       }
     },
     {
@@ -6052,8 +6052,8 @@
         }
       },
       "introduction": {
-        "en": "Seedream 5.5 Spicy Edit is APIPod's relaxed-moderation editing route (18+, region-restricted) supporting 1–10 reference images, native RGBA PNG, and 1K–2K output. In APIPod, the public model ID is seedream-5.5-spicy-edit. It supports image generation and editing, accepts text and image inputs, and returns results through asynchronous image tasks.",
-        "zh": "Seedream 5.5 Spicy Edit 是 APIPod 为 Seedream 5.5 提供的放宽审核参考图编辑路由（18+、地区受限），支持 1–10 张参考图、原生 RGBA 透明通道和 1K/1.5K/2K 输出。在 APIPod 中，公开模型 ID 为 seedream-5.5-spicy-edit，支持图片生成与编辑；接受文本、图片输入，并通过异步图片任务返回结果。"
+        "en": "Seedream 5.5 Spicy Edit is APIPod's relaxed-moderation editing route (18+, region-restricted) supporting 1–10 reference images, native RGBA PNG, and 1K–3K output. In APIPod, the public model ID is seedream-5.5-spicy-edit. It supports image generation and editing, accepts text and image inputs, and returns results through asynchronous image tasks.",
+        "zh": "Seedream 5.5 Spicy Edit 是 APIPod 为 Seedream 5.5 提供的放宽审核参考图编辑路由（18+、地区受限），支持 1–10 张参考图、原生 RGBA 透明通道和 1K/1.5K/2K/3K 输出。在 APIPod 中，公开模型 ID 为 seedream-5.5-spicy-edit，支持图片生成与编辑；接受文本、图片输入，并通过异步图片任务返回结果。"
       }
     },
     {
@@ -6081,8 +6081,8 @@
         }
       },
       "introduction": {
-        "en": "Seedream 5.5 Spicy is APIPod's relaxed-moderation text-to-image route (18+, region-restricted) with native RGBA PNG, 15 aspect ratios, and 1K–2K output. In APIPod, the public model ID is seedream-5.5-spicy. It supports text-to-image, accepts text inputs, and returns results through asynchronous image tasks.",
-        "zh": "Seedream 5.5 Spicy 是 APIPod 为 Seedream 5.5 提供的放宽审核文生图路由（18+、地区受限），与标准版共享完全一致的公开契约，支持原生 RGBA 透明通道、15 种画幅和 1K/1.5K/2K 输出。在 APIPod 中，公开模型 ID 为 seedream-5.5-spicy，支持文生图；接受文本输入，并通过异步图片任务返回结果。"
+        "en": "Seedream 5.5 Spicy is APIPod's relaxed-moderation text-to-image route (18+, region-restricted) with native RGBA PNG, 15 aspect ratios, and 1K–3K output. In APIPod, the public model ID is seedream-5.5-spicy. It supports text-to-image, accepts text inputs, and returns results through asynchronous image tasks.",
+        "zh": "Seedream 5.5 Spicy 是 APIPod 为 Seedream 5.5 提供的放宽审核文生图路由（18+、地区受限），与标准版共享完全一致的公开契约，支持原生 RGBA 透明通道、15 种画幅和 1K/1.5K/2K/3K 输出。在 APIPod 中，公开模型 ID 为 seedream-5.5-spicy，支持文生图；接受文本输入，并通过异步图片任务返回结果。"
       }
     },
     {
@@ -6110,8 +6110,8 @@
         }
       },
       "introduction": {
-        "en": "Seedream 5.5 is ByteDance's latest image model with native RGBA transparent PNG output, 15 aspect ratios, and 1K/1.5K/2K resolution tiers. In APIPod, the public model ID is seedream-5.5. It supports text-to-image, accepts text inputs, and returns results through asynchronous image tasks.",
-        "zh": "Seedream 5.5 是字节跳动新一代图片生成模型，原生支持 RGBA 透明背景 PNG 输出、15 种画幅比例以及 1K/1.5K/2K 分辨率档位。在 APIPod 中，公开模型 ID 为 seedream-5.5，支持文生图；接受文本输入，并通过异步图片任务返回结果。"
+        "en": "Seedream 5.5 is ByteDance's latest image model with native RGBA transparent PNG output, 15 aspect ratios, and 1K/1.5K/2K/3K resolution tiers. In APIPod, the public model ID is seedream-5.5. It supports text-to-image, accepts text inputs, and returns results through asynchronous image tasks.",
+        "zh": "Seedream 5.5 是字节跳动新一代图片生成模型，原生支持 RGBA 透明背景 PNG 输出、15 种画幅比例以及 1K/1.5K/2K/3K 分辨率档位。在 APIPod 中，公开模型 ID 为 seedream-5.5，支持文生图；接受文本输入，并通过异步图片任务返回结果。"
       }
     },
     {

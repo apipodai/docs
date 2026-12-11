@@ -3,7 +3,7 @@ info:
   title: Seedream 5.5 Edit API
   version: 1.0.0
   description: Seedream 5.5 Edit 是 Seedream 5.5 的参考图编辑模式，支持 1–10 张参考图、百轮像素保真编辑、原生
-    RGBA 透明通道以及 1K/1.5K/2K 输出。在 APIPod 中，公开模型 ID 为
+    RGBA 透明通道以及 1K/1.5K/2K/3K 输出。在 APIPod 中，公开模型 ID 为
     seedream-5.5-edit，支持图片生成与编辑；接受文本、图片输入，并通过异步图片任务返回结果。
 servers:
   - url: https://api.apipod.ai
@@ -13,7 +13,7 @@ paths:
     post:
       summary: 创建生成任务
       description: Seedream 5.5 Edit 是 Seedream 5.5 的参考图编辑模式，支持 1–10 张参考图、百轮像素保真编辑、原生
-        RGBA 透明通道以及 1K/1.5K/2K 输出。在 APIPod 中，公开模型 ID 为
+        RGBA 透明通道以及 1K/1.5K/2K/3K 输出。在 APIPod 中，公开模型 ID 为
         seedream-5.5-edit，支持图片生成与编辑；接受文本、图片输入，并通过异步图片任务返回结果。
       operationId: create-seedream-5-5-image-to-image
       tags:
@@ -46,11 +46,12 @@ paths:
                 resolution:
                   type: string
                   title: Resolution
-                  description: 输出分辨率档位（1K / 1.5K / 2K）。
+                  description: 输出分辨率档位（1K / 1.5K / 2K / 3K）。
                   enum:
                     - 1K
                     - 1.5K
                     - 2K
+                    - 3K
                   default: 1K
                 aspect_ratio:
                   type: string

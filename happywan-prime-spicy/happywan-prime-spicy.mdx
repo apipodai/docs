@@ -1,0 +1,44 @@
+---
+title: "HappyWan Prime Spicy"
+description: "HappyWan Prime Spicy is a Fast-tier All-in-One 45s multimodal video model with relaxed content moderation (18+), covering all 5 modes with accelerated inference and 0.6x reference video input rates ($0.0408 / $0.084 / $0.168 per sec)."
+openapi: "api-reference/openapi/happywan-prime-spicy--happywan-prime-spicy.yaml POST /v1/videos/generations"
+---
+
+<Warning title="Adults only (18+) and region-restricted">
+HappyWan Prime Spicy routes to a relaxed-moderation pipeline intended strictly for adult audiences (18+) and mature creative production. Generation and estimation are **not available in mainland China, Hong Kong, or Macau**.
+</Warning>
+
+<Note>
+**Fast-Tier All-in-One Entry Point (`happywan-prime-spicy`)**: One public model ID covers all **5 video modes** — Text-to-Video (T2V), Image-to-Video (first frame, last-frame-only, or first+last frames), Multimodal Reference-to-Video (up to `50` images, `10` videos, `10` audios), Video Editing (`reference_task_type="edit"`), and Video Extension (`reference_task_type="extend"`) — with accelerated turnaround and **0.6× discounted reference video input rates**. Supports `prompt` (up to 25,000 characters), `duration` (`-1` smart default or `2–45s`), `resolution` (`480P` / `720P` / `1080P` default), `aspect_ratio` (`adaptive` default, `21:9`, `16:9`, `4:3`, `1:1`, `3:4`, `9:16`), `generate_audio` (default `true`), `return_last_frame` (default `false`), `output_format` (`mp4` default / `mov`), and `watermark` (default `false`). Does not support `seed`, `prompt_extend`, `negative_prompt`, `file_url`, or `link_url`.
+</Note>
+
+### Supported Modes (`reference_task_type`)
+
+| Mode | `reference_task_type` | Required / Accepted Media | Duration & Aspect Ratio Rules |
+| --- | --- | --- | --- |
+| **T2V** (Text-to-Video) | `auto` (or omit) | Text `prompt` only | `duration`: `-1` (default) or `2–45s`; any supported `aspect_ratio` |
+| **I2V** (Image-to-Video) | `auto` (or omit) | `first_frame_image`, `last_frame_image` (alone or paired), or 1–2 `image_urls` | `duration`: `-1` or `2–45s`; any `aspect_ratio`. Mutually exclusive with reference media |
+| **R2V** (Reference-to-Video) | `reference` (or `auto` with >2 images / video / audio) | Up to `50` images, `10` videos, `10` audios (70 total); cite as `Figure 1` / `Video 1` / `Audio 1` | `duration`: `-1` or `2–45s`; any `aspect_ratio`. Mutually exclusive with `first_frame_image` / `last_frame_image` |
+| **Edit** (Video Editing) | `edit` | At least 1 clip in `video_urls` (max 10), plus optional `image_urls` (≤ 50) & `audio_urls` (≤ 10) | **Fixed** `duration = -1` (or omit) and `aspect_ratio = "adaptive"` (or omit) |
+| **Extend** (Video Extension) | `extend` | **Reference video only**: 1–10 clips in `video_urls` (no images or audios) | `duration`: `-1` or `2–45s`; **fixed** `aspect_ratio = "adaptive"` (or omit) |
+
+### Media Format & Size Limits
+
+- **Images** (`image_urls`, `first_frame_image`, `last_frame_image`): Publicly accessible `http(s)` URLs; JPEG, PNG, WEBP, or BMP; `240–8000 px` per side; `≤ 30 MB` each; up to `50` reference images.
+- **Videos** (`video_urls`): Publicly accessible `http(s)` URLs; `mp4` or `mov`; `2–45s` per clip; total duration `≤ 45s`; `≤ 200 MB` each; up to `10` clips.
+- **Audios** (`audio_urls`): Publicly accessible `http(s)` URLs; `wav` or `mp3`; `2–45s` per clip; total duration `≤ 45s`; `≤ 15 MB` each; up to `10` clips.
+
+### Pricing
+
+Output video duration and reference input video duration are billed independently at their respective per-second rates keyed to the **output resolution** (input reference video enjoys a dedicated **0.6×** rate):
+
+$$\text{Total} = \text{output\_video\_duration} \times \text{output\_rate} + \text{input\_video\_duration} \times \text{input\_rate}$$
+
+| Output Resolution | Output Video Rate | Input Reference Video Rate (0.6×) | Audio (`generate_audio`) |
+| --- | --- | --- | --- |
+| `480P` | `$0.068 / s` | `$0.0408 / s` | Same price on or off |
+| `720P` | `$0.14 / s` | `$0.084 / s` | Same price on or off |
+| `1080P` (default) | `$0.28 / s` | `$0.168 / s` | Same price on or off |
+
+- **No extra surcharges**: Toggling `generate_audio` (`true` / `false`), enabling `return_last_frame`, or exporting `mov` instead of `mp4` incurs no extra fee. Failed generations are refunded automatically.
+- **Prefer lower Standard output rates (`$0.05` / `$0.10` / `$0.20 / s`) for non-urgent batch jobs?** See [HappyWan Spicy](/happywan-spicy/happywan-spicy).

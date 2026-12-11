@@ -7,15 +7,31 @@ import { fileURLToPath } from "node:url";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const manifest = JSON.parse(await fs.readFile(path.join(root, "migration-manifest.json"), "utf8"));
 const brandColors = { primary: "#7F22FE", light: "#A684FF", dark: "#7008E7" };
-const openApiSources = manifest.pages
-  .filter((page) => page.schema)
-  .flatMap((page) => {
-    const basename = page.slug.replaceAll("/", "--");
+// 不进侧边导航的地区受限 spicy 直链文档页（未录入 migration-manifest.json 时自动补齐 OpenAPI 与多语言重定向）。
+const directOnlySlugs = [
+  "happywan-spicy/happywan-spicy",
+  "happywan-prime-spicy/happywan-prime-spicy",
+];
+const manifestSlugSet = new Set(manifest.pages.map((page) => page.slug));
+const extraDirectSlugs = directOnlySlugs.filter((slug) => !manifestSlugSet.has(slug));
+const openApiSources = [
+  ...manifest.pages
+    .filter((page) => page.schema)
+    .flatMap((page) => {
+      const basename = page.slug.replaceAll("/", "--");
+      return [
+        `api-reference/openapi/${basename}.yaml`,
+        `api-reference/openapi/${basename}.zh.yaml`,
+      ];
+    }),
+  ...extraDirectSlugs.flatMap((slug) => {
+    const basename = slug.replaceAll("/", "--");
     return [
       `api-reference/openapi/${basename}.yaml`,
       `api-reference/openapi/${basename}.zh.yaml`,
     ];
-  });
+  }),
+];
 
 const guideGroups = [
   { en: "Overview", zh: "概览", icon: "compass", slugs: ["introduction", "quickstart", "authentication", "endpoint-conventions"] },
@@ -242,6 +258,7 @@ const apiGroups = [
         icon: "zap",
         slugs: ["happywan-prime-lite/happywan-prime-lite"],
       },
+      // HappyWan Spicy / HappyWan Prime Spicy 不对中国大陆/港澳地区开放，与其它 spicy 系列一致不进导航，仅保留直链文档页。
       {
         en: "Wan Video",
         zh: "Wan Video",
@@ -407,6 +424,10 @@ const redirects = [
   ...manifest.pages.flatMap((page) => [
     { source: `/en/${page.slug}`, destination: `/${page.slug}`, permanent: true },
     { source: `/zh/${page.slug}`, destination: `/zh-CN/${page.slug}`, permanent: true },
+  ]),
+  ...extraDirectSlugs.flatMap((slug) => [
+    { source: `/en/${slug}`, destination: `/${slug}`, permanent: true },
+    { source: `/zh/${slug}`, destination: `/zh-CN/${slug}`, permanent: true },
   ]),
   ...Object.entries(schemaRedirects).map(([source, destination]) => ({ source, destination, permanent: true })),
 ];

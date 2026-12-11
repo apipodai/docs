@@ -4,7 +4,7 @@ info:
   version: 1.0.0
   description: Seedream 5.5 Spicy is APIPod's relaxed-moderation text-to-image
     route (18+, region-restricted) with native RGBA PNG, 15 aspect ratios, and
-    1K–2K output. In APIPod, the public model ID is seedream-5.5-spicy. It
+    1K–3K output. In APIPod, the public model ID is seedream-5.5-spicy. It
     supports text-to-image, accepts text inputs, and returns results through
     asynchronous image tasks.
 servers:
@@ -16,7 +16,7 @@ paths:
       summary: Create Generation Task
       description: Seedream 5.5 Spicy is APIPod's relaxed-moderation text-to-image
         route (18+, region-restricted) with native RGBA PNG, 15 aspect ratios,
-        and 1K–2K output. In APIPod, the public model ID is seedream-5.5-spicy.
+        and 1K–3K output. In APIPod, the public model ID is seedream-5.5-spicy.
         It supports text-to-image, accepts text inputs, and returns results
         through asynchronous image tasks.
       operationId: create-seedream-5-5-spicy-text-to-image
@@ -61,6 +61,7 @@ paths:
                     - 1K
                     - 1.5K
                     - 2K
+                    - 3K
                   default: 1K
                 aspect_ratio:
                   type: string

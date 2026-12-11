@@ -316,24 +316,24 @@ function familyDescription(modelID, language) {
       zh: "Seedream 5.0 Flash 图层拆分是更快速的图层拆分模式：输入 1 张设计图，输出底图和最多 16 个透明 PNG 图层，每个图层附带 z_index、位置框、名称和描述。",
     },
     "seedream-5.5": {
-      en: "Seedream 5.5 is ByteDance's latest image model with native RGBA transparent PNG output, 15 aspect ratios, and 1K/1.5K/2K resolution tiers.",
-      zh: "Seedream 5.5 是字节跳动新一代图片生成模型，原生支持 RGBA 透明背景 PNG 输出、15 种画幅比例以及 1K/1.5K/2K 分辨率档位。",
+      en: "Seedream 5.5 is ByteDance's latest image model with native RGBA transparent PNG output, 15 aspect ratios, and 1K/1.5K/2K/3K resolution tiers.",
+      zh: "Seedream 5.5 是字节跳动新一代图片生成模型，原生支持 RGBA 透明背景 PNG 输出、15 种画幅比例以及 1K/1.5K/2K/3K 分辨率档位。",
     },
     "seedream-5.5-edit": {
-      en: "Seedream 5.5 Edit is the reference-guided editing mode supporting 1–10 reference images, 100-round editing stability, native RGBA PNG, and 1K–2K output.",
-      zh: "Seedream 5.5 Edit 是 Seedream 5.5 的参考图编辑模式，支持 1–10 张参考图、百轮像素保真编辑、原生 RGBA 透明通道以及 1K/1.5K/2K 输出。",
+      en: "Seedream 5.5 Edit is the reference-guided editing mode supporting 1–10 reference images, 100-round editing stability, native RGBA PNG, and 1K–3K output.",
+      zh: "Seedream 5.5 Edit 是 Seedream 5.5 的参考图编辑模式，支持 1–10 张参考图、百轮像素保真编辑、原生 RGBA 透明通道以及 1K/1.5K/2K/3K 输出。",
     },
     "seedream-5.5-layer": {
       en: "Seedream 5.5 Layer decomposes one image into a base image and up to 100 transparent PNG layers (max_images 2–100) with optional <bbox> targeting.",
       zh: "Seedream 5.5 图层拆分可将 1 张设计图拆成底图和最多 100 个透明 PNG 图层（通过 max_images 指定 2–100，默认 30），支持使用可选 <bbox> 坐标精确定位文字或主体。",
     },
     "seedream-5.5-spicy": {
-      en: "Seedream 5.5 Spicy is APIPod's relaxed-moderation text-to-image route (18+, region-restricted) with native RGBA PNG, 15 aspect ratios, and 1K–2K output.",
-      zh: "Seedream 5.5 Spicy 是 APIPod 为 Seedream 5.5 提供的放宽审核文生图路由（18+、地区受限），与标准版共享完全一致的公开契约，支持原生 RGBA 透明通道、15 种画幅和 1K/1.5K/2K 输出。",
+      en: "Seedream 5.5 Spicy is APIPod's relaxed-moderation text-to-image route (18+, region-restricted) with native RGBA PNG, 15 aspect ratios, and 1K–3K output.",
+      zh: "Seedream 5.5 Spicy 是 APIPod 为 Seedream 5.5 提供的放宽审核文生图路由（18+、地区受限），与标准版共享完全一致的公开契约，支持原生 RGBA 透明通道、15 种画幅和 1K/1.5K/2K/3K 输出。",
     },
     "seedream-5.5-spicy-edit": {
-      en: "Seedream 5.5 Spicy Edit is APIPod's relaxed-moderation editing route (18+, region-restricted) supporting 1–10 reference images, native RGBA PNG, and 1K–2K output.",
-      zh: "Seedream 5.5 Spicy Edit 是 APIPod 为 Seedream 5.5 提供的放宽审核参考图编辑路由（18+、地区受限），支持 1–10 张参考图、原生 RGBA 透明通道和 1K/1.5K/2K 输出。",
+      en: "Seedream 5.5 Spicy Edit is APIPod's relaxed-moderation editing route (18+, region-restricted) supporting 1–10 reference images, native RGBA PNG, and 1K–3K output.",
+      zh: "Seedream 5.5 Spicy Edit 是 APIPod 为 Seedream 5.5 提供的放宽审核参考图编辑路由（18+、地区受限），支持 1–10 张参考图、原生 RGBA 透明通道和 1K/1.5K/2K/3K 输出。",
     },
   }[modelID];
   if (seedream) return seedream[language];

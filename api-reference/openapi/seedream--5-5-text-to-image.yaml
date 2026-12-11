@@ -3,7 +3,7 @@ info:
   title: Seedream 5.5 API
   version: 1.0.0
   description: Seedream 5.5 is ByteDance's latest image model with native RGBA
-    transparent PNG output, 15 aspect ratios, and 1K/1.5K/2K resolution tiers.
+    transparent PNG output, 15 aspect ratios, and 1K/1.5K/2K/3K resolution tiers.
     In APIPod, the public model ID is seedream-5.5. It supports text-to-image,
     accepts text inputs, and returns results through asynchronous image tasks.
 servers:
@@ -14,7 +14,7 @@ paths:
     post:
       summary: Create Generation Task
       description: Seedream 5.5 is ByteDance's latest image model with native RGBA
-        transparent PNG output, 15 aspect ratios, and 1K/1.5K/2K resolution
+        transparent PNG output, 15 aspect ratios, and 1K/1.5K/2K/3K resolution
         tiers. In APIPod, the public model ID is seedream-5.5. It supports
         text-to-image, accepts text inputs, and returns results through
         asynchronous image tasks.
@@ -50,6 +50,7 @@ paths:
                     - 1K
                     - 1.5K
                     - 2K
+                    - 3K
                   default: 1K
                 aspect_ratio:
                   type: string

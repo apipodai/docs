@@ -1,0 +1,135 @@
+---
+title: "Management API（管理接口）"
+description: "使用具备细粒度权限的管理令牌（Management Token）自动化查询账户余额与清理已终态的任务记录。"
+icon: "sliders-horizontal"
+---
+
+APIPod **Management API** 用于服务端账户自动化运维（例如监控账户剩余余额、定时清理已进入终态的任务记录及其生成的媒体资源）。
+
+<Note>
+  Management API 接口需要使用 **APIPod 管理令牌**（`apipod_mgt_...`），它与模型调用 API Key（`sk-...`）是相互独立的凭证体系。管理令牌不能用于调用模型生成接口。
+</Note>
+
+## 创建管理令牌
+
+1. 登录 [APIPod 控制台 → 账户设置](https://www.apipod.ai/console/account)，找到 **管理令牌（Management Tokens）** 面板。
+2. 点击 **创建令牌**，填写名称并勾选需要的权限范围（Scopes）：
+   - `balance:read` — 读取当前账户余额。
+   - `tasks:delete` — 删除已终态的任务记录，并支持同时删除生成的图片或视频资源。
+3. 创建后立即复制并保存完整令牌（`apipod_mgt_...`）到服务端密钥管理系统，令牌仅展示一次。
+
+## 认证方式与限流
+
+通过标准 Bearer 请求头传递管理令牌：
+
+```http
+Authorization: Bearer <APIPOD_MANAGEMENT_TOKEN>
+```
+
+所有 `/management/v1/*` 接口共享同一限流配额：**单令牌 60 次/分钟**、**单账户 120 次/分钟**。
+
+---
+
+## 查询账户余额
+
+`GET /management/v1/balance`
+
+所需权限：`balance:read`
+
+### 请求示例
+
+```bash
+curl --request GET \
+  "https://api.apipod.ai/management/v1/balance" \
+  --header "Authorization: Bearer $APIPOD_MANAGEMENT_TOKEN"
+```
+
+### 响应示例
+
+```json
+{
+  "code": 200,
+  "message": "success",
+  "data": {
+    "object": "balance",
+    "currency": "USD",
+    "available": 12.345,
+    "updated_at": "2026-07-25T00:11:03Z"
+  }
+}
+```
+
+---
+
+## 删除任务记录
+
+`DELETE /management/v1/tasks/{id}`
+
+所需权限：`tasks:delete`
+
+删除当前账户下已进入终态的任务记录。路径参数 `{id}` 支持传入异步生成接口返回的 `task_id`（UUID）或任意请求的 `request_id`（包括同步请求）。处于 `pending` 或 `processing` 进行中的任务不允许删除，将返回 `409 Conflict`。
+
+### 查询参数
+
+| 参数 | 类型 | 默认值 | 说明 |
+| --- | --- | --- | --- |
+| `delete_assets` | `boolean` | `false` | 设为 `true` 且任务为 `completed`、资源未过期时，会一并永久删除该任务生成并托管在 APIPod 对象存储中的图片或视频文件；也可以通过 JSON 请求体传入 `{"delete_assets": true}`。 |
+
+### 请求示例（仅删除任务记录）
+
+```bash
+curl --request DELETE \
+  "https://api.apipod.ai/management/v1/tasks/$TASK_ID" \
+  --header "Authorization: Bearer $APIPOD_MANAGEMENT_TOKEN"
+```
+
+### 请求示例（同时删除生成的媒体资源）
+
+```bash
+curl --request DELETE \
+  "https://api.apipod.ai/management/v1/tasks/$TASK_ID?delete_assets=true" \
+  --header "Authorization: Bearer $APIPOD_MANAGEMENT_TOKEN"
+```
+
+### 响应示例
+
+```json
+{
+  "code": 200,
+  "message": "success",
+  "data": {
+    "object": "task_deletion",
+    "deleted": true,
+    "request_id": "2c9d7a90-8e4c-4a62-9f35-44e5c8f11e02",
+    "task_id": "7f3c9b12-4a8e-4d10-9c21-8e5a1b2c3d4e",
+    "assets_deleted": 1
+  }
+}
+```
+
+### 行为说明与副作用
+
+- 删除后对用户视图不可恢复：该记录会从控制台任务列表、Studio 创作记录及 `GET /v1/tasks/{id}` 中移除（再次查询将返回 `404 Not Found`）。
+- `assets_deleted` 仅统计从 APIPod 自有对象存储（R2/OSS）中删除的文件数量；上游服务商或外部链接不会被删除，CDN 边缘节点缓存可能存在短暂延迟。
+
+### 常见错误码
+
+错误响应格式如下：
+
+```json
+{
+  "code": 409,
+  "message": "Cannot delete a pending or processing task"
+}
+```
+
+| HTTP 状态码 | 说明 |
+| --- | --- |
+| `400 Bad Request` | 缺少任务 ID 或 `delete_assets` 参数不合法 |
+| `401 Unauthorized` | 管理令牌缺失、无效或已被撤销 |
+| `403 Forbidden` | 令牌缺少所需权限范围（如 `tasks:delete`），或账户处于停用/未激活状态 |
+| `404 Not Found` | 任务记录不存在、已被删除或不属于当前账户 |
+| `409 Conflict` | 任务仍处于 `pending` 或 `processing` 状态，暂不可删除 |
+| `429 Too Many Requests` | 触发 Management API 速率限制（单令牌 60 次/分钟、单账户 120 次/分钟） |
+| `500 Internal Server Error` | 服务端内部错误 |
+| `503 Service Unavailable` | 指定了 `delete_assets=true`，但当前未配置对象存储服务 |

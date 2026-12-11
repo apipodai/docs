@@ -42,7 +42,8 @@
                 "pages": [
                   "asynchronous-tasks",
                   "webhooks",
-                  "error-codes"
+                  "error-codes",
+                  "management-api"
                 ]
               }
             ]
@@ -599,7 +600,8 @@
                 "pages": [
                   "zh-CN/asynchronous-tasks",
                   "zh-CN/webhooks",
-                  "zh-CN/error-codes"
+                  "zh-CN/error-codes",
+                  "zh-CN/management-api"
                 ]
               }
             ]
@@ -1562,7 +1564,11 @@
       "api-reference/openapi/happywan-lite--happywan-lite.yaml",
       "api-reference/openapi/happywan-lite--happywan-lite.zh.yaml",
       "api-reference/openapi/happywan-prime-lite--happywan-prime-lite.yaml",
-      "api-reference/openapi/happywan-prime-lite--happywan-prime-lite.zh.yaml"
+      "api-reference/openapi/happywan-prime-lite--happywan-prime-lite.zh.yaml",
+      "api-reference/openapi/happywan-spicy--happywan-spicy.yaml",
+      "api-reference/openapi/happywan-spicy--happywan-spicy.zh.yaml",
+      "api-reference/openapi/happywan-prime-spicy--happywan-prime-spicy.yaml",
+      "api-reference/openapi/happywan-prime-spicy--happywan-prime-spicy.zh.yaml"
     ],
     "playground": {
       "display": "interactive",
@@ -3869,6 +3875,26 @@
     {
       "source": "/zh/happywan-prime-lite/happywan-prime-lite",
       "destination": "/zh-CN/happywan-prime-lite/happywan-prime-lite",
+      "permanent": true
+    },
+    {
+      "source": "/en/happywan-spicy/happywan-spicy",
+      "destination": "/happywan-spicy/happywan-spicy",
+      "permanent": true
+    },
+    {
+      "source": "/zh/happywan-spicy/happywan-spicy",
+      "destination": "/zh-CN/happywan-spicy/happywan-spicy",
+      "permanent": true
+    },
+    {
+      "source": "/en/happywan-prime-spicy/happywan-prime-spicy",
+      "destination": "/happywan-prime-spicy/happywan-prime-spicy",
+      "permanent": true
+    },
+    {
+      "source": "/zh/happywan-prime-spicy/happywan-prime-spicy",
+      "destination": "/zh-CN/happywan-prime-spicy/happywan-prime-spicy",
       "permanent": true
     },
     {

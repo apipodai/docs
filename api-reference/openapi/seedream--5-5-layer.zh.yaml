@@ -51,11 +51,12 @@ paths:
                 resolution:
                   type: string
                   title: Resolution
-                  description: 底图输出分辨率档位（1K / 1.5K / 2K）；拆出的图层固定为透明 PNG。
+                  description: 底图输出分辨率档位（1K / 1.5K / 2K / 3K）；拆出的图层固定为透明 PNG。
                   enum:
                     - 1K
                     - 1.5K
                     - 2K
+                    - 3K
                   default: 1K
                 output_format:
                   type: string
