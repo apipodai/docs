@@ -11,6 +11,10 @@ const brandColors = { primary: "#7F22FE", light: "#A684FF", dark: "#7008E7" };
 const directOnlySlugs = [
   "happywan-spicy/happywan-spicy",
   "happywan-prime-spicy/happywan-prime-spicy",
+  "wan/wan3-0-prime-pro-spicy-t2v",
+  "wan/wan3-0-prime-pro-spicy-i2v",
+  "wan/wan3-0-prime-pro-spicy-r2v",
+  "wan/wan3-0-video-prime-pro-spicy",
 ];
 const manifestSlugSet = new Set(manifest.pages.map((page) => page.slug));
 const extraDirectSlugs = directOnlySlugs.filter((slug) => !manifestSlugSet.has(slug));

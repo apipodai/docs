@@ -42,8 +42,7 @@
                 "pages": [
                   "asynchronous-tasks",
                   "webhooks",
-                  "error-codes",
-                  "management-api"
+                  "error-codes"
                 ]
               }
             ]
@@ -600,8 +599,7 @@
                 "pages": [
                   "zh-CN/asynchronous-tasks",
                   "zh-CN/webhooks",
-                  "zh-CN/error-codes",
-                  "zh-CN/management-api"
+                  "zh-CN/error-codes"
                 ]
               }
             ]
@@ -1568,7 +1566,15 @@
       "api-reference/openapi/happywan-spicy--happywan-spicy.yaml",
       "api-reference/openapi/happywan-spicy--happywan-spicy.zh.yaml",
       "api-reference/openapi/happywan-prime-spicy--happywan-prime-spicy.yaml",
-      "api-reference/openapi/happywan-prime-spicy--happywan-prime-spicy.zh.yaml"
+      "api-reference/openapi/happywan-prime-spicy--happywan-prime-spicy.zh.yaml",
+      "api-reference/openapi/wan--wan3-0-prime-pro-spicy-t2v.yaml",
+      "api-reference/openapi/wan--wan3-0-prime-pro-spicy-t2v.zh.yaml",
+      "api-reference/openapi/wan--wan3-0-prime-pro-spicy-i2v.yaml",
+      "api-reference/openapi/wan--wan3-0-prime-pro-spicy-i2v.zh.yaml",
+      "api-reference/openapi/wan--wan3-0-prime-pro-spicy-r2v.yaml",
+      "api-reference/openapi/wan--wan3-0-prime-pro-spicy-r2v.zh.yaml",
+      "api-reference/openapi/wan--wan3-0-video-prime-pro-spicy.yaml",
+      "api-reference/openapi/wan--wan3-0-video-prime-pro-spicy.zh.yaml"
     ],
     "playground": {
       "display": "interactive",
@@ -3895,6 +3901,46 @@
     {
       "source": "/zh/happywan-prime-spicy/happywan-prime-spicy",
       "destination": "/zh-CN/happywan-prime-spicy/happywan-prime-spicy",
+      "permanent": true
+    },
+    {
+      "source": "/en/wan/wan3-0-prime-pro-spicy-t2v",
+      "destination": "/wan/wan3-0-prime-pro-spicy-t2v",
+      "permanent": true
+    },
+    {
+      "source": "/zh/wan/wan3-0-prime-pro-spicy-t2v",
+      "destination": "/zh-CN/wan/wan3-0-prime-pro-spicy-t2v",
+      "permanent": true
+    },
+    {
+      "source": "/en/wan/wan3-0-prime-pro-spicy-i2v",
+      "destination": "/wan/wan3-0-prime-pro-spicy-i2v",
+      "permanent": true
+    },
+    {
+      "source": "/zh/wan/wan3-0-prime-pro-spicy-i2v",
+      "destination": "/zh-CN/wan/wan3-0-prime-pro-spicy-i2v",
+      "permanent": true
+    },
+    {
+      "source": "/en/wan/wan3-0-prime-pro-spicy-r2v",
+      "destination": "/wan/wan3-0-prime-pro-spicy-r2v",
+      "permanent": true
+    },
+    {
+      "source": "/zh/wan/wan3-0-prime-pro-spicy-r2v",
+      "destination": "/zh-CN/wan/wan3-0-prime-pro-spicy-r2v",
+      "permanent": true
+    },
+    {
+      "source": "/en/wan/wan3-0-video-prime-pro-spicy",
+      "destination": "/wan/wan3-0-video-prime-pro-spicy",
+      "permanent": true
+    },
+    {
+      "source": "/zh/wan/wan3-0-video-prime-pro-spicy",
+      "destination": "/zh-CN/wan/wan3-0-video-prime-pro-spicy",
       "permanent": true
     },
     {
