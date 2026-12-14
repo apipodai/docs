@@ -13,8 +13,9 @@ paths:
     post:
       summary: 创建生成任务
       description: Seedream 5.5 Spicy 是 APIPod 为 Seedream 5.5
-        提供的放宽审核文生图路由（18+、地区受限），与标准版共享完全一致的公开契约，支持原生 RGBA 透明通道、15 种画幅和 1K/1.5K/2K/3K
-        输出。在 APIPod 中，公开模型 ID 为 seedream-5.5-spicy，支持文生图；接受文本输入，并通过异步图片任务返回结果。
+        提供的放宽审核文生图路由（18+、地区受限），与标准版共享完全一致的公开契约，支持原生 RGBA 透明通道、15 种画幅和
+        1K/1.5K/2K/3K 输出。在 APIPod 中，公开模型 ID 为
+        seedream-5.5-spicy，支持文生图；接受文本输入，并通过异步图片任务返回结果。
       operationId: create-seedream-5-5-spicy-text-to-image
       tags:
         - Seedream 5.5 Spicy
@@ -86,6 +87,13 @@ paths:
                     - jpeg
                   default: png
                   description: 输出图片格式。
+                enable_safety_checker:
+                  type: boolean
+                  title: Safety Checker
+                  description: 是否启用 APIPod 输入内容安全预检（非受限地区 API 默认 false，仅在显式设为 true 时执行预检；同时兼容
+                    safety_checker 别名）。受限地区始终强制审核，传 false 将返回 403。此参数仅控制 APIPod
+                    预检，不会透传给上游。
+                  default: false
               required:
                 - model
                 - prompt

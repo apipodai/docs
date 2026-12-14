@@ -198,11 +198,22 @@ paths:
                   type: string
                   title: Callback URL
                   description: Optional webhook URL to receive task completion notifications.
+                enable_safety_checker:
+                  type: boolean
+                  title: Safety Checker
+                  description: "Enable APIPod content moderation for request inputs (default:
+                    false for non-restricted API requests; also accepts alias
+                    safety_checker). Set to true to enable input moderation.
+                    Restricted regions always enforce moderation and return HTTP
+                    403 if set to false. Upstream provider safety checks are
+                    unaffected."
+                  default: false
               required:
                 - model
             example:
               model: happywan-prime-spicy
-              prompt: High-contrast midnight rooftop confrontation, rain and neon backlighting, kinetic handheld tracking shot.
+              prompt: High-contrast midnight rooftop confrontation, rain and neon
+                backlighting, kinetic handheld tracking shot.
               reference_task_type: auto
               resolution: 1080P
               aspect_ratio: "16:9"

@@ -17,8 +17,8 @@ paths:
       description: WAN 3.0 Spicy Video 是阿里 Wan 3.0 Spicy 系列的 all-in-one 模型：一个公开模型 ID
         覆盖全部场景。只传提示词即文生视频，image_urls 传 1-2
         张图即图生视频（首帧/首尾帧），role=reference_images、参考视频、参考音频、参考文件或网页链接即参考生视频。在 APIPod
-        中，公开模型 ID 为 wan3.0-video-spicy，参考素材上限为图 10 / 视频 5 / 音频 5 / 文件 1 / 链接 1，时长
-        2-30 秒，分辨率 480P/720P/1080P，通过异步视频任务返回结果。
+        中，公开模型 ID 为 wan3.0-video-spicy，参考素材上限为图 10 / 视频 5 / 音频 5 / 文件 1 / 链接
+        1，时长 2-30 秒，分辨率 480P/720P/1080P，通过异步视频任务返回结果。
       operationId: create-wan-wan3-0-video-spicy
       tags:
         - WAN 3.0 Spicy Video
@@ -118,6 +118,13 @@ paths:
                   type: boolean
                   title: Prompt Extend
                   description: "是否由上游改写（扩写）提示词后再生成。不传则使用上游默认值（true）；设为 false 可让生成贴近字面提示词。"
+                enable_safety_checker:
+                  type: boolean
+                  title: Safety Checker
+                  description: 是否启用 APIPod 输入内容安全预检（非受限地区 API 默认 false，仅在显式设为 true 时执行预检；同时兼容
+                    safety_checker 别名）。受限地区始终强制审核，传 false 将返回 403。此参数仅控制 APIPod
+                    预检，不会透传给上游。
+                  default: false
               required:
                 - model
             example:

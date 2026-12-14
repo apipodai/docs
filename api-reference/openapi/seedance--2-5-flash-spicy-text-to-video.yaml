@@ -2,11 +2,12 @@ openapi: 3.1.0
 info:
   title: Seedance 2.5 Flash Spicy Text to Video API
   version: 1.0.0
-  description: Seedance 2.5 Flash Spicy Text to Video is the fast tier of Seedance 2.5 that turns text instructions into video without requiring
-    source media. The Seedance family emphasizes prompt following, coherent
-    motion, multi-shot storytelling, and synchronized audio. In APIPod, the
-    public model ID is seedance-2.5-flash-spicy-t2v. It supports text-to-video,
-    accepts text inputs, and returns results through asynchronous video tasks.
+  description: Seedance 2.5 Flash Spicy Text to Video is the fast tier of Seedance
+    2.5 that turns text instructions into video without requiring source media.
+    The Seedance family emphasizes prompt following, coherent motion, multi-shot
+    storytelling, and synchronized audio. In APIPod, the public model ID is
+    seedance-2.5-flash-spicy-t2v. It supports text-to-video, accepts text
+    inputs, and returns results through asynchronous video tasks.
 servers:
   - url: https://api.apipod.ai
     description: Production
@@ -14,10 +15,11 @@ paths:
   /v1/videos/generations:
     post:
       summary: Create Generation Task
-      description: Seedance 2.5 Flash Spicy Text to Video is the fast tier of Seedance 2.5 that turns text instructions into video without requiring
-        source media. The Seedance family emphasizes prompt following, coherent
-        motion, multi-shot storytelling, and synchronized audio. In APIPod, the
-        public model ID is seedance-2.5-flash-spicy-t2v. It supports text-to-video,
+      description: Seedance 2.5 Flash Spicy Text to Video is the fast tier of Seedance
+        2.5 that turns text instructions into video without requiring source
+        media. The Seedance family emphasizes prompt following, coherent motion,
+        multi-shot storytelling, and synchronized audio. In APIPod, the public
+        model ID is seedance-2.5-flash-spicy-t2v. It supports text-to-video,
         accepts text inputs, and returns results through asynchronous video
         tasks.
       operationId: create-seedance-2-5-spicy-text-to-video
@@ -122,6 +124,16 @@ paths:
                   description: Controls whether the generated video contains audio synchronized
                     with the visuals.
                   default: true
+                enable_safety_checker:
+                  type: boolean
+                  title: Safety Checker
+                  description: "Enable APIPod content moderation for request inputs (default:
+                    false for non-restricted API requests; also accepts alias
+                    safety_checker). Set to true to enable input moderation.
+                    Restricted regions always enforce moderation and return HTTP
+                    403 if set to false. Upstream provider safety checks are
+                    unaffected."
+                  default: false
               required:
                 - model
                 - prompt

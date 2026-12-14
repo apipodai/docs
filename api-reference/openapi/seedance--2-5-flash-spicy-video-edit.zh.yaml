@@ -80,6 +80,13 @@ paths:
                   title: Generate Audio
                   description: 为视频生成同步音频。
                   default: true
+                enable_safety_checker:
+                  type: boolean
+                  title: Safety Checker
+                  description: 是否启用 APIPod 输入内容安全预检（非受限地区 API 默认 false，仅在显式设为 true 时执行预检；同时兼容
+                    safety_checker 别名）。受限地区始终强制审核，传 false 将返回 403。此参数仅控制 APIPod
+                    预检，不会透传给上游。
+                  default: false
               required:
                 - model
                 - prompt

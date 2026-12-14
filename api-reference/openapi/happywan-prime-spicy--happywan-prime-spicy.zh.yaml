@@ -3,11 +3,13 @@ info:
   title: HappyWan Prime Spicy API
   version: 1.0.0
   description: >-
-    HappyWan Prime Spicy 是审核宽松的优速版 45 秒全能 All-in-One 视频模型（仅限 18+ 成人使用，不对中国大陆、香港及澳门地区开放）。
-    单一公开模型 ID（happywan-prime-spicy）覆盖全部 5 种模式：文生视频（T2V）、图生视频（首帧 / 仅尾帧 / 首尾帧）、多模态参考生视频（最多
-    50 图 / 10 视频 / 10 音频）、视频编辑（固定 duration=-1 且 aspect_ratio=adaptive）与视频延长（仅接受参考视频且固定
-    aspect_ratio=adaptive）。按输出分辨率独立计费：输出单价 480P $0.068/s、720P $0.14/s、1080P $0.28/s（默认）；
-    输入参考视频独享 0.6 倍低价，480P $0.0408/s、720P $0.084/s、1080P $0.168/s。开启或关闭原生音频均不加价。
+    HappyWan Prime Spicy 是审核宽松的优速版 45 秒全能 All-in-One 视频模型（仅限 18+
+    成人使用，不对中国大陆、香港及澳门地区开放）。 单一公开模型 ID（happywan-prime-spicy）覆盖全部 5
+    种模式：文生视频（T2V）、图生视频（首帧 / 仅尾帧 / 首尾帧）、多模态参考生视频（最多 50 图 / 10 视频 / 10 音频）、视频编辑（固定
+    duration=-1 且 aspect_ratio=adaptive）与视频延长（仅接受参考视频且固定
+    aspect_ratio=adaptive）。按输出分辨率独立计费：输出单价 480P $0.068/s、720P $0.14/s、1080P
+    $0.28/s（默认）； 输入参考视频独享 0.6 倍低价，480P $0.0408/s、720P $0.084/s、1080P
+    $0.168/s。开启或关闭原生音频均不加价。
 servers:
   - url: https://api.apipod.ai
     description: 生产环境
@@ -16,11 +18,13 @@ paths:
     post:
       summary: 创建生成任务
       description: >-
-        HappyWan Prime Spicy 优速版全能（All-in-One）统一入口（公开模型 ID：happywan-prime-spicy；18+ 宽松内容审核，
-        不对中国大陆、香港及澳门地区开放）。通过 reference_task_type 与输入素材覆盖全部 5 种模式：T2V、首/仅尾/首尾帧 I2V、R2V（最多
-        50 图 / 10 视频 / 10 音频）、Edit（需参考视频，固定 duration=-1 且 aspect_ratio=adaptive）与 Extend（仅接受参考视频且固定
-        aspect_ratio=adaptive）。输出视频按 480P $0.068/s、720P $0.14/s、1080P $0.28/s 计费，输入参考视频独立按 0.6 倍
-        （$0.0408 / $0.084 / $0.168 每秒）计费；音频开关、尾帧返回与 mp4/mov 均无附加费用。
+        HappyWan Prime Spicy 优速版全能（All-in-One）统一入口（公开模型
+        ID：happywan-prime-spicy；18+ 宽松内容审核， 不对中国大陆、香港及澳门地区开放）。通过
+        reference_task_type 与输入素材覆盖全部 5 种模式：T2V、首/仅尾/首尾帧 I2V、R2V（最多 50 图 / 10 视频
+        / 10 音频）、Edit（需参考视频，固定 duration=-1 且 aspect_ratio=adaptive）与
+        Extend（仅接受参考视频且固定 aspect_ratio=adaptive）。输出视频按 480P $0.068/s、720P
+        $0.14/s、1080P $0.28/s 计费，输入参考视频独立按 0.6 倍 （$0.0408 / $0.084 / $0.168
+        每秒）计费；音频开关、尾帧返回与 mp4/mov 均无附加费用。
       operationId: create-happywan-prime-spicy-happywan-prime-spicy
       tags:
         - HappyWan Prime Spicy
@@ -43,16 +47,17 @@ paths:
                   type: string
                   title: 提示词
                   description: >-
-                    视频场景、运镜与声音描述（最长 25,000 字符）。文生视频时必填；传入参考素材时可选。R2V / 编辑场景建议在提示词中使用
-                    图1、视频1、音频1 等明确指代各路素材。
+                    视频场景、运镜与声音描述（最长 25,000 字符）。文生视频时必填；传入参考素材时可选。R2V /
+                    编辑场景建议在提示词中使用 图1、视频1、音频1 等明确指代各路素材。
                   minLength: 0
                   maxLength: 25000
                 reference_task_type:
                   type: string
                   title: 参考任务类型
                   description: >-
-                    任务模式路由：auto（默认，按素材自动推断 T2V / I2V / R2V）、reference（多模态参考生视频）、edit（视频编辑，需至少
-                    1 段参考视频且固定 duration=-1、aspect_ratio=adaptive）、extend（视频延长，仅接受参考视频且固定
+                    任务模式路由：auto（默认，按素材自动推断 T2V / I2V /
+                    R2V）、reference（多模态参考生视频）、edit（视频编辑，需至少 1 段参考视频且固定
+                    duration=-1、aspect_ratio=adaptive）、extend（视频延长，仅接受参考视频且固定
                     aspect_ratio=adaptive）。
                   enum:
                     - auto
@@ -64,8 +69,9 @@ paths:
                   type: string
                   title: 分辨率
                   description: >-
-                    输出视频分辨率（默认 1080P）。输出单价：480P $0.068/s、720P $0.14/s、1080P $0.28/s；
-                    输入参考视频独立单价（0.6 倍）：480P $0.0408/s、720P $0.084/s、1080P $0.168/s。
+                    输出视频分辨率（默认 1080P）。输出单价：480P $0.068/s、720P $0.14/s、1080P
+                    $0.28/s； 输入参考视频独立单价（0.6 倍）：480P $0.0408/s、720P
+                    $0.084/s、1080P $0.168/s。
                   enum:
                     - 480P
                     - 720P
@@ -75,7 +81,8 @@ paths:
                   type: string
                   title: 画幅比例
                   description: >-
-                    输出画幅比例（默认 adaptive）。当 reference_task_type 为 edit 或 extend 时必须为 adaptive（或不传）。
+                    输出画幅比例（默认 adaptive）。当 reference_task_type 为 edit 或 extend
+                    时必须为 adaptive（或不传）。
                   enum:
                     - adaptive
                     - 21:9
@@ -88,8 +95,8 @@ paths:
                 duration:
                   title: 视频时长
                   description: >-
-                    输出视频时长，单位为秒。默认 -1（2–45 秒内智能时长），或传入 2–45 之间的整数。当 reference_task_type 为
-                    edit 时必须为 -1（或不传）。
+                    输出视频时长，单位为秒。默认 -1（2–45 秒内智能时长），或传入 2–45 之间的整数。当
+                    reference_task_type 为 edit 时必须为 -1（或不传）。
                   default: -1
                   oneOf:
                     - type: integer
@@ -124,20 +131,21 @@ paths:
                   type: string
                   title: 首帧图片 URL
                   description: >-
-                    可选，显式指定首帧公网图片 URL（JPEG/PNG/WEBP/BMP，单边 240–8000 px，≤ 30 MB）。与参考媒体互斥，edit
-                    与 extend 模式下不可传入。
+                    可选，显式指定首帧公网图片 URL（JPEG/PNG/WEBP/BMP，单边 240–8000 px，≤ 30
+                    MB）。与参考媒体互斥，edit 与 extend 模式下不可传入。
                 last_frame_image:
                   type: string
                   title: 尾帧图片 URL
                   description: >-
-                    可选，显式指定尾帧公网图片 URL（JPEG/PNG/WEBP/BMP，单边 240–8000 px，≤ 30 MB）。可单独传入实现仅尾帧
-                    I2V，或与 first_frame_image 配对使用；与参考媒体互斥。
+                    可选，显式指定尾帧公网图片 URL（JPEG/PNG/WEBP/BMP，单边 240–8000 px，≤ 30
+                    MB）。可单独传入实现仅尾帧 I2V，或与 first_frame_image 配对使用；与参考媒体互斥。
                 image_urls:
                   type: array
                   title: 图片 URL 列表
                   description: >-
-                    可选，公网图片 URL 列表（最多 50 张，JPEG/PNG/WEBP/BMP，单边 240–8000 px，单张 ≤ 30 MB）。auto
-                    模式且无视频/音频时 1–2 张图视为首尾帧；不可将显式首尾帧与参考媒体混传；extend 模式不接受图片输入。
+                    可选，公网图片 URL 列表（最多 50 张，JPEG/PNG/WEBP/BMP，单边 240–8000 px，单张 ≤
+                    30 MB）。auto 模式且无视频/音频时 1–2 张图视为首尾帧；不可将显式首尾帧与参考媒体混传；extend
+                    模式不接受图片输入。
                   maxItems: 50
                   items:
                     type: string
@@ -145,9 +153,9 @@ paths:
                   type: array
                   title: 参考视频列表
                   description: >-
-                    可选，参考视频公网 URL 列表（最多 10 段，mp4/mov，单段 2–45 秒，总时长 ≤ 45 秒，单段 ≤ 200 MB）。edit
-                    与 extend 模式必填（extend 仅接受参考视频）。输入参考视频独立按输出分辨率 0.6 倍单价计费（$0.0408 / $0.084 /
-                    $0.168 每秒）。
+                    可选，参考视频公网 URL 列表（最多 10 段，mp4/mov，单段 2–45 秒，总时长 ≤ 45 秒，单段 ≤
+                    200 MB）。edit 与 extend 模式必填（extend 仅接受参考视频）。输入参考视频独立按输出分辨率
+                    0.6 倍单价计费（$0.0408 / $0.084 / $0.168 每秒）。
                   maxItems: 10
                   items:
                     type: string
@@ -155,8 +163,8 @@ paths:
                   type: array
                   title: 参考音频列表
                   description: >-
-                    可选，参考音频公网 URL 列表（最多 10 段，wav/mp3，单段 2–45 秒，总时长 ≤ 45 秒，单段 ≤ 15 MB；extend
-                    模式不接受音频输入）。
+                    可选，参考音频公网 URL 列表（最多 10 段，wav/mp3，单段 2–45 秒，总时长 ≤ 45 秒，单段 ≤
+                    15 MB；extend 模式不接受音频输入）。
                   maxItems: 10
                   items:
                     type: string
@@ -164,6 +172,13 @@ paths:
                   type: string
                   title: 回调 URL
                   description: 可选，任务完成后的 Webhook 回调通知地址。
+                enable_safety_checker:
+                  type: boolean
+                  title: Safety Checker
+                  description: 是否启用 APIPod 输入内容安全预检（非受限地区 API 默认 false，仅在显式设为 true 时执行预检；同时兼容
+                    safety_checker 别名）。受限地区始终强制审核，传 false 将返回 403。此参数仅控制 APIPod
+                    预检，不会透传给上游。
+                  default: false
               required:
                 - model
             example:

@@ -2,12 +2,13 @@ openapi: 3.1.0
 info:
   title: WAN 3.0 Prime Pro Spicy Video API
   version: 1.0.0
-  description: "WAN 3.0 Prime Pro Spicy Video is the all-in-one model of Alibaba's Wan 3.0 Prime Pro Spicy family:
-    one public model ID covers every scenario. Prompt-only requests are
-    text-to-video, 1-2 images in image_urls are image-to-video with first/last
-    frame control, and the role field set to reference_images, any reference
-    video, audio, file, or web link selects reference generation. In APIPod, the
-    public model ID is wan3.0-video-prime-pro-spicy. It accepts up to 10 reference images, 5
+  description: "WAN 3.0 Prime Pro Spicy Video is the all-in-one model of Alibaba's
+    Wan 3.0 Prime Pro Spicy family: one public model ID covers every scenario.
+    Prompt-only requests are text-to-video, 1-2 images in image_urls are
+    image-to-video with first/last frame control, and the role field set to
+    reference_images, any reference video, audio, file, or web link selects
+    reference generation. In APIPod, the public model ID is
+    wan3.0-video-prime-pro-spicy. It accepts up to 10 reference images, 5
     videos, 5 audios, 1 file, and 1 link, with duration 2-30 seconds at
     1080P/2K/4K, and returns results through asynchronous video tasks."
 servers:
@@ -17,15 +18,15 @@ paths:
   /v1/videos/generations:
     post:
       summary: Create Generation Task
-      description: "WAN 3.0 Prime Pro Spicy Video is the all-in-one model of Alibaba's Wan 3.0 Prime Pro Spicy family:
-        one public model ID covers every scenario. Prompt-only requests are
-        text-to-video, 1-2 images in image_urls are image-to-video with
-        first/last frame control, and the role field set to reference_images,
-        any reference video, audio, file, or web link selects reference
-        generation. In APIPod, the public model ID is wan3.0-video-prime-pro-spicy. It accepts
-        up to 10 reference images, 5 videos, 5 audios, 1 file, and 1 link, with
-        duration 2-30 seconds at 1080P/2K/4K, and returns results
-        through asynchronous video tasks."
+      description: "WAN 3.0 Prime Pro Spicy Video is the all-in-one model of Alibaba's
+        Wan 3.0 Prime Pro Spicy family: one public model ID covers every
+        scenario. Prompt-only requests are text-to-video, 1-2 images in
+        image_urls are image-to-video with first/last frame control, and the
+        role field set to reference_images, any reference video, audio, file, or
+        web link selects reference generation. In APIPod, the public model ID is
+        wan3.0-video-prime-pro-spicy. It accepts up to 10 reference images, 5
+        videos, 5 audios, 1 file, and 1 link, with duration 2-30 seconds at
+        1080P/2K/4K, and returns results through asynchronous video tasks."
       operationId: create-wan-wan3-0-video-prime-pro-spicy
       tags:
         - WAN 3.0 Prime Pro Spicy Video
@@ -138,7 +139,19 @@ paths:
                 prompt_extend:
                   type: boolean
                   title: Prompt Extend
-                  description: "Whether the upstream rewrites (expands) the prompt before generation. Omit to use the upstream default (true); set false to keep generation close to the literal prompt."
+                  description: "Whether the upstream rewrites (expands) the prompt before
+                    generation. Omit to use the upstream default (true); set
+                    false to keep generation close to the literal prompt."
+                enable_safety_checker:
+                  type: boolean
+                  title: Safety Checker
+                  description: "Enable APIPod content moderation for request inputs (default:
+                    false for non-restricted API requests; also accepts alias
+                    safety_checker). Set to true to enable input moderation.
+                    Restricted regions always enforce moderation and return HTTP
+                    403 if set to false. Upstream provider safety checks are
+                    unaffected."
+                  default: false
               required:
                 - model
             example:

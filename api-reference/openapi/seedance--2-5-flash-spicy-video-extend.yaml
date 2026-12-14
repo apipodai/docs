@@ -2,9 +2,9 @@ openapi: 3.1.0
 info:
   title: Seedance 2.5 Flash Spicy Video Extend API
   version: 1.0.0
-  description: Seedance 2.5 Flash Spicy Video Extend pins the omni-reference task type
-    to video extension. Provide the source video and describe the forward or
-    backward continuation; the output is 4-30 seconds and the aspect ratio
+  description: Seedance 2.5 Flash Spicy Video Extend pins the omni-reference task
+    type to video extension. Provide the source video and describe the forward
+    or backward continuation; the output is 4-30 seconds and the aspect ratio
     automatically follows the source video (not settable; any passed value is
     ignored). Constraints are validated at submission time, so incompatible
     parameters fail fast instead of erroring asynchronously. In APIPod, the
@@ -17,14 +17,14 @@ paths:
   /v1/videos/generations:
     post:
       summary: Create Generation Task
-      description: Seedance 2.5 Flash Spicy Video Extend pins the omni-reference task type
-        to video extension. Provide the source video and describe the forward or
-        backward continuation; the output is 4-30 seconds and the aspect ratio
-        automatically follows the source video (not settable; any passed value
-        is ignored). Constraints are validated at submission time, so
-        incompatible parameters fail fast instead of erroring asynchronously. In
-        APIPod, the public model ID is seedance-2.5-flash-spicy-extend, and results
-        are returned through asynchronous video tasks.
+      description: Seedance 2.5 Flash Spicy Video Extend pins the omni-reference task
+        type to video extension. Provide the source video and describe the
+        forward or backward continuation; the output is 4-30 seconds and the
+        aspect ratio automatically follows the source video (not settable; any
+        passed value is ignored). Constraints are validated at submission time,
+        so incompatible parameters fail fast instead of erroring asynchronously.
+        In APIPod, the public model ID is seedance-2.5-flash-spicy-extend, and
+        results are returned through asynchronous video tasks.
       operationId: create-seedance-2-5-spicy-video-extend
       tags:
         - Seedance 2.5 Flash Spicy Video Extend
@@ -139,6 +139,16 @@ paths:
                   description: Controls whether the generated video contains audio synchronized
                     with the visuals.
                   default: true
+                enable_safety_checker:
+                  type: boolean
+                  title: Safety Checker
+                  description: "Enable APIPod content moderation for request inputs (default:
+                    false for non-restricted API requests; also accepts alias
+                    safety_checker). Set to true to enable input moderation.
+                    Restricted regions always enforce moderation and return HTTP
+                    403 if set to false. Upstream provider safety checks are
+                    unaffected."
+                  default: false
               required:
                 - model
                 - prompt

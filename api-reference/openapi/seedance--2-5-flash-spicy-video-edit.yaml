@@ -2,14 +2,15 @@ openapi: 3.1.0
 info:
   title: Seedance 2.5 Flash Spicy Video Edit API
   version: 1.0.0
-  description: Seedance 2.5 Flash Spicy Video Edit pins the omni-reference task type to
-    video editing. Provide the source video (4-30 seconds) plus optional
+  description: Seedance 2.5 Flash Spicy Video Edit pins the omni-reference task
+    type to video editing. Provide the source video (4-30 seconds) plus optional
     reference images or audios and describe the edit; the output keeps the
     source timeline, aspect ratio, and duration - duration and aspect_ratio are
     not exposed and any passed values are ignored. Constraints are validated at
     submission time, so incompatible parameters fail fast instead of erroring
-    asynchronously. In APIPod, the public model ID is seedance-2.5-flash-spicy-edit,
-    and results are returned through asynchronous video tasks.
+    asynchronously. In APIPod, the public model ID is
+    seedance-2.5-flash-spicy-edit, and results are returned through asynchronous
+    video tasks.
 servers:
   - url: https://api.apipod.ai
     description: Production
@@ -17,15 +18,15 @@ paths:
   /v1/videos/generations:
     post:
       summary: Create Generation Task
-      description: Seedance 2.5 Flash Spicy Video Edit pins the omni-reference task type to
-        video editing. Provide the source video (4-30 seconds) plus optional
-        reference images or audios and describe the edit; the output keeps the
-        source timeline, aspect ratio, and duration - duration and aspect_ratio
-        are not exposed and any passed values are ignored. Constraints are
-        validated at submission time, so incompatible parameters fail fast
-        instead of erroring asynchronously. In APIPod, the public model ID is
-        seedance-2.5-flash-spicy-edit, and results are returned through asynchronous
-        video tasks.
+      description: Seedance 2.5 Flash Spicy Video Edit pins the omni-reference task
+        type to video editing. Provide the source video (4-30 seconds) plus
+        optional reference images or audios and describe the edit; the output
+        keeps the source timeline, aspect ratio, and duration - duration and
+        aspect_ratio are not exposed and any passed values are ignored.
+        Constraints are validated at submission time, so incompatible parameters
+        fail fast instead of erroring asynchronously. In APIPod, the public
+        model ID is seedance-2.5-flash-spicy-edit, and results are returned
+        through asynchronous video tasks.
       operationId: create-seedance-2-5-spicy-video-edit
       tags:
         - Seedance 2.5 Flash Spicy Video Edit
@@ -105,6 +106,16 @@ paths:
                   description: Controls whether the generated video contains audio synchronized
                     with the visuals.
                   default: true
+                enable_safety_checker:
+                  type: boolean
+                  title: Safety Checker
+                  description: "Enable APIPod content moderation for request inputs (default:
+                    false for non-restricted API requests; also accepts alias
+                    safety_checker). Set to true to enable input moderation.
+                    Restricted regions always enforce moderation and return HTTP
+                    403 if set to false. Upstream provider safety checks are
+                    unaffected."
+                  default: false
               required:
                 - model
                 - prompt

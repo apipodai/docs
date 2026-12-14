@@ -154,6 +154,12 @@
             "x-apipod-ui": {
               "component": "switch"
             }
+          },
+          "enable_safety_checker": {
+            "type": "boolean",
+            "title": "Safety Checker",
+            "description": "Enable APIPod content moderation for request inputs (default: false for non-restricted API requests; also accepts alias safety_checker). Set to true to enable input moderation. Restricted regions always enforce moderation and return HTTP 403 if set to false. Upstream provider safety checks are unaffected.",
+            "default": false
           }
         },
         "required": [

@@ -295,6 +295,10 @@ const fieldDescriptions = {
   character_orientation: ["Character orientation source.", "人物朝向参考来源。"],
   keep_original_sound: ["Keep the original reference-video audio.", "保留参考视频的原始音频。"],
   color_palette: ["Optional target color palette.", "可选目标色板。"],
+  enable_safety_checker: [
+    "Enable APIPod content moderation for request inputs (default: false for non-restricted API requests; also accepts alias safety_checker). Set to true to enable input moderation. Restricted regions always enforce moderation and return HTTP 403 if set to false. Upstream provider safety checks are unaffected.",
+    "是否启用 APIPod 输入内容安全预检（非受限地区 API 默认 false，仅在显式设为 true 时执行预检；同时兼容 safety_checker 别名）。受限地区始终强制审核，传 false 将返回 403。此参数仅控制 APIPod 预检，不会透传给上游。",
+  ],
 };
 
 const zhSchemaDescriptions = {
