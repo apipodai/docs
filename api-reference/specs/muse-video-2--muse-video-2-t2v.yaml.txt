@@ -1,0 +1,374 @@
+{
+  "components": {
+    "schemas": {
+      "Input": {
+        "description": "Native synchronized audio is always enabled.",
+        "properties": {
+          "aspect_ratio": {
+            "default": "16:9",
+            "description": "Output aspect ratio.",
+            "enum": [
+              "21:9",
+              "16:9",
+              "4:3",
+              "1:1",
+              "3:4",
+              "9:16"
+            ],
+            "title": "Aspect Ratio",
+            "type": "string",
+            "x-apipod-ui": {
+              "component": "button-group"
+            }
+          },
+          "duration": {
+            "default": 10,
+            "description": "Output video duration in seconds (4-30, default 10).",
+            "maximum": 30,
+            "minimum": 4,
+            "title": "Duration",
+            "type": "integer",
+            "x-apipod-ui": {
+              "component": "slider",
+              "max": 30,
+              "min": 4,
+              "step": 1,
+              "unit": "s"
+            }
+          },
+          "model": {
+            "const": "muse-video-2-t2v",
+            "description": "Public APIPod model ID.",
+            "title": "Model ID",
+            "type": "string",
+            "x-apipod-ui": {
+              "component": "hidden",
+              "value": "{modelId}"
+            }
+          },
+          "prompt": {
+            "default": "",
+            "description": "Required. Text description of scenes, camera movement, acting, and dialogue (up to 8000 characters).",
+            "maxLength": 8000,
+            "minLength": 1,
+            "title": "Prompt",
+            "type": "string",
+            "x-apipod-ui": {
+              "component": "textarea"
+            }
+          },
+          "resolution": {
+            "default": "720p",
+            "description": "Output resolution (720p with native synchronized audio).",
+            "enum": [
+              "720p"
+            ],
+            "title": "Resolution",
+            "type": "string",
+            "x-apipod-ui": {
+              "component": "button-group",
+              "labels": {
+                "720p": "720P"
+              }
+            }
+          }
+        },
+        "required": [
+          "model",
+          "prompt"
+        ],
+        "title": "Muse Video 2 Text to Video",
+        "type": "object",
+        "x-apipod-examples": [
+          {
+            "id": "ex_a75da88a",
+            "name": "Restaurant booth at night, 15-second English short video",
+            "output": {
+              "media": [
+                "https://s.apipod.ai/admin/2026/12/18/5dd86005-fa9e-44bd-b058-f007c92b28ec.mp4"
+              ]
+            },
+            "values": {
+              "aspect_ratio": "16:9",
+              "duration": 15,
+              "prompt": "A 15-second scene on 35mm in a diner booth at night, American English. 1. [0-4s] Close on a man in his fifties stirring his coffee, eyes down, flat: \"I sold the car.\" 2. [4-8s] Close on his wife. She stops chewing and stares: \"...Our car?\" 3. [8-11s] Him, with a small shrug: \"It was my car.\" 4. [11-15s] Her, very calm, putting down her fork: \"It was our car, Dennis.\" Sound: their voices close and dry, cutlery, a jukebox playing quietly.",
+              "resolution": "720p"
+            }
+          }
+        ],
+        "x-apipod-order-properties": [
+          "model",
+          "prompt",
+          "duration",
+          "resolution",
+          "aspect_ratio"
+        ]
+      },
+      "Output": {
+        "x-apipod-display": {
+          "component": "video",
+          "streaming": false
+        }
+      },
+      "SubmitResponse": {
+        "description": "Standard response for task submission",
+        "example": {
+          "code": 200,
+          "data": {
+            "task_id": "video-task-abc123"
+          },
+          "message": "success"
+        },
+        "properties": {
+          "code": {
+            "description": "",
+            "example": 200,
+            "type": "integer"
+          },
+          "data": {
+            "description": "Data content for task submission",
+            "properties": {
+              "task_id": {
+                "description": "generation task id",
+                "example": "video-task-abc123",
+                "type": "string"
+              }
+            },
+            "required": [
+              "task_id"
+            ],
+            "title": "Task Submit Data",
+            "type": "object"
+          },
+          "message": {
+            "description": "",
+            "example": "success",
+            "type": "string"
+          }
+        },
+        "required": [
+          "code",
+          "message",
+          "data"
+        ],
+        "title": "Task Submit Response",
+        "type": "object"
+      },
+      "TaskStatusResponse": {
+        "description": "Standard response for task status",
+        "example": {
+          "code": 200,
+          "data": {
+            "completed_at": 1797574336,
+            "result": [
+              "https://s.apipod.ai/videos/2026/12/18/xxx.mp4"
+            ],
+            "status": "completed",
+            "task_id": "video-task-abc123"
+          },
+          "message": "success"
+        },
+        "properties": {
+          "code": {
+            "description": "",
+            "example": 200,
+            "type": "integer"
+          },
+          "data": {
+            "description": "Data content for task status",
+            "properties": {
+              "completed_at": {
+                "description": "completed timestamp",
+                "example": 1797574336,
+                "type": "integer"
+              },
+              "result": {
+                "description": "generated video url list",
+                "items": {
+                  "description": "video url",
+                  "example": "https://s.apipod.ai/videos/2026/12/18/xxx.mp4",
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "status": {
+                "description": "task status",
+                "example": "completed",
+                "type": "string"
+              },
+              "task_id": {
+                "description": "generation task id",
+                "example": "video-task-abc123",
+                "type": "string"
+              }
+            },
+            "required": [
+              "task_id",
+              "status"
+            ],
+            "title": "Task Status Data",
+            "type": "object"
+          },
+          "message": {
+            "description": "",
+            "example": "success",
+            "type": "string"
+          }
+        },
+        "required": [
+          "code",
+          "message",
+          "data"
+        ],
+        "title": "Task Status Response",
+        "type": "object"
+      }
+    }
+  },
+  "info": {
+    "description": "Meta Muse Video 2 Text to Video generates 4-30 second 720p videos with synchronized native audio from text prompts.",
+    "title": "Muse Video 2 Text to Video",
+    "version": "1.0.0",
+    "x-apipod-metadata": {
+      "category": "",
+      "modelId": "muse-video-2-t2v",
+      "modelType": "video",
+      "provider": "meta"
+    }
+  },
+  "openapi": "3.0.4",
+  "paths": {
+    "/v1/videos/generations": {
+      "post": {
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Input"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SubmitResponse"
+                }
+              }
+            },
+            "description": "Success"
+          }
+        },
+        "security": [
+          {
+            "apiKeyAuth": []
+          }
+        ],
+        "summary": "video API",
+        "x-apipod-async": {
+          "polling": {
+            "completedValues": [
+              "completed"
+            ],
+            "failedValues": [
+              "failed",
+              "error"
+            ],
+            "interval": 5000,
+            "maxAttempts": 360,
+            "outputField": "data.result",
+            "statusField": "data.status"
+          },
+          "statusMethod": "GET",
+          "statusPath": "/v1/videos/status/{task_id}",
+          "statusResponseFields": [
+            {
+              "description": "generation task id",
+              "example": "video-task-abc123",
+              "name": "task_id",
+              "required": true,
+              "type": "string"
+            },
+            {
+              "description": "task status",
+              "enumValues": [
+                "pending",
+                "processing",
+                "completed",
+                "failed"
+              ],
+              "example": "completed",
+              "name": "status",
+              "required": true,
+              "type": "string"
+            },
+            {
+              "description": "generated video url list",
+              "items": {
+                "description": "video url",
+                "example": "https://s.apipod.ai/videos/2026/12/18/xxx.mp4",
+                "name": "url",
+                "type": "string"
+              },
+              "name": "result",
+              "type": "array"
+            },
+            {
+              "description": "completed timestamp",
+              "example": 1797574336,
+              "name": "completed_at",
+              "type": "integer"
+            }
+          ],
+          "submitResponseFields": [
+            {
+              "description": "generation task id",
+              "example": "video-task-abc123",
+              "name": "task_id",
+              "required": true,
+              "type": "string"
+            }
+          ],
+          "taskIdField": "data.task_id"
+        },
+        "x-apipod-mode": "async"
+      }
+    },
+    "/v1/videos/status/{task_id}": {
+      "get": {
+        "parameters": [
+          {
+            "in": "path",
+            "name": "task_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TaskStatusResponse"
+                }
+              }
+            },
+            "description": "Task status"
+          }
+        },
+        "security": [
+          {
+            "apiKeyAuth": []
+          }
+        ],
+        "summary": "Muse Video 2 Text to Video Task Status",
+        "x-apipod-mode": "async-status"
+      }
+    }
+  }
+}

@@ -11,6 +11,8 @@ const brandColors = { primary: "#7F22FE", light: "#A684FF", dark: "#7008E7" };
 const directOnlySlugs = [
   "happywan-spicy/happywan-spicy",
   "happywan-prime-spicy/happywan-prime-spicy",
+  "happywan-lite/happywan-lite",
+  "happywan-prime-lite/happywan-prime-lite",
   "wan/wan3-0-prime-pro-spicy-t2v",
   "wan/wan3-0-prime-pro-spicy-i2v",
   "wan/wan3-0-prime-pro-spicy-r2v",
@@ -122,8 +124,7 @@ const apiGroups = [
               { en: "Seedance 2.0 Pro", zh: "Seedance 2.0 Pro", slugs: ["seedance/2-0-text-to-video", "seedance/2-0-image-to-video", "seedance/2-0-reference-to-video"] },
               { en: "Seedance 2.0 Fast", zh: "Seedance 2.0 Fast", slugs: ["seedance/2-0-fast-text-to-video", "seedance/2-0-fast-image-to-video", "seedance/2-0-fast-reference-to-video"] },
               { en: "Seedance 2.0 Mini", zh: "Seedance 2.0 Mini", slugs: ["seedance/2-0-mini-image-to-video", "seedance/2-0-mini-reference-to-video", "seedance/2-0-mini-text-to-video"] },
-              // X 低价版只开放 t2v / r2v：上游没有独立的首尾帧字段。
-              { en: "Seedance 2.0 X", zh: "Seedance 2.0 X 低价版", slugs: ["seedance/2-0-x-text-to-video", "seedance/2-0-x-reference-to-video"] },
+              { en: "Seedance 2.0 X", zh: "Seedance 2.0 X 低价版", slugs: ["seedance/2-0-x-text-to-video", "seedance/2-0-x-image-to-video", "seedance/2-0-x-reference-to-video"] },
             ],
           },
           {
@@ -133,8 +134,9 @@ const apiGroups = [
             groups: [
               { en: "Seedance 2.5", zh: "Seedance 2.5", slugs: ["seedance/2-5-text-to-video", "seedance/2-5-image-to-video", "seedance/2-5-reference-to-video", "seedance/2-5-draft", "seedance/2-5-video-edit", "seedance/2-5-video-extend"] },
               { en: "Seedance 2.5 Lite", zh: "Seedance 2.5 特价版", slugs: ["seedance/2-5-lite-text-to-video", "seedance/2-5-lite-image-to-video", "seedance/2-5-lite-reference-to-video"] },
-              // X 低价版只开放 t2v / r2v：上游没有独立的首尾帧字段。
-              { en: "Seedance 2.5 X", zh: "Seedance 2.5 X 低价版", slugs: ["seedance/2-5-x-text-to-video", "seedance/2-5-x-reference-to-video"] },
+              { en: "Seedance 2.5 Flash", zh: "Seedance 2.5 Flash", slugs: ["seedance/2-5-flash-text-to-video", "seedance/2-5-flash-image-to-video", "seedance/2-5-flash-reference-to-video", "seedance/2-5-flash-video-edit", "seedance/2-5-flash-video-extend"] },
+              { en: "Seedance 2.5 Flash Lite", zh: "Seedance 2.5 Flash 特价版", slugs: ["seedance/2-5-flash-lite-text-to-video", "seedance/2-5-flash-lite-image-to-video", "seedance/2-5-flash-lite-reference-to-video", "seedance/2-5-flash-lite-video-edit", "seedance/2-5-flash-lite-video-extend"] },
+              { en: "Seedance 2.5 X", zh: "Seedance 2.5 X 低价版", slugs: ["seedance/2-5-x-text-to-video", "seedance/2-5-x-image-to-video", "seedance/2-5-x-reference-to-video"] },
             ],
           },
         ],
@@ -187,10 +189,32 @@ const apiGroups = [
         ],
       },
       {
+        en: "Muse Video 2",
+        zh: "Muse Video 2",
+        icon: "clapperboard",
+        slugs: [
+          "muse-video-2/muse-video-2-t2v",
+          "muse-video-2/muse-video-2-i2v",
+          "muse-video-2/muse-video-2-r2v",
+          "muse-video-2/muse-video-2-edit",
+          "muse-video-2/muse-video-2-extend",
+        ],
+      },
+      {
         en: "MU Video",
         zh: "MU Video",
         icon: "sparkles",
         slugs: ["muse-video/muse-video-t2v", "muse-video/muse-video-i2v", "muse-video/muse-video-r2v"],
+      },
+      {
+        en: "PixVerse V7",
+        zh: "PixVerse V7",
+        icon: "film",
+        slugs: [
+          "pixverse-v7/pixverse-v7-t2v",
+          "pixverse-v7/pixverse-v7-i2v",
+          "pixverse-v7/pixverse-v7-r2v",
+        ],
       },
       { en: "Gemini Omni", zh: "Gemini Omni", icon: "gem", prefix: "gemini-omni/" },
       {
@@ -251,16 +275,53 @@ const apiGroups = [
         ],
       },
       {
-        en: "HappyWan Lite",
-        zh: "HappyWan Lite",
+        en: "HappyWan",
+        zh: "HappyWan",
         icon: "sparkles",
-        slugs: ["happywan-lite/happywan-lite"],
-      },
-      {
-        en: "HappyWan Prime Lite",
-        zh: "HappyWan Prime Lite",
-        icon: "zap",
-        slugs: ["happywan-prime-lite/happywan-prime-lite"],
+        groups: [
+          {
+            en: "HappyWan",
+            zh: "HappyWan 标准版",
+            slugs: [
+              "happywan/happywan",
+              "happywan/happywan-t2v",
+              "happywan/happywan-i2v",
+              "happywan/happywan-r2v",
+              "happywan/happywan-edit",
+              "happywan/happywan-extend",
+            ],
+          },
+          {
+            en: "HappyWan Lite",
+            zh: "HappyWan 特价版",
+            slugs: [
+              "happywan-lite/happywan-lite-t2v",
+              "happywan-lite/happywan-lite-i2v",
+              "happywan-lite/happywan-lite-r2v",
+            ],
+          },
+          {
+            en: "HappyWan Prime",
+            zh: "HappyWan Prime 优速版",
+            slugs: [
+              "happywan-prime/happywan-prime",
+              "happywan-prime/happywan-prime-t2v",
+              "happywan-prime/happywan-prime-i2v",
+              "happywan-prime/happywan-prime-r2v",
+              "happywan-prime/happywan-prime-edit",
+              "happywan-prime/happywan-prime-extend",
+            ],
+          },
+          {
+            en: "HappyWan Prime Lite",
+            zh: "HappyWan Prime 特价版",
+            slugs: [
+              "happywan-prime-lite/happywan-prime-lite-t2v",
+              "happywan-prime-lite/happywan-prime-lite-i2v",
+              "happywan-prime-lite/happywan-prime-lite-r2v",
+            ],
+          },
+        ],
       },
       // HappyWan Spicy / HappyWan Prime Spicy 不对中国大陆/港澳地区开放，与其它 spicy 系列一致不进导航，仅保留直链文档页。
       {
@@ -271,6 +332,18 @@ const apiGroups = [
           { en: "Wan 2.7", zh: "Wan 2.7", slugs: ["wan/wan2-7-i2v", "wan/wan2-7-t2v", "wan/wan2-7-videoedit"] },
           { en: "Wan 3.0", zh: "Wan 3.0", slugs: ["wan/wan3-0-i2v", "wan/wan3-0-r2v", "wan/wan3-0-t2v"] },
           { en: "Wan 3.0 Prime", zh: "Wan 3.0 Prime", slugs: ["wan/wan3-0-prime-i2v", "wan/wan3-0-prime-r2v", "wan/wan3-0-prime-t2v"] },
+        ],
+      },
+      {
+        en: "Kling 4.5",
+        zh: "Kling 4.5",
+        icon: "clapperboard",
+        slugs: [
+          "kling-4.5/kling-4.5-preview-t2v",
+          "kling-4.5/kling-4.5-preview-i2v",
+          "kling-4.5/kling-4.5-preview-draft",
+          "kling-4.5/kling-4.5-preview-lite-t2v",
+          "kling-4.5/kling-4.5-preview-lite-i2v",
         ],
       },
       {

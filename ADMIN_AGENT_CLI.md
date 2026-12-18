@@ -48,8 +48,15 @@ apipod-admin billing auto-recharge overview
 apipod-admin logs list --task-status failed --adapter-type doubao --start-time 2026-12-06T00:00:00Z --page-size 20 --fields id,request_id,model,task_status,error_message
 apipod-admin llm-logs list --model gpt-4o --channel openrouter --start-time 2026-12-06T00:00:00Z --page-size 10
 
-# 获客、模型、渠道、定价、工单
-apipod-admin acquisition --start 2026-11-06 --end 2026-12-06 --touch first --group-by source
+# 获客、增长分析、模型、渠道、定价、工单
+apipod-admin acquisition --start 2026-11-06 --end 2026-12-06 --touch first --group-by landing_group
+apipod-admin growth funnel --days 30 --medium ai --landing-group tools
+apipod-admin growth funnel --start-date 2026-11-17 --end-date 2026-12-16 --json
+apipod-admin growth cohorts --granularity week --periods 8 --landing-group tools
+apipod-admin growth channels --days 30
+apipod-admin growth channels --days 30 --json
+apipod-admin growth geo --days 30
+apipod-admin growth geo --days 14 --surface markdown_mirror --category ai_user_fetch --json
 apipod-admin models list --classification video --fields id,model_id,display_name,enabled
 apipod-admin channels list --provider openai --fields id,name,adapter_type,enabled,health_status
 apipod-admin feedback list --status pending

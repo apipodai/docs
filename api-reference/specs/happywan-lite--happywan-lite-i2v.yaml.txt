@@ -1,0 +1,184 @@
+{
+  "components": {
+    "schemas": {
+      "Input": {
+        "properties": {
+          "aspect_ratio": {
+            "description": "Optional aspect ratio (omit to follow first frame).",
+            "enum": [
+              "16:9",
+              "4:3",
+              "1:1",
+              "3:4",
+              "9:16"
+            ],
+            "type": "string",
+            "x-apipod-ui": {
+              "order": 5,
+              "widget": "select"
+            }
+          },
+          "callback_url": {
+            "description": "Optional webhook callback URL.",
+            "format": "uri",
+            "type": "string",
+            "x-apipod-ui": {
+              "advanced": true,
+              "order": 7,
+              "widget": "input"
+            }
+          },
+          "duration": {
+            "default": 5,
+            "description": "Duration in seconds (4-45).",
+            "maximum": 45,
+            "minimum": 4,
+            "type": "integer",
+            "x-apipod-ui": {
+              "order": 4,
+              "widget": "slider"
+            }
+          },
+          "generate_audio": {
+            "default": true,
+            "description": "Co-generate native synchronized audio (no extra surcharge).",
+            "type": "boolean",
+            "x-apipod-ui": {
+              "order": 6,
+              "widget": "switch"
+            }
+          },
+          "image_urls": {
+            "description": "1 first-frame image URL or 2 first+last frame URLs.",
+            "items": {
+              "format": "uri",
+              "type": "string"
+            },
+            "maxItems": 2,
+            "minItems": 1,
+            "type": "array",
+            "x-apipod-ui": {
+              "order": 2,
+              "widget": "image-upload"
+            }
+          },
+          "model": {
+            "const": "happywan-lite-i2v",
+            "type": "string",
+            "x-apipod-ui": {
+              "hidden": true
+            }
+          },
+          "prompt": {
+            "description": "Motion, camera, and audio direction from the opening frame(s).",
+            "maxLength": 25000,
+            "minLength": 1,
+            "type": "string",
+            "x-apipod-ui": {
+              "order": 1,
+              "widget": "textarea"
+            }
+          },
+          "resolution": {
+            "default": "720p",
+            "description": "Output video resolution ($0.03/s at 480p, $0.06/s at 720p, $0.12/s at 1080p).",
+            "enum": [
+              "480p",
+              "720p",
+              "1080p"
+            ],
+            "type": "string",
+            "x-apipod-ui": {
+              "order": 3,
+              "widget": "select"
+            }
+          }
+        },
+        "required": [
+          "model",
+          "prompt",
+          "image_urls"
+        ],
+        "type": "object"
+      },
+      "SubmitResponse": {
+        "properties": {
+          "data": {
+            "properties": {
+              "task_id": {
+                "type": "string"
+              }
+            },
+            "type": "object"
+          }
+        },
+        "type": "object"
+      }
+    }
+  },
+  "info": {
+    "description": "Value-priced HappyWan Image-to-Video API animating 1 first frame or 2 first+last frames into 4-45s 480p/720p/1080p video with native audio.",
+    "title": "HappyWan Lite Image to Video",
+    "version": "1.0.0",
+    "x-apipod-metadata": {
+      "category": "image_to_video",
+      "modelId": "happywan-lite-i2v",
+      "modelType": "video",
+      "provider": "alibaba"
+    }
+  },
+  "openapi": "3.0.4",
+  "paths": {
+    "/v1/videos/generations": {
+      "post": {
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Input"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SubmitResponse"
+                }
+              }
+            },
+            "description": "Success"
+          }
+        },
+        "security": [
+          {
+            "apiKeyAuth": []
+          }
+        ],
+        "summary": "Create HappyWan Lite Image-to-Video Task",
+        "x-apipod-async": {
+          "polling": {
+            "completedValues": [
+              "completed"
+            ],
+            "failedValues": [
+              "failed",
+              "error"
+            ],
+            "interval": 5000,
+            "maxAttempts": 600,
+            "outputField": "data.result",
+            "statusField": "data.status"
+          },
+          "statusMethod": "GET",
+          "statusPath": "/v1/videos/status/{task_id}",
+          "taskIdField": "data.task_id"
+        },
+        "x-apipod-mode": "async"
+      }
+    }
+  }
+}

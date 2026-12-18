@@ -1,0 +1,197 @@
+{
+  "components": {
+    "schemas": {
+      "Input": {
+        "properties": {
+          "aspect_ratio": {
+            "description": "Optional output aspect ratio; defaults to adaptive (follows the first frame).",
+            "enum": [
+              "adaptive",
+              "16:9",
+              "9:16",
+              "1:1",
+              "4:3",
+              "3:4",
+              "21:9"
+            ],
+            "type": "string",
+            "x-apipod-ui": {
+              "order": 6,
+              "widget": "select"
+            }
+          },
+          "callback_url": {
+            "description": "Optional webhook callback URL.",
+            "format": "uri",
+            "type": "string",
+            "x-apipod-ui": {
+              "advanced": true,
+              "order": 7,
+              "widget": "input"
+            }
+          },
+          "duration": {
+            "default": 10,
+            "description": "Duration in seconds (10-45).",
+            "maximum": 45,
+            "minimum": 10,
+            "type": "integer",
+            "x-apipod-ui": {
+              "order": 5,
+              "widget": "slider"
+            }
+          },
+          "image_urls": {
+            "description": "1 image for first-frame animation, or 2 images for first+last frame transition (public HTTP/HTTPS URLs).",
+            "items": {
+              "format": "uri",
+              "type": "string"
+            },
+            "maxItems": 2,
+            "minItems": 1,
+            "type": "array",
+            "x-apipod-ui": {
+              "order": 2,
+              "widget": "image-upload"
+            }
+          },
+          "model": {
+            "default": "happywan-prime-lite-i2v",
+            "enum": [
+              "happywan-prime-lite-i2v"
+            ],
+            "type": "string",
+            "x-apipod-ui": {
+              "hidden": true
+            }
+          },
+          "negative_prompt": {
+            "description": "Optional elements to avoid in the generated video.",
+            "maxLength": 2500,
+            "type": "string",
+            "x-apipod-ui": {
+              "advanced": true,
+              "order": 3,
+              "rows": 2,
+              "widget": "textarea"
+            }
+          },
+          "prompt": {
+            "description": "Describe the motion, camera movement, and sound from the starting frame.",
+            "maxLength": 25000,
+            "minLength": 1,
+            "type": "string",
+            "x-apipod-ui": {
+              "order": 1,
+              "rows": 4,
+              "widget": "textarea"
+            }
+          },
+          "resolution": {
+            "default": "720p",
+            "description": "Output video resolution ($0.042/s at 480p, $0.084/s at 720p, $0.168/s at 1080p).",
+            "enum": [
+              "480p",
+              "720p",
+              "1080p"
+            ],
+            "type": "string",
+            "x-apipod-ui": {
+              "order": 4,
+              "widget": "select"
+            }
+          }
+        },
+        "required": [
+          "model",
+          "prompt",
+          "image_urls"
+        ],
+        "type": "object"
+      },
+      "SubmitResponse": {
+        "properties": {
+          "data": {
+            "properties": {
+              "task_id": {
+                "type": "string"
+              }
+            },
+            "type": "object"
+          }
+        },
+        "type": "object"
+      }
+    },
+    "securitySchemes": {
+      "apiKeyAuth": {
+        "scheme": "bearer",
+        "type": "http"
+      }
+    }
+  },
+  "info": {
+    "description": "Value-priced accelerated HappyWan Prime Image-to-Video API supporting 1 first frame or 2 first+last frames at 10-45s and 480p/720p/1080p.",
+    "title": "HappyWan Prime Lite Image to Video",
+    "version": "1.0.0",
+    "x-apipod-metadata": {
+      "category": "image_to_video",
+      "modelId": "happywan-prime-lite-i2v",
+      "modelType": "video",
+      "provider": "alibaba"
+    }
+  },
+  "openapi": "3.0.4",
+  "paths": {
+    "/v1/videos/generations": {
+      "post": {
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Input"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SubmitResponse"
+                }
+              }
+            },
+            "description": "Success"
+          }
+        },
+        "security": [
+          {
+            "apiKeyAuth": []
+          }
+        ],
+        "summary": "Create HappyWan Prime Lite Image-to-Video Task",
+        "x-apipod-async": {
+          "polling": {
+            "completedValues": [
+              "completed"
+            ],
+            "failedValues": [
+              "failed",
+              "error"
+            ],
+            "interval": 5000,
+            "maxAttempts": 600,
+            "outputField": "data.result",
+            "statusField": "data.status"
+          },
+          "statusEndpoint": "/v1/videos/tasks/{task_id}",
+          "taskIdField": "data.task_id"
+        },
+        "x-apipod-mode": "async"
+      }
+    }
+  }
+}

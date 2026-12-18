@@ -1,0 +1,264 @@
+openapi: 3.1.0
+info:
+  title: Kling 4.5 Preview Text to Video API
+  version: 1.0.0
+  description: Kling 4.5 Preview T2V 是 APIPod 面向快手可灵 Kling 4.5 Preview 提供的文生视频接口，支持单次生成 3-45 秒带多语种原生立体声的连贯多镜头视频，覆盖
+    7 档画幅。在 APIPod 中，公开模型 ID 为 kling-4.5-preview-t2v，支持 1080p 直出（$0.220/秒）或 480p 样片（$0.055/秒）并在 14 天内通过
+    kling-4.5-preview-draft 升维转正。
+servers:
+- url: https://api.apipod.ai
+  description: 生产环境
+paths:
+  /v1/videos/generations:
+    post:
+      summary: 创建生成任务
+      description: Kling 4.5 Preview T2V 支持最高 52,000 英文字符或 22,000 非英文字符的长分镜脚本输入，单次生成 3-45 秒带原生立体声的多镜头视频。在
+        APIPod 中，公开模型 ID 为 kling-4.5-preview-t2v，提供 480p 样片（$0.055/秒）与 1080p 直出成片（$0.220/秒，默认）两档分辨率与 7
+        档画幅。
+      operationId: create-kling-4.5-kling-4.5-preview-t2v
+      tags:
+      - Kling 4.5 Preview Text to Video
+      security:
+      - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              title: Kling 4.5 Preview Text to Video
+              properties:
+                model:
+                  type: string
+                  title: Model ID
+                  description: APIPod 公开模型 ID。
+                  const: kling-4.5-preview-t2v
+                prompt:
+                  type: string
+                  title: Prompt
+                  description: 必填。分镜脚本或场景描述，可包含运镜、动作、对白、配乐与环境音（纯英文最高 52,000 字符 / 中文等非英文最高 22,000 字符）。不支持
+                    `negative_prompt`。
+                  minLength: 1
+                  maxLength: 52000
+                duration:
+                  type: integer
+                  title: Duration
+                  description: 输出视频时长（连续整数秒），范围 3-45，默认 5。
+                  minimum: 3
+                  maximum: 45
+                  default: 5
+                resolution:
+                  type: string
+                  title: Resolution
+                  description: 选择 `480p` 生成低成本样片（$0.055/秒，14 天内可通过 `kling-4.5-preview-draft` 升维 1080p），或选择
+                    `1080p` 直出高清成片（$0.220/秒，默认）。
+                  enum:
+                  - 480p
+                  - 1080p
+                  default: 1080p
+                aspect_ratio:
+                  type: string
+                  title: Aspect Ratio
+                  description: 输出画幅比例，默认 `16:9`；`adaptive` 会根据提示词内容自动选择合适画幅。
+                  enum:
+                  - '16:9'
+                  - '9:16'
+                  - '21:9'
+                  - '4:3'
+                  - '1:1'
+                  - '3:4'
+                  - adaptive
+                  default: '16:9'
+                callback_url:
+                  type: string
+                  title: Callback URL
+                  description: 接收任务终态通知的 HTTPS 地址。
+                  default: ''
+              required:
+              - model
+              - prompt
+            examples:
+              direct_1080p:
+                summary: 1080p 直出多镜头视频
+                value:
+                  model: kling-4.5-preview-t2v
+                  prompt: 'Anamorphic dusk tracking shot: a courier sprints across a rain-soaked neon
+                    overpass, leaps onto a departing tram, and catches her breath as city lights streak
+                    past the window with realistic footsteps and tram bell audio.'
+                  duration: 15
+                  resolution: 1080p
+                  aspect_ratio: '21:9'
+              draft_480p:
+                summary: 480p 低成本样片试镜（14 天内可转正）
+                value:
+                  model: kling-4.5-preview-t2v
+                  prompt: 'Anamorphic dusk tracking shot: a courier sprints across a rain-soaked neon
+                    overpass, leaps onto a departing tram, and catches her breath as city lights streak
+                    past the window.'
+                  duration: 15
+                  resolution: 480p
+                  aspect_ratio: '21:9'
+      responses:
+        '200':
+          description: 任务已受理
+          content:
+            application/json:
+              schema:
+                type: object
+                title: Task Submit Response
+                description: 创建任务的标准响应
+                properties:
+                  code:
+                    type: integer
+                  data:
+                    type: object
+                    title: Task Submit Data
+                    description: 创建任务的数据内容
+                    properties:
+                      task_id:
+                        type: string
+                        description: 用于查询任务状态的 APIPod 任务 ID（480p 样片完成后可作为 draft_task_id 传给 kling-4.5-preview-draft）。
+                  message:
+                    type: string
+                required:
+                - code
+                - message
+                - data
+              example:
+                code: 200
+                message: success
+                data:
+                  task_id: 9b2a1111-3333-4444-8888-555566667777
+      x-codeSamples:
+      - lang: Shell
+        label: cURL
+        source: |-
+          curl https://api.apipod.ai/v1/videos/generations \
+            -H "Authorization: Bearer $APIPOD_API_KEY" \
+            -H "Content-Type: application/json" \
+            -d '{
+            "model": "kling-4.5-preview-t2v",
+            "prompt": "Anamorphic dusk tracking shot: a courier sprints across a rain-soaked neon overpass, leaps onto a departing tram, and catches her breath as city lights streak past the window.",
+            "duration": 15,
+            "resolution": "480p",
+            "aspect_ratio": "21:9"
+          }'
+      - lang: Python
+        label: Python
+        source: |-
+          import os
+          import requests
+
+          payload = {
+              "model": "kling-4.5-preview-t2v",
+              "prompt": "Anamorphic dusk tracking shot: a courier sprints across a rain-soaked neon overpass, leaps onto a departing tram, and catches her breath as city lights streak past the window.",
+              "duration": 15,
+              "resolution": "480p",
+              "aspect_ratio": "21:9",
+          }
+
+          response = requests.post(
+              "https://api.apipod.ai/v1/videos/generations",
+              headers={
+                  "Authorization": f"Bearer {os.environ['APIPOD_API_KEY']}",
+                  "Content-Type": "application/json",
+              },
+              json=payload,
+              timeout=60,
+          )
+          response.raise_for_status()
+          print(response.json())
+      - lang: Go
+        label: Go
+        source: |-
+          package main
+
+          import (
+              "bytes"
+              "fmt"
+              "io"
+              "net/http"
+              "os"
+          )
+
+          func main() {
+              body := []byte(`{
+            "model": "kling-4.5-preview-t2v",
+            "prompt": "Anamorphic dusk tracking shot: a courier sprints across a rain-soaked neon overpass, leaps onto a departing tram, and catches her breath as city lights streak past the window.",
+            "duration": 15,
+            "resolution": "480p",
+            "aspect_ratio": "21:9"
+          }`)
+
+              req, err := http.NewRequest(http.MethodPost, "https://api.apipod.ai/v1/videos/generations", bytes.NewReader(body))
+              if err != nil {
+                  panic(err)
+              }
+              req.Header.Set("Authorization", "Bearer "+os.Getenv("APIPOD_API_KEY"))
+              req.Header.Set("Content-Type", "application/json")
+
+              resp, err := http.DefaultClient.Do(req)
+              if err != nil {
+                  panic(err)
+              }
+              defer resp.Body.Close()
+              out, _ := io.ReadAll(resp.Body)
+              fmt.Println(resp.Status, string(out))
+          }
+      - lang: Rust
+        label: Rust
+        source: |-
+          use reqwest::Client;
+          use serde_json::json;
+          use std::env;
+
+          #[tokio::main]
+          async fn main() -> Result<(), Box<dyn std::error::Error>> {
+              let payload = json!({
+                "model": "kling-4.5-preview-t2v",
+                "prompt": "Anamorphic dusk tracking shot: a courier sprints across a rain-soaked neon overpass, leaps onto a departing tram, and catches her breath as city lights streak past the window.",
+                "duration": 15,
+                "resolution": "480p",
+                "aspect_ratio": "21:9"
+              });
+              let response = Client::new()
+                  .post("https://api.apipod.ai/v1/videos/generations")
+                  .bearer_auth(env::var("APIPOD_API_KEY")?)
+                  .json(&payload)
+                  .send()
+                  .await?
+                  .error_for_status()?;
+
+              println!("{}", response.text().await?);
+              Ok(())
+          }
+      - lang: JavaScript
+        label: JavaScript
+        source: |-
+          const response = await fetch("https://api.apipod.ai/v1/videos/generations", {
+            method: "POST",
+            headers: {
+              Authorization: `Bearer ${process.env.APIPOD_API_KEY}`,
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify({
+              model: "kling-4.5-preview-t2v",
+              prompt: "Anamorphic dusk tracking shot: a courier sprints across a rain-soaked neon overpass, leaps onto a departing tram, and catches her breath as city lights streak past the window.",
+              duration: 15,
+              resolution: "480p",
+              aspect_ratio: "21:9",
+            }),
+          });
+
+          if (!response.ok) {
+            throw new Error(`APIPod request failed: ${response.status} ${await response.text()}`);
+          }
+
+          console.log(await response.json());
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: APIPod API key
+      description: 在 Authorization 请求头中使用 Bearer APIPod_API_KEY。

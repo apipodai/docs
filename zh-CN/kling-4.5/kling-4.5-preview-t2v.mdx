@@ -1,0 +1,24 @@
+---
+title: "Kling 4.5 Preview 文生视频"
+description: "Kling 4.5 Preview T2V 支持单次生成 3-45 秒带多语种原生立体声的连贯多镜头视频，提供 480p 样片（$0.055/秒）与 1080p 直出成片（$0.220/秒）两档分辨率。"
+openapi: "api-reference/openapi/kling-4.5--kling-4.5-preview-t2v.zh.yaml POST /v1/videos/generations"
+---
+
+## 使用说明
+
+- **超长分镜脚本提示词**：`prompt` 必填，按字符权重支持纯英文最高 **52,000 字符**或中文等非英文最高 **22,000 字符**（约 16,000 tokens，中英混排按比例折算）。可直接在提示词中编写运镜调度、多镜头切换、角色微表情、对白台词、配乐与空间环境音。
+- **时长与画幅**：`duration` 支持 `3`–`45` 秒任意连续整数（默认 `5` 秒）；`aspect_ratio` 支持 `16:9`（默认）、`9:16`、`21:9`、`4:3`、`1:1`、`3:4` 与 `adaptive`（根据提示词自动匹配画幅）。
+- **480p 样片 → 14 天内转 1080p 正片工作流**：可将 `resolution` 设为 `480p`（`$0.055/秒`）低成本抽卡试镜，待任务 `completed` 后在 **14 天内**调用专职转正模型 [Kling 4.5 Preview 草稿转正](/zh-CN/kling-4.5/kling-4.5-preview-draft) 升维渲染 `1080p` 正片（`$0.220/秒`）；也可直接以默认 `1080p` 一步成片。
+- **原生立体声与水印**：所有视频恒定同步生成双声道立体声，不接受 `generate_audio` 参数；可选布尔参数 `watermark`（默认 `false`）控制是否返回带水印成片地址。
+- **不支持**：图片、视频、音频、主体或音色输入（首尾帧图生请用 [Kling 4.5 Preview 图生视频](/zh-CN/kling-4.5/kling-4.5-preview-i2v)，多关键帧或 Omni 参考请用 [Kling 4.0 参考生视频](/zh-CN/kling-4.0/kling-4.0-r2v)），以及 `720p` / `4k`、`negative_prompt`、`multi_shot` / `multi_prompt`、`draft` 与 `precision_mode`。
+
+## 计费
+
+| 分辨率 | 每秒单价 | 说明 |
+| --- | --- | --- |
+| `480p`（样片） | `$0.055 / 秒` | 14 天内可通过 `kling-4.5-preview-draft` 转正为 `1080p` |
+| `1080p`（成片，默认） | `$0.220 / 秒` | 高清直出成片；任务失败自动全额退还 |
+
+## 任务流程
+
+创建请求返回 `data.task_id`。使用[查询视频任务](/zh-CN/query-video-task)轮询，直到 `status` 变为 `completed`（结果位于 `data.result`）或 `failed`；也可以传入 `callback_url`，在任务进入终态时接收通知。

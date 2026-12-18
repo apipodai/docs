@@ -1,0 +1,211 @@
+openapi: 3.1.0
+info:
+  title: Kling 4.5 Preview Draft to Video API
+  version: 1.0.0
+  description: Kling 4.5 Preview Draft 是 APIPod 面向快手可灵 Kling 4.5 Preview 提供的专职草稿转正接口。在 APIPod 中，公开模型
+    ID 为 kling-4.5-preview-draft，传入 14 天内由 kling-4.5-preview-t2v 或 kling-4.5-preview-i2v 生成的已完成 480p 样片
+    task_id，即可按原草稿真实秒数（$0.220/秒）升维渲染 1080p 高清成片。
+servers:
+- url: https://api.apipod.ai
+  description: 生产环境
+paths:
+  /v1/videos/generations:
+    post:
+      summary: 创建草稿转正任务
+      description: 将同一账号在过去 14 天内通过 `kling-4.5-preview-t2v` 或 `kling-4.5-preview-i2v` 生成且已完成的 480p 样片任务升维渲染为
+        1080p 高清成片（$0.220/秒）。在 APIPod 中，公开模型 ID 为 kling-4.5-preview-draft；提示词、首尾帧、时长与画幅均自动继承，请勿重复传入。
+      operationId: create-kling-4.5-kling-4.5-preview-draft
+      tags:
+      - Kling 4.5 Preview Draft to Video
+      security:
+      - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              title: Kling 4.5 Preview Draft to Video
+              properties:
+                model:
+                  type: string
+                  title: Model ID
+                  description: APIPod 公开模型 ID。
+                  const: kling-4.5-preview-draft
+                draft_task_id:
+                  type: string
+                  title: Draft Task ID
+                  description: 必填。14 天内在 `kling-4.5-preview-t2v` 或 `kling-4.5-preview-i2v` 上已完成（completed）的
+                    `480p` 样片平台 `task_id`。提示词、首尾帧、时长与画幅自动从原草稿继承，严禁在请求中传入。
+                  minLength: 1
+                resolution:
+                  type: string
+                  title: Resolution
+                  description: 成片输出分辨率固定为 `1080p`（$0.220/秒，严格按原 480p 样片真实时长一口价计费）。
+                  enum:
+                  - 1080p
+                  default: 1080p
+                callback_url:
+                  type: string
+                  title: Callback URL
+                  description: 接收任务终态通知的 HTTPS 地址。
+                  default: ''
+              required:
+              - model
+              - draft_task_id
+            examples:
+              promote_draft_to_1080p:
+                summary: 将已完成的 480p 样片升维渲染为 1080p 成片
+                value:
+                  model: kling-4.5-preview-draft
+                  draft_task_id: 9b2a1111-3333-4444-8888-555566667777
+                  resolution: 1080p
+      responses:
+        '200':
+          description: 任务已受理
+          content:
+            application/json:
+              schema:
+                type: object
+                title: Task Submit Response
+                description: 创建任务的标准响应
+                properties:
+                  code:
+                    type: integer
+                  data:
+                    type: object
+                    title: Task Submit Data
+                    description: 创建任务的数据内容
+                    properties:
+                      task_id:
+                        type: string
+                        description: 新创建的 1080p 成片异步任务 ID。
+                  message:
+                    type: string
+                required:
+                - code
+                - message
+                - data
+              example:
+                code: 200
+                message: success
+                data:
+                  task_id: 3f8d5555-6666-7777-8888-999900001111
+      x-codeSamples:
+      - lang: Shell
+        label: cURL
+        source: |-
+          curl https://api.apipod.ai/v1/videos/generations \
+            -H "Authorization: Bearer $APIPOD_API_KEY" \
+            -H "Content-Type: application/json" \
+            -d '{
+            "model": "kling-4.5-preview-draft",
+            "draft_task_id": "9b2a1111-3333-4444-8888-555566667777"
+          }'
+      - lang: Python
+        label: Python
+        source: |-
+          import os
+          import requests
+
+          payload = {
+              "model": "kling-4.5-preview-draft",
+              "draft_task_id": "9b2a1111-3333-4444-8888-555566667777",
+          }
+
+          response = requests.post(
+              "https://api.apipod.ai/v1/videos/generations",
+              headers={
+                  "Authorization": f"Bearer {os.environ['APIPOD_API_KEY']}",
+                  "Content-Type": "application/json",
+              },
+              json=payload,
+              timeout=60,
+          )
+          response.raise_for_status()
+          print(response.json())
+      - lang: Go
+        label: Go
+        source: |-
+          package main
+
+          import (
+              "bytes"
+              "fmt"
+              "io"
+              "net/http"
+              "os"
+          )
+
+          func main() {
+              body := []byte(`{
+            "model": "kling-4.5-preview-draft",
+            "draft_task_id": "9b2a1111-3333-4444-8888-555566667777"
+          }`)
+
+              req, err := http.NewRequest(http.MethodPost, "https://api.apipod.ai/v1/videos/generations", bytes.NewReader(body))
+              if err != nil {
+                  panic(err)
+              }
+              req.Header.Set("Authorization", "Bearer "+os.Getenv("APIPOD_API_KEY"))
+              req.Header.Set("Content-Type", "application/json")
+
+              resp, err := http.DefaultClient.Do(req)
+              if err != nil {
+                  panic(err)
+              }
+              defer resp.Body.Close()
+              out, _ := io.ReadAll(resp.Body)
+              fmt.Println(resp.Status, string(out))
+          }
+      - lang: Rust
+        label: Rust
+        source: |-
+          use reqwest::Client;
+          use serde_json::json;
+          use std::env;
+
+          #[tokio::main]
+          async fn main() -> Result<(), Box<dyn std::error::Error>> {
+              let payload = json!({
+                "model": "kling-4.5-preview-draft",
+                "draft_task_id": "9b2a1111-3333-4444-8888-555566667777"
+              });
+              let response = Client::new()
+                  .post("https://api.apipod.ai/v1/videos/generations")
+                  .bearer_auth(env::var("APIPOD_API_KEY")?)
+                  .json(&payload)
+                  .send()
+                  .await?
+                  .error_for_status()?;
+
+              println!("{}", response.text().await?);
+              Ok(())
+          }
+      - lang: JavaScript
+        label: JavaScript
+        source: |-
+          const response = await fetch("https://api.apipod.ai/v1/videos/generations", {
+            method: "POST",
+            headers: {
+              Authorization: `Bearer ${process.env.APIPOD_API_KEY}`,
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify({
+              model: "kling-4.5-preview-draft",
+              draft_task_id: "9b2a1111-3333-4444-8888-555566667777",
+            }),
+          });
+
+          if (!response.ok) {
+            throw new Error(`APIPod request failed: ${response.status} ${await response.text()}`);
+          }
+
+          console.log(await response.json());
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: APIPod API key
+      description: 在 Authorization 请求头中使用 Bearer APIPod_API_KEY。

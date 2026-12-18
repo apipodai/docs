@@ -1,0 +1,24 @@
+---
+title: "Kling 4.5 Preview Text to Video"
+description: "Kling 4.5 Preview T2V generates 3-45 second coherent multi-shot clips with native multilingual stereo audio at 480p Draft ($0.055/s) or direct 1080p Final ($0.220/s)."
+openapi: "api-reference/openapi/kling-4.5--kling-4.5-preview-t2v.yaml POST /v1/videos/generations"
+---
+
+## Usage notes
+
+- **Long screenplay prompts**: `prompt` is required and supports weighted lengths up to **52,000 English characters** or **22,000 non-English characters** (~16,000 tokens; mixed-language prompts scale proportionally). Describe camera blocking, multi-shot transitions, character actions, dialogue, music, and ambient foley directly in `prompt`.
+- **Duration & framing**: `duration` accepts any integer from `3` to `45` seconds (defaults to `5`). `aspect_ratio` supports `16:9` (default), `9:16`, `21:9`, `4:3`, `1:1`, `3:4`, and `adaptive` (automatically chooses framing from the prompt).
+- **Two-stage 480p Draft workflow**: set `resolution` to `480p` (`$0.055/s`) to iterate cheaply on composition, motion, and dialogue, then pass the completed `task_id` to [Kling 4.5 Preview Draft to Video](/kling-4.5/kling-4.5-preview-draft) within **14 days** to render the matching `1080p` final video (`$0.220/s`), or render `1080p` directly (`default`).
+- **Native stereo audio & watermark**: every clip is generated with synchronized stereo audio, so `generate_audio` is not accepted. An optional boolean `watermark` (defaults to `false`) controls whether the watermarked output stream is returned.
+- **Not supported**: image, video, audio, element, or voice inputs (use [Kling 4.5 Preview Image to Video](/kling-4.5/kling-4.5-preview-i2v) for first/last frames, or [Kling 4.0 Reference to Video](/kling-4.0/kling-4.0-r2v) for Omni references), `720p` / `4k`, `negative_prompt`, `multi_shot` / `multi_prompt`, `draft`, and `precision_mode`.
+
+## Billing
+
+| Resolution | Rate per Output Second | Notes |
+| --- | --- | --- |
+| `480p` (Draft) | `$0.055 / s` | Promotable to `1080p` within 14 days via `kling-4.5-preview-draft` |
+| `1080p` (Final, default) | `$0.220 / s` | Direct high-definition render; failed tasks are refunded automatically |
+
+## Task flow
+
+The create call returns `data.task_id`. Poll [Query video task](/query-video-task) until `status` is `completed` (outputs in `data.result`) or `failed`, or pass `callback_url` to receive terminal state notifications.

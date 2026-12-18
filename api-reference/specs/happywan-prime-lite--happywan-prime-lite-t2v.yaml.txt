@@ -1,0 +1,183 @@
+{
+  "components": {
+    "schemas": {
+      "Input": {
+        "properties": {
+          "aspect_ratio": {
+            "default": "16:9",
+            "description": "Output aspect ratio.",
+            "enum": [
+              "16:9",
+              "9:16",
+              "1:1",
+              "4:3",
+              "3:4",
+              "21:9",
+              "adaptive"
+            ],
+            "type": "string",
+            "x-apipod-ui": {
+              "order": 5,
+              "widget": "select"
+            }
+          },
+          "callback_url": {
+            "description": "Optional webhook callback URL.",
+            "format": "uri",
+            "type": "string",
+            "x-apipod-ui": {
+              "advanced": true,
+              "order": 6,
+              "widget": "input"
+            }
+          },
+          "duration": {
+            "default": 10,
+            "description": "Duration in seconds (10-45).",
+            "maximum": 45,
+            "minimum": 10,
+            "type": "integer",
+            "x-apipod-ui": {
+              "order": 4,
+              "widget": "slider"
+            }
+          },
+          "model": {
+            "default": "happywan-prime-lite-t2v",
+            "enum": [
+              "happywan-prime-lite-t2v"
+            ],
+            "type": "string",
+            "x-apipod-ui": {
+              "hidden": true
+            }
+          },
+          "negative_prompt": {
+            "description": "Optional elements to avoid in the generated video.",
+            "maxLength": 2500,
+            "type": "string",
+            "x-apipod-ui": {
+              "advanced": true,
+              "order": 2,
+              "rows": 2,
+              "widget": "textarea"
+            }
+          },
+          "prompt": {
+            "description": "Detailed video prompt describing subject, motion, camera angle, lighting, and spoken audio.",
+            "maxLength": 25000,
+            "minLength": 1,
+            "type": "string",
+            "x-apipod-ui": {
+              "order": 1,
+              "rows": 4,
+              "widget": "textarea"
+            }
+          },
+          "resolution": {
+            "default": "720p",
+            "description": "Output video resolution ($0.042/s at 480p, $0.084/s at 720p, $0.168/s at 1080p).",
+            "enum": [
+              "480p",
+              "720p",
+              "1080p"
+            ],
+            "type": "string",
+            "x-apipod-ui": {
+              "order": 3,
+              "widget": "select"
+            }
+          }
+        },
+        "required": [
+          "model",
+          "prompt"
+        ],
+        "type": "object"
+      },
+      "SubmitResponse": {
+        "properties": {
+          "data": {
+            "properties": {
+              "task_id": {
+                "type": "string"
+              }
+            },
+            "type": "object"
+          }
+        },
+        "type": "object"
+      }
+    },
+    "securitySchemes": {
+      "apiKeyAuth": {
+        "scheme": "bearer",
+        "type": "http"
+      }
+    }
+  },
+  "info": {
+    "description": "Value-priced accelerated HappyWan Prime Text-to-Video API generating 10-45s clips at 480p/720p/1080p with native synchronized audio.",
+    "title": "HappyWan Prime Lite Text to Video",
+    "version": "1.0.0",
+    "x-apipod-metadata": {
+      "category": "text_to_video",
+      "modelId": "happywan-prime-lite-t2v",
+      "modelType": "video",
+      "provider": "alibaba"
+    }
+  },
+  "openapi": "3.0.4",
+  "paths": {
+    "/v1/videos/generations": {
+      "post": {
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Input"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SubmitResponse"
+                }
+              }
+            },
+            "description": "Success"
+          }
+        },
+        "security": [
+          {
+            "apiKeyAuth": []
+          }
+        ],
+        "summary": "Create HappyWan Prime Lite Text-to-Video Task",
+        "x-apipod-async": {
+          "polling": {
+            "completedValues": [
+              "completed"
+            ],
+            "failedValues": [
+              "failed",
+              "error"
+            ],
+            "interval": 5000,
+            "maxAttempts": 600,
+            "outputField": "data.result",
+            "statusField": "data.status"
+          },
+          "statusEndpoint": "/v1/videos/tasks/{task_id}",
+          "taskIdField": "data.task_id"
+        },
+        "x-apipod-mode": "async"
+      }
+    }
+  }
+}

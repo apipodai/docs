@@ -1,0 +1,21 @@
+---
+title: "Kling 4.5 Preview 草稿转正"
+description: "Kling 4.5 Preview Draft 专用于将 14 天内由 kling-4.5-preview-t2v 或 kling-4.5-preview-i2v 生成的已完成 480p 样片升维渲染为 1080p 高清成片（$0.220/秒）。"
+openapi: "api-reference/openapi/kling-4.5--kling-4.5-preview-draft.zh.yaml POST /v1/videos/generations"
+---
+
+## 使用说明
+
+- **跨文生 / 图生统一转正入口**：必填 `draft_task_id`，传入当前账号在过去 **14 天内**通过 [Kling 4.5 Preview 文生视频](/zh-CN/kling-4.5/kling-4.5-preview-t2v) 或 [Kling 4.5 Preview 图生视频](/zh-CN/kling-4.5/kling-4.5-preview-i2v) 创建且状态为 `completed` 的 `480p` 样片 `task_id`。
+- **自动继承原草稿参数**：提示词、首尾帧、真实时长（`3–45` 秒）、画幅比例、镜头运动与立体声音轨均由原草稿自动继承，并强制锁定在生成原样片的同一上游渠道执行。请求中严禁夹带 `prompt`、`image_urls`、`duration`、`aspect_ratio`、`seed`、`web_search` 或 `draft`，否则直接返回 `400 Bad Request`。
+- **固定 1080p 输出与准入边界**：`resolution` 默认且仅支持 `1080p`。`1080p` 直出任务、已转正成片任务、未完成任务、超过 14 天有效期的草稿或其他模型的任务均不可转正。
+- **水印开关**：可选布尔参数 `watermark`（默认 `false`）设为 `true` 时返回带水印的 `1080p` 视频地址。
+
+## 计费
+
+固定按 **`$0.220 / 秒` × 原 `480p` 草稿落库的权威时长（`3–45` 秒）** 一口价计费（客户端无法通过篡改参数影响计费时长）。提交预扣金额即最终结算金额，任务失败自动全额退还。
+
+## 任务流程
+
+1. 先调用 `kling-4.5-preview-t2v` 或 `kling-4.5-preview-i2v`（指定 `resolution: "480p"`，`$0.055/秒`）生成低成本样片，并通过[查询视频任务](/zh-CN/query-video-task)确认状态变为 `completed`。
+2. 在样片创建后 **14 天内**，调用 `kling-4.5-preview-draft` 并传入该 `draft_task_id`，再轮询[查询视频任务](/zh-CN/query-video-task)（或配置 `callback_url`）即可在 `data.result` 获取 `1080p` 高清成片地址。

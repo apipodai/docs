@@ -1,0 +1,21 @@
+---
+title: "Kling 4.5 Preview Draft to Video"
+description: "Kling 4.5 Preview Draft promotes any completed 480p draft from kling-4.5-preview-t2v or kling-4.5-preview-i2v into a 1080p final video ($0.220/s) within 14 days."
+openapi: "api-reference/openapi/kling-4.5--kling-4.5-preview-draft.yaml POST /v1/videos/generations"
+---
+
+## Usage notes
+
+- **Unified 480p → 1080p promotion endpoint**: pass `draft_task_id` (required) referencing a `completed` `480p` draft task created by the same account on either [Kling 4.5 Preview Text to Video](/kling-4.5/kling-4.5-preview-t2v) or [Kling 4.5 Preview Image to Video](/kling-4.5/kling-4.5-preview-i2v) within the last **14 days**.
+- **Inherited creative parameters**: prompt, opening/closing frames, duration (`3–45s`), framing, motion trajectory, and stereo audio are automatically inherited from the source draft and pinned to the original upstream generation account. Sending `prompt`, `image_urls`, `duration`, `aspect_ratio`, `seed`, `web_search`, or `draft` is rejected with `400 Bad Request`.
+- **Fixed 1080p output**: `resolution` defaults to and supports only `1080p`. Direct `1080p` tasks, already-promoted final tasks, incomplete tasks, expired drafts (> 14 days), or tasks from other models cannot be promoted.
+- **Watermark**: optional boolean `watermark` (defaults to `false`) selects the watermarked `1080p` output URL when set to `true`.
+
+## Billing
+
+Billed at a flat **`$0.220 / second`** strictly multiplied by the **persisted duration (`3–45s`) of the source `480p` draft task**. Pre-deduction at submission matches final settlement with no post-hoc duration probing, and failed tasks are automatically refunded in full.
+
+## Task flow
+
+1. Submit a `480p` draft (`$0.055/s`) on `kling-4.5-preview-t2v` or `kling-4.5-preview-i2v` and poll [Query video task](/query-video-task) until `status` is `completed`.
+2. Within **14 days**, submit `model: "kling-4.5-preview-draft"` with `draft_task_id` set to that `480p` task ID, then poll [Query video task](/query-video-task) (or use `callback_url`) to retrieve the `1080p` final video URL in `data.result`.

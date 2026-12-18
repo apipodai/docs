@@ -1,5 +1,5 @@
 ---
 title: "Seedance 2.5 Draft"
-description: "Seedance 2.5 Draft 是两段式工作流：按普通请求提交生成低成本的 480p 样片，样片完成后把其任务 ID 作为 draft_task_id 提交即可生成 1080p 成片。成片复用样片的提示词、素材、时长、画幅、seed 与音频设置，并固定在生成样片的同一账号上执行。"
+description: "先生成 480p 样片，再用当前账号 7 天内创建且已完成的样片任务 ID 生成 1080p 或 4K 成片。两步共用 seedance-2.5-draft，精修时沿用样片的提示词、素材、时长、画幅、随机种子和音频设置。"
 openapi: "api-reference/openapi/seedance--2-5-draft.zh.yaml POST /v1/videos/generations"
 ---

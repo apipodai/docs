@@ -1,6 +1,6 @@
 {
   "source": "https://docs.apipod.ai",
-  "generatedAt": "2026-12-06T10:34:53.857Z",
+  "generatedAt": "2026-12-18T08:25:14.303Z",
   "sitemapCount": 93,
   "sourcePaths": [
     "/kling-3.0/kling-3.0-t2v",
@@ -97,7 +97,7 @@
     "/16809456d0",
     "/16809458d0"
   ],
-  "publicPageCount": 203,
+  "publicPageCount": 241,
   "schemaOnlyCount": 36,
   "schemaPaths": [
     "/14024404d0",
@@ -1250,7 +1250,7 @@
       "schema": true,
       "modelId": "veo3-1-fast-ref",
       "classifications": [
-        "image_to_video"
+        "reference_to_video"
       ],
       "modelInfo": {
         "providerId": "google",
@@ -1268,8 +1268,8 @@
         }
       },
       "introduction": {
-        "en": "Veo 3.1 Fast Ref is Google Veo 3.1's multi-reference video route, using up to three subject or style images to guide character, lighting, and color consistency. In APIPod, the public model ID is veo3-1-fast-ref. It supports image-to-video, accepts text and image inputs, and returns results through asynchronous video tasks.",
-        "zh": "Veo 3.1 Fast Ref 是 Google Veo 3.1 的多参考图视频路由，可使用最多 3 张主体或风格参考图控制角色、光线和色调的一致性。在 APIPod 中，公开模型 ID 为 veo3-1-fast-ref，支持图生视频；接受文本、图片输入，并通过异步视频任务返回结果。"
+        "en": "Veo 3.1 Fast Ref is Google Veo 3.1's multi-reference video route, using up to three subject or style images to guide character, lighting, and color consistency. In APIPod, the public model ID is veo3-1-fast-ref. It supports reference-to-video, accepts text and image inputs, and returns results through asynchronous video tasks.",
+        "zh": "Veo 3.1 Fast Ref 是 Google Veo 3.1 的多参考图视频路由，可使用最多 3 张主体或风格参考图控制角色、光线和色调的一致性。在 APIPod 中，公开模型 ID 为 veo3-1-fast-ref，支持参考生视频，接受文本、图片输入，并通过异步视频任务返回结果。"
       },
       "source": "localhost:8080/public/schemas/veo3-1-fast-ref"
     },
@@ -1401,7 +1401,7 @@
       "schema": true,
       "modelId": "seedance-2.0-r2v",
       "classifications": [
-        "image_to_video"
+        "reference_to_video"
       ],
       "modelInfo": {
         "providerId": "bytedance",
@@ -1420,8 +1420,8 @@
         }
       },
       "introduction": {
-        "en": "Seedance 2.0 Reference to Video is a standard route that uses reference images, video, or audio to guide subjects, motion, visual style, and sound. The Seedance family emphasizes prompt following, coherent motion, multi-shot storytelling, and synchronized audio. In APIPod, the public model ID is seedance-2.0-r2v. It supports image-to-video, accepts text, image and video inputs, and returns results through asynchronous video tasks.",
-        "zh": "Seedance 2.0 参考生视频是标准路由，使用参考图片、视频或音频引导主体、动作、视觉风格和声音。Seedance 系列强调提示词遵循、连贯运动、多镜头叙事和音画同步。在 APIPod 中，公开模型 ID 为 seedance-2.0-r2v，支持图生视频；接受文本、图片、视频输入，并通过异步视频任务返回结果。"
+        "en": "Seedance 2.0 Reference to Video is a standard route that uses reference images, video, or audio to guide subjects, motion, visual style, and sound. The Seedance family emphasizes prompt following, coherent motion, multi-shot storytelling, and synchronized audio. In APIPod, the public model ID is seedance-2.0-r2v. It supports reference-to-video, accepts text, image and video inputs, and returns results through asynchronous video tasks.",
+        "zh": "Seedance 2.0 参考生视频是标准路由，使用参考图片、视频或音频引导主体、动作、视觉风格和声音。Seedance 系列强调提示词遵循、连贯运动、多镜头叙事和音画同步。在 APIPod 中，公开模型 ID 为 seedance-2.0-r2v，支持参考生视频，接受文本、图片、视频输入，并通过异步视频任务返回结果。"
       },
       "source": "localhost:8080/public/schemas/seedance-2.0-r2v"
     },
@@ -1494,9 +1494,7 @@
       "schema": true,
       "modelId": "seedance-2.0-fast-r2v",
       "classifications": [
-        "text_to_video",
-        "image_to_video",
-        "video_to_video"
+        "reference_to_video"
       ],
       "modelInfo": {
         "providerId": "bytedance",
@@ -1517,8 +1515,8 @@
         }
       },
       "introduction": {
-        "en": "Seedance 2.0 Fast Reference to Video is a lower-latency route that uses reference images, video, or audio to guide subjects, motion, visual style, and sound. The Seedance family emphasizes prompt following, coherent motion, multi-shot storytelling, and synchronized audio. In APIPod, the public model ID is seedance-2.0-fast-r2v. It supports text-to-video, image-to-video and video-to-video, accepts text, image, audio and video inputs, and returns results through asynchronous video tasks.",
-        "zh": "Seedance 2.0 Fast 参考生视频是低延迟路由，使用参考图片、视频或音频引导主体、动作、视觉风格和声音。Seedance 系列强调提示词遵循、连贯运动、多镜头叙事和音画同步。在 APIPod 中，公开模型 ID 为 seedance-2.0-fast-r2v，支持文生视频、图生视频、视频到视频；接受文本、图片、音频、视频输入，并通过异步视频任务返回结果。"
+        "en": "Seedance 2.0 Fast Reference to Video is a lower-latency route that uses reference images, video, or audio to guide subjects, motion, visual style, and sound. The Seedance family emphasizes prompt following, coherent motion, multi-shot storytelling, and synchronized audio. In APIPod, the public model ID is seedance-2.0-fast-r2v. It supports reference-to-video, accepts text, image, audio and video inputs, and returns results through asynchronous video tasks.",
+        "zh": "Seedance 2.0 Fast 参考生视频是低延迟路由，使用参考图片、视频或音频引导主体、动作、视觉风格和声音。Seedance 系列强调提示词遵循、连贯运动、多镜头叙事和音画同步。在 APIPod 中，公开模型 ID 为 seedance-2.0-fast-r2v，支持参考生视频，接受文本、图片、音频、视频输入，并通过异步视频任务返回结果。"
       },
       "source": "localhost:8080/public/schemas/seedance-2.0-fast-r2v"
     },
@@ -1738,7 +1736,7 @@
       "schema": true,
       "modelId": "gemini-omni-r2v",
       "classifications": [
-        "image_to_video"
+        "reference_to_video"
       ],
       "modelInfo": {
         "providerId": "google",
@@ -1756,8 +1754,8 @@
         }
       },
       "introduction": {
-        "en": "Gemini Omni R2V is APIPod's reference-to-video routing mode for the configured Gemini Omni channel. It uses one to five reference images to guide subject and visual consistency. In APIPod, the public model ID is gemini-omni-r2v. It supports image-to-video, accepts text and image inputs, and returns results through asynchronous video tasks.",
-        "zh": "Gemini Omni R2V 是 APIPod 为已配置 Gemini Omni 通道提供的参考生视频路由模式，支持使用 1 至 5 张参考图引导主体和视觉一致性。在 APIPod 中，公开模型 ID 为 gemini-omni-r2v，支持图生视频；接受文本、图片输入，并通过异步视频任务返回结果。"
+        "en": "Gemini Omni R2V is APIPod's reference-to-video routing mode for the configured Gemini Omni channel. It uses one to five reference images to guide subject and visual consistency. In APIPod, the public model ID is gemini-omni-r2v. It supports reference-to-video, accepts text and image inputs, and returns results through asynchronous video tasks.",
+        "zh": "Gemini Omni R2V 是 APIPod 为已配置 Gemini Omni 通道提供的参考生视频路由模式，支持使用 1 至 5 张参考图引导主体和视觉一致性。在 APIPod 中，公开模型 ID 为 gemini-omni-r2v，支持参考生视频，接受文本、图片输入，并通过异步视频任务返回结果。"
       },
       "source": "localhost:8080/public/schemas/gemini-omni-r2v"
     },
@@ -1858,7 +1856,7 @@
       "schema": true,
       "modelId": "gemini-omni-flash-1.1-r2v",
       "classifications": [
-        "image_to_video"
+        "reference_to_video"
       ],
       "modelInfo": {
         "providerId": "google",
@@ -1947,7 +1945,7 @@
       "schema": true,
       "modelId": "gemini-omni-flash-1.1-lite-r2v",
       "classifications": [
-        "image_to_video"
+        "reference_to_video"
       ],
       "modelInfo": {
         "providerId": "tokengo",
@@ -1965,7 +1963,7 @@
         }
       },
       "introduction": {
-        "en": "Gemini Omni Flash 1.1 Lite R2V is the reference-to-video mode of the Gemini Omni Flash 1.1 budget tier, fusing one to seven reference images into a fixed 10-second clip with synchronized audio while keeping subject consistency. In APIPod, the public model ID is gemini-omni-flash-1.1-lite-r2v. It supports image-to-video, accepts text and image inputs, and returns results through asynchronous video tasks.",
+        "en": "Gemini Omni Flash 1.1 Lite R2V is the reference-to-video mode of the Gemini Omni Flash 1.1 budget tier, fusing one to seven reference images into a fixed 10-second clip with synchronized audio while keeping subject consistency. In APIPod, the public model ID is gemini-omni-flash-1.1-lite-r2v. It supports reference-to-video, accepts text and image inputs, and returns results through asynchronous video tasks.",
         "zh": "Gemini Omni Flash 1.1 Lite 参考生视频是 Gemini Omni Flash 1.1 特价档的参考生视频模式，融合 1-7 张参考图保持主体一致，输出固定 10 秒、自带同步音频的视频。在 APIPod 中，公开模型 ID 为 gemini-omni-flash-1.1-lite-r2v，支持图生视频，接受文本、图片输入，并通过异步视频任务返回结果。"
       },
       "source": "localhost:8080/public/schemas/gemini-omni-flash-1.1-lite-r2v"
@@ -2036,7 +2034,7 @@
       "schema": true,
       "modelId": "gemini-omni-flash-1.2-lite-r2v",
       "classifications": [
-        "image_to_video"
+        "reference_to_video"
       ],
       "modelInfo": {
         "providerId": "google",
@@ -2054,8 +2052,8 @@
         }
       },
       "introduction": {
-        "en": "Gemini Omni Flash 1.2 Lite fuses 1-10 reference images of characters, products or scenes into a consistent 3-15 second video with synchronized audio. In APIPod, the public model ID is gemini-omni-flash-1.2-lite-r2v. It supports image-to-video, accepts text and image inputs, and returns results through asynchronous video tasks.",
-        "zh": "Gemini Omni Flash 1.2 特价版参考生视频融合 1-10 张人物、商品或场景参考图，生成主体一致的 3-15 秒视频，成片自带同步音频。在 APIPod 中，公开模型 ID 为 gemini-omni-flash-1.2-lite-r2v，支持图生视频；接受文本、图片输入，并通过异步视频任务返回结果。"
+        "en": "Gemini Omni Flash 1.2 Lite fuses 1-10 reference images of characters, products or scenes into a consistent 3-15 second video with synchronized audio. In APIPod, the public model ID is gemini-omni-flash-1.2-lite-r2v. It supports reference-to-video, accepts text and image inputs, and returns results through asynchronous video tasks.",
+        "zh": "Gemini Omni Flash 1.2 特价版参考生视频融合 1-10 张人物、商品或场景参考图，生成主体一致的 3-15 秒视频，成片自带同步音频。在 APIPod 中，公开模型 ID 为 gemini-omni-flash-1.2-lite-r2v，支持参考生视频，接受文本、图片输入，并通过异步视频任务返回结果。"
       },
       "source": "localhost:8080/public/schemas/gemini-omni-flash-1.2-lite-r2v"
     },
@@ -2250,8 +2248,7 @@
       "schema": true,
       "modelId": "minimax-h3-r2v",
       "classifications": [
-        "image_to_video",
-        "video_to_video"
+        "reference_to_video"
       ],
       "modelInfo": {
         "providerId": "minimax",
@@ -2271,8 +2268,8 @@
         }
       },
       "introduction": {
-        "en": "MiniMax H3 Reference to Video is a dedicated mode in MiniMax's multimodal H3 video family that combines image, video, and audio references. APIPod currently exposes a 768P or 2K, 4-to-15-second asynchronous contract for this family. In APIPod, the public model ID is minimax-h3-r2v. It supports image-to-video and video-to-video, accepts text, image, audio and video inputs, and returns results through asynchronous video tasks.",
-        "zh": "MiniMax H3 参考生视频是 MiniMax H3 多模态视频系列的独立模式，组合图片、视频和音频参考素材；APIPod 当前为该系列提供 768P 或 2K、4 至 15 秒的异步生成契约。在 APIPod 中，公开模型 ID 为 minimax-h3-r2v，支持图生视频、视频到视频；接受文本、图片、音频、视频输入，并通过异步视频任务返回结果。"
+        "en": "MiniMax H3 Reference to Video is a dedicated mode in MiniMax's multimodal H3 video family that combines image, video, and audio references. APIPod currently exposes a 768P or 2K, 4-to-15-second asynchronous contract for this family. In APIPod, the public model ID is minimax-h3-r2v. It supports reference-to-video, accepts text, image, audio and video inputs, and returns results through asynchronous video tasks.",
+        "zh": "MiniMax H3 参考生视频是 MiniMax H3 多模态视频系列的独立模式，组合图片、视频和音频参考素材；APIPod 当前为该系列提供 768P 或 2K、4 至 15 秒的异步生成契约。在 APIPod 中，公开模型 ID 为 minimax-h3-r2v，支持参考生视频，接受文本、图片、音频、视频输入，并通过异步视频任务返回结果。"
       },
       "source": "localhost:8080/public/schemas/minimax-h3-r2v"
     },
@@ -2537,8 +2534,7 @@
       "schema": true,
       "modelId": "kling-3.0-omni-r2v",
       "classifications": [
-        "image_to_video",
-        "video_to_video"
+        "reference_to_video"
       ],
       "modelInfo": {
         "providerId": "kling",
@@ -2659,8 +2655,7 @@
       "schema": true,
       "modelId": "kling-4.0-r2v",
       "classifications": [
-        "image_to_video",
-        "video_to_video"
+        "reference_to_video"
       ],
       "modelInfo": {
         "providerId": "kling",
@@ -2684,6 +2679,97 @@
         "zh": "Kling 4.0 R2V 是 APIPod 面向可灵 Kling 4.0 提供的全能参考生视频模式，可组合最多 10 张参考图、5 段参考视频、7 个主体与 3 个音色，生成 3-30 秒带原生音频的视频。在 APIPod 中，公开模型 ID 为 kling-4.0-r2v。它接受文本、图片、视频与音频输入，可在提示词中以 @image_N / @video_N / @名称 引用，并通过异步视频任务返回结果。"
       },
       "source": "localhost:8080/public/schemas/kling-4.0-r2v"
+    },
+    {
+      "slug": "kling-4.5/kling-4.5-preview-t2v",
+      "title": "Kling 4.5 Preview Text to Video",
+      "legacy": "/kling-4.5/kling-4.5-preview-t2v",
+      "schema": true,
+      "modelId": "kling-4.5-preview-t2v",
+      "classifications": [
+        "text_to_video"
+      ],
+      "source": "localhost:8080/public/schemas/kling-4.5-preview-t2v",
+      "modelInfo": {
+        "providerId": "kling",
+        "seriesId": "kling-4.5",
+        "inputTypes": [
+          "text"
+        ],
+        "outputTypes": [
+          "video"
+        ],
+        "lifecycle": "ga",
+        "displayName": {
+          "en": "Kling 4.5 Preview Text to Video",
+          "zh": "Kling 4.5 Preview 文生视频"
+        }
+      },
+      "introduction": {
+        "en": "Kling 4.5 Preview T2V is APIPod's text-to-video endpoint for Kuaishou Kling 4.5 Preview, generating 3-45 second coherent multi-shot clips with native multilingual stereo audio across 7 aspect ratios at 480p Draft ($0.055/s) or direct 1080p Final ($0.220/s). In APIPod, the public model ID is kling-4.5-preview-t2v.",
+        "zh": "Kling 4.5 Preview T2V 是 APIPod 面向快手可灵 Kling 4.5 Preview 提供的文生视频接口，支持单次生成 3-45 秒带多语种原生立体声的连贯多镜头视频，提供 480p 样片（$0.055/秒）与 1080p 直出成片（$0.220/秒）及 7 档画幅。在 APIPod 中，公开模型 ID 为 kling-4.5-preview-t2v。"
+      }
+    },
+    {
+      "slug": "kling-4.5/kling-4.5-preview-i2v",
+      "title": "Kling 4.5 Preview Image to Video",
+      "legacy": "/kling-4.5/kling-4.5-preview-i2v",
+      "schema": true,
+      "modelId": "kling-4.5-preview-i2v",
+      "classifications": [
+        "image_to_video"
+      ],
+      "source": "localhost:8080/public/schemas/kling-4.5-preview-i2v",
+      "modelInfo": {
+        "providerId": "kling",
+        "seriesId": "kling-4.5",
+        "inputTypes": [
+          "text",
+          "image"
+        ],
+        "outputTypes": [
+          "video"
+        ],
+        "lifecycle": "ga",
+        "displayName": {
+          "en": "Kling 4.5 Preview Image to Video",
+          "zh": "Kling 4.5 Preview 图生视频"
+        }
+      },
+      "introduction": {
+        "en": "Kling 4.5 Preview I2V is APIPod's first/last-frame image-to-video endpoint for Kuaishou Kling 4.5 Preview, animating a required opening frame and optional closing frame into 3-45 second video with native stereo audio at 480p ($0.055/s) or 1080p ($0.220/s). In APIPod, the public model ID is kling-4.5-preview-i2v.",
+        "zh": "Kling 4.5 Preview I2V 是 APIPod 面向快手可灵 Kling 4.5 Preview 提供的首尾帧图生视频接口，基于必填首帧与可选尾帧生成 3-45 秒带原生立体声的视频，支持 480p 样片（$0.055/秒）与 1080p 成片（$0.220/秒）。在 APIPod 中，公开模型 ID 为 kling-4.5-preview-i2v。"
+      }
+    },
+    {
+      "slug": "kling-4.5/kling-4.5-preview-draft",
+      "title": "Kling 4.5 Preview Draft to Video",
+      "legacy": "/kling-4.5/kling-4.5-preview-draft",
+      "schema": true,
+      "modelId": "kling-4.5-preview-draft",
+      "classifications": [
+        "video_to_video"
+      ],
+      "source": "localhost:8080/public/schemas/kling-4.5-preview-draft",
+      "modelInfo": {
+        "providerId": "kling",
+        "seriesId": "kling-4.5",
+        "inputTypes": [
+          "video"
+        ],
+        "outputTypes": [
+          "video"
+        ],
+        "lifecycle": "ga",
+        "displayName": {
+          "en": "Kling 4.5 Preview Draft to Video",
+          "zh": "Kling 4.5 Preview 草稿转正"
+        }
+      },
+      "introduction": {
+        "en": "Kling 4.5 Preview Draft upgrades any completed 480p draft task created on kling-4.5-preview-t2v or kling-4.5-preview-i2v within the last 14 days into a 1080p final video ($0.220/s billed strictly by the source draft duration). In APIPod, the public model ID is kling-4.5-preview-draft.",
+        "zh": "Kling 4.5 Preview Draft 专用于将 14 天内由 kling-4.5-preview-t2v 或 kling-4.5-preview-i2v 生成的已完成 480p 样片升维渲染为 1080p 高清成片（按原草稿真实秒数 × $0.220/秒一口价计费）。在 APIPod 中，公开模型 ID 为 kling-4.5-preview-draft。"
+      }
     },
     {
       "slug": "motion-control/motion-control-m1",
@@ -2782,7 +2868,7 @@
       "schema": true,
       "modelId": "seedance-1.0-lite-i2v-ref",
       "classifications": [
-        "image_to_video"
+        "reference_to_video"
       ],
       "source": "localhost:8080/public/schemas/seedance-1.0-lite-i2v-ref",
       "modelInfo": {
@@ -2801,8 +2887,8 @@
         }
       },
       "introduction": {
-        "en": "Seedance 1.0 Lite Image to Video is a standard route that animates a required first-frame image and can use an optional last frame where the public schema allows it. The Seedance family emphasizes prompt following, coherent motion, multi-shot storytelling, and synchronized audio. In APIPod, the public model ID is seedance-1.0-lite-i2v-ref. It supports image-to-video, accepts text and image inputs, and returns results through asynchronous video tasks.",
-        "zh": "Seedance 1.0 Lite 图生视频是标准路由，以必填首帧图片生成视频，并在公开 schema 允许时使用可选尾帧。Seedance 系列强调提示词遵循、连贯运动、多镜头叙事和音画同步。在 APIPod 中，公开模型 ID 为 seedance-1.0-lite-i2v-ref，支持图生视频；接受文本、图片输入，并通过异步视频任务返回结果。"
+        "en": "Seedance 1.0 Lite Image to Video is a standard route that animates a required first-frame image and can use an optional last frame where the public schema allows it. The Seedance family emphasizes prompt following, coherent motion, multi-shot storytelling, and synchronized audio. In APIPod, the public model ID is seedance-1.0-lite-i2v-ref. It supports reference-to-video, accepts text and image inputs, and returns results through asynchronous video tasks.",
+        "zh": "Seedance 1.0 Lite 图生视频是标准路由，以必填首帧图片生成视频，并在公开 schema 允许时使用可选尾帧。Seedance 系列强调提示词遵循、连贯运动、多镜头叙事和音画同步。在 APIPod 中，公开模型 ID 为 seedance-1.0-lite-i2v-ref，支持参考生视频，接受文本、图片输入，并通过异步视频任务返回结果。"
       }
     },
     {
@@ -3047,8 +3133,7 @@
       "schema": true,
       "modelId": "seedance-2.0-mini-r2v",
       "classifications": [
-        "image_to_video",
-        "video_to_video"
+        "reference_to_video"
       ],
       "source": "localhost:8080/public/schemas/seedance-2.0-mini-r2v",
       "modelInfo": {
@@ -3069,8 +3154,8 @@
         }
       },
       "introduction": {
-        "en": "Seedance 2.0 Mini Reference to Video is a efficiency-oriented route for scaled workloads that uses reference images, video, or audio to guide subjects, motion, visual style, and sound. The Seedance family emphasizes prompt following, coherent motion, multi-shot storytelling, and synchronized audio. In APIPod, the public model ID is seedance-2.0-mini-r2v. It supports image-to-video and video-to-video, accepts text, audio, image and video inputs, and returns results through asynchronous video tasks.",
-        "zh": "Seedance 2.0 Mini 参考生视频是面向规模化调用的效率型路由，使用参考图片、视频或音频引导主体、动作、视觉风格和声音。Seedance 系列强调提示词遵循、连贯运动、多镜头叙事和音画同步。在 APIPod 中，公开模型 ID 为 seedance-2.0-mini-r2v，支持图生视频、视频到视频；接受文本、音频、图片、视频输入，并通过异步视频任务返回结果。"
+        "en": "Seedance 2.0 Mini Reference to Video is a efficiency-oriented route for scaled workloads that uses reference images, video, or audio to guide subjects, motion, visual style, and sound. The Seedance family emphasizes prompt following, coherent motion, multi-shot storytelling, and synchronized audio. In APIPod, the public model ID is seedance-2.0-mini-r2v. It supports reference-to-video, accepts text, audio, image and video inputs, and returns results through asynchronous video tasks.",
+        "zh": "Seedance 2.0 Mini 参考生视频是面向规模化调用的效率型路由，使用参考图片、视频或音频引导主体、动作、视觉风格和声音。Seedance 系列强调提示词遵循、连贯运动、多镜头叙事和音画同步。在 APIPod 中，公开模型 ID 为 seedance-2.0-mini-r2v，支持参考生视频，接受文本、音频、图片、视频输入，并通过异步视频任务返回结果。"
       }
     },
     {
@@ -3197,7 +3282,7 @@
       "schema": true,
       "modelId": "seedance-2.0-lite-r2v",
       "classifications": [
-        "image_to_video"
+        "reference_to_video"
       ],
       "modelInfo": {
         "providerId": "bytedance",
@@ -3216,8 +3301,8 @@
         }
       },
       "introduction": {
-        "en": "Seedance 2.0 Lite Reference to Video is a special-price full-capability route that generates video from image, video, and audio references. The Seedance family emphasizes prompt following, coherent motion, multi-shot storytelling, and synchronized audio. This is the special-price full-capability route: media URLs are reviewed by the asset service before submission, so plain public URLs still work in requests. In APIPod, the public model ID is seedance-2.0-lite-r2v. It supports image-to-video, accepts text, image and video inputs, and returns results through asynchronous video tasks.",
-        "zh": "Seedance 2.0 Lite 参考生视频是特价版满血路由，基于图片、视频与音频参考素材生成视频。Seedance 系列强调提示词遵循、连贯运动、多镜头叙事和音画同步。该模型为特价版满血路由：真人素材在提交生成前会经素材服务统一送审，请求中直接传入公开 URL 即可。在 APIPod 中，公开模型 ID 为 seedance-2.0-lite-r2v，支持图生视频；接受文本、图片、视频输入，并通过异步视频任务返回结果。"
+        "en": "Seedance 2.0 Lite Reference to Video is a special-price full-capability route that generates video from image, video, and audio references. The Seedance family emphasizes prompt following, coherent motion, multi-shot storytelling, and synchronized audio. This is the special-price full-capability route: media URLs are reviewed by the asset service before submission, so plain public URLs still work in requests. In APIPod, the public model ID is seedance-2.0-lite-r2v. It supports reference-to-video, accepts text, image and video inputs, and returns results through asynchronous video tasks.",
+        "zh": "Seedance 2.0 Lite 参考生视频是特价版满血路由，基于图片、视频与音频参考素材生成视频。Seedance 系列强调提示词遵循、连贯运动、多镜头叙事和音画同步。该模型为特价版满血路由：真人素材在提交生成前会经素材服务统一送审，请求中直接传入公开 URL 即可。在 APIPod 中，公开模型 ID 为 seedance-2.0-lite-r2v，支持参考生视频，接受文本、图片、视频输入，并通过异步视频任务返回结果。"
       },
       "source": "localhost:8080/public/schemas/seedance-2.0-lite-r2v"
     },
@@ -3287,7 +3372,7 @@
       "schema": true,
       "modelId": "seedance-2.0-fast-lite-r2v",
       "classifications": [
-        "image_to_video"
+        "reference_to_video"
       ],
       "modelInfo": {
         "providerId": "bytedance",
@@ -3306,8 +3391,8 @@
         }
       },
       "introduction": {
-        "en": "Seedance 2.0 Fast Lite Reference to Video is a special-price full-capability route that generates video from image, video, and audio references. The Seedance family emphasizes prompt following, coherent motion, multi-shot storytelling, and synchronized audio. This is the special-price full-capability route: media URLs are reviewed by the asset service before submission, so plain public URLs still work in requests. In APIPod, the public model ID is seedance-2.0-fast-lite-r2v. It supports image-to-video, accepts text, image and video inputs, and returns results through asynchronous video tasks.",
-        "zh": "Seedance 2.0 Fast Lite 参考生视频是特价极速版满血路由，基于图片、视频与音频参考素材生成视频。Seedance 系列强调提示词遵循、连贯运动、多镜头叙事和音画同步。该模型为特价版满血路由：真人素材在提交生成前会经素材服务统一送审，请求中直接传入公开 URL 即可。在 APIPod 中，公开模型 ID 为 seedance-2.0-fast-lite-r2v，支持图生视频；接受文本、图片、视频输入，并通过异步视频任务返回结果。"
+        "en": "Seedance 2.0 Fast Lite Reference to Video is a special-price full-capability route that generates video from image, video, and audio references. The Seedance family emphasizes prompt following, coherent motion, multi-shot storytelling, and synchronized audio. This is the special-price full-capability route: media URLs are reviewed by the asset service before submission, so plain public URLs still work in requests. In APIPod, the public model ID is seedance-2.0-fast-lite-r2v. It supports reference-to-video, accepts text, image and video inputs, and returns results through asynchronous video tasks.",
+        "zh": "Seedance 2.0 Fast Lite 参考生视频是特价极速版满血路由，基于图片、视频与音频参考素材生成视频。Seedance 系列强调提示词遵循、连贯运动、多镜头叙事和音画同步。该模型为特价版满血路由：真人素材在提交生成前会经素材服务统一送审，请求中直接传入公开 URL 即可。在 APIPod 中，公开模型 ID 为 seedance-2.0-fast-lite-r2v，支持参考生视频，接受文本、图片、视频输入，并通过异步视频任务返回结果。"
       },
       "source": "localhost:8080/public/schemas/seedance-2.0-fast-lite-r2v"
     },
@@ -3377,7 +3462,7 @@
       "schema": true,
       "modelId": "seedance-2.0-mini-lite-r2v",
       "classifications": [
-        "image_to_video"
+        "reference_to_video"
       ],
       "modelInfo": {
         "providerId": "bytedance",
@@ -3396,8 +3481,8 @@
         }
       },
       "introduction": {
-        "en": "Seedance 2.0 Mini Lite Reference to Video is a special-price full-capability route that generates video from image, video, and audio references. The Seedance family emphasizes prompt following, coherent motion, multi-shot storytelling, and synchronized audio. This is the special-price full-capability route: media URLs are reviewed by the asset service before submission, so plain public URLs still work in requests. In APIPod, the public model ID is seedance-2.0-mini-lite-r2v. It supports image-to-video, accepts text, image and video inputs, and returns results through asynchronous video tasks.",
-        "zh": "Seedance 2.0 Mini Lite 参考生视频是特价轻量版满血路由，基于图片、视频与音频参考素材生成视频。Seedance 系列强调提示词遵循、连贯运动、多镜头叙事和音画同步。该模型为特价版满血路由：真人素材在提交生成前会经素材服务统一送审，请求中直接传入公开 URL 即可。在 APIPod 中，公开模型 ID 为 seedance-2.0-mini-lite-r2v，支持图生视频；接受文本、图片、视频输入，并通过异步视频任务返回结果。"
+        "en": "Seedance 2.0 Mini Lite Reference to Video is a special-price full-capability route that generates video from image, video, and audio references. The Seedance family emphasizes prompt following, coherent motion, multi-shot storytelling, and synchronized audio. This is the special-price full-capability route: media URLs are reviewed by the asset service before submission, so plain public URLs still work in requests. In APIPod, the public model ID is seedance-2.0-mini-lite-r2v. It supports reference-to-video, accepts text, image and video inputs, and returns results through asynchronous video tasks.",
+        "zh": "Seedance 2.0 Mini Lite 参考生视频是特价轻量版满血路由，基于图片、视频与音频参考素材生成视频。Seedance 系列强调提示词遵循、连贯运动、多镜头叙事和音画同步。该模型为特价版满血路由：真人素材在提交生成前会经素材服务统一送审，请求中直接传入公开 URL 即可。在 APIPod 中，公开模型 ID 为 seedance-2.0-mini-lite-r2v，支持参考生视频，接受文本、图片、视频输入，并通过异步视频任务返回结果。"
       },
       "source": "localhost:8080/public/schemas/seedance-2.0-mini-lite-r2v"
     },
@@ -3467,7 +3552,7 @@
       "schema": true,
       "modelId": "seedance-2.5-r2v",
       "classifications": [
-        "image_to_video"
+        "reference_to_video"
       ],
       "modelInfo": {
         "providerId": "bytedance",
@@ -3486,8 +3571,8 @@
         }
       },
       "introduction": {
-        "en": "Seedance 2.5 Reference to Video is the official full-capability discount route that uses reference images, video, or audio to guide subjects, motion, visual style, and sound. The Seedance family emphasizes prompt following, coherent motion, multi-shot storytelling, and synchronized audio. This is a full-capability variant where media URLs are reviewed by the asset service before the task is submitted, so plain public URLs still work in requests. In APIPod, the public model ID is seedance-2.5-r2v. It supports image-to-video, accepts text, image and video inputs, and returns results through asynchronous video tasks.",
-        "zh": "Seedance 2.5 参考视频生成是官方满血折扣路由，使用参考图、参考视频或参考音频约束主体、运动、视觉风格与声音。Seedance 系列强调提示词遵循、连贯运动、多镜头叙事和音画同步。该系列为满血版：媒体 URL 会先经素材服务送审再提交任务，因此直接使用公网 URL 也可以。在 APIPod 中，公开模型 ID 为 seedance-2.5-r2v，支持图生视频；接受文本、图片、视频输入，并通过异步视频任务返回结果。"
+        "en": "Seedance 2.5 Reference to Video is the official full-capability discount route that uses reference images, video, or audio to guide subjects, motion, visual style, and sound. The Seedance family emphasizes prompt following, coherent motion, multi-shot storytelling, and synchronized audio. This is a full-capability variant where media URLs are reviewed by the asset service before the task is submitted, so plain public URLs still work in requests. In APIPod, the public model ID is seedance-2.5-r2v. It supports reference-to-video, accepts text, image and video inputs, and returns results through asynchronous video tasks.",
+        "zh": "Seedance 2.5 参考视频生成是官方满血折扣路由，使用参考图、参考视频或参考音频约束主体、运动、视觉风格与声音。Seedance 系列强调提示词遵循、连贯运动、多镜头叙事和音画同步。该系列为满血版：媒体 URL 会先经素材服务送审再提交任务，因此直接使用公网 URL 也可以。在 APIPod 中，公开模型 ID 为 seedance-2.5-r2v，支持参考生视频，接受文本、图片、视频输入，并通过异步视频任务返回结果。"
       },
       "source": "localhost:8080/public/schemas/seedance-2.5-r2v"
     },
@@ -3663,7 +3748,7 @@
       "schema": true,
       "modelId": "seedance-2.5-lite-r2v",
       "classifications": [
-        "image_to_video"
+        "reference_to_video"
       ],
       "modelInfo": {
         "providerId": "bytedance",
@@ -3682,8 +3767,8 @@
         }
       },
       "introduction": {
-        "en": "Seedance 2.5 Lite Reference to Video is the special-price full-capability route that uses reference images, video, or audio to guide subjects, motion, visual style, and sound. It accepts up to 30 reference images, 10 reference videos, and 10 reference audios, supports durations up to 30 seconds, and outputs 720p only. This is a full-capability variant where media URLs are reviewed by the asset service before the task is submitted, so plain public URLs still work in requests. In APIPod, the public model ID is seedance-2.5-lite-r2v. It supports image-to-video, accepts text, image and video inputs, and returns results through asynchronous video tasks.",
-        "zh": "Seedance 2.5 特价版参考视频生成是特价版满血路由，使用参考图、参考视频或参考音频约束主体、运动、视觉风格与声音。支持最多 30 张参考图、10 条参考视频和 10 段参考音频，时长最长 30 秒，仅输出 720p。该系列为满血版：媒体 URL 会先经素材服务送审再提交任务，因此直接使用公网 URL 也可以。在 APIPod 中，公开模型 ID 为 seedance-2.5-lite-r2v，支持图生视频；接受文本、图片、视频输入，并通过异步视频任务返回结果。"
+        "en": "Seedance 2.5 Lite Reference to Video is the special-price full-capability route that uses reference images, video, or audio to guide subjects, motion, visual style, and sound. It accepts up to 30 reference images, 10 reference videos, and 10 reference audios, supports durations up to 30 seconds, and outputs 720p only. This is a full-capability variant where media URLs are reviewed by the asset service before the task is submitted, so plain public URLs still work in requests. In APIPod, the public model ID is seedance-2.5-lite-r2v. It supports reference-to-video, accepts text, image and video inputs, and returns results through asynchronous video tasks.",
+        "zh": "Seedance 2.5 特价版参考视频生成是特价版满血路由，使用参考图、参考视频或参考音频约束主体、运动、视觉风格与声音。支持最多 30 张参考图、10 条参考视频和 10 段参考音频，时长最长 30 秒，仅输出 720p。该系列为满血版：媒体 URL 会先经素材服务送审再提交任务，因此直接使用公网 URL 也可以。在 APIPod 中，公开模型 ID 为 seedance-2.5-lite-r2v，支持参考生视频，接受文本、图片、视频输入，并通过异步视频任务返回结果。"
       },
       "source": "localhost:8080/public/schemas/seedance-2.5-lite-r2v"
     },
@@ -3911,8 +3996,7 @@
       "schema": true,
       "modelId": "wan3.0-r2v",
       "classifications": [
-        "image_to_video",
-        "video_to_video"
+        "reference_to_video"
       ],
       "source": "localhost:8080/public/schemas/wan3.0-r2v",
       "modelInfo": {
@@ -3934,8 +4018,8 @@
         }
       },
       "introduction": {
-        "en": "Wan 3.0 Reference to Video is a dedicated task mode in Alibaba's Wan video family that uses image, video, audio, file, or web references to guide generation. In APIPod, the public model ID is wan3.0-r2v. It supports image-to-video and video-to-video, accepts text, image, audio, video and file inputs, and returns results through asynchronous video tasks.",
-        "zh": "Wan 3.0 参考生视频是阿里 Wan Video模型的独立任务模式，使用图片、视频、音频、文件或网页参考素材引导生成。在 APIPod 中，公开模型 ID 为 wan3.0-r2v，支持图生视频、视频到视频；接受文本、图片、音频、视频、文件输入，并通过异步视频任务返回结果。"
+        "en": "Wan 3.0 Reference to Video is a dedicated task mode in Alibaba's Wan video family that uses image, video, audio, file, or web references to guide generation. In APIPod, the public model ID is wan3.0-r2v. It supports reference-to-video, accepts text, image, audio, video and file inputs, and returns results through asynchronous video tasks.",
+        "zh": "Wan 3.0 参考生视频是阿里 Wan Video模型的独立任务模式，使用图片、视频、音频、文件或网页参考素材引导生成。在 APIPod 中，公开模型 ID 为 wan3.0-r2v，支持参考生视频，接受文本、图片、音频、视频、文件输入，并通过异步视频任务返回结果。"
       }
     },
     {
@@ -4039,8 +4123,7 @@
       "schema": true,
       "modelId": "wan3.0-prime-r2v",
       "classifications": [
-        "image_to_video",
-        "video_to_video"
+        "reference_to_video"
       ],
       "source": "localhost:8080/public/schemas/wan3.0-prime-r2v",
       "modelInfo": {
@@ -4062,8 +4145,8 @@
         }
       },
       "introduction": {
-        "en": "Wan 3.0 Prime Reference to Video is the high-speed tier of Alibaba's Wan 3.0 video family that uses image, video, audio, file, or web references to guide generation, with significantly faster end-to-end generation. In APIPod, the public model ID is wan3.0-prime-r2v. It supports image-to-video and video-to-video, accepts text, image, audio, video and file inputs, and returns results through asynchronous video tasks.",
-        "zh": "Wan 3.0 Prime 参考生视频是阿里 Wan 3.0 视频模型的高速版，使用图片、视频、音频、文件或网页参考素材引导生成，端到端生成速度显著提升。在 APIPod 中，公开模型 ID 为 wan3.0-prime-r2v，支持图生视频、视频到视频；接受文本、图片、音频、视频、文件输入，并通过异步视频任务返回结果。"
+        "en": "Wan 3.0 Prime Reference to Video is the high-speed tier of Alibaba's Wan 3.0 video family that uses image, video, audio, file, or web references to guide generation, with significantly faster end-to-end generation. In APIPod, the public model ID is wan3.0-prime-r2v. It supports reference-to-video, accepts text, image, audio, video and file inputs, and returns results through asynchronous video tasks.",
+        "zh": "Wan 3.0 Prime 参考生视频是阿里 Wan 3.0 视频模型的高速版，使用图片、视频、音频、文件或网页参考素材引导生成，端到端生成速度显著提升。在 APIPod 中，公开模型 ID 为 wan3.0-prime-r2v，支持参考生视频，接受文本、图片、音频、视频、文件输入，并通过异步视频任务返回结果。"
       }
     },
     {
@@ -4161,7 +4244,7 @@
       "schema": true,
       "modelId": "seedance-2.0-spicy-r2v",
       "classifications": [
-        "image_to_video"
+        "reference_to_video"
       ],
       "modelInfo": {
         "providerId": "bytedance",
@@ -4180,8 +4263,8 @@
         }
       },
       "introduction": {
-        "en": "Seedance 2.0 Spicy Reference to Video is a standard route that uses reference images, video, or audio to guide subjects, motion, visual style, and sound. The Seedance family emphasizes prompt following, coherent motion, multi-shot storytelling, and synchronized audio. In APIPod, the public model ID is seedance-2.0-spicy-r2v. It supports image-to-video, accepts text, image and video inputs, and returns results through asynchronous video tasks.",
-        "zh": "Seedance 2.0 Spicy 参考生视频是标准路由，使用参考图片、视频或音频引导主体、动作、视觉风格和声音。Seedance 系列强调提示词遵循、连贯运动、多镜头叙事和音画同步。在 APIPod 中，公开模型 ID 为 seedance-2.0-spicy-r2v，支持图生视频；接受文本、图片、视频输入，并通过异步视频任务返回结果。"
+        "en": "Seedance 2.0 Spicy Reference to Video is a standard route that uses reference images, video, or audio to guide subjects, motion, visual style, and sound. The Seedance family emphasizes prompt following, coherent motion, multi-shot storytelling, and synchronized audio. In APIPod, the public model ID is seedance-2.0-spicy-r2v. It supports reference-to-video, accepts text, image and video inputs, and returns results through asynchronous video tasks.",
+        "zh": "Seedance 2.0 Spicy 参考生视频是标准路由，使用参考图片、视频或音频引导主体、动作、视觉风格和声音。Seedance 系列强调提示词遵循、连贯运动、多镜头叙事和音画同步。在 APIPod 中，公开模型 ID 为 seedance-2.0-spicy-r2v，支持参考生视频，接受文本、图片、视频输入，并通过异步视频任务返回结果。"
       },
       "source": "localhost:8080/public/schemas/seedance-2.0-spicy-r2v"
     },
@@ -4251,7 +4334,7 @@
       "schema": true,
       "modelId": "seedance-2.5-spicy-r2v",
       "classifications": [
-        "image_to_video"
+        "reference_to_video"
       ],
       "modelInfo": {
         "providerId": "bytedance",
@@ -4270,8 +4353,8 @@
         }
       },
       "introduction": {
-        "en": "Seedance 2.5 Spicy Reference to Video is the official full-capability discount route that uses reference images, video, or audio to guide subjects, motion, visual style, and sound. The Seedance family emphasizes prompt following, coherent motion, multi-shot storytelling, and synchronized audio. This is a full-capability variant where media URLs are reviewed by the asset service before the task is submitted, so plain public URLs still work in requests. In APIPod, the public model ID is seedance-2.5-spicy-r2v. It supports image-to-video, accepts text, image and video inputs, and returns results through asynchronous video tasks.",
-        "zh": "Seedance 2.5 参考视频生成是官方满血折扣路由，使用参考图、参考视频或参考音频约束主体、运动、视觉风格与声音。Seedance 系列强调提示词遵循、连贯运动、多镜头叙事和音画同步。该系列为满血版：媒体 URL 会先经素材服务送审再提交任务，因此直接使用公网 URL 也可以。在 APIPod 中，公开模型 ID 为 seedance-2.5-spicy-r2v，支持图生视频；接受文本、图片、视频输入，并通过异步视频任务返回结果。"
+        "en": "Seedance 2.5 Spicy Reference to Video is the official full-capability discount route that uses reference images, video, or audio to guide subjects, motion, visual style, and sound. The Seedance family emphasizes prompt following, coherent motion, multi-shot storytelling, and synchronized audio. This is a full-capability variant where media URLs are reviewed by the asset service before the task is submitted, so plain public URLs still work in requests. In APIPod, the public model ID is seedance-2.5-spicy-r2v. It supports reference-to-video, accepts text, image and video inputs, and returns results through asynchronous video tasks.",
+        "zh": "Seedance 2.5 参考视频生成是官方满血折扣路由，使用参考图、参考视频或参考音频约束主体、运动、视觉风格与声音。Seedance 系列强调提示词遵循、连贯运动、多镜头叙事和音画同步。该系列为满血版：媒体 URL 会先经素材服务送审再提交任务，因此直接使用公网 URL 也可以。在 APIPod 中，公开模型 ID 为 seedance-2.5-spicy-r2v，支持参考生视频，接受文本、图片、视频输入，并通过异步视频任务返回结果。"
       },
       "source": "localhost:8080/public/schemas/seedance-2.5-spicy-r2v"
     },
@@ -4381,7 +4464,7 @@
       "schema": true,
       "modelId": "seedance-2.0-x-r2v",
       "classifications": [
-        "image_to_video"
+        "reference_to_video"
       ],
       "modelInfo": {
         "providerId": "bytedance",
@@ -4400,8 +4483,8 @@
         }
       },
       "introduction": {
-        "en": "Seedance 2.0 X Reference to Video is APIPod's lowest-cost Seedance 2.0 multimodal route, billed at a flat price per request regardless of duration or reference length. It combines up to 9 reference images, 3 videos and 3 audios into a 5-15 second 720p video; audio must be paired with at least one image or video. First/last-frame image-to-video is not offered on this tier because the upstream has no dedicated frame fields. In APIPod, the public model ID is seedance-2.0-x-r2v. It supports image-to-video, accepts text, image and video inputs, and returns results through asynchronous video tasks. The current APIPod model catalog marks it as beta.",
-        "zh": "Seedance 2.0 X 低价版参考生视频是 APIPod 中成本最低的 Seedance 2.0 多模态路由，按次固定计费，与时长和参考素材长度无关。最多组合 9 张参考图、3 段视频与 3 段音频，生成 5–15 秒、720P 的视频；音频需搭配至少一张图片或一段视频。由于上游没有独立的首尾帧字段，该档位不提供首尾帧图生视频。在 APIPod 中，公开模型 ID 为 seedance-2.0-x-r2v，支持图生视频；接受文本、图片、视频输入，并通过异步视频任务返回结果。当前 APIPod 模型目录将其标记为beta。"
+        "en": "Seedance 2.0 X Reference to Video is APIPod's lowest-cost Seedance 2.0 multimodal route, billed at a flat price per request regardless of duration or reference length. It combines up to 9 reference images, 3 videos and 3 audios into a 5-15 second 720p video; audio must be paired with at least one image or video. First/last-frame image-to-video is not offered on this tier because the upstream has no dedicated frame fields. In APIPod, the public model ID is seedance-2.0-x-r2v. It supports reference-to-video, accepts text, image and video inputs, and returns results through asynchronous video tasks. The current APIPod model catalog marks it as beta.",
+        "zh": "Seedance 2.0 X 低价版参考生视频是 APIPod 中成本最低的 Seedance 2.0 多模态路由，按次固定计费，与时长和参考素材长度无关。最多组合 9 张参考图、3 段视频与 3 段音频，生成 5–15 秒、720P 的视频；音频需搭配至少一张图片或一段视频。由于上游没有独立的首尾帧字段，该档位不提供首尾帧图生视频。在 APIPod 中，公开模型 ID 为 seedance-2.0-x-r2v，支持参考生视频，接受文本、图片、视频输入，并通过异步视频任务返回结果。当前 APIPod 模型目录将其标记为beta。"
       },
       "source": "localhost:8080/public/schemas/seedance-2.0-x-r2v"
     },
@@ -4441,7 +4524,7 @@
       "schema": true,
       "modelId": "seedance-2.5-x-r2v",
       "classifications": [
-        "image_to_video"
+        "reference_to_video"
       ],
       "modelInfo": {
         "providerId": "bytedance",
@@ -4460,8 +4543,8 @@
         }
       },
       "introduction": {
-        "en": "Seedance 2.5 X Reference to Video is the lowest-cost multimodal route in APIPod's Seedance 2.5 family, billed per second. It combines up to 30 reference images, 10 videos and 10 audios into a 5-30 second 720p video in eight aspect ratios; audio must be paired with at least one image or video, and reference video duration is billed together with the output duration. First/last-frame image-to-video is not offered on this tier because the upstream has no dedicated frame fields. In APIPod, the public model ID is seedance-2.5-x-r2v. It supports image-to-video, accepts text, image and video inputs, and returns results through asynchronous video tasks. The current APIPod model catalog marks it as beta.",
-        "zh": "Seedance 2.5 X 低价版参考生视频是 APIPod Seedance 2.5 系列中成本最低的多模态路由，按秒计费。最多组合 30 张参考图、10 段视频与 10 段音频，生成 5–30 秒、720P 的视频，支持 8 种画幅；音频需搭配至少一张图片或一段视频，参考视频时长会与输出时长合并计费。由于上游没有独立的首尾帧字段，该档位不提供首尾帧图生视频。在 APIPod 中，公开模型 ID 为 seedance-2.5-x-r2v，支持图生视频；接受文本、图片、视频输入，并通过异步视频任务返回结果。当前 APIPod 模型目录将其标记为beta。"
+        "en": "Seedance 2.5 X Reference to Video is the lowest-cost multimodal route in APIPod's Seedance 2.5 family, billed per second. It combines up to 30 reference images, 10 videos and 10 audios into a 5-30 second 720p video in eight aspect ratios; audio must be paired with at least one image or video, and reference video duration is billed together with the output duration. First/last-frame image-to-video is not offered on this tier because the upstream has no dedicated frame fields. In APIPod, the public model ID is seedance-2.5-x-r2v. It supports reference-to-video, accepts text, image and video inputs, and returns results through asynchronous video tasks. The current APIPod model catalog marks it as beta.",
+        "zh": "Seedance 2.5 X 低价版参考生视频是 APIPod Seedance 2.5 系列中成本最低的多模态路由，按秒计费。最多组合 30 张参考图、10 段视频与 10 段音频，生成 5–30 秒、720P 的视频，支持 8 种画幅；音频需搭配至少一张图片或一段视频，参考视频时长会与输出时长合并计费。由于上游没有独立的首尾帧字段，该档位不提供首尾帧图生视频。在 APIPod 中，公开模型 ID 为 seedance-2.5-x-r2v，支持参考生视频，接受文本、图片、视频输入，并通过异步视频任务返回结果。当前 APIPod 模型目录将其标记为beta。"
       },
       "source": "localhost:8080/public/schemas/seedance-2.5-x-r2v"
     },
@@ -4531,8 +4614,7 @@
       "schema": true,
       "modelId": "wan3.0-spicy-r2v",
       "classifications": [
-        "image_to_video",
-        "video_to_video"
+        "reference_to_video"
       ],
       "source": "localhost:8080/public/schemas/wan3.0-spicy-r2v",
       "modelInfo": {
@@ -4554,8 +4636,8 @@
         }
       },
       "introduction": {
-        "en": "Wan 3.0 Spicy Reference to Video is a dedicated task mode in Alibaba's Wan video family that uses image, video, audio, file, or web references to guide generation. In APIPod, the public model ID is wan3.0-spicy-r2v. It supports image-to-video and video-to-video, accepts text, image, audio, video and file inputs, and returns results through asynchronous video tasks.",
-        "zh": "Wan 3.0 Spicy 参考生视频是阿里 Wan Video模型的独立任务模式，使用图片、视频、音频、文件或网页参考素材引导生成。在 APIPod 中，公开模型 ID 为 wan3.0-spicy-r2v，支持图生视频、视频到视频；接受文本、图片、音频、视频、文件输入，并通过异步视频任务返回结果。"
+        "en": "Wan 3.0 Spicy Reference to Video is a dedicated task mode in Alibaba's Wan video family that uses image, video, audio, file, or web references to guide generation. In APIPod, the public model ID is wan3.0-spicy-r2v. It supports reference-to-video, accepts text, image, audio, video and file inputs, and returns results through asynchronous video tasks.",
+        "zh": "Wan 3.0 Spicy 参考生视频是阿里 Wan Video模型的独立任务模式，使用图片、视频、音频、文件或网页参考素材引导生成。在 APIPod 中，公开模型 ID 为 wan3.0-spicy-r2v，支持参考生视频，接受文本、图片、音频、视频、文件输入，并通过异步视频任务返回结果。"
       }
     },
     {
@@ -4659,8 +4741,7 @@
       "schema": true,
       "modelId": "wan3.0-pro-spicy-r2v",
       "classifications": [
-        "image_to_video",
-        "video_to_video"
+        "reference_to_video"
       ],
       "source": "localhost:8080/public/schemas/wan3.0-pro-spicy-r2v",
       "modelInfo": {
@@ -4682,8 +4763,8 @@
         }
       },
       "introduction": {
-        "en": "Wan 3.0 Pro Spicy Reference to Video is a dedicated task mode in Alibaba's Wan video family that uses image, video, audio, file, or web references to guide generation. In APIPod, the public model ID is wan3.0-pro-spicy-r2v. It supports image-to-video and video-to-video, accepts text, image, audio, video and file inputs, and returns results through asynchronous video tasks.",
-        "zh": "Wan 3.0 Pro Spicy 参考生视频是阿里 Wan Video模型的独立任务模式，使用图片、视频、音频、文件或网页参考素材引导生成。在 APIPod 中，公开模型 ID 为 wan3.0-pro-spicy-r2v，支持图生视频、视频到视频；接受文本、图片、音频、视频、文件输入，并通过异步视频任务返回结果。"
+        "en": "Wan 3.0 Pro Spicy Reference to Video is a dedicated task mode in Alibaba's Wan video family that uses image, video, audio, file, or web references to guide generation. In APIPod, the public model ID is wan3.0-pro-spicy-r2v. It supports reference-to-video, accepts text, image, audio, video and file inputs, and returns results through asynchronous video tasks.",
+        "zh": "Wan 3.0 Pro Spicy 参考生视频是阿里 Wan Video模型的独立任务模式，使用图片、视频、音频、文件或网页参考素材引导生成。在 APIPod 中，公开模型 ID 为 wan3.0-pro-spicy-r2v，支持参考生视频，接受文本、图片、音频、视频、文件输入，并通过异步视频任务返回结果。"
       }
     },
     {
@@ -4787,8 +4868,7 @@
       "schema": true,
       "modelId": "wan3.0-prime-spicy-r2v",
       "classifications": [
-        "image_to_video",
-        "video_to_video"
+        "reference_to_video"
       ],
       "source": "localhost:8080/public/schemas/wan3.0-prime-spicy-r2v",
       "modelInfo": {
@@ -4810,8 +4890,8 @@
         }
       },
       "introduction": {
-        "en": "Wan 3.0 Prime Spicy Reference to Video is a dedicated task mode in Alibaba's Wan video family that uses image, video, audio, file, or web references to guide generation. In APIPod, the public model ID is wan3.0-prime-spicy-r2v. It supports image-to-video and video-to-video, accepts text, image, audio, video and file inputs, and returns results through asynchronous video tasks.",
-        "zh": "Wan 3.0 Prime Spicy 参考生视频是阿里 Wan Video模型的独立任务模式，使用图片、视频、音频、文件或网页参考素材引导生成。在 APIPod 中，公开模型 ID 为 wan3.0-prime-spicy-r2v，支持图生视频、视频到视频；接受文本、图片、音频、视频、文件输入，并通过异步视频任务返回结果。"
+        "en": "Wan 3.0 Prime Spicy Reference to Video is a dedicated task mode in Alibaba's Wan video family that uses image, video, audio, file, or web references to guide generation. In APIPod, the public model ID is wan3.0-prime-spicy-r2v. It supports reference-to-video, accepts text, image, audio, video and file inputs, and returns results through asynchronous video tasks.",
+        "zh": "Wan 3.0 Prime Spicy 参考生视频是阿里 Wan Video模型的独立任务模式，使用图片、视频、音频、文件或网页参考素材引导生成。在 APIPod 中，公开模型 ID 为 wan3.0-prime-spicy-r2v，支持参考生视频，接受文本、图片、音频、视频、文件输入，并通过异步视频任务返回结果。"
       }
     },
     {
@@ -4915,7 +4995,7 @@
       "schema": true,
       "modelId": "muse-video-r2v",
       "classifications": [
-        "image_to_video"
+        "reference_to_video"
       ],
       "modelInfo": {
         "providerId": "tokengo",
@@ -5035,7 +5115,7 @@
       "schema": true,
       "modelId": "gemini-omni-flash-1.2-r2v",
       "classifications": [
-        "image_to_video"
+        "reference_to_video"
       ],
       "source": "localhost:8080/public/schemas/gemini-omni-flash-1.2-r2v",
       "modelInfo": {
@@ -5054,8 +5134,8 @@
         }
       },
       "introduction": {
-        "en": "Gemini Omni Flash 1.2 fuses 1-10 reference images of characters, products or scenes into a consistent 3-15 second video with synchronized audio. In APIPod, the public model ID is gemini-omni-flash-1.2-r2v. It supports image-to-video, accepts text and image inputs, and returns results through asynchronous video tasks.",
-        "zh": "Gemini Omni Flash 1.2 参考生视频融合 1-10 张人物、商品或场景参考图，生成主体一致的 3-15 秒视频，成片自带同步音频。在 APIPod 中，公开模型 ID 为 gemini-omni-flash-1.2-r2v，支持图生视频；接受文本、图片输入，并通过异步视频任务返回结果。"
+        "en": "Gemini Omni Flash 1.2 fuses 1-10 reference images of characters, products or scenes into a consistent 3-15 second video with synchronized audio. In APIPod, the public model ID is gemini-omni-flash-1.2-r2v. It supports reference-to-video, accepts text and image inputs, and returns results through asynchronous video tasks.",
+        "zh": "Gemini Omni Flash 1.2 参考生视频融合 1-10 张人物、商品或场景参考图，生成主体一致的 3-15 秒视频，成片自带同步音频。在 APIPod 中，公开模型 ID 为 gemini-omni-flash-1.2-r2v，支持参考生视频，接受文本、图片输入，并通过异步视频任务返回结果。"
       }
     },
     {
@@ -5153,7 +5233,7 @@
       "schema": true,
       "modelId": "seedance-2.5-flash-r2v",
       "classifications": [
-        "image_to_video"
+        "reference_to_video"
       ],
       "modelInfo": {
         "providerId": "bytedance",
@@ -5172,8 +5252,8 @@
         }
       },
       "introduction": {
-        "en": "Seedance 2.5 Flash Reference to Video is the fast tier of Seedance 2.5 that uses reference images, video, or audio to guide subjects, motion, visual style, and sound. The Seedance family emphasizes prompt following, coherent motion, multi-shot storytelling, and synchronized audio. Reference media is passed to the upstream as public URLs. In APIPod, the public model ID is seedance-2.5-flash-r2v. It supports image-to-video, accepts text, image and video inputs, and returns results through asynchronous video tasks.",
-        "zh": "Seedance 2.5 Flash 参考视频生成是 Seedance 2.5 的官方高速档，使用参考图、参考视频或参考音频约束主体、运动、视觉风格与声音。Seedance 系列强调提示词遵循、连贯运动、多镜头叙事和音画同步。参考素材以公网 URL 直接传给上游。在 APIPod 中，公开模型 ID 为 seedance-2.5-flash-r2v，支持图生视频；接受文本、图片、视频输入，并通过异步视频任务返回结果。"
+        "en": "Seedance 2.5 Flash Reference to Video is the fast tier of Seedance 2.5 that uses reference images, video, or audio to guide subjects, motion, visual style, and sound. The Seedance family emphasizes prompt following, coherent motion, multi-shot storytelling, and synchronized audio. Reference media is passed to the upstream as public URLs. In APIPod, the public model ID is seedance-2.5-flash-r2v. It supports reference-to-video, accepts text, image and video inputs, and returns results through asynchronous video tasks.",
+        "zh": "Seedance 2.5 Flash 参考视频生成是 Seedance 2.5 的官方高速档，使用参考图、参考视频或参考音频约束主体、运动、视觉风格与声音。Seedance 系列强调提示词遵循、连贯运动、多镜头叙事和音画同步。参考素材以公网 URL 直接传给上游。在 APIPod 中，公开模型 ID 为 seedance-2.5-flash-r2v，支持参考生视频，接受文本、图片、视频输入，并通过异步视频任务返回结果。"
       },
       "source": "localhost:8080/public/schemas/seedance-2.5-flash-r2v"
     },
@@ -5313,7 +5393,7 @@
       "schema": true,
       "modelId": "seedance-2.5-flash-spicy-r2v",
       "classifications": [
-        "image_to_video"
+        "reference_to_video"
       ],
       "modelInfo": {
         "providerId": "bytedance",
@@ -5332,8 +5412,8 @@
         }
       },
       "introduction": {
-        "en": "Seedance 2.5 Flash Spicy Reference to Video is the fast tier of Seedance 2.5 that uses reference images, video, or audio to guide subjects, motion, visual style, and sound. The Seedance family emphasizes prompt following, coherent motion, multi-shot storytelling, and synchronized audio. Reference media is passed to the upstream as public URLs. In APIPod, the public model ID is seedance-2.5-flash-spicy-r2v. It supports image-to-video, accepts text, image and video inputs, and returns results through asynchronous video tasks.",
-        "zh": "Seedance 2.5 Flash Spicy 参考视频生成是 Seedance 2.5 的官方高速档，使用参考图、参考视频或参考音频约束主体、运动、视觉风格与声音。Seedance 系列强调提示词遵循、连贯运动、多镜头叙事和音画同步。参考素材以公网 URL 直接传给上游。在 APIPod 中，公开模型 ID 为 seedance-2.5-flash-spicy-r2v，支持图生视频；接受文本、图片、视频输入，并通过异步视频任务返回结果。"
+        "en": "Seedance 2.5 Flash Spicy Reference to Video is the fast tier of Seedance 2.5 that uses reference images, video, or audio to guide subjects, motion, visual style, and sound. The Seedance family emphasizes prompt following, coherent motion, multi-shot storytelling, and synchronized audio. Reference media is passed to the upstream as public URLs. In APIPod, the public model ID is seedance-2.5-flash-spicy-r2v. It supports reference-to-video, accepts text, image and video inputs, and returns results through asynchronous video tasks.",
+        "zh": "Seedance 2.5 Flash Spicy 参考视频生成是 Seedance 2.5 的官方高速档，使用参考图、参考视频或参考音频约束主体、运动、视觉风格与声音。Seedance 系列强调提示词遵循、连贯运动、多镜头叙事和音画同步。参考素材以公网 URL 直接传给上游。在 APIPod 中，公开模型 ID 为 seedance-2.5-flash-spicy-r2v，支持参考生视频，接受文本、图片、视频输入，并通过异步视频任务返回结果。"
       },
       "source": "localhost:8080/public/schemas/seedance-2.5-flash-spicy-r2v"
     },
@@ -5597,8 +5677,7 @@
       "schema": true,
       "modelId": "magi-2-r2v",
       "classifications": [
-        "video_to_video",
-        "image_to_video"
+        "reference_to_video"
       ],
       "source": "localhost:8080/public/schemas/magi-2-r2v",
       "modelInfo": {
@@ -5910,8 +5989,7 @@
       "schema": true,
       "modelId": "minimax-h3-max-r2v",
       "classifications": [
-        "image_to_video",
-        "video_to_video"
+        "reference_to_video"
       ],
       "source": "localhost:8080/public/schemas/minimax-h3-max-r2v",
       "modelInfo": {
@@ -6214,8 +6292,7 @@
       "schema": true,
       "modelId": "minimax-h3-lite-r2v",
       "classifications": [
-        "image_to_video",
-        "video_to_video"
+        "reference_to_video"
       ],
       "source": "localhost:8080/public/schemas/minimax-h3-lite-r2v",
       "modelInfo": {
@@ -6308,6 +6385,1088 @@
       "introduction": {
         "en": "HappyWan Prime Lite is a flat-rate All-in-One 720p special edition of HappyWan Prime priced at $1.50 per video across 4-45s duration, first/last frames, and up to 50 images, 10 videos, and 10 audios. In APIPod, the public model ID is happywan-prime-lite.",
         "zh": "HappyWan Prime Lite 是 HappyWan Prime 的按次一口价 All-in-One 特价版，固定 720p 输出与 $1.50 / 条定价，支持 4–45 秒时长、首尾帧及最多 50 图 / 10 视频 / 10 音频参考。在 APIPod 中，公开模型 ID 为 happywan-prime-lite。"
+      }
+    },
+    {
+      "slug": "happywan-lite/happywan-lite-i2v",
+      "title": "HappyWan Lite Image to Video",
+      "legacy": "/happywan-lite/happywan-lite-i2v",
+      "schema": true,
+      "modelId": "happywan-lite-i2v",
+      "classifications": [
+        "image_to_video"
+      ],
+      "source": "localhost:8080/public/schemas/happywan-lite-i2v",
+      "modelInfo": {
+        "providerId": "alibaba",
+        "inputTypes": [
+          "text",
+          "image"
+        ],
+        "outputTypes": [
+          "video"
+        ],
+        "lifecycle": "ga",
+        "displayName": {
+          "en": "HappyWan Lite Image to Video",
+          "zh": "HappyWan Lite 图生视频"
+        }
+      },
+      "introduction": {
+        "en": "HappyWan Lite Image to Video animates 1 opening frame or smoothly transitions between 2 first+last frames into 4-45 second videos at 480p ($0.03/s), 720p ($0.06/s), or 1080p ($0.12/s) with native audio. In APIPod, the public model ID is happywan-lite-i2v. It supports image-to-video, accepts text and image inputs, and returns results through asynchronous video tasks.",
+        "zh": "HappyWan Lite 图生视频（happywan-lite-i2v）支持 1 张首帧延展或 2 张首尾帧平滑过渡，生成 4–45 秒 480p（$0.03/秒）/ 720p（$0.06/秒）/ 1080p（$0.12/秒）音画同步视频。在 APIPod 中，公开模型 ID 为 happywan-lite-i2v，支持图生视频；接受文本、图片输入，并通过异步视频任务返回结果。"
+      }
+    },
+    {
+      "slug": "happywan-lite/happywan-lite-r2v",
+      "title": "HappyWan Lite Reference to Video",
+      "legacy": "/happywan-lite/happywan-lite-r2v",
+      "schema": true,
+      "modelId": "happywan-lite-r2v",
+      "classifications": [
+        "reference_to_video"
+      ],
+      "source": "localhost:8080/public/schemas/happywan-lite-r2v",
+      "modelInfo": {
+        "providerId": "alibaba",
+        "inputTypes": [
+          "text",
+          "image",
+          "video",
+          "audio"
+        ],
+        "outputTypes": [
+          "video"
+        ],
+        "lifecycle": "ga",
+        "displayName": {
+          "en": "HappyWan Lite Reference to Video",
+          "zh": "HappyWan Lite 全能参考视频"
+        }
+      },
+      "introduction": {
+        "en": "HappyWan Lite Reference to Video combines up to 50 reference images, 10 reference videos, and 10 audio clips (<=70 total) into 4-45 second 480p/720p/1080p videos with native audio—billed strictly on output seconds with zero extra surcharge for reference videos. In APIPod, the public model ID is happywan-lite-r2v. It supports reference-to-video, accepts text, image, video and audio inputs, and returns results through asynchronous video tasks.",
+        "zh": "HappyWan Lite 全能参考视频（happywan-lite-r2v）支持单次传入最多 50 张参考图、10 段参考视频与 10 段参考音频（合计 ≤ 70），输出 4–45 秒 480p（$0.03/秒）/ 720p（$0.06/秒）/ 1080p（$0.12/秒）原生音画视频，仅按输出时长计费，参考视频不额外收费。在 APIPod 中，公开模型 ID 为 happywan-lite-r2v，支持参考生视频；接受文本、图片、视频、音频输入，并通过异步视频任务返回结果。"
+      }
+    },
+    {
+      "slug": "happywan-lite/happywan-lite-t2v",
+      "title": "HappyWan Lite Text to Video",
+      "legacy": "/happywan-lite/happywan-lite-t2v",
+      "schema": true,
+      "modelId": "happywan-lite-t2v",
+      "classifications": [
+        "text_to_video"
+      ],
+      "source": "localhost:8080/public/schemas/happywan-lite-t2v",
+      "modelInfo": {
+        "providerId": "alibaba",
+        "inputTypes": [
+          "text"
+        ],
+        "outputTypes": [
+          "video"
+        ],
+        "lifecycle": "ga",
+        "displayName": {
+          "en": "HappyWan Lite Text to Video",
+          "zh": "HappyWan Lite 文生视频"
+        }
+      },
+      "introduction": {
+        "en": "HappyWan Lite Text to Video offers a budget-friendly per-second route for 4-45 second continuous video generation at 480p ($0.03/s), 720p ($0.06/s), and 1080p ($0.12/s) with native synchronized audio. In APIPod, the public model ID is happywan-lite-t2v. It supports text-to-video, accepts text inputs, and returns results through asynchronous video tasks.",
+        "zh": "HappyWan Lite 文生视频（happywan-lite-t2v）以官方 6 折单价提供 4–45 秒连贯视频生成，支持 480p（$0.03/秒）、720p（$0.06/秒）与 1080p（$0.12/秒）及原生伴生音频，适合批量漫剧与创意短视频生产。在 APIPod 中，公开模型 ID 为 happywan-lite-t2v，支持文生视频；接受文本输入，并通过异步视频任务返回结果。"
+      }
+    },
+    {
+      "slug": "happywan-prime-lite/happywan-prime-lite-i2v",
+      "title": "HappyWan Prime Lite Image to Video",
+      "legacy": "/happywan-prime-lite/happywan-prime-lite-i2v",
+      "schema": true,
+      "modelId": "happywan-prime-lite-i2v",
+      "classifications": [
+        "image_to_video"
+      ],
+      "source": "localhost:8080/public/schemas/happywan-prime-lite-i2v",
+      "modelInfo": {
+        "providerId": "alibaba",
+        "inputTypes": [
+          "text",
+          "image"
+        ],
+        "outputTypes": [
+          "video"
+        ],
+        "lifecycle": "ga",
+        "displayName": {
+          "en": "HappyWan Prime Lite Image to Video",
+          "zh": "HappyWan Prime Lite 图生视频"
+        }
+      },
+      "introduction": {
+        "en": "HappyWan Prime Lite Image to Video animates 1 starting frame or interpolates 2 start+end frames (including seamless loops) into 10-45s clips at 480p/720p/1080p with native synchronized audio and optional negative_prompt. In APIPod, the public model ID is happywan-prime-lite-i2v. It supports image-to-video, accepts text and image inputs, and returns results through asynchronous video tasks.",
+        "zh": "HappyWan Prime Lite 图生视频（happywan-prime-lite-i2v）支持 1 张首帧驱动或 2 张首尾帧插值过渡（保留首尾同图无缝循环），以约官方 6 折单价快速输出 10–45 秒 480p/720p/1080p 原生有声视频。在 APIPod 中，公开模型 ID 为 happywan-prime-lite-i2v，支持图生视频；接受文本、图片输入，并通过异步视频任务返回结果。"
+      }
+    },
+    {
+      "slug": "happywan-prime-lite/happywan-prime-lite-r2v",
+      "title": "HappyWan Prime Lite Reference to Video",
+      "legacy": "/happywan-prime-lite/happywan-prime-lite-r2v",
+      "schema": true,
+      "modelId": "happywan-prime-lite-r2v",
+      "classifications": [
+        "reference_to_video"
+      ],
+      "source": "localhost:8080/public/schemas/happywan-prime-lite-r2v",
+      "modelInfo": {
+        "providerId": "alibaba",
+        "inputTypes": [
+          "text",
+          "image",
+          "video",
+          "audio"
+        ],
+        "outputTypes": [
+          "video"
+        ],
+        "lifecycle": "ga",
+        "displayName": {
+          "en": "HappyWan Prime Lite Reference to Video",
+          "zh": "HappyWan Prime Lite 全能参考视频"
+        }
+      },
+      "introduction": {
+        "en": "HappyWan Prime Lite Reference to Video combines up to 50 reference images, 1 reference video, and 10 reference audios (each <= 10s) into accelerated 10-45s clips at 480p/720p/1080p with native audio, billed strictly on output seconds. In APIPod, the public model ID is happywan-prime-lite-r2v. It supports reference-to-video, accepts text, image, video and audio inputs, and returns results through asynchronous video tasks.",
+        "zh": "HappyWan Prime Lite 全能参考视频（happywan-prime-lite-r2v）支持同时传入最多 50 张参考图、1 段参考视频与 10 段参考音频（每段 ≤ 10 秒），优速输出 10–45 秒 480p/720p/1080p 原生有声视频，仅按输出时长计费（参考视频不额外收费）。在 APIPod 中，公开模型 ID 为 happywan-prime-lite-r2v，支持参考生视频；接受文本、图片、视频、音频输入，并通过异步视频任务返回结果。"
+      }
+    },
+    {
+      "slug": "happywan-prime-lite/happywan-prime-lite-t2v",
+      "title": "HappyWan Prime Lite Text to Video",
+      "legacy": "/happywan-prime-lite/happywan-prime-lite-t2v",
+      "schema": true,
+      "modelId": "happywan-prime-lite-t2v",
+      "classifications": [
+        "text_to_video"
+      ],
+      "source": "localhost:8080/public/schemas/happywan-prime-lite-t2v",
+      "modelInfo": {
+        "providerId": "alibaba",
+        "inputTypes": [
+          "text"
+        ],
+        "outputTypes": [
+          "video"
+        ],
+        "lifecycle": "ga",
+        "displayName": {
+          "en": "HappyWan Prime Lite Text to Video",
+          "zh": "HappyWan Prime Lite 文生视频"
+        }
+      },
+      "introduction": {
+        "en": "HappyWan Prime Lite Text to Video delivers accelerated HappyWan Prime generation for 10-45 second continuous clips at 480p ($0.042/s), 720p ($0.084/s), and 1080p ($0.168/s) with native synchronized audio and optional negative_prompt. In APIPod, the public model ID is happywan-prime-lite-t2v. It supports text-to-video, accepts text inputs, and returns results through asynchronous video tasks.",
+        "zh": "HappyWan Prime Lite 文生视频（happywan-prime-lite-t2v）以约官方 6 折单价提供优速档 10–45 秒连贯视频生成，支持 480p（$0.042/秒）、720p（$0.084/秒）与 1080p（$0.168/秒）、7 种画幅、负向提示词及原生伴生音频。在 APIPod 中，公开模型 ID 为 happywan-prime-lite-t2v，支持文生视频；接受文本输入，并通过异步视频任务返回结果。"
+      }
+    },
+    {
+      "slug": "happywan-prime/happywan-prime",
+      "title": "HappyWan Prime",
+      "legacy": "/happywan-prime/happywan-prime",
+      "schema": true,
+      "modelId": "happywan-prime",
+      "classifications": [
+        "text_to_video",
+        "image_to_video",
+        "reference_to_video",
+        "video_to_video"
+      ],
+      "source": "localhost:8080/public/schemas/happywan-prime",
+      "modelInfo": {
+        "providerId": "alibaba",
+        "inputTypes": [
+          "text",
+          "image",
+          "video",
+          "audio"
+        ],
+        "outputTypes": [
+          "video"
+        ],
+        "lifecycle": "ga",
+        "displayName": {
+          "en": "HappyWan Prime",
+          "zh": "HappyWan Prime 优速版"
+        }
+      },
+      "introduction": {
+        "en": "High-speed tier of HappyWan with identical All-in-One capabilities (2-45s, 70 references, T2V/I2V/R2V/Edit/Extend, native audio) and significantly faster completion. In APIPod, the public model ID is happywan-prime. It supports text-to-video, image-to-video, reference-to-video and video-to-video, accepts text, image, video and audio inputs, and returns results through asynchronous video tasks.",
+        "zh": "HappyWan 优速版全能视频模型，能力与标准版完全对齐（2-45 秒、70 路参考、编辑/延长、原生音画），端到端生成速度更快。在 APIPod 中，公开模型 ID 为 happywan-prime，支持文生视频、图生视频、参考生视频、视频到视频；接受文本、图片、视频、音频输入，并通过异步视频任务返回结果。"
+      }
+    },
+    {
+      "slug": "happywan-prime/happywan-prime-edit",
+      "title": "HappyWan Prime Video Edit",
+      "legacy": "/happywan-prime/happywan-prime-edit",
+      "schema": true,
+      "modelId": "happywan-prime-edit",
+      "classifications": [
+        "video_to_video"
+      ],
+      "source": "localhost:8080/public/schemas/happywan-prime-edit",
+      "modelInfo": {
+        "providerId": "alibaba",
+        "inputTypes": [
+          "text",
+          "image",
+          "video",
+          "audio"
+        ],
+        "outputTypes": [
+          "video"
+        ],
+        "lifecycle": "ga",
+        "displayName": {
+          "en": "HappyWan Prime Video Edit",
+          "zh": "HappyWan Prime 优速版视频编辑"
+        }
+      },
+      "introduction": {
+        "en": "Fast tier of HappyWan Video Edit for rapid prompt-guided style transfer, object replacement, and scene re-lighting on source clips. In APIPod, the public model ID is happywan-prime-edit. It supports video-to-video, accepts text, image, video and audio inputs, and returns results through asynchronous video tasks.",
+        "zh": "HappyWan 视频编辑优速版，更快完成风格转换、主体替换与光影重绘等提示词驱动编辑任务。在 APIPod 中，公开模型 ID 为 happywan-prime-edit，支持视频到视频；接受文本、图片、视频、音频输入，并通过异步视频任务返回结果。"
+      }
+    },
+    {
+      "slug": "happywan-prime/happywan-prime-extend",
+      "title": "HappyWan Prime Video Extend",
+      "legacy": "/happywan-prime/happywan-prime-extend",
+      "schema": true,
+      "modelId": "happywan-prime-extend",
+      "classifications": [
+        "video_to_video"
+      ],
+      "source": "localhost:8080/public/schemas/happywan-prime-extend",
+      "modelInfo": {
+        "providerId": "alibaba",
+        "inputTypes": [
+          "text",
+          "image",
+          "video",
+          "audio"
+        ],
+        "outputTypes": [
+          "video"
+        ],
+        "lifecycle": "ga",
+        "displayName": {
+          "en": "HappyWan Prime Video Extend",
+          "zh": "HappyWan Prime 优速版视频延长"
+        }
+      },
+      "introduction": {
+        "en": "Fast tier of HappyWan Video Extend for accelerated forward, backward, or bidirectional video continuation up to 45 seconds. In APIPod, the public model ID is happywan-prime-extend. It supports video-to-video, accepts text, image, video and audio inputs, and returns results through asynchronous video tasks.",
+        "zh": "HappyWan 视频延长优速版，加速完成单向与双向视频续写，最长 45 秒。在 APIPod 中，公开模型 ID 为 happywan-prime-extend，支持视频到视频；接受文本、图片、视频、音频输入，并通过异步视频任务返回结果。"
+      }
+    },
+    {
+      "slug": "happywan-prime/happywan-prime-i2v",
+      "title": "HappyWan Prime Image to Video",
+      "legacy": "/happywan-prime/happywan-prime-i2v",
+      "schema": true,
+      "modelId": "happywan-prime-i2v",
+      "classifications": [
+        "image_to_video"
+      ],
+      "source": "localhost:8080/public/schemas/happywan-prime-i2v",
+      "modelInfo": {
+        "providerId": "alibaba",
+        "inputTypes": [
+          "text",
+          "image"
+        ],
+        "outputTypes": [
+          "video"
+        ],
+        "lifecycle": "ga",
+        "displayName": {
+          "en": "HappyWan Prime Image to Video",
+          "zh": "HappyWan Prime 优速版图生视频"
+        }
+      },
+      "introduction": {
+        "en": "Fast tier of HappyWan Image to Video supporting first-frame, last-frame-only, and first+last frame generation with accelerated turnaround. In APIPod, the public model ID is happywan-prime-i2v. It supports image-to-video, accepts text and image inputs, and returns results through asynchronous video tasks.",
+        "zh": "HappyWan 图生视频优速版，支持首帧、仅尾帧与首尾帧动化，生成速度更快。在 APIPod 中，公开模型 ID 为 happywan-prime-i2v，支持图生视频；接受文本、图片输入，并通过异步视频任务返回结果。"
+      }
+    },
+    {
+      "slug": "happywan-prime/happywan-prime-r2v",
+      "title": "HappyWan Prime Reference to Video",
+      "legacy": "/happywan-prime/happywan-prime-r2v",
+      "schema": true,
+      "modelId": "happywan-prime-r2v",
+      "classifications": [
+        "reference_to_video"
+      ],
+      "source": "localhost:8080/public/schemas/happywan-prime-r2v",
+      "modelInfo": {
+        "providerId": "alibaba",
+        "inputTypes": [
+          "text",
+          "image",
+          "video",
+          "audio"
+        ],
+        "outputTypes": [
+          "video"
+        ],
+        "lifecycle": "ga",
+        "displayName": {
+          "en": "HappyWan Prime Reference to Video",
+          "zh": "HappyWan Prime 优速版参考生视频"
+        }
+      },
+      "introduction": {
+        "en": "Fast tier of HappyWan Reference to Video supporting up to 50 images, 10 videos, and 10 audios with 0.6x reference video input pricing. In APIPod, the public model ID is happywan-prime-r2v. It supports reference-to-video, accepts text, image, video and audio inputs, and returns results through asynchronous video tasks.",
+        "zh": "HappyWan 参考生视频优速版，支持最多 50 图 / 10 视频 / 10 音频参考，参考视频输入按 0.6 倍单价计费且出片更快。在 APIPod 中，公开模型 ID 为 happywan-prime-r2v，支持参考生视频；接受文本、图片、视频、音频输入，并通过异步视频任务返回结果。"
+      }
+    },
+    {
+      "slug": "happywan-prime/happywan-prime-t2v",
+      "title": "HappyWan Prime Text to Video",
+      "legacy": "/happywan-prime/happywan-prime-t2v",
+      "schema": true,
+      "modelId": "happywan-prime-t2v",
+      "classifications": [
+        "text_to_video"
+      ],
+      "source": "localhost:8080/public/schemas/happywan-prime-t2v",
+      "modelInfo": {
+        "providerId": "alibaba",
+        "inputTypes": [
+          "text"
+        ],
+        "outputTypes": [
+          "video"
+        ],
+        "lifecycle": "ga",
+        "displayName": {
+          "en": "HappyWan Prime Text to Video",
+          "zh": "HappyWan Prime 优速版文生视频"
+        }
+      },
+      "introduction": {
+        "en": "Fast tier of HappyWan Text to Video: 2-45s continuous storytelling, 21:9 + standard aspect ratios, native synced audio, and accelerated generation speed. In APIPod, the public model ID is happywan-prime-t2v. It supports text-to-video, accepts text inputs, and returns results through asynchronous video tasks.",
+        "zh": "HappyWan 文生视频优速版，完整保留 2-45 秒连续生成、21:9 宽银幕与原生音画，显著缩短等待时间。在 APIPod 中，公开模型 ID 为 happywan-prime-t2v，支持文生视频；接受文本输入，并通过异步视频任务返回结果。"
+      }
+    },
+    {
+      "slug": "happywan/happywan",
+      "title": "HappyWan",
+      "legacy": "/happywan/happywan",
+      "schema": true,
+      "modelId": "happywan",
+      "classifications": [
+        "text_to_video",
+        "image_to_video",
+        "reference_to_video",
+        "video_to_video"
+      ],
+      "source": "localhost:8080/public/schemas/happywan",
+      "modelInfo": {
+        "providerId": "alibaba",
+        "inputTypes": [
+          "text",
+          "image",
+          "video",
+          "audio"
+        ],
+        "outputTypes": [
+          "video"
+        ],
+        "lifecycle": "ga",
+        "displayName": {
+          "en": "HappyWan",
+          "zh": "HappyWan 全能视频生成"
+        }
+      },
+      "introduction": {
+        "en": "Alibaba Cloud Model Studio's All-in-One video generation model supporting T2V, first/last-frame I2V, up to 70 multimodal references, video editing, and video extension up to 45 seconds with native synced audio. In APIPod, the public model ID is happywan. It supports text-to-video, image-to-video, reference-to-video and video-to-video, accepts text, image, video and audio inputs, and returns results through asynchronous video tasks.",
+        "zh": "阿里云百炼全能参考（All-in-One）视频生成标准版，单模型覆盖文生、首/尾帧图生、最多 70 路多模态参考生、视频编辑与视频延长，支持 2-45 秒与智能时长、原生音画同步。在 APIPod 中，公开模型 ID 为 happywan，支持文生视频、图生视频、参考生视频、视频到视频；接受文本、图片、视频、音频输入，并通过异步视频任务返回结果。"
+      }
+    },
+    {
+      "slug": "happywan/happywan-edit",
+      "title": "HappyWan Video Edit",
+      "legacy": "/happywan/happywan-edit",
+      "schema": true,
+      "modelId": "happywan-edit",
+      "classifications": [
+        "video_to_video"
+      ],
+      "source": "localhost:8080/public/schemas/happywan-edit",
+      "modelInfo": {
+        "providerId": "alibaba",
+        "inputTypes": [
+          "text",
+          "image",
+          "video",
+          "audio"
+        ],
+        "outputTypes": [
+          "video"
+        ],
+        "lifecycle": "ga",
+        "displayName": {
+          "en": "HappyWan Video Edit",
+          "zh": "HappyWan 视频编辑"
+        }
+      },
+      "introduction": {
+        "en": "Prompt-driven video editing preserving source video timing and aspect ratio (adaptive, duration -1), with optional reference images and audio. In APIPod, the public model ID is happywan-edit. It supports video-to-video, accepts text, image, video and audio inputs, and returns results through asynchronous video tasks.",
+        "zh": "基于提示词与可选参考图/音频编辑既有视频，自动保持源视频比例与时间线（固定 adaptive 与智能时长 -1）。在 APIPod 中，公开模型 ID 为 happywan-edit，支持视频到视频；接受文本、图片、视频、音频输入，并通过异步视频任务返回结果。"
+      }
+    },
+    {
+      "slug": "happywan/happywan-extend",
+      "title": "HappyWan Video Extend",
+      "legacy": "/happywan/happywan-extend",
+      "schema": true,
+      "modelId": "happywan-extend",
+      "classifications": [
+        "video_to_video"
+      ],
+      "source": "localhost:8080/public/schemas/happywan-extend",
+      "modelInfo": {
+        "providerId": "alibaba",
+        "inputTypes": [
+          "text",
+          "image",
+          "video",
+          "audio"
+        ],
+        "outputTypes": [
+          "video"
+        ],
+        "lifecycle": "ga",
+        "displayName": {
+          "en": "HappyWan Video Extend",
+          "zh": "HappyWan 视频延长"
+        }
+      },
+      "introduction": {
+        "en": "Extend an existing video forward, backward, or bidirectionally up to 45 seconds with adaptive framing and seamless audio-visual continuity. In APIPod, the public model ID is happywan-extend. It supports video-to-video, accepts text, image, video and audio inputs, and returns results through asynchronous video tasks.",
+        "zh": "支持对既有视频向前、向后或双向延长，最长 45 秒，保持原画面比例（adaptive）与音画连贯性。在 APIPod 中，公开模型 ID 为 happywan-extend，支持视频到视频；接受文本、图片、视频、音频输入，并通过异步视频任务返回结果。"
+      }
+    },
+    {
+      "slug": "happywan/happywan-i2v",
+      "title": "HappyWan Image to Video",
+      "legacy": "/happywan/happywan-i2v",
+      "schema": true,
+      "modelId": "happywan-i2v",
+      "classifications": [
+        "image_to_video"
+      ],
+      "source": "localhost:8080/public/schemas/happywan-i2v",
+      "modelInfo": {
+        "providerId": "alibaba",
+        "inputTypes": [
+          "text",
+          "image"
+        ],
+        "outputTypes": [
+          "video"
+        ],
+        "lifecycle": "ga",
+        "displayName": {
+          "en": "HappyWan Image to Video",
+          "zh": "HappyWan 图生视频"
+        }
+      },
+      "introduction": {
+        "en": "Animate a first frame, last frame alone, or first-and-last frame pair into a 2-45 second video with native audio and optional last-frame image return. In APIPod, the public model ID is happywan-i2v. It supports image-to-video, accepts text and image inputs, and returns results through asynchronous video tasks.",
+        "zh": "支持仅首帧、仅尾帧（last_frame_image）及首尾帧三种输入形态，生成 2-45 秒连续动态视频与同期声音。在 APIPod 中，公开模型 ID 为 happywan-i2v，支持图生视频；接受文本、图片输入，并通过异步视频任务返回结果。"
+      }
+    },
+    {
+      "slug": "happywan/happywan-r2v",
+      "title": "HappyWan Reference to Video",
+      "legacy": "/happywan/happywan-r2v",
+      "schema": true,
+      "modelId": "happywan-r2v",
+      "classifications": [
+        "reference_to_video"
+      ],
+      "source": "localhost:8080/public/schemas/happywan-r2v",
+      "modelInfo": {
+        "providerId": "alibaba",
+        "inputTypes": [
+          "text",
+          "image",
+          "video",
+          "audio"
+        ],
+        "outputTypes": [
+          "video"
+        ],
+        "lifecycle": "ga",
+        "displayName": {
+          "en": "HappyWan Reference to Video",
+          "zh": "HappyWan 参考生视频"
+        }
+      },
+      "introduction": {
+        "en": "Combine up to 50 reference images, 10 reference videos, and 10 reference audios (70 total) to direct consistent characters, motion, and sound in a single 2-45s generation. In APIPod, the public model ID is happywan-r2v. It supports reference-to-video, accepts text, image, video and audio inputs, and returns results through asynchronous video tasks.",
+        "zh": "单次最多传入 50 张图片、10 段视频与 10 段音频（共 70 路参考），通过“图1/视频1/音频1”精准锁角控镜与口型同步。在 APIPod 中，公开模型 ID 为 happywan-r2v，支持参考生视频；接受文本、图片、视频、音频输入，并通过异步视频任务返回结果。"
+      }
+    },
+    {
+      "slug": "happywan/happywan-t2v",
+      "title": "HappyWan Text to Video",
+      "legacy": "/happywan/happywan-t2v",
+      "schema": true,
+      "modelId": "happywan-t2v",
+      "classifications": [
+        "text_to_video"
+      ],
+      "source": "localhost:8080/public/schemas/happywan-t2v",
+      "modelInfo": {
+        "providerId": "alibaba",
+        "inputTypes": [
+          "text"
+        ],
+        "outputTypes": [
+          "video"
+        ],
+        "lifecycle": "ga",
+        "displayName": {
+          "en": "HappyWan Text to Video",
+          "zh": "HappyWan 文生视频"
+        }
+      },
+      "introduction": {
+        "en": "Generate 2-45 second videos (or smart duration -1) from text prompts up to 25,000 characters at 480P/720P/1080P with 21:9 widescreen support and native synced audio. In APIPod, the public model ID is happywan-t2v. It supports text-to-video, accepts text inputs, and returns results through asynchronous video tasks.",
+        "zh": "支持最长 25,000 字提示词，单次生成 2-45 秒或智能时长（-1）视频，提供 480P/720P/1080P、21:9 宽银幕与原生音画同步。在 APIPod 中，公开模型 ID 为 happywan-t2v，支持文生视频；接受文本输入，并通过异步视频任务返回结果。"
+      }
+    },
+    {
+      "slug": "kling-4.5/kling-4.5-preview-lite-i2v",
+      "title": "Kling 4.5 Preview Lite Image to Video",
+      "legacy": "/kling-4.5/kling-4.5-preview-lite-i2v",
+      "schema": true,
+      "modelId": "kling-4.5-preview-lite-i2v",
+      "classifications": [
+        "image_to_video"
+      ],
+      "source": "localhost:8080/public/schemas/kling-4.5-preview-lite-i2v",
+      "modelInfo": {
+        "providerId": "kling",
+        "inputTypes": [
+          "text",
+          "image"
+        ],
+        "outputTypes": [
+          "video"
+        ],
+        "lifecycle": "ga",
+        "displayName": {
+          "en": "Kling 4.5 Preview Lite Image to Video",
+          "zh": "Kling 4.5 Preview Lite Image to Video"
+        }
+      },
+      "introduction": {
+        "en": "Special-offer Kling 4.5 preview Image-to-Video API animating 1-2 frame images (first frame and optional last frame) into 4-45 second silent clips at 480p ($0.04/s) or 1080p ($0.12/s). In APIPod, the public model ID is kling-4.5-preview-lite-i2v. It supports image-to-video, accepts text and image inputs, and returns results through asynchronous video tasks.",
+        "zh": "Special-offer Kling 4.5 preview Image-to-Video API animating 1-2 frame images (first frame and optional last frame) into 4-45 second silent clips at 480p ($0.04/s) or 1080p ($0.12/s).在 APIPod 中，公开模型 ID 为 kling-4.5-preview-lite-i2v，支持图生视频；接受文本、图片输入，并通过异步视频任务返回结果。"
+      }
+    },
+    {
+      "slug": "kling-4.5/kling-4.5-preview-lite-t2v",
+      "title": "Kling 4.5 Preview Lite Text to Video",
+      "legacy": "/kling-4.5/kling-4.5-preview-lite-t2v",
+      "schema": true,
+      "modelId": "kling-4.5-preview-lite-t2v",
+      "classifications": [
+        "text_to_video"
+      ],
+      "source": "localhost:8080/public/schemas/kling-4.5-preview-lite-t2v",
+      "modelInfo": {
+        "providerId": "kling",
+        "inputTypes": [
+          "text"
+        ],
+        "outputTypes": [
+          "video"
+        ],
+        "lifecycle": "ga",
+        "displayName": {
+          "en": "Kling 4.5 Preview Lite Text to Video",
+          "zh": "Kling 4.5 Preview Lite Text to Video"
+        }
+      },
+      "introduction": {
+        "en": "Special-offer Kling 4.5 preview Text-to-Video API generating 4-45 second silent clips at 480p ($0.04/s) or 1080p ($0.12/s) across 6 aspect ratios. In APIPod, the public model ID is kling-4.5-preview-lite-t2v. It supports text-to-video, accepts text inputs, and returns results through asynchronous video tasks.",
+        "zh": "Special-offer Kling 4.5 preview Text-to-Video API generating 4-45 second silent clips at 480p ($0.04/s) or 1080p ($0.12/s) across 6 aspect ratios.在 APIPod 中，公开模型 ID 为 kling-4.5-preview-lite-t2v，支持文生视频；接受文本输入，并通过异步视频任务返回结果。"
+      }
+    },
+    {
+      "slug": "muse-video-2/muse-video-2-edit",
+      "title": "Muse Video 2 Video Edit",
+      "legacy": "/muse-video-2/muse-video-2-edit",
+      "schema": true,
+      "modelId": "muse-video-2-edit",
+      "classifications": [
+        "video_to_video"
+      ],
+      "source": "localhost:8080/public/schemas/muse-video-2-edit",
+      "modelInfo": {
+        "providerId": "meta",
+        "inputTypes": [
+          "text",
+          "video",
+          "image",
+          "audio"
+        ],
+        "outputTypes": [
+          "video"
+        ],
+        "lifecycle": "ga",
+        "displayName": {
+          "en": "Muse Video 2 Video Edit",
+          "zh": "Muse Video 2 视频编辑"
+        }
+      },
+      "introduction": {
+        "en": "Restyle or rewrite existing videos with natural-language instructions and optional image/audio references while controlling output aspect ratio and duration. In APIPod, the public model ID is muse-video-2-edit. It supports video-to-video, accepts text, video, image and audio inputs, and returns results through asynchronous video tasks.",
+        "zh": "输入参考视频并用自然语言描述修改意图，可选配参考图与音频，在保持主体与运镜的基础上完成重绘与风格改写。在 APIPod 中，公开模型 ID 为 muse-video-2-edit，支持视频到视频；接受文本、视频、图片、音频输入，并通过异步视频任务返回结果。"
+      }
+    },
+    {
+      "slug": "muse-video-2/muse-video-2-extend",
+      "title": "Muse Video 2 Video Extend",
+      "legacy": "/muse-video-2/muse-video-2-extend",
+      "schema": true,
+      "modelId": "muse-video-2-extend",
+      "classifications": [
+        "video_to_video"
+      ],
+      "source": "localhost:8080/public/schemas/muse-video-2-extend",
+      "modelInfo": {
+        "providerId": "meta",
+        "inputTypes": [
+          "text",
+          "video",
+          "image",
+          "audio"
+        ],
+        "outputTypes": [
+          "video"
+        ],
+        "lifecycle": "ga",
+        "displayName": {
+          "en": "Muse Video 2 Video Extend",
+          "zh": "Muse Video 2 视频延长"
+        }
+      },
+      "introduction": {
+        "en": "Continue a source video seamlessly from its final frame for 4-30 new seconds with native audio. Output follows the source aspect ratio and bills only the new seconds. In APIPod, the public model ID is muse-video-2-extend. It supports video-to-video, accepts text, video, image and audio inputs, and returns results through asynchronous video tasks.",
+        "zh": "从源视频尾帧无缝续写 4-30 秒全新片段（原生有声、自动沿用源画幅），仅返回新增片段并仅按新增秒数计费。在 APIPod 中，公开模型 ID 为 muse-video-2-extend，支持视频到视频；接受文本、视频、图片、音频输入，并通过异步视频任务返回结果。"
+      }
+    },
+    {
+      "slug": "muse-video-2/muse-video-2-i2v",
+      "title": "Muse Video 2 Image to Video",
+      "legacy": "/muse-video-2/muse-video-2-i2v",
+      "schema": true,
+      "modelId": "muse-video-2-i2v",
+      "classifications": [
+        "image_to_video"
+      ],
+      "source": "localhost:8080/public/schemas/muse-video-2-i2v",
+      "modelInfo": {
+        "providerId": "meta",
+        "inputTypes": [
+          "text",
+          "image"
+        ],
+        "outputTypes": [
+          "video"
+        ],
+        "lifecycle": "ga",
+        "displayName": {
+          "en": "Muse Video 2 Image to Video",
+          "zh": "Muse Video 2 图生视频"
+        }
+      },
+      "introduction": {
+        "en": "Animate a single opening reference image into a 4-30 second 720p video with synchronized native audio and flexible aspect ratios. In APIPod, the public model ID is muse-video-2-i2v. It supports image-to-video, accepts text and image inputs, and returns results through asynchronous video tasks.",
+        "zh": "以单张开场参考图驱动生成 4-30 秒 720p 原生有声视频，支持六种常用画幅（默认 16:9）。在 APIPod 中，公开模型 ID 为 muse-video-2-i2v，支持图生视频；接受文本、图片输入，并通过异步视频任务返回结果。"
+      }
+    },
+    {
+      "slug": "muse-video-2/muse-video-2-r2v",
+      "title": "Muse Video 2 Reference to Video",
+      "legacy": "/muse-video-2/muse-video-2-r2v",
+      "schema": true,
+      "modelId": "muse-video-2-r2v",
+      "classifications": [
+        "reference_to_video"
+      ],
+      "source": "localhost:8080/public/schemas/muse-video-2-r2v",
+      "modelInfo": {
+        "providerId": "meta",
+        "inputTypes": [
+          "text",
+          "image",
+          "video",
+          "audio"
+        ],
+        "outputTypes": [
+          "video"
+        ],
+        "lifecycle": "ga",
+        "displayName": {
+          "en": "Muse Video 2 Reference to Video",
+          "zh": "Muse Video 2 参考生视频"
+        }
+      },
+      "introduction": {
+        "en": "Combine up to 20 multimodal references (images, videos, and audio) to produce 4-30 second 720p videos with consistent characters, environments, and native sound. In APIPod, the public model ID is muse-video-2-r2v. It supports reference-to-video, accepts text, image, video and audio inputs, and returns results through asynchronous video tasks.",
+        "zh": "支持最多 20 份图片、视频与音频混合参考（图 ≤20 / 视频 ≤5 / 音频 ≤5），单次生成 4-30 秒 720p 原生有声视频。在 APIPod 中，公开模型 ID 为 muse-video-2-r2v，支持参考生视频；接受文本、图片、视频、音频输入，并通过异步视频任务返回结果。"
+      }
+    },
+    {
+      "slug": "muse-video-2/muse-video-2-t2v",
+      "title": "Muse Video 2 Text to Video",
+      "legacy": "/muse-video-2/muse-video-2-t2v",
+      "schema": true,
+      "modelId": "muse-video-2-t2v",
+      "classifications": [
+        "text_to_video"
+      ],
+      "source": "localhost:8080/public/schemas/muse-video-2-t2v",
+      "modelInfo": {
+        "providerId": "meta",
+        "inputTypes": [
+          "text"
+        ],
+        "outputTypes": [
+          "video"
+        ],
+        "lifecycle": "ga",
+        "displayName": {
+          "en": "Muse Video 2 Text to Video",
+          "zh": "Muse Video 2 文生视频"
+        }
+      },
+      "introduction": {
+        "en": "Generate 4-30 second 720p videos with synchronized native dialogue, foley, and ambient audio from text prompts up to 8000 characters. In APIPod, the public model ID is muse-video-2-t2v. It supports text-to-video, accepts text inputs, and returns results through asynchronous video tasks.",
+        "zh": "支持最长 8000 字提示词，单次直出 4-30 秒 720p 原生同步音画视频（含自然对白、拟音与环境声），支持六种常用画幅。在 APIPod 中，公开模型 ID 为 muse-video-2-t2v，支持文生视频；接受文本输入，并通过异步视频任务返回结果。"
+      }
+    },
+    {
+      "slug": "pixverse-v7/pixverse-v7-i2v",
+      "title": "PixVerse V7 Image to Video",
+      "legacy": "/pixverse-v7/pixverse-v7-i2v",
+      "schema": true,
+      "modelId": "pixverse-v7-i2v",
+      "classifications": [
+        "image_to_video"
+      ],
+      "source": "localhost:8080/public/schemas/pixverse-v7-i2v",
+      "modelInfo": {
+        "providerId": "pixverse",
+        "inputTypes": [
+          "text",
+          "image"
+        ],
+        "outputTypes": [
+          "video"
+        ],
+        "lifecycle": "ga",
+        "displayName": {
+          "en": "PixVerse V7 Image to Video",
+          "zh": "PixVerse V7 首帧图生视频"
+        }
+      },
+      "introduction": {
+        "en": "PixVerse V7 Image to Video animates a single opening frame into a 4 to 60 second continuous video up to 2K with synchronized native audio, preserving subject identity and visual style. In APIPod, the public model ID is pixverse-v7-i2v. It supports image-to-video, accepts text and image inputs, and returns results through asynchronous video tasks.",
+        "zh": "PixVerse V7 首帧图生视频（pixverse-v7-i2v）从单张首帧图自然延展 4–60 秒连贯视频，最高支持 2K 分辨率与原生伴生音频，精准保持人物风格、光影与材质一致性。在 APIPod 中，公开模型 ID 为 pixverse-v7-i2v，支持图生视频；接受文本、图片输入，并通过异步视频任务返回结果。"
+      }
+    },
+    {
+      "slug": "pixverse-v7/pixverse-v7-r2v",
+      "title": "PixVerse V7 Reference to Video",
+      "legacy": "/pixverse-v7/pixverse-v7-r2v",
+      "schema": true,
+      "modelId": "pixverse-v7-r2v",
+      "classifications": [
+        "reference_to_video"
+      ],
+      "source": "localhost:8080/public/schemas/pixverse-v7-r2v",
+      "modelInfo": {
+        "providerId": "pixverse",
+        "inputTypes": [
+          "text",
+          "image",
+          "video",
+          "audio"
+        ],
+        "outputTypes": [
+          "video"
+        ],
+        "lifecycle": "ga",
+        "displayName": {
+          "en": "PixVerse V7 Reference to Video",
+          "zh": "PixVerse V7 全能参考视频"
+        }
+      },
+      "introduction": {
+        "en": "PixVerse V7 Reference to Video accepts multimodal combinations of up to 30 images, 5 reference videos, and 5 audio clips (total <= 40) for character consistency, product replacement in existing footage, and localized ad production. In APIPod, the public model ID is pixverse-v7-r2v. It supports reference-to-video, accepts text, image, video and audio inputs, and returns results through asynchronous video tasks.",
+        "zh": "PixVerse V7 全能参考视频（pixverse-v7-r2v）可在单次请求中自由融合最多 30 张图片、5 段视频与 5 条音频参考（合计 ≤ 40），精准实现角色与商品一致性锁定、既有视频无缝换品及跨语种广告批量二创。在 APIPod 中，公开模型 ID 为 pixverse-v7-r2v，支持参考生视频；接受文本、图片、视频、音频输入，并通过异步视频任务返回结果。"
+      }
+    },
+    {
+      "slug": "pixverse-v7/pixverse-v7-t2v",
+      "title": "PixVerse V7 Text to Video",
+      "legacy": "/pixverse-v7/pixverse-v7-t2v",
+      "schema": true,
+      "modelId": "pixverse-v7-t2v",
+      "classifications": [
+        "text_to_video"
+      ],
+      "source": "localhost:8080/public/schemas/pixverse-v7-t2v",
+      "modelInfo": {
+        "providerId": "pixverse",
+        "inputTypes": [
+          "text"
+        ],
+        "outputTypes": [
+          "video"
+        ],
+        "lifecycle": "ga",
+        "displayName": {
+          "en": "PixVerse V7 Text to Video",
+          "zh": "PixVerse V7 文生视频"
+        }
+      },
+      "introduction": {
+        "en": "PixVerse V7 Text to Video generates 4 to 60 second continuous multi-shot clips up to 2K resolution with 0.1-second timestamp cues and synchronized multilingual audio included at no extra cost. In APIPod, the public model ID is pixverse-v7-t2v. It supports text-to-video, accepts text inputs, and returns results through asynchronous video tasks.",
+        "zh": "PixVerse V7 文生视频（pixverse-v7-t2v）基于 OmniCore 架构，单次支持 4–60 秒多镜头连贯生成与 480p–2K 输出，可在提示词中写入 0.1 秒级时间锚点并免费同步生成多语种原生音频。在 APIPod 中，公开模型 ID 为 pixverse-v7-t2v，支持文生视频；接受文本输入，并通过异步视频任务返回结果。"
+      }
+    },
+    {
+      "slug": "seedance/2-0-x-image-to-video",
+      "title": "Seedance 2.0 X Image to Video",
+      "legacy": "/seedance/2-0-x-image-to-video",
+      "schema": true,
+      "modelId": "seedance-2.0-x-i2v",
+      "classifications": [
+        "image_to_video"
+      ],
+      "source": "localhost:8080/public/schemas/seedance-2.0-x-i2v",
+      "modelInfo": {
+        "providerId": "bytedance",
+        "inputTypes": [
+          "text",
+          "image"
+        ],
+        "outputTypes": [
+          "video"
+        ],
+        "lifecycle": "ga",
+        "displayName": {
+          "en": "Seedance 2.0 Image to Video",
+          "zh": "Seedance 2.0 首尾帧"
+        }
+      },
+      "introduction": {
+        "en": "Seedance 2.0 (Saver) Image to Video is the budget per-request edition of Seedance 2.0 for first-frame animation. Provide one image as the opening frame and a prompt describing the motion; the output keeps the image composition and aspect ratio. In APIPod, the public model ID is seedance-2.0-x-i2v. It supports image-to-video, accepts text and image inputs, and returns results through asynchronous video tasks.",
+        "zh": "Seedance 2.0 特价版图生视频是 Seedance 2.0 首帧图生的按次计费低价版本。传入两张图片作为视频首尾帧，再用提示词描述运动，输出保持图片构图与画幅比例。在 APIPod 中，公开模型 ID 为 seedance-2.0-x-i2v，支持图生视频；接受文本、图片输入，并通过异步视频任务返回结果。"
+      }
+    },
+    {
+      "slug": "seedance/2-5-flash-lite-image-to-video",
+      "title": "Seedance 2.5 Flash Lite I2V",
+      "legacy": "/seedance/2-5-flash-lite-image-to-video",
+      "schema": true,
+      "modelId": "seedance-2.5-flash-lite-i2v",
+      "classifications": [
+        "image_to_video"
+      ],
+      "source": "localhost:8080/public/schemas/seedance-2.5-flash-lite-i2v",
+      "modelInfo": {
+        "providerId": "bytedance",
+        "inputTypes": [
+          "text",
+          "image"
+        ],
+        "outputTypes": [
+          "video"
+        ],
+        "lifecycle": "ga",
+        "displayName": {
+          "en": "Seedance 2.5 Flash I2V(UpScale)",
+          "zh": "Seedance 2.5 Flash 超分版图生视频"
+        }
+      },
+      "introduction": {
+        "en": "Seedance 2.5 Flash I2V(UpScale) animates one or two frame images into a 4-30 second clip with native audio, rendered natively at 480P and AI-upscaled to 720P; the output aspect ratio follows the first frame. In APIPod, the public model ID is seedance-2.5-flash-lite-i2v. It supports image-to-video, accepts text and image inputs, and returns results through asynchronous video tasks.",
+        "zh": "Seedance 2.5 Flash 超分版图生视频把 1-2 张帧图以 Flash 高速档动化为 4-30 秒 480P 底片，再经 AI 超分至 720P 交付，输出画幅自动跟随首帧。在 APIPod 中，公开模型 ID 为 seedance-2.5-flash-lite-i2v，支持图生视频；接受文本、图片输入，并通过异步视频任务返回结果。"
+      }
+    },
+    {
+      "slug": "seedance/2-5-flash-lite-reference-to-video",
+      "title": "Seedance 2.5 Flash Lite R2V",
+      "legacy": "/seedance/2-5-flash-lite-reference-to-video",
+      "schema": true,
+      "modelId": "seedance-2.5-flash-lite-r2v",
+      "classifications": [
+        "reference_to_video"
+      ],
+      "source": "localhost:8080/public/schemas/seedance-2.5-flash-lite-r2v",
+      "modelInfo": {
+        "providerId": "bytedance",
+        "inputTypes": [
+          "text",
+          "image",
+          "audio",
+          "video"
+        ],
+        "outputTypes": [
+          "video"
+        ],
+        "lifecycle": "ga",
+        "displayName": {
+          "en": "Seedance 2.5 Flash R2V(UpScale)",
+          "zh": "Seedance 2.5 Flash 超分版参考生视频"
+        }
+      },
+      "introduction": {
+        "en": "Seedance 2.5 Flash R2V(UpScale) combines reference images, videos, and audios (up to 10 / 5 / 5) into a 4-30 second clip with native audio, rendered at 480P and AI-upscaled to 720P. In APIPod, the public model ID is seedance-2.5-flash-lite-r2v. It supports reference-to-video, accepts text, image, audio and video inputs, and returns results through asynchronous video tasks.",
+        "zh": "Seedance 2.5 Flash 超分版参考生视频支持多模态参考素材混剪（上限 图 10 / 视频 5 / 音频 5），先生成 4-30 秒 480P 底片再经 AI 超分至 720P 交付。在 APIPod 中，公开模型 ID 为 seedance-2.5-flash-lite-r2v，支持参考生视频；接受文本、图片、音频、视频输入，并通过异步视频任务返回结果。"
+      }
+    },
+    {
+      "slug": "seedance/2-5-flash-lite-text-to-video",
+      "title": "Seedance 2.5 Flash Lite T2V",
+      "legacy": "/seedance/2-5-flash-lite-text-to-video",
+      "schema": true,
+      "modelId": "seedance-2.5-flash-lite-t2v",
+      "classifications": [
+        "text_to_video"
+      ],
+      "source": "localhost:8080/public/schemas/seedance-2.5-flash-lite-t2v",
+      "modelInfo": {
+        "providerId": "bytedance",
+        "inputTypes": [
+          "text"
+        ],
+        "outputTypes": [
+          "video"
+        ],
+        "lifecycle": "ga",
+        "displayName": {
+          "en": "Seedance 2.5 Flash T2V(UpScale)",
+          "zh": "Seedance 2.5 Flash 超分版文生视频"
+        }
+      },
+      "introduction": {
+        "en": "Seedance 2.5 Flash T2V(UpScale) renders a 4-30 second clip natively at 480P with Flash-tier speed and AI-upscales it to 720P with native audio. Same request format as Seedance 2.5 Flash at lower batch cost. In APIPod, the public model ID is seedance-2.5-flash-lite-t2v. It supports text-to-video, accepts text inputs, and returns results through asynchronous video tasks.",
+        "zh": "Seedance 2.5 Flash 超分版文生视频先以 Flash 高速档生成 4-30 秒 480P 原生底片，再经 AI 视频超分至 720P 交付，保留原生音频与联网搜索能力。接口与 Seedance 2.5 Flash 完全一致。在 APIPod 中，公开模型 ID 为 seedance-2.5-flash-lite-t2v，支持文生视频；接受文本输入，并通过异步视频任务返回结果。"
+      }
+    },
+    {
+      "slug": "seedance/2-5-flash-lite-video-edit",
+      "title": "Seedance 2.5 Flash Lite Video Edit",
+      "legacy": "/seedance/2-5-flash-lite-video-edit",
+      "schema": true,
+      "modelId": "seedance-2.5-flash-lite-edit",
+      "classifications": [
+        "video_to_video"
+      ],
+      "source": "localhost:8080/public/schemas/seedance-2.5-flash-lite-edit",
+      "modelInfo": {
+        "providerId": "bytedance",
+        "inputTypes": [
+          "text",
+          "image",
+          "audio",
+          "video"
+        ],
+        "outputTypes": [
+          "video"
+        ],
+        "lifecycle": "ga",
+        "displayName": {
+          "en": "Seedance 2.5 Flash Video Edit(UpScale)",
+          "zh": "Seedance 2.5 Flash 超分版视频编辑"
+        }
+      },
+      "introduction": {
+        "en": "Seedance 2.5 Flash Video Edit(UpScale) pins the upstream omni-reference task type to video editing: provide the source video (4-30 seconds) plus optional references and describe the edit. The output keeps the source duration and aspect ratio, rendered at 480P and AI-upscaled to 720P. In APIPod, the public model ID is seedance-2.5-flash-lite-edit. It supports video-to-video, accepts text, image, audio and video inputs, and returns results through asynchronous video tasks.",
+        "zh": "Seedance 2.5 Flash 超分版视频编辑将上游全模态参考子任务固定为视频编辑：传入 4-30 秒源视频与可选参考素材，输出保持源视频时长与画幅，先生成 480P 底片再经 AI 超分至 720P。在 APIPod 中，公开模型 ID 为 seedance-2.5-flash-lite-edit，支持视频到视频；接受文本、图片、音频、视频输入，并通过异步视频任务返回结果。"
+      }
+    },
+    {
+      "slug": "seedance/2-5-flash-lite-video-extend",
+      "title": "Seedance 2.5 Flash Lite Video Extend",
+      "legacy": "/seedance/2-5-flash-lite-video-extend",
+      "schema": true,
+      "modelId": "seedance-2.5-flash-lite-extend",
+      "classifications": [
+        "video_to_video"
+      ],
+      "source": "localhost:8080/public/schemas/seedance-2.5-flash-lite-extend",
+      "modelInfo": {
+        "providerId": "bytedance",
+        "inputTypes": [
+          "text",
+          "image",
+          "audio",
+          "video"
+        ],
+        "outputTypes": [
+          "video"
+        ],
+        "lifecycle": "ga",
+        "displayName": {
+          "en": "Seedance 2.5 Flash Video Extend(UpScale)",
+          "zh": "Seedance 2.5 Flash 超分版视频延长"
+        }
+      },
+      "introduction": {
+        "en": "Seedance 2.5 Flash Video Extend(UpScale) pins the upstream omni-reference task type to video extension: provide the source video and describe the continuation (forward or backward). The output is 4-30 seconds with adaptive aspect ratio, rendered at 480P and AI-upscaled to 720P. In APIPod, the public model ID is seedance-2.5-flash-lite-extend. It supports video-to-video, accepts text, image, audio and video inputs, and returns results through asynchronous video tasks.",
+        "zh": "Seedance 2.5 Flash 超分版视频延长将上游全模态参考子任务固定为视频延长：传入源视频并描述延续方向（向前或向后），输出 4-30 秒、画幅 adaptive，先生成 480P 底片再经 AI 超分至 720P。在 APIPod 中，公开模型 ID 为 seedance-2.5-flash-lite-extend，支持视频到视频；接受文本、图片、音频、视频输入，并通过异步视频任务返回结果。"
+      }
+    },
+    {
+      "slug": "seedance/2-5-x-image-to-video",
+      "title": "Seedance 2.5 X Image to Video",
+      "legacy": "/seedance/2-5-x-image-to-video",
+      "schema": true,
+      "modelId": "seedance-2.5-x-i2v",
+      "classifications": [
+        "image_to_video"
+      ],
+      "source": "localhost:8080/public/schemas/seedance-2.5-x-i2v",
+      "modelInfo": {
+        "providerId": "bytedance",
+        "inputTypes": [
+          "text",
+          "image"
+        ],
+        "outputTypes": [
+          "video"
+        ],
+        "lifecycle": "ga",
+        "displayName": {
+          "en": "Seedance 2.5 Image to Video",
+          "zh": "Seedance 2.5 首尾帧"
+        }
+      },
+      "introduction": {
+        "en": "Seedance 2.5 (Saver) Image to Video turns up to two frame images (first frame, optional last frame) into a 4-30 second clip at 720p, priced by the second. Real-person images are supported and passed through as public URLs. In APIPod, the public model ID is seedance-2.5-x-i2v. It supports image-to-video, accepts text and image inputs, and returns results through asynchronous video tasks.",
+        "zh": "Seedance 2.5 X 低价版图生视频支持最多两张帧图（首帧 + 可选尾帧），生成 4–30 秒、720P 分辨率的视频，按秒计费；支持真人素材，以公开 URL 直接透传上游。在 APIPod 中，公开模型 ID 为 seedance-2.5-x-i2v，支持图生视频；接受文本、图片输入，并通过异步视频任务返回结果。"
       }
     }
   ]

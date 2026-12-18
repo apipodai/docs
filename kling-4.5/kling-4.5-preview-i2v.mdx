@@ -1,0 +1,24 @@
+---
+title: "Kling 4.5 Preview Image to Video"
+description: "Kling 4.5 Preview I2V animates a required first frame and optional last frame into 3-45 second coherent video with native stereo audio at 480p ($0.055/s) or 1080p ($0.220/s)."
+openapi: "api-reference/openapi/kling-4.5--kling-4.5-preview-i2v.yaml POST /v1/videos/generations"
+---
+
+## Usage notes
+
+- **First & optional last frame**: `image_urls[0]` is the required opening frame and an optional `image_urls[1]` is the closing frame (at most 2 images; `first_frame_image` and `last_frame_image` are also accepted as aliases, while last-frame-only requests are rejected). Output framing automatically inherits the first frame's aspect ratio, so `aspect_ratio` must not be sent.
+- **Long screenplay prompts & duration**: `prompt` is required (up to **52,000 English** or **22,000 non-English** weighted characters). `duration` accepts any integer from `3` to `45` seconds (defaults to `5`).
+- **Two-stage 480p Draft workflow**: preview motion trajectories at `resolution: "480p"` (`$0.055/s`), then promote any approved `task_id` to `1080p` (`$0.220/s`) within **14 days** via [Kling 4.5 Preview Draft to Video](/kling-4.5/kling-4.5-preview-draft), or render `1080p` directly (`default`).
+- **Native stereo audio & watermark**: stereo dialogue, score, and sound effects are always generated (`generate_audio` is rejected). Optional boolean `watermark` (defaults to `false`) selects watermarked output when enabled.
+- **Not supported**: middle keyframes `keyframe_urls`, `reference_images`, `video_urls`, `audio_urls`, `kling_elements`, `voices` (use [Kling 4.0 Image to Video](/kling-4.0/kling-4.0-i2v) or [Kling 4.0 Reference to Video](/kling-4.0/kling-4.0-r2v) during Preview), `aspect_ratio`, `720p` / `4k`, `negative_prompt`, `draft`, and `precision_mode`.
+
+## Billing
+
+| Resolution | Rate per Output Second | Notes |
+| --- | --- | --- |
+| `480p` (Draft) | `$0.055 / s` | Promotable to `1080p` within 14 days via `kling-4.5-preview-draft` |
+| `1080p` (Final, default) | `$0.220 / s` | Direct high-definition render; frame count does not affect price |
+
+## Task flow
+
+The create call returns `data.task_id`. Poll [Query video task](/query-video-task) until `status` is `completed` (outputs in `data.result`) or `failed`, or pass `callback_url` to receive terminal state notifications.

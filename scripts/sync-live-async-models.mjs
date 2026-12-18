@@ -7,7 +7,7 @@ import YAML from "yaml";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const origin = (process.env.APIPOD_API_ORIGIN || "http://localhost:8080").replace(/\/$/, "");
-const classifications = ["text_to_image", "image_to_image", "image_to_3d", "text_to_video", "image_to_video", "video_to_video"];
+const classifications = ["text_to_image", "image_to_image", "image_to_3d", "text_to_video", "image_to_video", "reference_to_video", "video_to_video"];
 const excludedPublicModelIDs = new Set(["sora-2", "sora-2-pro"]);
 const schemaLessLegacyModelIDs = new Set(["doubao-seedance-1.0-pro-fast-t2v"]);
 const excludedDocumentationModelIDs = new Set([...excludedPublicModelIDs, ...schemaLessLegacyModelIDs]);
@@ -22,9 +22,16 @@ const legacyModelIDs = {
   "sora-2/sora-2-vip": "sora-2-vip",
 };
 // SYNC_ONLY=前缀1,前缀2：只新增 / 刷新模型 ID 以这些前缀开头的页面，其余页面保持原样。
-// 用于线上目录与文档存在无关差异（下线模型、未计划收录的模型）时做定点同步。
+// SYNC_EXACT=id1,id2：只新增 / 刷新精确匹配这些模型 ID 的页面，优先级高于 SYNC_ONLY。
+// EXTRA_MODEL_IDS=id1,id2：补充暂未出现在 /public/models（例如待开启的 enabled=false 模型）但已具备 /public/schemas/:id 的模型。
 const syncOnlyPrefixes = (process.env.SYNC_ONLY || "").split(",").map((item) => item.trim()).filter(Boolean);
-const inSyncScope = (modelID) => !syncOnlyPrefixes.length || syncOnlyPrefixes.some((prefix) => String(modelID || "").startsWith(prefix));
+const syncExactIDs = new Set((process.env.SYNC_EXACT || "").split(",").map((item) => item.trim()).filter(Boolean));
+const extraModelIDs = (process.env.EXTRA_MODEL_IDS || "").split(",").map((item) => item.trim()).filter(Boolean);
+const inSyncScope = (modelID) => {
+  const id = String(modelID || "");
+  if (syncExactIDs.size > 0) return syncExactIDs.has(id);
+  return !syncOnlyPrefixes.length || syncOnlyPrefixes.some((prefix) => id.startsWith(prefix));
+};
 const manifestPath = path.join(root, "migration-manifest.json");
 const manifest = JSON.parse(await fs.readFile(manifestPath, "utf8"));
 
@@ -72,9 +79,26 @@ function modelSlug(modelID) {
   if (modelID.startsWith("wan2.7-")) return `wan/${modelID.replaceAll(".", "-")}`;
   if (modelID.startsWith("wan3.0-")) return `wan/${modelID.replaceAll(".", "-")}`;
   if (modelID.startsWith("veo3-1-")) return `veo/${modelID.replace("veo3-1", "3-1").replaceAll(".", "-")}`;
+  if (modelID === "seedance-2.0-x-i2v") return "seedance/2-0-x-image-to-video";
+  if (modelID === "seedance-2.5-x-i2v") return "seedance/2-5-x-image-to-video";
+  if (modelID === "seedance-2.5-flash-lite-t2v") return "seedance/2-5-flash-lite-text-to-video";
+  if (modelID === "seedance-2.5-flash-lite-i2v") return "seedance/2-5-flash-lite-image-to-video";
+  if (modelID === "seedance-2.5-flash-lite-r2v") return "seedance/2-5-flash-lite-reference-to-video";
+  if (modelID === "seedance-2.5-flash-lite-edit") return "seedance/2-5-flash-lite-video-edit";
+  if (modelID === "seedance-2.5-flash-lite-extend") return "seedance/2-5-flash-lite-video-extend";
   if (modelID.startsWith("seedance-") || modelID.startsWith("doubao-seedance-")) return `seedance/${modelID.replaceAll(".", "-")}`;
+  if (modelID.startsWith("muse-video-2-")) return `muse-video-2/${modelID}`;
+  if (modelID.startsWith("pixverse-v7-")) return `pixverse-v7/${modelID}`;
+  if (modelID.startsWith("happywan-prime-lite-")) return `happywan-prime-lite/${modelID}`;
+  if (modelID === "happywan-prime-spicy") return "happywan-prime-spicy/happywan-prime-spicy";
+  if (modelID === "happywan-prime" || modelID.startsWith("happywan-prime-")) return `happywan-prime/${modelID}`;
+  if (modelID.startsWith("happywan-lite-")) return `happywan-lite/${modelID}`;
+  if (modelID === "happywan-spicy") return "happywan-spicy/happywan-spicy";
+  if (modelID === "happywan" || modelID.startsWith("happywan-")) return `happywan/${modelID}`;
   if (modelID.startsWith("grok-imagine-1.5-")) return `grok-imagine-1-5/${modelID.replace("grok-imagine-1.5-", "grok-imagine-1-5-").replaceAll(".", "-")}`;
   if (modelID.startsWith("sora-2")) return `sora-2/${modelID}`;
+  const klingSeries = modelID.match(/^(kling-(?:3\.0|4\.0|4\.5))-.+$/);
+  if (klingSeries) return `${klingSeries[1]}/${modelID}`;
   if (modelID.startsWith("kling-")) return `kling/${modelID.replaceAll(".", "-")}`;
   if (modelID.startsWith("z-image-")) return `z-image/${modelID}`;
   if (modelID.startsWith("qwen-image-")) return `qwen-image/${modelID}`;
@@ -126,6 +150,27 @@ for (const modelID of excludedPublicModelIDs) {
   catalogZh.delete(modelID);
 }
 
+for (const modelID of extraModelIDs) {
+  if (catalog.has(modelID) || excludedDocumentationModelIDs.has(modelID)) continue;
+  const schema = await getJSON(`/public/schemas/${encodeURIComponent(modelID)}`);
+  const info = schema?.data?.info || {};
+  const meta = info["x-apipod-metadata"] || {};
+  const category = meta.category || (modelID.endsWith("-i2v") ? "image_to_video" : modelID.endsWith("-r2v") ? "reference_to_video" : "text_to_video");
+  const inputTypes = category === "text_to_video" ? ["text"] : category === "image_to_video" ? ["text", "image"] : ["text", "image", "video", "audio"];
+  const synthetic = {
+    model_id: modelID,
+    display_name: info.title || modelID,
+    description: info.description || "",
+    provider_id: meta.provider || "apipod",
+    classifications: [category],
+    input_types: inputTypes,
+    output_types: [meta.modelType || "video"],
+    lifecycle: "ga",
+  };
+  catalog.set(modelID, synthetic);
+  catalogZh.set(modelID, synthetic);
+}
+
 function cleanDescription(value, language) {
   const normalized = String(value || "").replace(/Gooles's/g, "Google's").replace(/\s+/g, " ").trim();
   if (normalized.length <= 680) return normalized;
@@ -145,6 +190,7 @@ const classificationLabels = {
     image_to_image: "image generation and editing",
     text_to_video: "text-to-video",
     image_to_video: "image-to-video",
+    reference_to_video: "reference-to-video",
     video_to_video: "video-to-video",
     image_to_3d: "image-to-3D",
   },
@@ -153,6 +199,7 @@ const classificationLabels = {
     image_to_image: "图片生成与编辑",
     text_to_video: "文生视频",
     image_to_video: "图生视频",
+    reference_to_video: "参考生视频",
     video_to_video: "视频到视频",
     image_to_3d: "图片生成 3D",
   },
@@ -375,6 +422,10 @@ function familyDescription(modelID, language) {
 
   if (modelID.startsWith("seedance-") || modelID.startsWith("doubao-seedance-")) {
     const normalized = modelID.replace(/^doubao-/, "");
+    // Seedance 2.5 与 2.0-x 直接使用线上数据库精写的双语描述，避免落入旧 1.0 Lite 兜底文案。
+    if (normalized.startsWith("seedance-2.5") || normalized.startsWith("seedance-2.0-x")) {
+      return "";
+    }
     const mode = normalized.includes("-r2v") ? "r2v" : normalized.includes("-i2v") ? "i2v" : "t2v";
     const family = normalized.startsWith("seedance-2.0-mini")
       ? "Seedance 2.0 Mini"

@@ -284,6 +284,7 @@
                             "group": "Seedance 2.0 X",
                             "pages": [
                               "seedance/2-0-x-text-to-video",
+                              "seedance/2-0-x-image-to-video",
                               "seedance/2-0-x-reference-to-video"
                             ]
                           }
@@ -312,9 +313,30 @@
                             ]
                           },
                           {
+                            "group": "Seedance 2.5 Flash",
+                            "pages": [
+                              "seedance/2-5-flash-text-to-video",
+                              "seedance/2-5-flash-image-to-video",
+                              "seedance/2-5-flash-reference-to-video",
+                              "seedance/2-5-flash-video-edit",
+                              "seedance/2-5-flash-video-extend"
+                            ]
+                          },
+                          {
+                            "group": "Seedance 2.5 Flash Lite",
+                            "pages": [
+                              "seedance/2-5-flash-lite-text-to-video",
+                              "seedance/2-5-flash-lite-image-to-video",
+                              "seedance/2-5-flash-lite-reference-to-video",
+                              "seedance/2-5-flash-lite-video-edit",
+                              "seedance/2-5-flash-lite-video-extend"
+                            ]
+                          },
+                          {
                             "group": "Seedance 2.5 X",
                             "pages": [
                               "seedance/2-5-x-text-to-video",
+                              "seedance/2-5-x-image-to-video",
                               "seedance/2-5-x-reference-to-video"
                             ]
                           }
@@ -388,12 +410,32 @@
                     ]
                   },
                   {
+                    "group": "Muse Video 2",
+                    "icon": "clapperboard",
+                    "pages": [
+                      "muse-video-2/muse-video-2-t2v",
+                      "muse-video-2/muse-video-2-i2v",
+                      "muse-video-2/muse-video-2-r2v",
+                      "muse-video-2/muse-video-2-edit",
+                      "muse-video-2/muse-video-2-extend"
+                    ]
+                  },
+                  {
                     "group": "MU Video",
                     "icon": "sparkles",
                     "pages": [
                       "muse-video/muse-video-t2v",
                       "muse-video/muse-video-i2v",
                       "muse-video/muse-video-r2v"
+                    ]
+                  },
+                  {
+                    "group": "PixVerse V7",
+                    "icon": "film",
+                    "pages": [
+                      "pixverse-v7/pixverse-v7-t2v",
+                      "pixverse-v7/pixverse-v7-i2v",
+                      "pixverse-v7/pixverse-v7-r2v"
                     ]
                   },
                   {
@@ -468,17 +510,47 @@
                     ]
                   },
                   {
-                    "group": "HappyWan Lite",
+                    "group": "HappyWan",
                     "icon": "sparkles",
                     "pages": [
-                      "happywan-lite/happywan-lite"
-                    ]
-                  },
-                  {
-                    "group": "HappyWan Prime Lite",
-                    "icon": "zap",
-                    "pages": [
-                      "happywan-prime-lite/happywan-prime-lite"
+                      {
+                        "group": "HappyWan",
+                        "pages": [
+                          "happywan/happywan",
+                          "happywan/happywan-t2v",
+                          "happywan/happywan-i2v",
+                          "happywan/happywan-r2v",
+                          "happywan/happywan-edit",
+                          "happywan/happywan-extend"
+                        ]
+                      },
+                      {
+                        "group": "HappyWan Lite",
+                        "pages": [
+                          "happywan-lite/happywan-lite-t2v",
+                          "happywan-lite/happywan-lite-i2v",
+                          "happywan-lite/happywan-lite-r2v"
+                        ]
+                      },
+                      {
+                        "group": "HappyWan Prime",
+                        "pages": [
+                          "happywan-prime/happywan-prime",
+                          "happywan-prime/happywan-prime-t2v",
+                          "happywan-prime/happywan-prime-i2v",
+                          "happywan-prime/happywan-prime-r2v",
+                          "happywan-prime/happywan-prime-edit",
+                          "happywan-prime/happywan-prime-extend"
+                        ]
+                      },
+                      {
+                        "group": "HappyWan Prime Lite",
+                        "pages": [
+                          "happywan-prime-lite/happywan-prime-lite-t2v",
+                          "happywan-prime-lite/happywan-prime-lite-i2v",
+                          "happywan-prime-lite/happywan-prime-lite-r2v"
+                        ]
+                      }
                     ]
                   },
                   {
@@ -509,6 +581,17 @@
                           "wan/wan3-0-prime-t2v"
                         ]
                       }
+                    ]
+                  },
+                  {
+                    "group": "Kling 4.5",
+                    "icon": "clapperboard",
+                    "pages": [
+                      "kling-4.5/kling-4.5-preview-t2v",
+                      "kling-4.5/kling-4.5-preview-i2v",
+                      "kling-4.5/kling-4.5-preview-draft",
+                      "kling-4.5/kling-4.5-preview-lite-t2v",
+                      "kling-4.5/kling-4.5-preview-lite-i2v"
                     ]
                   },
                   {
@@ -841,6 +924,7 @@
                             "group": "Seedance 2.0 X 低价版",
                             "pages": [
                               "zh-CN/seedance/2-0-x-text-to-video",
+                              "zh-CN/seedance/2-0-x-image-to-video",
                               "zh-CN/seedance/2-0-x-reference-to-video"
                             ]
                           }
@@ -869,9 +953,30 @@
                             ]
                           },
                           {
+                            "group": "Seedance 2.5 Flash",
+                            "pages": [
+                              "zh-CN/seedance/2-5-flash-text-to-video",
+                              "zh-CN/seedance/2-5-flash-image-to-video",
+                              "zh-CN/seedance/2-5-flash-reference-to-video",
+                              "zh-CN/seedance/2-5-flash-video-edit",
+                              "zh-CN/seedance/2-5-flash-video-extend"
+                            ]
+                          },
+                          {
+                            "group": "Seedance 2.5 Flash 特价版",
+                            "pages": [
+                              "zh-CN/seedance/2-5-flash-lite-text-to-video",
+                              "zh-CN/seedance/2-5-flash-lite-image-to-video",
+                              "zh-CN/seedance/2-5-flash-lite-reference-to-video",
+                              "zh-CN/seedance/2-5-flash-lite-video-edit",
+                              "zh-CN/seedance/2-5-flash-lite-video-extend"
+                            ]
+                          },
+                          {
                             "group": "Seedance 2.5 X 低价版",
                             "pages": [
                               "zh-CN/seedance/2-5-x-text-to-video",
+                              "zh-CN/seedance/2-5-x-image-to-video",
                               "zh-CN/seedance/2-5-x-reference-to-video"
                             ]
                           }
@@ -945,12 +1050,32 @@
                     ]
                   },
                   {
+                    "group": "Muse Video 2",
+                    "icon": "clapperboard",
+                    "pages": [
+                      "zh-CN/muse-video-2/muse-video-2-t2v",
+                      "zh-CN/muse-video-2/muse-video-2-i2v",
+                      "zh-CN/muse-video-2/muse-video-2-r2v",
+                      "zh-CN/muse-video-2/muse-video-2-edit",
+                      "zh-CN/muse-video-2/muse-video-2-extend"
+                    ]
+                  },
+                  {
                     "group": "MU Video",
                     "icon": "sparkles",
                     "pages": [
                       "zh-CN/muse-video/muse-video-t2v",
                       "zh-CN/muse-video/muse-video-i2v",
                       "zh-CN/muse-video/muse-video-r2v"
+                    ]
+                  },
+                  {
+                    "group": "PixVerse V7",
+                    "icon": "film",
+                    "pages": [
+                      "zh-CN/pixverse-v7/pixverse-v7-t2v",
+                      "zh-CN/pixverse-v7/pixverse-v7-i2v",
+                      "zh-CN/pixverse-v7/pixverse-v7-r2v"
                     ]
                   },
                   {
@@ -1025,17 +1150,47 @@
                     ]
                   },
                   {
-                    "group": "HappyWan Lite",
+                    "group": "HappyWan",
                     "icon": "sparkles",
                     "pages": [
-                      "zh-CN/happywan-lite/happywan-lite"
-                    ]
-                  },
-                  {
-                    "group": "HappyWan Prime Lite",
-                    "icon": "zap",
-                    "pages": [
-                      "zh-CN/happywan-prime-lite/happywan-prime-lite"
+                      {
+                        "group": "HappyWan 标准版",
+                        "pages": [
+                          "zh-CN/happywan/happywan",
+                          "zh-CN/happywan/happywan-t2v",
+                          "zh-CN/happywan/happywan-i2v",
+                          "zh-CN/happywan/happywan-r2v",
+                          "zh-CN/happywan/happywan-edit",
+                          "zh-CN/happywan/happywan-extend"
+                        ]
+                      },
+                      {
+                        "group": "HappyWan 特价版",
+                        "pages": [
+                          "zh-CN/happywan-lite/happywan-lite-t2v",
+                          "zh-CN/happywan-lite/happywan-lite-i2v",
+                          "zh-CN/happywan-lite/happywan-lite-r2v"
+                        ]
+                      },
+                      {
+                        "group": "HappyWan Prime 优速版",
+                        "pages": [
+                          "zh-CN/happywan-prime/happywan-prime",
+                          "zh-CN/happywan-prime/happywan-prime-t2v",
+                          "zh-CN/happywan-prime/happywan-prime-i2v",
+                          "zh-CN/happywan-prime/happywan-prime-r2v",
+                          "zh-CN/happywan-prime/happywan-prime-edit",
+                          "zh-CN/happywan-prime/happywan-prime-extend"
+                        ]
+                      },
+                      {
+                        "group": "HappyWan Prime 特价版",
+                        "pages": [
+                          "zh-CN/happywan-prime-lite/happywan-prime-lite-t2v",
+                          "zh-CN/happywan-prime-lite/happywan-prime-lite-i2v",
+                          "zh-CN/happywan-prime-lite/happywan-prime-lite-r2v"
+                        ]
+                      }
                     ]
                   },
                   {
@@ -1066,6 +1221,17 @@
                           "zh-CN/wan/wan3-0-prime-t2v"
                         ]
                       }
+                    ]
+                  },
+                  {
+                    "group": "Kling 4.5",
+                    "icon": "clapperboard",
+                    "pages": [
+                      "zh-CN/kling-4.5/kling-4.5-preview-t2v",
+                      "zh-CN/kling-4.5/kling-4.5-preview-i2v",
+                      "zh-CN/kling-4.5/kling-4.5-preview-draft",
+                      "zh-CN/kling-4.5/kling-4.5-preview-lite-t2v",
+                      "zh-CN/kling-4.5/kling-4.5-preview-lite-i2v"
                     ]
                   },
                   {
@@ -1329,6 +1495,12 @@
       "api-reference/openapi/kling-4.0--kling-4.0-i2v.zh.yaml",
       "api-reference/openapi/kling-4.0--kling-4.0-r2v.yaml",
       "api-reference/openapi/kling-4.0--kling-4.0-r2v.zh.yaml",
+      "api-reference/openapi/kling-4.5--kling-4.5-preview-t2v.yaml",
+      "api-reference/openapi/kling-4.5--kling-4.5-preview-t2v.zh.yaml",
+      "api-reference/openapi/kling-4.5--kling-4.5-preview-i2v.yaml",
+      "api-reference/openapi/kling-4.5--kling-4.5-preview-i2v.zh.yaml",
+      "api-reference/openapi/kling-4.5--kling-4.5-preview-draft.yaml",
+      "api-reference/openapi/kling-4.5--kling-4.5-preview-draft.zh.yaml",
       "api-reference/openapi/motion-control--motion-control-m1.yaml",
       "api-reference/openapi/motion-control--motion-control-m1.zh.yaml",
       "api-reference/openapi/seedance--doubao-seedance-1-0-pro-fast-i2v.yaml",
@@ -1563,6 +1735,76 @@
       "api-reference/openapi/happywan-lite--happywan-lite.zh.yaml",
       "api-reference/openapi/happywan-prime-lite--happywan-prime-lite.yaml",
       "api-reference/openapi/happywan-prime-lite--happywan-prime-lite.zh.yaml",
+      "api-reference/openapi/happywan-lite--happywan-lite-i2v.yaml",
+      "api-reference/openapi/happywan-lite--happywan-lite-i2v.zh.yaml",
+      "api-reference/openapi/happywan-lite--happywan-lite-r2v.yaml",
+      "api-reference/openapi/happywan-lite--happywan-lite-r2v.zh.yaml",
+      "api-reference/openapi/happywan-lite--happywan-lite-t2v.yaml",
+      "api-reference/openapi/happywan-lite--happywan-lite-t2v.zh.yaml",
+      "api-reference/openapi/happywan-prime-lite--happywan-prime-lite-i2v.yaml",
+      "api-reference/openapi/happywan-prime-lite--happywan-prime-lite-i2v.zh.yaml",
+      "api-reference/openapi/happywan-prime-lite--happywan-prime-lite-r2v.yaml",
+      "api-reference/openapi/happywan-prime-lite--happywan-prime-lite-r2v.zh.yaml",
+      "api-reference/openapi/happywan-prime-lite--happywan-prime-lite-t2v.yaml",
+      "api-reference/openapi/happywan-prime-lite--happywan-prime-lite-t2v.zh.yaml",
+      "api-reference/openapi/happywan-prime--happywan-prime.yaml",
+      "api-reference/openapi/happywan-prime--happywan-prime.zh.yaml",
+      "api-reference/openapi/happywan-prime--happywan-prime-edit.yaml",
+      "api-reference/openapi/happywan-prime--happywan-prime-edit.zh.yaml",
+      "api-reference/openapi/happywan-prime--happywan-prime-extend.yaml",
+      "api-reference/openapi/happywan-prime--happywan-prime-extend.zh.yaml",
+      "api-reference/openapi/happywan-prime--happywan-prime-i2v.yaml",
+      "api-reference/openapi/happywan-prime--happywan-prime-i2v.zh.yaml",
+      "api-reference/openapi/happywan-prime--happywan-prime-r2v.yaml",
+      "api-reference/openapi/happywan-prime--happywan-prime-r2v.zh.yaml",
+      "api-reference/openapi/happywan-prime--happywan-prime-t2v.yaml",
+      "api-reference/openapi/happywan-prime--happywan-prime-t2v.zh.yaml",
+      "api-reference/openapi/happywan--happywan.yaml",
+      "api-reference/openapi/happywan--happywan.zh.yaml",
+      "api-reference/openapi/happywan--happywan-edit.yaml",
+      "api-reference/openapi/happywan--happywan-edit.zh.yaml",
+      "api-reference/openapi/happywan--happywan-extend.yaml",
+      "api-reference/openapi/happywan--happywan-extend.zh.yaml",
+      "api-reference/openapi/happywan--happywan-i2v.yaml",
+      "api-reference/openapi/happywan--happywan-i2v.zh.yaml",
+      "api-reference/openapi/happywan--happywan-r2v.yaml",
+      "api-reference/openapi/happywan--happywan-r2v.zh.yaml",
+      "api-reference/openapi/happywan--happywan-t2v.yaml",
+      "api-reference/openapi/happywan--happywan-t2v.zh.yaml",
+      "api-reference/openapi/kling-4.5--kling-4.5-preview-lite-i2v.yaml",
+      "api-reference/openapi/kling-4.5--kling-4.5-preview-lite-i2v.zh.yaml",
+      "api-reference/openapi/kling-4.5--kling-4.5-preview-lite-t2v.yaml",
+      "api-reference/openapi/kling-4.5--kling-4.5-preview-lite-t2v.zh.yaml",
+      "api-reference/openapi/muse-video-2--muse-video-2-edit.yaml",
+      "api-reference/openapi/muse-video-2--muse-video-2-edit.zh.yaml",
+      "api-reference/openapi/muse-video-2--muse-video-2-extend.yaml",
+      "api-reference/openapi/muse-video-2--muse-video-2-extend.zh.yaml",
+      "api-reference/openapi/muse-video-2--muse-video-2-i2v.yaml",
+      "api-reference/openapi/muse-video-2--muse-video-2-i2v.zh.yaml",
+      "api-reference/openapi/muse-video-2--muse-video-2-r2v.yaml",
+      "api-reference/openapi/muse-video-2--muse-video-2-r2v.zh.yaml",
+      "api-reference/openapi/muse-video-2--muse-video-2-t2v.yaml",
+      "api-reference/openapi/muse-video-2--muse-video-2-t2v.zh.yaml",
+      "api-reference/openapi/pixverse-v7--pixverse-v7-i2v.yaml",
+      "api-reference/openapi/pixverse-v7--pixverse-v7-i2v.zh.yaml",
+      "api-reference/openapi/pixverse-v7--pixverse-v7-r2v.yaml",
+      "api-reference/openapi/pixverse-v7--pixverse-v7-r2v.zh.yaml",
+      "api-reference/openapi/pixverse-v7--pixverse-v7-t2v.yaml",
+      "api-reference/openapi/pixverse-v7--pixverse-v7-t2v.zh.yaml",
+      "api-reference/openapi/seedance--2-0-x-image-to-video.yaml",
+      "api-reference/openapi/seedance--2-0-x-image-to-video.zh.yaml",
+      "api-reference/openapi/seedance--2-5-flash-lite-image-to-video.yaml",
+      "api-reference/openapi/seedance--2-5-flash-lite-image-to-video.zh.yaml",
+      "api-reference/openapi/seedance--2-5-flash-lite-reference-to-video.yaml",
+      "api-reference/openapi/seedance--2-5-flash-lite-reference-to-video.zh.yaml",
+      "api-reference/openapi/seedance--2-5-flash-lite-text-to-video.yaml",
+      "api-reference/openapi/seedance--2-5-flash-lite-text-to-video.zh.yaml",
+      "api-reference/openapi/seedance--2-5-flash-lite-video-edit.yaml",
+      "api-reference/openapi/seedance--2-5-flash-lite-video-edit.zh.yaml",
+      "api-reference/openapi/seedance--2-5-flash-lite-video-extend.yaml",
+      "api-reference/openapi/seedance--2-5-flash-lite-video-extend.zh.yaml",
+      "api-reference/openapi/seedance--2-5-x-image-to-video.yaml",
+      "api-reference/openapi/seedance--2-5-x-image-to-video.zh.yaml",
       "api-reference/openapi/happywan-spicy--happywan-spicy.yaml",
       "api-reference/openapi/happywan-spicy--happywan-spicy.zh.yaml",
       "api-reference/openapi/happywan-prime-spicy--happywan-prime-spicy.yaml",
@@ -2711,6 +2953,36 @@
     {
       "source": "/zh/kling-4.0/kling-4.0-r2v",
       "destination": "/zh-CN/kling-4.0/kling-4.0-r2v",
+      "permanent": true
+    },
+    {
+      "source": "/en/kling-4.5/kling-4.5-preview-t2v",
+      "destination": "/kling-4.5/kling-4.5-preview-t2v",
+      "permanent": true
+    },
+    {
+      "source": "/zh/kling-4.5/kling-4.5-preview-t2v",
+      "destination": "/zh-CN/kling-4.5/kling-4.5-preview-t2v",
+      "permanent": true
+    },
+    {
+      "source": "/en/kling-4.5/kling-4.5-preview-i2v",
+      "destination": "/kling-4.5/kling-4.5-preview-i2v",
+      "permanent": true
+    },
+    {
+      "source": "/zh/kling-4.5/kling-4.5-preview-i2v",
+      "destination": "/zh-CN/kling-4.5/kling-4.5-preview-i2v",
+      "permanent": true
+    },
+    {
+      "source": "/en/kling-4.5/kling-4.5-preview-draft",
+      "destination": "/kling-4.5/kling-4.5-preview-draft",
+      "permanent": true
+    },
+    {
+      "source": "/zh/kling-4.5/kling-4.5-preview-draft",
+      "destination": "/zh-CN/kling-4.5/kling-4.5-preview-draft",
       "permanent": true
     },
     {
@@ -3881,6 +4153,356 @@
     {
       "source": "/zh/happywan-prime-lite/happywan-prime-lite",
       "destination": "/zh-CN/happywan-prime-lite/happywan-prime-lite",
+      "permanent": true
+    },
+    {
+      "source": "/en/happywan-lite/happywan-lite-i2v",
+      "destination": "/happywan-lite/happywan-lite-i2v",
+      "permanent": true
+    },
+    {
+      "source": "/zh/happywan-lite/happywan-lite-i2v",
+      "destination": "/zh-CN/happywan-lite/happywan-lite-i2v",
+      "permanent": true
+    },
+    {
+      "source": "/en/happywan-lite/happywan-lite-r2v",
+      "destination": "/happywan-lite/happywan-lite-r2v",
+      "permanent": true
+    },
+    {
+      "source": "/zh/happywan-lite/happywan-lite-r2v",
+      "destination": "/zh-CN/happywan-lite/happywan-lite-r2v",
+      "permanent": true
+    },
+    {
+      "source": "/en/happywan-lite/happywan-lite-t2v",
+      "destination": "/happywan-lite/happywan-lite-t2v",
+      "permanent": true
+    },
+    {
+      "source": "/zh/happywan-lite/happywan-lite-t2v",
+      "destination": "/zh-CN/happywan-lite/happywan-lite-t2v",
+      "permanent": true
+    },
+    {
+      "source": "/en/happywan-prime-lite/happywan-prime-lite-i2v",
+      "destination": "/happywan-prime-lite/happywan-prime-lite-i2v",
+      "permanent": true
+    },
+    {
+      "source": "/zh/happywan-prime-lite/happywan-prime-lite-i2v",
+      "destination": "/zh-CN/happywan-prime-lite/happywan-prime-lite-i2v",
+      "permanent": true
+    },
+    {
+      "source": "/en/happywan-prime-lite/happywan-prime-lite-r2v",
+      "destination": "/happywan-prime-lite/happywan-prime-lite-r2v",
+      "permanent": true
+    },
+    {
+      "source": "/zh/happywan-prime-lite/happywan-prime-lite-r2v",
+      "destination": "/zh-CN/happywan-prime-lite/happywan-prime-lite-r2v",
+      "permanent": true
+    },
+    {
+      "source": "/en/happywan-prime-lite/happywan-prime-lite-t2v",
+      "destination": "/happywan-prime-lite/happywan-prime-lite-t2v",
+      "permanent": true
+    },
+    {
+      "source": "/zh/happywan-prime-lite/happywan-prime-lite-t2v",
+      "destination": "/zh-CN/happywan-prime-lite/happywan-prime-lite-t2v",
+      "permanent": true
+    },
+    {
+      "source": "/en/happywan-prime/happywan-prime",
+      "destination": "/happywan-prime/happywan-prime",
+      "permanent": true
+    },
+    {
+      "source": "/zh/happywan-prime/happywan-prime",
+      "destination": "/zh-CN/happywan-prime/happywan-prime",
+      "permanent": true
+    },
+    {
+      "source": "/en/happywan-prime/happywan-prime-edit",
+      "destination": "/happywan-prime/happywan-prime-edit",
+      "permanent": true
+    },
+    {
+      "source": "/zh/happywan-prime/happywan-prime-edit",
+      "destination": "/zh-CN/happywan-prime/happywan-prime-edit",
+      "permanent": true
+    },
+    {
+      "source": "/en/happywan-prime/happywan-prime-extend",
+      "destination": "/happywan-prime/happywan-prime-extend",
+      "permanent": true
+    },
+    {
+      "source": "/zh/happywan-prime/happywan-prime-extend",
+      "destination": "/zh-CN/happywan-prime/happywan-prime-extend",
+      "permanent": true
+    },
+    {
+      "source": "/en/happywan-prime/happywan-prime-i2v",
+      "destination": "/happywan-prime/happywan-prime-i2v",
+      "permanent": true
+    },
+    {
+      "source": "/zh/happywan-prime/happywan-prime-i2v",
+      "destination": "/zh-CN/happywan-prime/happywan-prime-i2v",
+      "permanent": true
+    },
+    {
+      "source": "/en/happywan-prime/happywan-prime-r2v",
+      "destination": "/happywan-prime/happywan-prime-r2v",
+      "permanent": true
+    },
+    {
+      "source": "/zh/happywan-prime/happywan-prime-r2v",
+      "destination": "/zh-CN/happywan-prime/happywan-prime-r2v",
+      "permanent": true
+    },
+    {
+      "source": "/en/happywan-prime/happywan-prime-t2v",
+      "destination": "/happywan-prime/happywan-prime-t2v",
+      "permanent": true
+    },
+    {
+      "source": "/zh/happywan-prime/happywan-prime-t2v",
+      "destination": "/zh-CN/happywan-prime/happywan-prime-t2v",
+      "permanent": true
+    },
+    {
+      "source": "/en/happywan/happywan",
+      "destination": "/happywan/happywan",
+      "permanent": true
+    },
+    {
+      "source": "/zh/happywan/happywan",
+      "destination": "/zh-CN/happywan/happywan",
+      "permanent": true
+    },
+    {
+      "source": "/en/happywan/happywan-edit",
+      "destination": "/happywan/happywan-edit",
+      "permanent": true
+    },
+    {
+      "source": "/zh/happywan/happywan-edit",
+      "destination": "/zh-CN/happywan/happywan-edit",
+      "permanent": true
+    },
+    {
+      "source": "/en/happywan/happywan-extend",
+      "destination": "/happywan/happywan-extend",
+      "permanent": true
+    },
+    {
+      "source": "/zh/happywan/happywan-extend",
+      "destination": "/zh-CN/happywan/happywan-extend",
+      "permanent": true
+    },
+    {
+      "source": "/en/happywan/happywan-i2v",
+      "destination": "/happywan/happywan-i2v",
+      "permanent": true
+    },
+    {
+      "source": "/zh/happywan/happywan-i2v",
+      "destination": "/zh-CN/happywan/happywan-i2v",
+      "permanent": true
+    },
+    {
+      "source": "/en/happywan/happywan-r2v",
+      "destination": "/happywan/happywan-r2v",
+      "permanent": true
+    },
+    {
+      "source": "/zh/happywan/happywan-r2v",
+      "destination": "/zh-CN/happywan/happywan-r2v",
+      "permanent": true
+    },
+    {
+      "source": "/en/happywan/happywan-t2v",
+      "destination": "/happywan/happywan-t2v",
+      "permanent": true
+    },
+    {
+      "source": "/zh/happywan/happywan-t2v",
+      "destination": "/zh-CN/happywan/happywan-t2v",
+      "permanent": true
+    },
+    {
+      "source": "/en/kling-4.5/kling-4.5-preview-lite-i2v",
+      "destination": "/kling-4.5/kling-4.5-preview-lite-i2v",
+      "permanent": true
+    },
+    {
+      "source": "/zh/kling-4.5/kling-4.5-preview-lite-i2v",
+      "destination": "/zh-CN/kling-4.5/kling-4.5-preview-lite-i2v",
+      "permanent": true
+    },
+    {
+      "source": "/en/kling-4.5/kling-4.5-preview-lite-t2v",
+      "destination": "/kling-4.5/kling-4.5-preview-lite-t2v",
+      "permanent": true
+    },
+    {
+      "source": "/zh/kling-4.5/kling-4.5-preview-lite-t2v",
+      "destination": "/zh-CN/kling-4.5/kling-4.5-preview-lite-t2v",
+      "permanent": true
+    },
+    {
+      "source": "/en/muse-video-2/muse-video-2-edit",
+      "destination": "/muse-video-2/muse-video-2-edit",
+      "permanent": true
+    },
+    {
+      "source": "/zh/muse-video-2/muse-video-2-edit",
+      "destination": "/zh-CN/muse-video-2/muse-video-2-edit",
+      "permanent": true
+    },
+    {
+      "source": "/en/muse-video-2/muse-video-2-extend",
+      "destination": "/muse-video-2/muse-video-2-extend",
+      "permanent": true
+    },
+    {
+      "source": "/zh/muse-video-2/muse-video-2-extend",
+      "destination": "/zh-CN/muse-video-2/muse-video-2-extend",
+      "permanent": true
+    },
+    {
+      "source": "/en/muse-video-2/muse-video-2-i2v",
+      "destination": "/muse-video-2/muse-video-2-i2v",
+      "permanent": true
+    },
+    {
+      "source": "/zh/muse-video-2/muse-video-2-i2v",
+      "destination": "/zh-CN/muse-video-2/muse-video-2-i2v",
+      "permanent": true
+    },
+    {
+      "source": "/en/muse-video-2/muse-video-2-r2v",
+      "destination": "/muse-video-2/muse-video-2-r2v",
+      "permanent": true
+    },
+    {
+      "source": "/zh/muse-video-2/muse-video-2-r2v",
+      "destination": "/zh-CN/muse-video-2/muse-video-2-r2v",
+      "permanent": true
+    },
+    {
+      "source": "/en/muse-video-2/muse-video-2-t2v",
+      "destination": "/muse-video-2/muse-video-2-t2v",
+      "permanent": true
+    },
+    {
+      "source": "/zh/muse-video-2/muse-video-2-t2v",
+      "destination": "/zh-CN/muse-video-2/muse-video-2-t2v",
+      "permanent": true
+    },
+    {
+      "source": "/en/pixverse-v7/pixverse-v7-i2v",
+      "destination": "/pixverse-v7/pixverse-v7-i2v",
+      "permanent": true
+    },
+    {
+      "source": "/zh/pixverse-v7/pixverse-v7-i2v",
+      "destination": "/zh-CN/pixverse-v7/pixverse-v7-i2v",
+      "permanent": true
+    },
+    {
+      "source": "/en/pixverse-v7/pixverse-v7-r2v",
+      "destination": "/pixverse-v7/pixverse-v7-r2v",
+      "permanent": true
+    },
+    {
+      "source": "/zh/pixverse-v7/pixverse-v7-r2v",
+      "destination": "/zh-CN/pixverse-v7/pixverse-v7-r2v",
+      "permanent": true
+    },
+    {
+      "source": "/en/pixverse-v7/pixverse-v7-t2v",
+      "destination": "/pixverse-v7/pixverse-v7-t2v",
+      "permanent": true
+    },
+    {
+      "source": "/zh/pixverse-v7/pixverse-v7-t2v",
+      "destination": "/zh-CN/pixverse-v7/pixverse-v7-t2v",
+      "permanent": true
+    },
+    {
+      "source": "/en/seedance/2-0-x-image-to-video",
+      "destination": "/seedance/2-0-x-image-to-video",
+      "permanent": true
+    },
+    {
+      "source": "/zh/seedance/2-0-x-image-to-video",
+      "destination": "/zh-CN/seedance/2-0-x-image-to-video",
+      "permanent": true
+    },
+    {
+      "source": "/en/seedance/2-5-flash-lite-image-to-video",
+      "destination": "/seedance/2-5-flash-lite-image-to-video",
+      "permanent": true
+    },
+    {
+      "source": "/zh/seedance/2-5-flash-lite-image-to-video",
+      "destination": "/zh-CN/seedance/2-5-flash-lite-image-to-video",
+      "permanent": true
+    },
+    {
+      "source": "/en/seedance/2-5-flash-lite-reference-to-video",
+      "destination": "/seedance/2-5-flash-lite-reference-to-video",
+      "permanent": true
+    },
+    {
+      "source": "/zh/seedance/2-5-flash-lite-reference-to-video",
+      "destination": "/zh-CN/seedance/2-5-flash-lite-reference-to-video",
+      "permanent": true
+    },
+    {
+      "source": "/en/seedance/2-5-flash-lite-text-to-video",
+      "destination": "/seedance/2-5-flash-lite-text-to-video",
+      "permanent": true
+    },
+    {
+      "source": "/zh/seedance/2-5-flash-lite-text-to-video",
+      "destination": "/zh-CN/seedance/2-5-flash-lite-text-to-video",
+      "permanent": true
+    },
+    {
+      "source": "/en/seedance/2-5-flash-lite-video-edit",
+      "destination": "/seedance/2-5-flash-lite-video-edit",
+      "permanent": true
+    },
+    {
+      "source": "/zh/seedance/2-5-flash-lite-video-edit",
+      "destination": "/zh-CN/seedance/2-5-flash-lite-video-edit",
+      "permanent": true
+    },
+    {
+      "source": "/en/seedance/2-5-flash-lite-video-extend",
+      "destination": "/seedance/2-5-flash-lite-video-extend",
+      "permanent": true
+    },
+    {
+      "source": "/zh/seedance/2-5-flash-lite-video-extend",
+      "destination": "/zh-CN/seedance/2-5-flash-lite-video-extend",
+      "permanent": true
+    },
+    {
+      "source": "/en/seedance/2-5-x-image-to-video",
+      "destination": "/seedance/2-5-x-image-to-video",
+      "permanent": true
+    },
+    {
+      "source": "/zh/seedance/2-5-x-image-to-video",
+      "destination": "/zh-CN/seedance/2-5-x-image-to-video",
       "permanent": true
     },
     {
