@@ -4,7 +4,7 @@ info:
   version: 1.0.0
   description: Half-price Muse Video 2 Reference-to-Video fusing up to 20
     images, 5 videos, and 5 audios (<=30 total; requires at least 1 image or
-    video) into 5-60s clips at 720p ($0.02/s) or 1080p ($0.025/s) with no
+    video) into 5-60s clips at 720p ($0.02/s) or 1080p ($0.03/s) with no
     reference-video surcharge. In APIPod, the public model ID is
     muse-video-2-lite-r2v. It supports reference-to-video, accepts text, image,
     video, and audio inputs, and returns results through asynchronous video
@@ -18,7 +18,7 @@ paths:
       summary: Create Generation Task
       description: Half-price Muse Video 2 Reference-to-Video fusing up to 20
         images, 5 videos, and 5 audios (<=30 total; requires at least 1 image or
-        video) into 5-60s clips at 720p ($0.02/s) or 1080p ($0.025/s) with no
+        video) into 5-60s clips at 720p ($0.02/s) or 1080p ($0.03/s) with no
         reference-video surcharge. In APIPod, the public model ID is
         muse-video-2-lite-r2v. It supports reference-to-video, accepts text,
         image, video, and audio inputs, and returns results through asynchronous
@@ -74,7 +74,7 @@ paths:
                   type: array
                 resolution:
                   default: 720p
-                  description: Output video resolution ($0.02/s at 720p, $0.025/s
+                  description: Output video resolution ($0.02/s at 720p, $0.03/s
                     at 1080p).
                   enum:
                     - 720p

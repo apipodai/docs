@@ -3,7 +3,7 @@ info:
   title: Muse Video 2 Lite Text to Video API
   version: 1.0.0
   description: Half-price Muse Video 2 Text-to-Video generating 5-60s clips at
-    720p ($0.02/s) or 1080p ($0.025/s) across 12 discrete durations and 5 aspect
+    720p ($0.02/s) or 1080p ($0.03/s) across 12 discrete durations and 5 aspect
     ratios. In APIPod, the public model ID is
     muse-video-2-lite-t2v. It supports text-to-video, accepts text inputs, and
     returns results through asynchronous video tasks.
@@ -15,7 +15,7 @@ paths:
     post:
       summary: Create Generation Task
       description: Half-price Muse Video 2 Text-to-Video generating 5-60s clips
-        at 720p ($0.02/s) or 1080p ($0.025/s) across 12 discrete durations and 5
+        at 720p ($0.02/s) or 1080p ($0.03/s) across 12 discrete durations and 5
         aspect ratios. In APIPod, the public model ID is
         muse-video-2-lite-t2v. It supports text-to-video, accepts text inputs,
         and returns results through asynchronous video tasks.
@@ -45,7 +45,7 @@ paths:
                   type: string
                 resolution:
                   default: 720p
-                  description: Output video resolution ($0.02/s at 720p, $0.025/s
+                  description: Output video resolution ($0.02/s at 720p, $0.03/s
                     at 1080p).
                   enum:
                     - 720p

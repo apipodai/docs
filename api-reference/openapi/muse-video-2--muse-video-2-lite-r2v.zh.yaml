@@ -4,7 +4,7 @@ info:
   version: 1.0.0
   description: Muse Video 2 标准版 5 折全能参考视频：最多 20 张参考图、5 段参考视频与 5 段参考音频（合计 ≤
     30，须至少含 1 张图或 1 段视频），支持 12 档时长（5–60 秒）与 720p（$0.02/秒）/
-    1080p（$0.025/秒），参考视频零附加费。在 APIPod 中，公开模型 ID 为
+    1080p（$0.03/秒），参考视频零附加费。在 APIPod 中，公开模型 ID 为
     muse-video-2-lite-r2v，支持参考生视频；接受文本、图片、视频与音频输入，并通过异步视频任务返回结果。
 servers:
   - url: https://api.apipod.ai
@@ -15,7 +15,7 @@ paths:
       summary: 创建生成任务
       description: Muse Video 2 标准版 5 折全能参考视频：最多 20 张参考图、5 段参考视频与 5 段参考音频（合计 ≤
         30，须至少含 1 张图或 1 段视频），支持 12 档时长（5–60 秒）与 720p（$0.02/秒）/
-        1080p（$0.025/秒），参考视频零附加费。在 APIPod 中，公开模型 ID 为
+        1080p（$0.03/秒），参考视频零附加费。在 APIPod 中，公开模型 ID 为
         muse-video-2-lite-r2v，支持参考生视频；接受文本、图片、视频与音频输入，并通过异步视频任务返回结果。
       operationId: create-muse-video-2-muse-video-2-lite-r2v
       tags:
@@ -65,7 +65,7 @@ paths:
                   type: array
                 resolution:
                   default: 720p
-                  description: 输出分辨率（720p $0.02/秒，1080p $0.025/秒）。
+                  description: 输出分辨率（720p $0.02/秒，1080p $0.03/秒）。
                   enum:
                     - 720p
                     - 1080p

@@ -3,7 +3,7 @@ info:
   title: Muse Video 2 Lite Image to Video API
   version: 1.0.0
   description: Muse Video 2 标准版 5 折图生视频：支持 1 张首帧驱动或 2 张首尾帧插值过渡、12 档时长（5–60
-    秒）与 720p（$0.02/秒）/ 1080p（$0.025/秒），省略画幅时跟随首帧。在 APIPod 中，公开模型 ID 为
+    秒）与 720p（$0.02/秒）/ 1080p（$0.03/秒），省略画幅时跟随首帧。在 APIPod 中，公开模型 ID 为
     muse-video-2-lite-i2v，支持图生视频；接受文本与图片输入，并通过异步视频任务返回结果。
 servers:
   - url: https://api.apipod.ai
@@ -13,7 +13,7 @@ paths:
     post:
       summary: 创建生成任务
       description: Muse Video 2 标准版 5 折图生视频：支持 1 张首帧驱动或 2 张首尾帧插值过渡、12 档时长（5–60
-        秒）与 720p（$0.02/秒）/ 1080p（$0.025/秒），省略画幅时跟随首帧。在 APIPod 中，公开模型 ID 为
+        秒）与 720p（$0.02/秒）/ 1080p（$0.03/秒），省略画幅时跟随首帧。在 APIPod 中，公开模型 ID 为
         muse-video-2-lite-i2v，支持图生视频；接受文本与图片输入，并通过异步视频任务返回结果。
       operationId: create-muse-video-2-muse-video-2-lite-i2v
       tags:
@@ -48,7 +48,7 @@ paths:
                   type: array
                 resolution:
                   default: 720p
-                  description: 输出分辨率（720p $0.02/秒，1080p $0.025/秒）。
+                  description: 输出分辨率（720p $0.02/秒，1080p $0.03/秒）。
                   enum:
                     - 720p
                     - 1080p

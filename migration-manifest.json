@@ -7188,8 +7188,8 @@
         }
       },
       "introduction": {
-        "en": "Half-price Muse Video 2 Text-to-Video generating 5-60s clips at 720p ($0.02/s) or 1080p ($0.025/s) across 12 discrete durations and 5 aspect ratios. In APIPod, the public model ID is muse-video-2-lite-t2v. It supports text-to-video, accepts text inputs, and returns results through asynchronous video tasks.",
-        "zh": "Muse Video 2 标准版 5 折特价文生视频：支持 12 档离散时长（5–60 秒）、720p（$0.02/秒）与 1080p（$0.025/秒）及 5 种画幅（16:9 / 9:16 / 1:1 / 4:3 / 3:4）。在 APIPod 中，公开模型 ID 为 muse-video-2-lite-t2v，支持文生视频；接受文本输入，并通过异步视频任务返回结果。"
+        "en": "Half-price Muse Video 2 Text-to-Video generating 5-60s clips at 720p ($0.02/s) or 1080p ($0.03/s) across 12 discrete durations and 5 aspect ratios. In APIPod, the public model ID is muse-video-2-lite-t2v. It supports text-to-video, accepts text inputs, and returns results through asynchronous video tasks.",
+        "zh": "Muse Video 2 标准版 5 折特价文生视频：支持 12 档离散时长（5–60 秒）、720p（$0.02/秒）与 1080p（$0.03/秒）及 5 种画幅（16:9 / 9:16 / 1:1 / 4:3 / 3:4）。在 APIPod 中，公开模型 ID 为 muse-video-2-lite-t2v，支持文生视频；接受文本输入，并通过异步视频任务返回结果。"
       }
     },
     {
@@ -7218,8 +7218,8 @@
         }
       },
       "introduction": {
-        "en": "Half-price Muse Video 2 Image-to-Video animating 1 first frame or 2 first+last frames into 5-60s clips at 720p ($0.02/s) or 1080p ($0.025/s). In APIPod, the public model ID is muse-video-2-lite-i2v. It supports image-to-video, accepts text and image inputs, and returns results through asynchronous video tasks.",
-        "zh": "Muse Video 2 标准版 5 折图生视频：支持 1 张首帧驱动或 2 张首尾帧插值过渡、12 档时长（5–60 秒）与 720p（$0.02/秒）/ 1080p（$0.025/秒）。在 APIPod 中，公开模型 ID 为 muse-video-2-lite-i2v，支持图生视频；接受文本与图片输入，并通过异步视频任务返回结果。"
+        "en": "Half-price Muse Video 2 Image-to-Video animating 1 first frame or 2 first+last frames into 5-60s clips at 720p ($0.02/s) or 1080p ($0.03/s). In APIPod, the public model ID is muse-video-2-lite-i2v. It supports image-to-video, accepts text and image inputs, and returns results through asynchronous video tasks.",
+        "zh": "Muse Video 2 标准版 5 折图生视频：支持 1 张首帧驱动或 2 张首尾帧插值过渡、12 档时长（5–60 秒）与 720p（$0.02/秒）/ 1080p（$0.03/秒）。在 APIPod 中，公开模型 ID 为 muse-video-2-lite-i2v，支持图生视频；接受文本与图片输入，并通过异步视频任务返回结果。"
       }
     },
     {
@@ -7250,8 +7250,8 @@
         }
       },
       "introduction": {
-        "en": "Half-price Muse Video 2 Reference-to-Video fusing up to 20 images, 5 videos, and 5 audios (<=30 total) into 5-60s clips at 720p ($0.02/s) or 1080p ($0.025/s) with no reference-video surcharge. In APIPod, the public model ID is muse-video-2-lite-r2v. It supports reference-to-video, accepts text, image, video, and audio inputs, and returns results through asynchronous video tasks.",
-        "zh": "Muse Video 2 标准版 5 折全能参考视频：最多 20 张参考图、5 段参考视频与 5 段参考音频（合计 ≤ 30），支持 12 档时长（5–60 秒）与 720p（$0.02/秒）/ 1080p（$0.025/秒），参考视频零附加费。在 APIPod 中，公开模型 ID 为 muse-video-2-lite-r2v，支持参考生视频；接受文本、图片、视频与音频输入，并通过异步视频任务返回结果。"
+        "en": "Half-price Muse Video 2 Reference-to-Video fusing up to 20 images, 5 videos, and 5 audios (<=30 total) into 5-60s clips at 720p ($0.02/s) or 1080p ($0.03/s) with no reference-video surcharge. In APIPod, the public model ID is muse-video-2-lite-r2v. It supports reference-to-video, accepts text, image, video, and audio inputs, and returns results through asynchronous video tasks.",
+        "zh": "Muse Video 2 标准版 5 折全能参考视频：最多 20 张参考图、5 段参考视频与 5 段参考音频（合计 ≤ 30），支持 12 档时长（5–60 秒）与 720p（$0.02/秒）/ 1080p（$0.03/秒），参考视频零附加费。在 APIPod 中，公开模型 ID 为 muse-video-2-lite-r2v，支持参考生视频；接受文本、图片、视频与音频输入，并通过异步视频任务返回结果。"
       }
     },
     {
