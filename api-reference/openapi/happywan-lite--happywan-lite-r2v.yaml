@@ -3,7 +3,7 @@ info:
   title: HappyWan Lite Reference to Video API
   version: 1.0.0
   description: HappyWan Lite Reference to Video combines up to 50 reference
-    images, 10 reference videos, and 10 audio clips (<=70 total) into 4-45
+    images, 10 reference videos, and 10 audio clips (<=70 total) into 10-45
     second 480p/720p/1080p videos with native audio—billed strictly on output
     seconds with zero extra surcharge for reference videos. In APIPod, the
     public model ID is happywan-lite-r2v. It supports reference-to-video,
@@ -17,7 +17,7 @@ paths:
     post:
       summary: Create Generation Task
       description: HappyWan Lite Reference to Video combines up to 50 reference
-        images, 10 reference videos, and 10 audio clips (<=70 total) into 4-45
+        images, 10 reference videos, and 10 audio clips (<=70 total) into 10-45
         second 480p/720p/1080p videos with native audio—billed strictly on
         output seconds with zero extra surcharge for reference videos. In
         APIPod, the public model ID is happywan-lite-r2v. It supports
@@ -56,10 +56,10 @@ paths:
                   format: uri
                   type: string
                 duration:
-                  default: 5
-                  description: Duration in seconds (4-45).
+                  default: 10
+                  description: Duration in seconds (10-45).
                   maximum: 45
-                  minimum: 4
+                  minimum: 10
                   type: integer
                 generate_audio:
                   default: true
@@ -107,7 +107,7 @@ paths:
               aspect_ratio: 16:9
               audio_urls:
                 - https://cdn.example.com/reference.mp3
-              duration: 5
+              duration: 10
               generate_audio: true
               image_urls:
                 - https://cdn.example.com/reference-1.jpg
@@ -147,7 +147,7 @@ paths:
               "audio_urls": [
                 "https://cdn.example.com/reference.mp3"
               ],
-              "duration": 5,
+              "duration": 10,
               "generate_audio": true,
               "image_urls": [
                 "https://cdn.example.com/reference-1.jpg"
@@ -172,7 +172,7 @@ paths:
               "audio_urls": [
                 "https://cdn.example.com/reference.mp3"
               ],
-              "duration": 5,
+              "duration": 10,
               "generate_audio": True,
               "image_urls": [
                 "https://cdn.example.com/reference-1.jpg"
@@ -221,7 +221,7 @@ paths:
               "audio_urls": [
                 "https://cdn.example.com/reference.mp3"
               ],
-              "duration": 5,
+              "duration": 10,
               "generate_audio": true,
               "image_urls": [
                 "https://cdn.example.com/reference-1.jpg"
@@ -272,7 +272,7 @@ paths:
               "audio_urls": [
                 "https://cdn.example.com/reference.mp3"
               ],
-              "duration": 5,
+              "duration": 10,
               "generate_audio": true,
               "image_urls": [
                 "https://cdn.example.com/reference-1.jpg"
@@ -311,7 +311,7 @@ paths:
                 "audio_urls": [
                   "https://cdn.example.com/reference.mp3"
                 ],
-                "duration": 5,
+                "duration": 10,
                 "generate_audio": true,
                 "image_urls": [
                   "https://cdn.example.com/reference-1.jpg"

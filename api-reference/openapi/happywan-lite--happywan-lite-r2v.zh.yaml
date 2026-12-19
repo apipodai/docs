@@ -3,7 +3,7 @@ info:
   title: HappyWan Lite Reference to Video API
   version: 1.0.0
   description: HappyWan Lite 全能参考视频（happywan-lite-r2v）支持单次传入最多 50 张参考图、10 段参考视频与
-    10 段参考音频（合计 ≤ 70），输出 4–45 秒 480p（$0.03/秒）/ 720p（$0.06/秒）/
+    10 段参考音频（合计 ≤ 70），输出 10–45 秒 480p（$0.03/秒）/ 720p（$0.06/秒）/
     1080p（$0.12/秒）原生音画视频，仅按输出时长计费，参考视频不额外收费。在 APIPod 中，公开模型 ID 为
     happywan-lite-r2v，支持参考生视频；接受文本、图片、视频、音频输入，并通过异步视频任务返回结果。
 servers:
@@ -14,7 +14,7 @@ paths:
     post:
       summary: 创建生成任务
       description: HappyWan Lite 全能参考视频（happywan-lite-r2v）支持单次传入最多 50 张参考图、10 段参考视频与
-        10 段参考音频（合计 ≤ 70），输出 4–45 秒 480p（$0.03/秒）/ 720p（$0.06/秒）/
+        10 段参考音频（合计 ≤ 70），输出 10–45 秒 480p（$0.03/秒）/ 720p（$0.06/秒）/
         1080p（$0.12/秒）原生音画视频，仅按输出时长计费，参考视频不额外收费。在 APIPod 中，公开模型 ID 为
         happywan-lite-r2v，支持参考生视频；接受文本、图片、视频、音频输入，并通过异步视频任务返回结果。
       operationId: create-happywan-lite-happywan-lite-r2v
@@ -49,8 +49,8 @@ paths:
                   format: uri
                   type: string
                 duration:
-                  default: 5
-                  description: 视频时长，单位为秒。 最小值：4。 最大值：45。
+                  default: 10
+                  description: 视频时长，单位为秒。 最小值：10。 最大值：45。
                   type: integer
                 generate_audio:
                   default: true
@@ -91,7 +91,7 @@ paths:
               aspect_ratio: 16:9
               audio_urls:
                 - https://cdn.example.com/reference.mp3
-              duration: 5
+              duration: 10
               generate_audio: true
               image_urls:
                 - https://cdn.example.com/reference-1.jpg
@@ -133,7 +133,7 @@ paths:
               "audio_urls": [
                 "https://cdn.example.com/reference.mp3"
               ],
-              "duration": 5,
+              "duration": 10,
               "generate_audio": true,
               "image_urls": [
                 "https://cdn.example.com/reference-1.jpg"
@@ -158,7 +158,7 @@ paths:
               "audio_urls": [
                 "https://cdn.example.com/reference.mp3"
               ],
-              "duration": 5,
+              "duration": 10,
               "generate_audio": True,
               "image_urls": [
                 "https://cdn.example.com/reference-1.jpg"
@@ -207,7 +207,7 @@ paths:
               "audio_urls": [
                 "https://cdn.example.com/reference.mp3"
               ],
-              "duration": 5,
+              "duration": 10,
               "generate_audio": true,
               "image_urls": [
                 "https://cdn.example.com/reference-1.jpg"
@@ -258,7 +258,7 @@ paths:
               "audio_urls": [
                 "https://cdn.example.com/reference.mp3"
               ],
-              "duration": 5,
+              "duration": 10,
               "generate_audio": true,
               "image_urls": [
                 "https://cdn.example.com/reference-1.jpg"
@@ -297,7 +297,7 @@ paths:
                 "audio_urls": [
                   "https://cdn.example.com/reference.mp3"
                 ],
-                "duration": 5,
+                "duration": 10,
                 "generate_audio": true,
                 "image_urls": [
                   "https://cdn.example.com/reference-1.jpg"

@@ -2,7 +2,7 @@ openapi: 3.1.0
 info:
   title: HappyWan Lite Image to Video API
   version: 1.0.0
-  description: HappyWan Lite 图生视频（happywan-lite-i2v）支持 1 张首帧延展或 2 张首尾帧平滑过渡，生成 4–45
+  description: HappyWan Lite 图生视频（happywan-lite-i2v）支持 1 张首帧延展或 2 张首尾帧平滑过渡，生成 10–45
     秒 480p（$0.03/秒）/ 720p（$0.06/秒）/ 1080p（$0.12/秒）音画同步视频。在 APIPod 中，公开模型 ID 为
     happywan-lite-i2v，支持图生视频；接受文本、图片输入，并通过异步视频任务返回结果。
 servers:
@@ -12,7 +12,7 @@ paths:
   /v1/videos/generations:
     post:
       summary: 创建生成任务
-      description: HappyWan Lite 图生视频（happywan-lite-i2v）支持 1 张首帧延展或 2 张首尾帧平滑过渡，生成 4–45
+      description: HappyWan Lite 图生视频（happywan-lite-i2v）支持 1 张首帧延展或 2 张首尾帧平滑过渡，生成 10–45
         秒 480p（$0.03/秒）/ 720p（$0.06/秒）/ 1080p（$0.12/秒）音画同步视频。在 APIPod 中，公开模型 ID
         为 happywan-lite-i2v，支持图生视频；接受文本、图片输入，并通过异步视频任务返回结果。
       operationId: create-happywan-lite-happywan-lite-i2v
@@ -40,8 +40,8 @@ paths:
                   format: uri
                   type: string
                 duration:
-                  default: 5
-                  description: 视频时长，单位为秒。 最小值：4。 最大值：45。
+                  default: 10
+                  description: 视频时长，单位为秒。 最小值：10。 最大值：45。
                   type: integer
                 generate_audio:
                   default: true
@@ -75,7 +75,7 @@ paths:
               type: object
             example:
               aspect_ratio: 16:9
-              duration: 5
+              duration: 10
               generate_audio: true
               image_urls:
                 - https://cdn.example.com/reference-1.jpg
@@ -112,7 +112,7 @@ paths:
               -H "Content-Type: application/json" \
               -d '{
               "aspect_ratio": "16:9",
-              "duration": 5,
+              "duration": 10,
               "generate_audio": true,
               "image_urls": [
                 "https://cdn.example.com/reference-1.jpg"
@@ -131,7 +131,7 @@ paths:
 
             payload = {
               "aspect_ratio": "16:9",
-              "duration": 5,
+              "duration": 10,
               "generate_audio": True,
               "image_urls": [
                 "https://cdn.example.com/reference-1.jpg"
@@ -174,7 +174,7 @@ paths:
                 payload := map[string]any{}
                 if err := json.Unmarshal([]byte(`{
               "aspect_ratio": "16:9",
-              "duration": 5,
+              "duration": 10,
               "generate_audio": true,
               "image_urls": [
                 "https://cdn.example.com/reference-1.jpg"
@@ -219,7 +219,7 @@ paths:
             async fn main() -> Result<(), Box<dyn std::error::Error>> {
                 let payload = json!({
               "aspect_ratio": "16:9",
-              "duration": 5,
+              "duration": 10,
               "generate_audio": true,
               "image_urls": [
                 "https://cdn.example.com/reference-1.jpg"
@@ -252,7 +252,7 @@ paths:
               body: JSON.stringify(
               {
                 "aspect_ratio": "16:9",
-                "duration": 5,
+                "duration": 10,
                 "generate_audio": true,
                 "image_urls": [
                   "https://cdn.example.com/reference-1.jpg"

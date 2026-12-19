@@ -3,7 +3,7 @@ info:
   title: HappyWan Prime Lite Reference to Video API
   version: 1.0.0
   description: HappyWan Prime Lite 全能参考视频（happywan-prime-lite-r2v）支持同时传入最多 50
-    张参考图、1 段参考视频与 10 段参考音频（每段 ≤ 10 秒），优速输出 10–45 秒 480p/720p/1080p
+    张参考图、10 段参考视频与 10 段参考音频（每段 ≤ 10 秒），优速输出 10–45 秒 480p/720p/1080p
     原生有声视频，仅按输出时长计费（参考视频不额外收费）。在 APIPod 中，公开模型 ID 为
     happywan-prime-lite-r2v，支持参考生视频；接受文本、图片、视频、音频输入，并通过异步视频任务返回结果。
 servers:
@@ -14,7 +14,7 @@ paths:
     post:
       summary: 创建生成任务
       description: HappyWan Prime Lite 全能参考视频（happywan-prime-lite-r2v）支持同时传入最多 50
-        张参考图、1 段参考视频与 10 段参考音频（每段 ≤ 10 秒），优速输出 10–45 秒 480p/720p/1080p
+        张参考图、10 段参考视频与 10 段参考音频（每段 ≤ 10 秒），优速输出 10–45 秒 480p/720p/1080p
         原生有声视频，仅按输出时长计费（参考视频不额外收费）。在 APIPod 中，公开模型 ID 为
         happywan-prime-lite-r2v，支持参考生视频；接受文本、图片、视频、音频输入，并通过异步视频任务返回结果。
       operationId: create-happywan-prime-lite-happywan-prime-lite-r2v
@@ -82,7 +82,7 @@ paths:
                     - 1080p
                   type: string
                 video_urls:
-                  description: 可公开访问的参考视频 URL。 最多项目数：1。
+                  description: 可公开访问的参考视频 URL。 最多项目数：10。
                   items:
                     format: uri
                     type: string

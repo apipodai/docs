@@ -45,7 +45,7 @@ paths:
                   title: Prompt
                   type: string
                 image_urls:
-                  description: Single first-frame image URL (last frame is not supported).
+                  description: Single first-frame image URL (last frame is not supported). Output aspect ratio automatically follows this image.
                   enum: []
                   items:
                     type: string
@@ -69,18 +69,6 @@ paths:
                     - 2k
                   title: Resolution
                   type: string
-                aspect_ratio:
-                  default: 16:9
-                  description: Optional aspect ratio (omit to follow first frame).
-                  enum:
-                    - 16:9
-                    - 9:16
-                    - 4:3
-                    - 3:4
-                    - 1:1
-                    - 21:9
-                  title: Aspect Ratio
-                  type: string
                 generate_audio:
                   default: true
                   description: Co-generate native synchronized audio (no extra surcharge).
@@ -101,7 +89,6 @@ paths:
                 - https://cdn.example.com/reference-1.jpg
               duration: 5
               resolution: 720p
-              aspect_ratio: 16:9
               generate_audio: true
       responses:
         "200":
@@ -161,7 +148,6 @@ paths:
               ],
               "duration": 5,
               "resolution": "720p",
-              "aspect_ratio": "16:9",
               "generate_audio": true
             }'
         - lang: Python
@@ -180,7 +166,6 @@ paths:
               ],
               "duration": 5,
               "resolution": "720p",
-              "aspect_ratio": "16:9",
               "generate_audio": True
             }
 
@@ -223,7 +208,6 @@ paths:
               ],
               "duration": 5,
               "resolution": "720p",
-              "aspect_ratio": "16:9",
               "generate_audio": true
             }`), &payload); err != nil {
                     panic(err)
@@ -268,7 +252,6 @@ paths:
               ],
               "duration": 5,
               "resolution": "720p",
-              "aspect_ratio": "16:9",
               "generate_audio": true
             });
                 let response = Client::new()
@@ -301,7 +284,6 @@ paths:
                 ],
                 "duration": 5,
                 "resolution": "720p",
-                "aspect_ratio": "16:9",
                 "generate_audio": true
               }
               ),

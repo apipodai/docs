@@ -6413,8 +6413,8 @@
         }
       },
       "introduction": {
-        "en": "HappyWan Lite Image to Video animates 1 opening frame or smoothly transitions between 2 first+last frames into 4-45 second videos at 480p ($0.03/s), 720p ($0.06/s), or 1080p ($0.12/s) with native audio. In APIPod, the public model ID is happywan-lite-i2v. It supports image-to-video, accepts text and image inputs, and returns results through asynchronous video tasks.",
-        "zh": "HappyWan Lite 图生视频（happywan-lite-i2v）支持 1 张首帧延展或 2 张首尾帧平滑过渡，生成 4–45 秒 480p（$0.03/秒）/ 720p（$0.06/秒）/ 1080p（$0.12/秒）音画同步视频。在 APIPod 中，公开模型 ID 为 happywan-lite-i2v，支持图生视频；接受文本、图片输入，并通过异步视频任务返回结果。"
+        "en": "HappyWan Lite Image to Video animates 1 opening frame or smoothly transitions between 2 first+last frames into 10-45 second videos at 480p ($0.03/s), 720p ($0.06/s), or 1080p ($0.12/s) with native audio. In APIPod, the public model ID is happywan-lite-i2v. It supports image-to-video, accepts text and image inputs, and returns results through asynchronous video tasks.",
+        "zh": "HappyWan Lite 图生视频（happywan-lite-i2v）支持 1 张首帧延展或 2 张首尾帧平滑过渡，生成 10–45 秒 480p（$0.03/秒）/ 720p（$0.06/秒）/ 1080p（$0.12/秒）音画同步视频。在 APIPod 中，公开模型 ID 为 happywan-lite-i2v，支持图生视频；接受文本、图片输入，并通过异步视频任务返回结果。"
       }
     },
     {
@@ -6445,8 +6445,8 @@
         }
       },
       "introduction": {
-        "en": "HappyWan Lite Reference to Video combines up to 50 reference images, 10 reference videos, and 10 audio clips (<=70 total) into 4-45 second 480p/720p/1080p videos with native audio—billed strictly on output seconds with zero extra surcharge for reference videos. In APIPod, the public model ID is happywan-lite-r2v. It supports reference-to-video, accepts text, image, video and audio inputs, and returns results through asynchronous video tasks.",
-        "zh": "HappyWan Lite 全能参考视频（happywan-lite-r2v）支持单次传入最多 50 张参考图、10 段参考视频与 10 段参考音频（合计 ≤ 70），输出 4–45 秒 480p（$0.03/秒）/ 720p（$0.06/秒）/ 1080p（$0.12/秒）原生音画视频，仅按输出时长计费，参考视频不额外收费。在 APIPod 中，公开模型 ID 为 happywan-lite-r2v，支持参考生视频；接受文本、图片、视频、音频输入，并通过异步视频任务返回结果。"
+        "en": "HappyWan Lite Reference to Video combines up to 50 reference images, 10 reference videos, and 10 audio clips (<=70 total) into 10-45 second 480p/720p/1080p videos with native audio—billed strictly on output seconds with zero extra surcharge for reference videos. In APIPod, the public model ID is happywan-lite-r2v. It supports reference-to-video, accepts text, image, video and audio inputs, and returns results through asynchronous video tasks.",
+        "zh": "HappyWan Lite 全能参考视频（happywan-lite-r2v）支持单次传入最多 50 张参考图、10 段参考视频与 10 段参考音频（合计 ≤ 70），输出 10–45 秒 480p（$0.03/秒）/ 720p（$0.06/秒）/ 1080p（$0.12/秒）原生音画视频，仅按输出时长计费，参考视频不额外收费。在 APIPod 中，公开模型 ID 为 happywan-lite-r2v，支持参考生视频；接受文本、图片、视频、音频输入，并通过异步视频任务返回结果。"
       }
     },
     {
@@ -6474,8 +6474,8 @@
         }
       },
       "introduction": {
-        "en": "HappyWan Lite Text to Video offers a budget-friendly per-second route for 4-45 second continuous video generation at 480p ($0.03/s), 720p ($0.06/s), and 1080p ($0.12/s) with native synchronized audio. In APIPod, the public model ID is happywan-lite-t2v. It supports text-to-video, accepts text inputs, and returns results through asynchronous video tasks.",
-        "zh": "HappyWan Lite 文生视频（happywan-lite-t2v）以官方 6 折单价提供 4–45 秒连贯视频生成，支持 480p（$0.03/秒）、720p（$0.06/秒）与 1080p（$0.12/秒）及原生伴生音频，适合批量漫剧与创意短视频生产。在 APIPod 中，公开模型 ID 为 happywan-lite-t2v，支持文生视频；接受文本输入，并通过异步视频任务返回结果。"
+        "en": "HappyWan Lite Text to Video offers a budget-friendly per-second route for 10-45 second continuous video generation at 480p ($0.03/s), 720p ($0.06/s), and 1080p ($0.12/s) with native synchronized audio. In APIPod, the public model ID is happywan-lite-t2v. It supports text-to-video, accepts text inputs, and returns results through asynchronous video tasks.",
+        "zh": "HappyWan Lite 文生视频（happywan-lite-t2v）以官方 6 折单价提供 10–45 秒连贯视频生成，支持 480p（$0.03/秒）、720p（$0.06/秒）与 1080p（$0.12/秒）及原生伴生音频，适合批量漫剧与创意短视频生产。在 APIPod 中，公开模型 ID 为 happywan-lite-t2v，支持文生视频；接受文本输入，并通过异步视频任务返回结果。"
       }
     },
     {
@@ -6536,8 +6536,8 @@
         }
       },
       "introduction": {
-        "en": "HappyWan Prime Lite Reference to Video combines up to 50 reference images, 1 reference video, and 10 reference audios (each <= 10s) into accelerated 10-45s clips at 480p/720p/1080p with native audio, billed strictly on output seconds. In APIPod, the public model ID is happywan-prime-lite-r2v. It supports reference-to-video, accepts text, image, video and audio inputs, and returns results through asynchronous video tasks.",
-        "zh": "HappyWan Prime Lite 全能参考视频（happywan-prime-lite-r2v）支持同时传入最多 50 张参考图、1 段参考视频与 10 段参考音频（每段 ≤ 10 秒），优速输出 10–45 秒 480p/720p/1080p 原生有声视频，仅按输出时长计费（参考视频不额外收费）。在 APIPod 中，公开模型 ID 为 happywan-prime-lite-r2v，支持参考生视频；接受文本、图片、视频、音频输入，并通过异步视频任务返回结果。"
+        "en": "HappyWan Prime Lite Reference to Video combines up to 50 reference images, 10 reference videos, and 10 reference audios (each <= 10s) into accelerated 10-45s clips at 480p/720p/1080p with native audio, billed strictly on output seconds. In APIPod, the public model ID is happywan-prime-lite-r2v. It supports reference-to-video, accepts text, image, video and audio inputs, and returns results through asynchronous video tasks.",
+        "zh": "HappyWan Prime Lite 全能参考视频（happywan-prime-lite-r2v）支持同时传入最多 50 张参考图、10 段参考视频与 10 段参考音频（每段 ≤ 10 秒），优速输出 10–45 秒 480p/720p/1080p 原生有声视频，仅按输出时长计费（参考视频不额外收费）。在 APIPod 中，公开模型 ID 为 happywan-prime-lite-r2v，支持参考生视频；接受文本、图片、视频、音频输入，并通过异步视频任务返回结果。"
       }
     },
     {
@@ -7164,6 +7164,97 @@
       }
     },
     {
+      "slug": "muse-video-2/muse-video-2-lite-t2v",
+      "title": "Muse Video 2 Lite Text to Video",
+      "legacy": "/muse-video-2/muse-video-2-lite-t2v",
+      "schema": true,
+      "modelId": "muse-video-2-lite-t2v",
+      "classifications": [
+        "text_to_video"
+      ],
+      "source": "localhost:8080/public/schemas/muse-video-2-lite-t2v",
+      "modelInfo": {
+        "providerId": "meta",
+        "inputTypes": [
+          "text"
+        ],
+        "outputTypes": [
+          "video"
+        ],
+        "lifecycle": "ga",
+        "displayName": {
+          "en": "Muse Video 2 Lite Text to Video",
+          "zh": "Muse Video 2 Lite 文生视频"
+        }
+      },
+      "introduction": {
+        "en": "Half-price Muse Video 2 Text-to-Video generating 5-60s clips at 720p ($0.02/s) or 1080p ($0.025/s) across 12 discrete durations and 5 aspect ratios. In APIPod, the public model ID is muse-video-2-lite-t2v. It supports text-to-video, accepts text inputs, and returns results through asynchronous video tasks.",
+        "zh": "Muse Video 2 标准版 5 折特价文生视频：支持 12 档离散时长（5–60 秒）、720p（$0.02/秒）与 1080p（$0.025/秒）及 5 种画幅（16:9 / 9:16 / 1:1 / 4:3 / 3:4）。在 APIPod 中，公开模型 ID 为 muse-video-2-lite-t2v，支持文生视频；接受文本输入，并通过异步视频任务返回结果。"
+      }
+    },
+    {
+      "slug": "muse-video-2/muse-video-2-lite-i2v",
+      "title": "Muse Video 2 Lite Image to Video",
+      "legacy": "/muse-video-2/muse-video-2-lite-i2v",
+      "schema": true,
+      "modelId": "muse-video-2-lite-i2v",
+      "classifications": [
+        "image_to_video"
+      ],
+      "source": "localhost:8080/public/schemas/muse-video-2-lite-i2v",
+      "modelInfo": {
+        "providerId": "meta",
+        "inputTypes": [
+          "text",
+          "image"
+        ],
+        "outputTypes": [
+          "video"
+        ],
+        "lifecycle": "ga",
+        "displayName": {
+          "en": "Muse Video 2 Lite Image to Video",
+          "zh": "Muse Video 2 Lite 图生视频"
+        }
+      },
+      "introduction": {
+        "en": "Half-price Muse Video 2 Image-to-Video animating 1 first frame or 2 first+last frames into 5-60s clips at 720p ($0.02/s) or 1080p ($0.025/s). In APIPod, the public model ID is muse-video-2-lite-i2v. It supports image-to-video, accepts text and image inputs, and returns results through asynchronous video tasks.",
+        "zh": "Muse Video 2 标准版 5 折图生视频：支持 1 张首帧驱动或 2 张首尾帧插值过渡、12 档时长（5–60 秒）与 720p（$0.02/秒）/ 1080p（$0.025/秒）。在 APIPod 中，公开模型 ID 为 muse-video-2-lite-i2v，支持图生视频；接受文本与图片输入，并通过异步视频任务返回结果。"
+      }
+    },
+    {
+      "slug": "muse-video-2/muse-video-2-lite-r2v",
+      "title": "Muse Video 2 Lite Reference to Video",
+      "legacy": "/muse-video-2/muse-video-2-lite-r2v",
+      "schema": true,
+      "modelId": "muse-video-2-lite-r2v",
+      "classifications": [
+        "reference_to_video"
+      ],
+      "source": "localhost:8080/public/schemas/muse-video-2-lite-r2v",
+      "modelInfo": {
+        "providerId": "meta",
+        "inputTypes": [
+          "text",
+          "image",
+          "video",
+          "audio"
+        ],
+        "outputTypes": [
+          "video"
+        ],
+        "lifecycle": "ga",
+        "displayName": {
+          "en": "Muse Video 2 Lite Reference to Video",
+          "zh": "Muse Video 2 Lite 全能参考视频"
+        }
+      },
+      "introduction": {
+        "en": "Half-price Muse Video 2 Reference-to-Video fusing up to 20 images, 5 videos, and 5 audios (<=30 total) into 5-60s clips at 720p ($0.02/s) or 1080p ($0.025/s) with no reference-video surcharge. In APIPod, the public model ID is muse-video-2-lite-r2v. It supports reference-to-video, accepts text, image, video, and audio inputs, and returns results through asynchronous video tasks.",
+        "zh": "Muse Video 2 标准版 5 折全能参考视频：最多 20 张参考图、5 段参考视频与 5 段参考音频（合计 ≤ 30），支持 12 档时长（5–60 秒）与 720p（$0.02/秒）/ 1080p（$0.025/秒），参考视频零附加费。在 APIPod 中，公开模型 ID 为 muse-video-2-lite-r2v，支持参考生视频；接受文本、图片、视频与音频输入，并通过异步视频任务返回结果。"
+      }
+    },
+    {
       "slug": "pixverse-v7/pixverse-v7-i2v",
       "title": "PixVerse V7 Image to Video",
       "legacy": "/pixverse-v7/pixverse-v7-i2v",
@@ -7221,8 +7312,8 @@
         }
       },
       "introduction": {
-        "en": "PixVerse V7 Reference to Video accepts multimodal combinations of up to 30 images, 5 reference videos, and 5 audio clips (total <= 40) for character consistency, product replacement in existing footage, and localized ad production. In APIPod, the public model ID is pixverse-v7-r2v. It supports reference-to-video, accepts text, image, video and audio inputs, and returns results through asynchronous video tasks.",
-        "zh": "PixVerse V7 全能参考视频（pixverse-v7-r2v）可在单次请求中自由融合最多 30 张图片、5 段视频与 5 条音频参考（合计 ≤ 40），精准实现角色与商品一致性锁定、既有视频无缝换品及跨语种广告批量二创。在 APIPod 中，公开模型 ID 为 pixverse-v7-r2v，支持参考生视频；接受文本、图片、视频、音频输入，并通过异步视频任务返回结果。"
+        "en": "PixVerse V7 Reference to Video accepts multimodal combinations of up to 30 images, 5 reference videos (3-30s each, <= 30s total), and 5 audio clips (total <= 40) for character consistency, product replacement in existing footage, and localized ad production. When reference videos are provided, billed seconds equal output duration plus total reference video duration (capped at 90s); reference images, reference audio, and generated audio add no extra cost. In APIPod, the public model ID is pixverse-v7-r2v. It supports reference-to-video, accepts text, image, video and audio inputs, and returns results through asynchronous video tasks.",
+        "zh": "PixVerse V7 全能参考视频（pixverse-v7-r2v）可在单次请求中自由融合最多 30 张图片、5 段参考视频（单段 3–30 秒，总长 ≤ 30 秒）与 5 条音频参考（合计 ≤ 40），精准实现角色与商品一致性锁定、既有视频无缝换品及跨语种广告批量二创。携带参考视频时，计费秒数 = 输出时长 + 参考视频总时长（最高 90 计费秒），参考图、参考音频与原生生成音频不额外加价。在 APIPod 中，公开模型 ID 为 pixverse-v7-r2v，支持参考生视频；接受文本、图片、视频、音频输入，并通过异步视频任务返回结果。"
       }
     },
     {

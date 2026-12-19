@@ -3,7 +3,7 @@ info:
   title: HappyWan Prime Lite Reference to Video API
   version: 1.0.0
   description: HappyWan Prime Lite Reference to Video combines up to 50 reference
-    images, 1 reference video, and 10 reference audios (each <= 10s) into
+    images, 10 reference videos, and 10 reference audios (each <= 10s) into
     accelerated 10-45s clips at 480p/720p/1080p with native audio, billed
     strictly on output seconds. In APIPod, the public model ID is
     happywan-prime-lite-r2v. It supports reference-to-video, accepts text,
@@ -17,7 +17,7 @@ paths:
     post:
       summary: Create Generation Task
       description: HappyWan Prime Lite Reference to Video combines up to 50 reference
-        images, 1 reference video, and 10 reference audios (each <= 10s) into
+        images, 10 reference videos, and 10 reference audios (each <= 10s) into
         accelerated 10-45s clips at 480p/720p/1080p with native audio, billed
         strictly on output seconds. In APIPod, the public model ID is
         happywan-prime-lite-r2v. It supports reference-to-video, accepts text,
@@ -97,12 +97,12 @@ paths:
                     - 1080p
                   type: string
                 video_urls:
-                  description: Up to 1 public HTTP(S) reference video URL (no extra input-video
+                  description: Up to 10 public HTTP(S) reference video URLs (no extra input-video
                     surcharge).
                   items:
                     format: uri
                     type: string
-                  maxItems: 1
+                  maxItems: 10
                   type: array
               required:
                 - model

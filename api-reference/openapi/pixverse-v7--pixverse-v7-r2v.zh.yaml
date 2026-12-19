@@ -2,8 +2,9 @@ openapi: 3.1.0
 info:
   title: PixVerse V7 Reference to Video API
   version: 1.0.0
-  description: PixVerse V7 全能参考视频（pixverse-v7-r2v）可在单次请求中自由融合最多 30 张图片、5 段视频与 5
-    条音频参考（合计 ≤ 40），精准实现角色与商品一致性锁定、既有视频无缝换品及跨语种广告批量二创。在 APIPod 中，公开模型 ID 为
+  description: PixVerse V7 全能参考视频（pixverse-v7-r2v）可在单次请求中自由融合最多 30 张图片、5
+    段参考视频（单段 3–30 秒，总长 ≤ 30 秒）与 5 条音频参考（合计 ≤ 40），精准实现角色与商品一致性锁定、既有视频无缝换品及跨语种广告批量二创。携带参考视频时，计费秒数
+    = 输出时长 + 参考视频总时长（最高 90 计费秒），参考图、参考音频与原生生成音频不额外加价。在 APIPod 中，公开模型 ID 为
     pixverse-v7-r2v，支持参考生视频；接受文本、图片、视频、音频输入，并通过异步视频任务返回结果。
 servers:
   - url: https://api.apipod.ai
@@ -12,8 +13,9 @@ paths:
   /v1/videos/generations:
     post:
       summary: 创建生成任务
-      description: PixVerse V7 全能参考视频（pixverse-v7-r2v）可在单次请求中自由融合最多 30 张图片、5 段视频与 5
-        条音频参考（合计 ≤ 40），精准实现角色与商品一致性锁定、既有视频无缝换品及跨语种广告批量二创。在 APIPod 中，公开模型 ID 为
+      description: PixVerse V7 全能参考视频（pixverse-v7-r2v）可在单次请求中自由融合最多 30 张图片、5
+        段参考视频（单段 3–30 秒，总长 ≤ 30 秒）与 5 条音频参考（合计 ≤ 40），精准实现角色与商品一致性锁定、既有视频无缝换品及跨语种广告批量二创。携带参考视频时，计费秒数
+        = 输出时长 + 参考视频总时长（最高 90 计费秒），参考图、参考音频与原生生成音频不额外加价。在 APIPod 中，公开模型 ID 为
         pixverse-v7-r2v，支持参考生视频；接受文本、图片、视频、音频输入，并通过异步视频任务返回结果。
       operationId: create-pixverse-v7-pixverse-v7-r2v
       tags:
@@ -45,7 +47,7 @@ paths:
                   items:
                     type: string
                 video_urls:
-                  description: 可公开访问的参考视频 URL。
+                  description: 最多 5 段可公开访问的参考视频 URL（单段 3–30 秒，总长 ≤ 30 秒，合计参考素材 ≤ 40）。参考视频总时长计入计费秒数（与输出时长相加，封顶 90 秒）。
                   items:
                     type: string
                   title: Reference Videos

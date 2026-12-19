@@ -1,0 +1,222 @@
+openapi: 3.1.0
+info:
+  title: Muse Video 2 Lite Image to Video API
+  version: 1.0.0
+  description: Muse Video 2 标准版 5 折图生视频：支持 1 张首帧驱动或 2 张首尾帧插值过渡、12 档时长（5–60
+    秒）与 720p（$0.02/秒）/ 1080p（$0.025/秒），省略画幅时跟随首帧。在 APIPod 中，公开模型 ID 为
+    muse-video-2-lite-i2v，支持图生视频；接受文本与图片输入，并通过异步视频任务返回结果。
+servers:
+  - url: https://api.apipod.ai
+    description: 生产环境
+paths:
+  /v1/videos/generations:
+    post:
+      summary: 创建生成任务
+      description: Muse Video 2 标准版 5 折图生视频：支持 1 张首帧驱动或 2 张首尾帧插值过渡、12 档时长（5–60
+        秒）与 720p（$0.02/秒）/ 1080p（$0.025/秒），省略画幅时跟随首帧。在 APIPod 中，公开模型 ID 为
+        muse-video-2-lite-i2v，支持图生视频；接受文本与图片输入，并通过异步视频任务返回结果。
+      operationId: create-muse-video-2-muse-video-2-lite-i2v
+      tags:
+        - Muse Video 2 Lite Image to Video
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              properties:
+                model:
+                  const: muse-video-2-lite-i2v
+                  description: APIPod 公开模型 ID。
+                  title: Model ID
+                  type: string
+                prompt:
+                  description: 描述首帧起的镜头调度与动作变化。最大字符串长度：8000，最小字符串长度：1。
+                  maxLength: 8000
+                  minLength: 1
+                  title: Prompt
+                  type: string
+                image_urls:
+                  description: 1 张首帧图或 2 张首尾帧图（公网 HTTP/HTTPS 链接）。
+                  items:
+                    format: uri
+                    type: string
+                  maxItems: 2
+                  minItems: 1
+                  title: Image URLs
+                  type: array
+                resolution:
+                  default: 720p
+                  description: 输出分辨率（720p $0.02/秒，1080p $0.025/秒）。
+                  enum:
+                    - 720p
+                    - 1080p
+                  title: Resolution
+                  type: string
+                duration:
+                  default: 10
+                  description: 视频时长（秒），可选 5、6、7、8、9、10、15、20、30、40、50 或 60。
+                  enum:
+                    - 5
+                    - 6
+                    - 7
+                    - 8
+                    - 9
+                    - 10
+                    - 15
+                    - 20
+                    - 30
+                    - 40
+                    - 50
+                    - 60
+                  title: Duration
+                  type: integer
+                aspect_ratio:
+                  description: 可选输出画幅；省略时自动跟随首帧比例。
+                  enum:
+                    - 16:9
+                    - 9:16
+                    - 1:1
+                    - 4:3
+                    - 3:4
+                  title: Aspect Ratio
+                  type: string
+                callback_url:
+                  description: 可选 Webhook 回调地址。
+                  format: uri
+                  title: Callback URL
+                  type: string
+              required:
+                - model
+                - prompt
+                - image_urls
+              title: Muse Video 2 Lite Image to Video
+              type: object
+            example:
+              model: muse-video-2-lite-i2v
+              prompt: 从首帧缓慢推进镜头，微风轻轻拂动丝质窗帘。
+              image_urls:
+                - https://example.com/start-frame.png
+              resolution: 720p
+              duration: 10
+      responses:
+        "200":
+          description: 任务已受理
+          content:
+            application/json:
+              schema:
+                description: 任务提交标准响应
+                example:
+                  code: 200
+                  data:
+                    task_id: video-task-abc123
+                  message: success
+                properties:
+                  code:
+                    description: HTTP 状态码。
+                    example: 200
+                    type: integer
+                  data:
+                    description: 响应数据。
+                    properties:
+                      task_id:
+                        description: 用于查询任务状态的 APIPod 任务 ID。
+                        example: video-task-abc123
+                        type: string
+                    required:
+                      - task_id
+                    title: Task Submit Data
+                    type: object
+                  message:
+                    description: 状态说明。
+                    example: success
+                    type: string
+                required:
+                  - code
+                  - message
+                  - data
+                title: Task Submit Response
+                type: object
+              example:
+                code: 200
+                message: success
+                data:
+                  task_id: vid_task_01JEXAMPLE
+      x-codeSamples:
+        - lang: Shell
+          label: cURL
+          source: >-
+            curl https://api.apipod.ai/v1/videos/generations \
+              -H "Authorization: Bearer $APIPOD_API_KEY" \
+              -H "Content-Type: application/json" \
+              -d '{
+              "model": "muse-video-2-lite-i2v",
+              "prompt": "从首帧缓慢推进镜头，微风轻轻拂动丝质窗帘。",
+              "image_urls": ["https://example.com/start-frame.png"],
+              "resolution": "720p",
+              "duration": 10
+            }'
+        - lang: Python
+          label: Python
+          source: >-
+            import os
+
+            import requests
+
+
+            payload = {
+              "model": "muse-video-2-lite-i2v",
+              "prompt": "从首帧缓慢推进镜头，微风轻轻拂动丝质窗帘。",
+              "image_urls": ["https://example.com/start-frame.png"],
+              "resolution": "720p",
+              "duration": 10
+            }
+
+
+            response = requests.post(
+                "https://api.apipod.ai/v1/videos/generations",
+                headers={
+                    "Authorization": f"Bearer {os.environ['APIPOD_API_KEY']}",
+                    "Content-Type": "application/json",
+                },
+                json=payload,
+                timeout=60,
+            )
+
+            response.raise_for_status()
+
+            print(response.json())
+        - lang: JavaScript
+          label: JavaScript
+          source: >-
+            const response = await
+            fetch("https://api.apipod.ai/v1/videos/generations", {
+              method: "POST",
+              headers: {
+                Authorization: `Bearer ${process.env.APIPOD_API_KEY}`,
+                "Content-Type": "application/json",
+              },
+              body: JSON.stringify({
+                model: "muse-video-2-lite-i2v",
+                prompt: "从首帧缓慢推进镜头，微风轻轻拂动丝质窗帘。",
+                image_urls: ["https://example.com/start-frame.png"],
+                resolution: "720p",
+                duration: 10,
+              }),
+            });
+
+
+            if (!response.ok) {
+              throw new Error(`APIPod request failed: ${response.status} ${await response.text()}`);
+            }
+
+
+            console.log(await response.json());
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: APIPod API key
+      description: 在 Authorization 请求头中以 Bearer Token 传入 APIPod API Key。

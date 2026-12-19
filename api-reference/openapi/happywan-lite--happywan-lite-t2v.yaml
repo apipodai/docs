@@ -3,7 +3,7 @@ info:
   title: HappyWan Lite Text to Video API
   version: 1.0.0
   description: HappyWan Lite Text to Video offers a budget-friendly per-second
-    route for 4-45 second continuous video generation at 480p ($0.03/s), 720p
+    route for 10-45 second continuous video generation at 480p ($0.03/s), 720p
     ($0.06/s), and 1080p ($0.12/s) with native synchronized audio. In APIPod,
     the public model ID is happywan-lite-t2v. It supports text-to-video, accepts
     text inputs, and returns results through asynchronous video tasks.
@@ -15,7 +15,7 @@ paths:
     post:
       summary: Create Generation Task
       description: HappyWan Lite Text to Video offers a budget-friendly per-second
-        route for 4-45 second continuous video generation at 480p ($0.03/s),
+        route for 10-45 second continuous video generation at 480p ($0.03/s),
         720p ($0.06/s), and 1080p ($0.12/s) with native synchronized audio. In
         APIPod, the public model ID is happywan-lite-t2v. It supports
         text-to-video, accepts text inputs, and returns results through
@@ -46,10 +46,10 @@ paths:
                   format: uri
                   type: string
                 duration:
-                  default: 5
-                  description: Duration in seconds (4-45).
+                  default: 10
+                  description: Duration in seconds (10-45).
                   maximum: 45
-                  minimum: 4
+                  minimum: 10
                   type: integer
                 generate_audio:
                   default: true
@@ -79,7 +79,7 @@ paths:
               type: object
             example:
               aspect_ratio: 16:9
-              duration: 5
+              duration: 10
               generate_audio: true
               model: happywan-lite-t2v
               prompt: A cinematic tracking shot through a rain-soaked neon street, realistic
@@ -112,7 +112,7 @@ paths:
               -H "Content-Type: application/json" \
               -d '{
               "aspect_ratio": "16:9",
-              "duration": 5,
+              "duration": 10,
               "generate_audio": true,
               "model": "happywan-lite-t2v",
               "prompt": "A cinematic tracking shot through a rain-soaked neon street, realistic motion, synchronized ambient sound.",
@@ -128,7 +128,7 @@ paths:
 
             payload = {
               "aspect_ratio": "16:9",
-              "duration": 5,
+              "duration": 10,
               "generate_audio": True,
               "model": "happywan-lite-t2v",
               "prompt": "A cinematic tracking shot through a rain-soaked neon street, realistic motion, synchronized ambient sound.",
@@ -168,7 +168,7 @@ paths:
                 payload := map[string]any{}
                 if err := json.Unmarshal([]byte(`{
               "aspect_ratio": "16:9",
-              "duration": 5,
+              "duration": 10,
               "generate_audio": true,
               "model": "happywan-lite-t2v",
               "prompt": "A cinematic tracking shot through a rain-soaked neon street, realistic motion, synchronized ambient sound.",
@@ -210,7 +210,7 @@ paths:
             async fn main() -> Result<(), Box<dyn std::error::Error>> {
                 let payload = json!({
               "aspect_ratio": "16:9",
-              "duration": 5,
+              "duration": 10,
               "generate_audio": true,
               "model": "happywan-lite-t2v",
               "prompt": "A cinematic tracking shot through a rain-soaked neon street, realistic motion, synchronized ambient sound.",
@@ -240,7 +240,7 @@ paths:
               body: JSON.stringify(
               {
                 "aspect_ratio": "16:9",
-                "duration": 5,
+                "duration": 10,
                 "generate_audio": true,
                 "model": "happywan-lite-t2v",
                 "prompt": "A cinematic tracking shot through a rain-soaked neon street, realistic motion, synchronized ambient sound.",
