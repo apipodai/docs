@@ -1,0 +1,395 @@
+{
+  "components": {
+    "schemas": {
+      "Input": {
+        "description": "",
+        "properties": {
+          "aspect_ratio": {
+            "default": "16:9",
+            "description": "The output image's aspect ratio.",
+            "enum": [
+              "1:1",
+              "1:4",
+              "1:8",
+              "2:3",
+              "3:2",
+              "3:4",
+              "4:1",
+              "4:3",
+              "4:5",
+              "5:4",
+              "8:1",
+              "9:16",
+              "16:9",
+              "21:9"
+            ],
+            "title": "Aspect Ratio",
+            "type": "string",
+            "x-apipod-ui": {
+              "component": "button-group"
+            }
+          },
+          "enable_safety_checker": {
+            "default": true,
+            "description": "Enable content moderation for request inputs. Automated filtering cannot guarantee everything is caught; please put your own safeguards in place if stricter control is needed. Disabling this option requires account authorization, and upstream safety checks cannot be disabled.",
+            "title": "Safety Checker",
+            "type": "boolean",
+            "x-apipod-ui": {
+              "component": "switch",
+              "order": 999,
+              "requiresPermission": "allow_disable_safety_checker"
+            }
+          },
+          "model": {
+            "description": "模型标识符",
+            "title": "Model ID",
+            "type": "string",
+            "x-apipod-ui": {
+              "component": "hidden",
+              "value": "{modelId}"
+            }
+          },
+          "prompt": {
+            "default": "fish-eye perspective forest scene with dramatic perspective distortion, ultra-detailed red fox staring into lens with piercing amber eyes, hyper-realistic fur texture showing individual guard hairs and undercoat layers, radially warped trees forming circular background patterns, watercolor painting style with translucent washes and organic pigment bleeding, soft pastel palette of moss green and earth ochre tones, painterly lighting with atmospheric glow through canopy gaps",
+            "description": "The positive prompt for the generation.",
+            "maxLength": 5000,
+            "minLength": 1,
+            "title": "Prompt",
+            "type": "string",
+            "x-apipod-ui": {
+              "component": "textarea"
+            }
+          },
+          "size": {
+            "default": "1K",
+            "description": "Output image resolution parameters.",
+            "enum": [
+              "1K",
+              "2K"
+            ],
+            "title": "Size",
+            "type": "string",
+            "x-apipod-ui": {
+              "component": "button-group"
+            }
+          },
+          "thinking_mode": {
+            "default": true,
+            "description": "when enabled, the model will enhance reasoning capabilities to improve image generation quality, but it will increase generation time.",
+            "title": "Thinking Mode",
+            "type": "boolean",
+            "x-apipod-ui": {
+              "component": "switch"
+            }
+          },
+          "watermark": {
+            "default": false,
+            "description": "Whether to add a watermark, which will be placed in the bottom right corner of the image.",
+            "title": "Watermark",
+            "type": "boolean",
+            "x-apipod-ui": {
+              "component": "switch"
+            }
+          }
+        },
+        "required": [
+          "model",
+          "prompt"
+        ],
+        "title": "Wan 2.7 Image Spicy API",
+        "type": "object",
+        "x-apipod-order-properties": [
+          "model",
+          "prompt",
+          "aspect_ratio",
+          "size",
+          "thinking_mode",
+          "watermark",
+          "enable_safety_checker"
+        ]
+      },
+      "Output": {
+        "x-apipod-display": {
+          "component": "image",
+          "previewMedia": [
+            "https://apipod.fastclass.cn/images/2026/04/03/8e4390d4-daca-492c-86b5-2a6cd7bf51d3.png"
+          ],
+          "streaming": false
+        }
+      },
+      "SubmitResponse": {
+        "description": "Standard response for task submission",
+        "example": {
+          "code": 200,
+          "data": {
+            "task_id": "ea481e2e-4900-4f68-bf6b-f32416ff10b3"
+          },
+          "message": "success"
+        },
+        "properties": {
+          "code": {
+            "description": "",
+            "example": 200,
+            "type": "integer"
+          },
+          "data": {
+            "description": "Data content for task submission",
+            "properties": {
+              "task_id": {
+                "description": "generatation task id",
+                "example": "ea481e2e-4900-4f68-bf6b-f32416ff10b3",
+                "type": "string"
+              }
+            },
+            "required": [
+              "task_id"
+            ],
+            "title": "Task Submit Data",
+            "type": "object"
+          },
+          "message": {
+            "description": "",
+            "example": "success",
+            "type": "string"
+          }
+        },
+        "required": [
+          "code",
+          "message",
+          "data"
+        ],
+        "title": "Task Submit Response",
+        "type": "object"
+      },
+      "TaskStatusResponse": {
+        "description": "Standard response for task status polling",
+        "example": {
+          "code": 200,
+          "data": {
+            "completed_at": 1764559663,
+            "result": [
+              "https://s.apipod.ai/images/2025/12/01/xxx.png"
+            ],
+            "status": "completed",
+            "task_id": "ea481e2e-4900-4f68-bf6b-f32416ff10b3"
+          },
+          "message": "success"
+        },
+        "properties": {
+          "code": {
+            "description": "",
+            "example": 200,
+            "type": "integer"
+          },
+          "data": {
+            "description": "Data content for task status",
+            "properties": {
+              "completed_at": {
+                "description": "completed timestamp",
+                "example": 1764559663,
+                "type": "integer"
+              },
+              "result": {
+                "description": "generated image url list",
+                "items": {
+                  "description": "image url",
+                  "example": "https://s.apipod.ai/images/2025/12/01/xxx.png",
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "status": {
+                "description": "task status",
+                "enum": [
+                  "pending",
+                  "processing",
+                  "completed",
+                  "failed"
+                ],
+                "example": "completed",
+                "type": "string"
+              },
+              "task_id": {
+                "description": "generatation task id",
+                "example": "ea481e2e-4900-4f68-bf6b-f32416ff10b3",
+                "type": "string"
+              }
+            },
+            "required": [
+              "task_id",
+              "status"
+            ],
+            "title": "Task Status Data",
+            "type": "object"
+          },
+          "message": {
+            "description": "",
+            "example": "success",
+            "type": "string"
+          }
+        },
+        "required": [
+          "code",
+          "message",
+          "data"
+        ],
+        "title": "Task Status Response",
+        "type": "object"
+      }
+    },
+    "securitySchemes": {
+      "apiKeyAuth": {
+        "description": "APIPod API Key",
+        "in": "header",
+        "name": "Authorization",
+        "type": "apiKey"
+      }
+    }
+  },
+  "info": {
+    "description": "",
+    "title": "Wan 2.7 Image Spicy API",
+    "version": "1.0.0",
+    "x-apipod-metadata": {
+      "category": "",
+      "modelId": "wan2.7-image-spicy",
+      "modelType": "image",
+      "provider": "alibaba"
+    }
+  },
+  "openapi": "3.0.4",
+  "paths": {
+    "/v1/images/generations": {
+      "post": {
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Input"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SubmitResponse"
+                }
+              }
+            },
+            "description": "Success"
+          }
+        },
+        "security": [
+          {
+            "apiKeyAuth": []
+          }
+        ],
+        "summary": "image API",
+        "x-apipod-async": {
+          "polling": {
+            "completedValues": [
+              "completed"
+            ],
+            "failedValues": [
+              "failed",
+              "error"
+            ],
+            "interval": 2000,
+            "maxAttempts": 300,
+            "outputField": "data.result",
+            "statusField": "data.status"
+          },
+          "statusMethod": "GET",
+          "statusPath": "/v1/images/status/{task_id}",
+          "statusResponseFields": [
+            {
+              "description": "generatation task id",
+              "example": "ea481e2e-4900-4f68-bf6b-f32416ff10b3",
+              "name": "task_id",
+              "required": true,
+              "type": "string"
+            },
+            {
+              "description": "task status",
+              "enumValues": [
+                "pending",
+                "processing",
+                "completed",
+                "failed"
+              ],
+              "example": "completed",
+              "name": "status",
+              "required": true,
+              "type": "string"
+            },
+            {
+              "description": "generated image url list",
+              "items": {
+                "description": "image url",
+                "example": "https://s.apipod.ai/images/2025/12/01/xxx.png",
+                "name": "url",
+                "type": "string"
+              },
+              "name": "result",
+              "type": "array"
+            },
+            {
+              "description": "completed timestamp",
+              "example": 1764559663,
+              "name": "completed_at",
+              "type": "integer"
+            }
+          ],
+          "submitResponseFields": [
+            {
+              "description": "generatation task id",
+              "example": "ea481e2e-4900-4f68-bf6b-f32416ff10b3",
+              "name": "task_id",
+              "required": true,
+              "type": "string"
+            }
+          ],
+          "taskIdField": "data.task_id"
+        },
+        "x-apipod-mode": "async"
+      }
+    },
+    "/v1/images/status/{task_id}": {
+      "get": {
+        "parameters": [
+          {
+            "in": "path",
+            "name": "task_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TaskStatusResponse"
+                }
+              }
+            },
+            "description": "Task status"
+          }
+        },
+        "security": [
+          {
+            "apiKeyAuth": []
+          }
+        ],
+        "summary": "Wan 2.7 Image Spicy API Task Status",
+        "x-apipod-mode": "async-status"
+      }
+    }
+  }
+}

@@ -3,9 +3,10 @@ info:
   title: Seedream 5.5 API
   version: 1.0.0
   description: Seedream 5.5 is ByteDance's latest image model with native RGBA
-    transparent PNG output, 15 aspect ratios, and 1K/1.5K/2K/3K resolution tiers.
-    In APIPod, the public model ID is seedream-5.5. It supports text-to-image,
-    accepts text inputs, and returns results through asynchronous image tasks.
+    transparent PNG output, 15 aspect ratios, and 1K/1.5K/2K/3K resolution
+    tiers. In APIPod, the public model ID is seedream-5.5. It supports
+    text-to-image, accepts text inputs, and returns results through asynchronous
+    image tasks.
 servers:
   - url: https://api.apipod.ai
     description: Production
@@ -28,33 +29,41 @@ paths:
         content:
           application/json:
             schema:
-              type: object
-              title: Seedream 5.5
+              description: ""
               properties:
                 model:
-                  type: string
-                  title: Model ID
                   description: Public APIPod model ID.
+                  title: Model ID
+                  type: string
                   const: seedream-5.5
                 prompt:
-                  type: string
-                  title: Prompt
                   description: Describe the content of the image to be generated.
-                  minLength: 1
                   maxLength: 2000
-                resolution:
+                  minLength: 1
+                  title: Prompt
                   type: string
-                  title: Resolution
+                background:
+                  default: auto
+                  description: auto (default), transparent, or opaque. transparent returns an
+                    image with an alpha channel and needs png.
+                  enum:
+                    - auto
+                    - transparent
+                    - opaque
+                  title: Background
+                  type: string
+                resolution:
+                  default: 1K
                   description: Output resolution tier.
                   enum:
                     - 1K
                     - 1.5K
                     - 2K
                     - 3K
-                  default: 1K
-                aspect_ratio:
+                  title: Resolution
                   type: string
-                  title: Aspect Ratio
+                aspect_ratio:
+                  default: 1:1
                   description: Output aspect ratio, one of 15 supported values.
                   enum:
                     - 1:1
@@ -72,27 +81,21 @@ paths:
                     - 4:1
                     - 1:8
                     - 8:1
-                  default: 1:1
-                output_format:
+                  title: Aspect Ratio
                   type: string
-                  title: Output format
+                output_format:
+                  default: png
+                  description: ""
                   enum:
                     - png
                     - jpeg
-                  default: png
-                background:
+                  title: Output format
                   type: string
-                  title: Background
-                  description: auto (default), transparent, or opaque. transparent returns an
-                    image with an alpha channel and needs png.
-                  enum:
-                    - auto
-                    - transparent
-                    - opaque
-                  default: auto
               required:
                 - model
                 - prompt
+              title: Seedream 5.5
+              type: object
             example:
               model: seedream-5.5
               prompt: A premium product photograph on a dark studio set, precise typography,
@@ -105,26 +108,38 @@ paths:
           content:
             application/json:
               schema:
-                type: object
-                title: Task Submit Response
                 description: Standard response for task submission
+                example:
+                  code: 200
+                  data:
+                    task_id: ea481e2e-4900-4f68-bf6b-f32416ff10b3
+                  message: success
                 properties:
                   code:
+                    description: ""
+                    example: 200
                     type: integer
                   data:
-                    type: object
-                    title: Task Submit Data
                     description: Data content for task submission
                     properties:
                       task_id:
-                        type: string
                         description: generatation task id
+                        example: ea481e2e-4900-4f68-bf6b-f32416ff10b3
+                        type: string
+                    required:
+                      - task_id
+                    title: Task Submit Data
+                    type: object
                   message:
+                    description: ""
+                    example: success
                     type: string
                 required:
                   - code
                   - message
                   - data
+                title: Task Submit Response
+                type: object
               example:
                 code: 200
                 message: success

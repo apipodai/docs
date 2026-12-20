@@ -31,7 +31,48 @@ paths:
         content:
           application/json:
             schema:
+              description: Value-priced accelerated HappyWan Prime Text-to-Video API
+                generating 10-45s clips at 480p/720p/1080p with native
+                synchronized audio.
               properties:
+                model:
+                  description: Public APIPod model ID.
+                  title: Model ID
+                  type: string
+                  const: happywan-prime-lite-t2v
+                prompt:
+                  description: Detailed video prompt describing subject, motion, camera angle,
+                    lighting, and spoken audio.
+                  enum: []
+                  maxLength: 25000
+                  minLength: 1
+                  title: Prompt
+                  type: string
+                negative_prompt:
+                  default: ""
+                  description: Optional elements to avoid in the generated video.
+                  enum: []
+                  maxLength: 2500
+                  minLength: 1
+                  title: Negative Prompt
+                  type: string
+                duration:
+                  default: 10
+                  description: Duration in seconds (10-45).
+                  enum: []
+                  maximum: 45
+                  minimum: 10
+                  title: Duration
+                  type: integer
+                resolution:
+                  default: 720p
+                  description: Output video resolution.
+                  enum:
+                    - 480p
+                    - 720p
+                    - 1080p
+                  title: Resolution
+                  type: string
                 aspect_ratio:
                   default: 16:9
                   description: Output aspect ratio.
@@ -43,66 +84,59 @@ paths:
                     - 3:4
                     - 21:9
                     - adaptive
-                  type: string
-                callback_url:
-                  description: Optional webhook callback URL.
-                  format: uri
-                  type: string
-                duration:
-                  default: 10
-                  description: Duration in seconds (10-45).
-                  maximum: 45
-                  minimum: 10
-                  type: integer
-                model:
-                  enum:
-                    - happywan-prime-lite-t2v
-                  type: string
-                  const: happywan-prime-lite-t2v
-                  description: Public APIPod model ID.
-                  default: happywan-prime-lite-t2v
-                negative_prompt:
-                  description: Optional elements to avoid in the generated video.
                   maxLength: 2500
-                  type: string
-                prompt:
-                  description: Detailed video prompt describing subject, motion, camera angle,
-                    lighting, and spoken audio.
-                  maxLength: 25000
                   minLength: 1
-                  type: string
-                resolution:
-                  default: 720p
-                  description: Output video resolution ($0.042/s at 480p, $0.084/s at 720p,
-                    $0.168/s at 1080p).
-                  enum:
-                    - 480p
-                    - 720p
-                    - 1080p
+                  title: Aspect Ratio
                   type: string
               required:
                 - model
                 - prompt
+              title: HappyWan Prime Lite Text to Video
               type: object
             example:
-              aspect_ratio: 16:9
-              duration: 10
               model: happywan-prime-lite-t2v
               prompt: A cinematic tracking shot through a rain-soaked neon street, realistic
                 motion, synchronized ambient sound.
+              duration: 10
               resolution: 720p
+              aspect_ratio: 16:9
       responses:
         "200":
           description: Task accepted
           content:
             application/json:
               schema:
-                properties:
+                description: Standard response for task submission
+                example:
+                  code: 200
                   data:
+                    task_id: video-task-abc123
+                  message: success
+                properties:
+                  code:
+                    description: ""
+                    example: 200
+                    type: integer
+                  data:
+                    description: Data content for task submission
                     properties:
                       task_id:
+                        description: generatation task id
+                        example: video-task-abc123
                         type: string
+                    required:
+                      - task_id
+                    title: Task Submit Data
                     type: object
+                  message:
+                    description: ""
+                    example: success
+                    type: string
+                required:
+                  - code
+                  - message
+                  - data
+                title: Task Submit Response
                 type: object
               example:
                 code: 200
@@ -117,11 +151,11 @@ paths:
               -H "Authorization: Bearer $APIPOD_API_KEY" \
               -H "Content-Type: application/json" \
               -d '{
-              "aspect_ratio": "16:9",
-              "duration": 10,
               "model": "happywan-prime-lite-t2v",
               "prompt": "A cinematic tracking shot through a rain-soaked neon street, realistic motion, synchronized ambient sound.",
-              "resolution": "720p"
+              "duration": 10,
+              "resolution": "720p",
+              "aspect_ratio": "16:9"
             }'
         - lang: Python
           label: Python
@@ -132,11 +166,11 @@ paths:
 
 
             payload = {
-              "aspect_ratio": "16:9",
-              "duration": 10,
               "model": "happywan-prime-lite-t2v",
               "prompt": "A cinematic tracking shot through a rain-soaked neon street, realistic motion, synchronized ambient sound.",
-              "resolution": "720p"
+              "duration": 10,
+              "resolution": "720p",
+              "aspect_ratio": "16:9"
             }
 
 
@@ -171,11 +205,11 @@ paths:
             func main() {
                 payload := map[string]any{}
                 if err := json.Unmarshal([]byte(`{
-              "aspect_ratio": "16:9",
-              "duration": 10,
               "model": "happywan-prime-lite-t2v",
               "prompt": "A cinematic tracking shot through a rain-soaked neon street, realistic motion, synchronized ambient sound.",
-              "resolution": "720p"
+              "duration": 10,
+              "resolution": "720p",
+              "aspect_ratio": "16:9"
             }`), &payload); err != nil {
                     panic(err)
                 }
@@ -212,11 +246,11 @@ paths:
 
             async fn main() -> Result<(), Box<dyn std::error::Error>> {
                 let payload = json!({
-              "aspect_ratio": "16:9",
-              "duration": 10,
               "model": "happywan-prime-lite-t2v",
               "prompt": "A cinematic tracking shot through a rain-soaked neon street, realistic motion, synchronized ambient sound.",
-              "resolution": "720p"
+              "duration": 10,
+              "resolution": "720p",
+              "aspect_ratio": "16:9"
             });
                 let response = Client::new()
                     .post("https://api.apipod.ai/v1/videos/generations")
@@ -241,11 +275,11 @@ paths:
               },
               body: JSON.stringify(
               {
-                "aspect_ratio": "16:9",
-                "duration": 10,
                 "model": "happywan-prime-lite-t2v",
                 "prompt": "A cinematic tracking shot through a rain-soaked neon street, realistic motion, synchronized ambient sound.",
-                "resolution": "720p"
+                "duration": 10,
+                "resolution": "720p",
+                "aspect_ratio": "16:9"
               }
               ),
             });

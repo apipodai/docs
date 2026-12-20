@@ -4,7 +4,7 @@ info:
   version: 1.0.0
   description: Seedance 1.0 Lite 图生视频是标准路由，以必填首帧图片生成视频，并在公开 schema
     允许时使用可选尾帧。Seedance 系列强调提示词遵循、连贯运动、多镜头叙事和音画同步。在 APIPod 中，公开模型 ID 为
-    seedance-1.0-lite-i2v-ref，支持图生视频；接受文本、图片输入，并通过异步视频任务返回结果。
+    seedance-1.0-lite-i2v-ref，支持参考生视频；接受文本、图片输入，并通过异步视频任务返回结果。
 servers:
   - url: https://api.apipod.ai
     description: 生产环境
@@ -14,7 +14,7 @@ paths:
       summary: 创建生成任务
       description: Seedance 1.0 Lite 图生视频是标准路由，以必填首帧图片生成视频，并在公开 schema
         允许时使用可选尾帧。Seedance 系列强调提示词遵循、连贯运动、多镜头叙事和音画同步。在 APIPod 中，公开模型 ID 为
-        seedance-1.0-lite-i2v-ref，支持图生视频；接受文本、图片输入，并通过异步视频任务返回结果。
+        seedance-1.0-lite-i2v-ref，支持参考生视频；接受文本、图片输入，并通过异步视频任务返回结果。
       operationId: create-seedance-seedance-1-0-lite-i2v-ref
       tags:
         - Seedance 1.0 Lite Image to Video Reference
@@ -25,21 +25,21 @@ paths:
         content:
           application/json:
             schema:
-              type: object
-              title: Seedance 1.0 Lite Image to video reference
+              description: ""
               properties:
                 model:
-                  type: string
-                  title: Model ID
                   description: APIPod 公开模型 ID。
+                  title: Model ID
+                  type: string
                   const: seedance-1.0-lite-i2v-ref
                 prompt:
-                  type: string
+                  description: 生成或编辑指令。 最大字符串长度：2000。 最小字符串长度：null。
+                  enum: []
                   title: Prompt
-                  description: 生成或编辑指令。 最大字符串长度：2000。
+                  type: string
                 duration:
-                  type: integer
-                  title: Duration
+                  default: 5
+                  description: 视频时长，单位为秒。 最小值：null。 最大值：null。
                   enum:
                     - 4
                     - 5
@@ -50,25 +50,26 @@ paths:
                     - 10
                     - 11
                     - 12
-                  default: 5
-                  description: 视频时长，单位为秒。
+                  title: Duration
+                  type: integer
                 image_urls:
-                  type: array
+                  description: 可公开访问的源图片或参考图 URL。 最大字符串长度：null。 最小字符串长度：null。
+                  enum: []
                   title: Reference Images
+                  type: array
                   items:
                     type: string
-                  description: 可公开访问的源图片或参考图 URL。
                 resolution:
-                  type: string
-                  title: Resolution
+                  default: 720p
+                  description: 输出分辨率档位。 最大字符串长度：null。 最小字符串长度：null。
                   enum:
                     - 480p
                     - 720p
-                  default: 720p
-                  description: 输出分辨率档位。
-                aspect_ratio:
+                  title: Resolution
                   type: string
-                  title: Aspect Ratio
+                aspect_ratio:
+                  default: adaptive
+                  description: 输出宽高比。 最大字符串长度：null。 最小字符串长度：null。
                   enum:
                     - adaptive
                     - 16:9
@@ -77,17 +78,20 @@ paths:
                     - 3:4
                     - 9:16
                     - 21:9
-                  default: adaptive
-                  description: 输出宽高比。
-                callback_url:
+                  title: Aspect Ratio
                   type: string
-                  title: Callback URL
+                callback_url:
                   default: ""
-                  description: 接收任务完成通知的 HTTPS 地址。
+                  description: 接收任务完成通知的 HTTPS 地址。 最大字符串长度：null。 最小字符串长度：null。
+                  enum: []
+                  title: Callback URL
+                  type: string
               required:
                 - model
                 - prompt
                 - image_urls
+              title: Seedance 1.0 Lite Image to video reference
+              type: object
             example:
               model: seedance-1.0-lite-i2v-ref
               prompt: A cinematic tracking shot through a rain-soaked neon street, realistic
@@ -103,28 +107,38 @@ paths:
           content:
             application/json:
               schema:
-                type: object
-                title: Task Submit Response
                 description: Standard response for task submission
+                example:
+                  code: 200
+                  data:
+                    task_id: video-task-abc123
+                  message: success
                 properties:
                   code:
-                    type: integer
                     description: HTTP 状态码。
+                    example: 200
+                    type: integer
                   data:
-                    type: object
-                    title: Task Submit Data
                     description: 响应数据。
                     properties:
                       task_id:
-                        type: string
                         description: 用于查询任务状态的 APIPod 任务 ID。
+                        example: video-task-abc123
+                        type: string
+                    required:
+                      - task_id
+                    title: Task Submit Data
+                    type: object
                   message:
-                    type: string
                     description: 响应消息。
+                    example: success
+                    type: string
                 required:
                   - code
                   - message
                   - data
+                title: Task Submit Response
+                type: object
               example:
                 code: 200
                 message: success

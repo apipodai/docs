@@ -29,38 +29,41 @@ paths:
         content:
           application/json:
             schema:
-              type: object
-              title: WAN 2.7 Text to Video
+              description: ""
               properties:
                 model:
-                  type: string
-                  title: Model ID
                   description: Public APIPod model ID.
+                  title: Model ID
+                  type: string
                   const: wan2.7-t2v
                 prompt:
-                  type: string
-                  title: Prompt
                   description: Describe the content of the video to be generated.
+                  enum: []
                   maxLength: 5000
+                  minLength: null
+                  title: Prompt
+                  type: string
                 prompt_extend:
-                  type: boolean
-                  title: Prompt Extend
+                  default: true
                   description: Whether to enable intelligent prompt rewriting. After enabling, a
                     large model will be used to intelligently rewrite the input
                     prompt. The generation effect is significantly improved for
                     short prompts, but it will increase time consumption.
-                  default: true
+                  enum: []
+                  title: Prompt Extend
+                  type: boolean
                 negative_prompt:
-                  type: string
-                  title: Negative Prompt
-                  description: "Describe the content you do not wish to see in the video frame,
-                    which can be used to restrict the video frame. "
                   default: low resolution, errors, worst quality, poor quality, incomplete, extra
                     fingers, poor aspect ratio.
+                  description: "Describe the content you do not wish to see in the video frame,
+                    which can be used to restrict the video frame. "
+                  enum: []
                   maxLength: 500
-                audio_url:
+                  minLength: null
+                  title: Negative Prompt
                   type: string
-                  title: Audio Url
+                audio_url:
+                  default: ""
                   description: The model will generate a video using this audio. If the audio
                     length exceeds the duration value (e.g., 5 seconds), the
                     first 5 seconds will be automatically captured and the rest
@@ -70,19 +73,24 @@ paths:
                     video duration is 5 seconds, the output video will have
                     sound in the first 3 seconds and be silent in the remaining
                     2 seconds.
-                  default: ""
-                resolution:
+                  enum: []
+                  maxLength: null
+                  minLength: null
+                  title: Audio Url
                   type: string
-                  title: Resolution
+                resolution:
+                  default: 1080P
                   description: Resolution levels for video generation, used to control the clarity
                     (total pixels) of the video
                   enum:
                     - 720P
                     - 1080P
-                  default: 1080P
-                aspect_ratio:
+                  maxLength: null
+                  minLength: null
+                  title: Resolution
                   type: string
-                  title: Aspect Ratio
+                aspect_ratio:
+                  default: 16:9
                   description: Aspect ratio of the generated video.
                   enum:
                     - 16:9
@@ -90,23 +98,30 @@ paths:
                     - 1:1
                     - 4:3
                     - 3:4
-                  default: 16:9
+                  maxLength: null
+                  minLength: null
+                  title: Aspect Ratio
+                  type: string
                 duration:
-                  type: integer
-                  title: Duration
-                  description: Duration of the generated video.
                   default: 5
-                  minimum: 2
+                  description: Duration of the generated video.
+                  enum: []
                   maximum: 15
+                  minimum: 2
+                  title: Duration
+                  type: integer
                 watermark:
-                  type: boolean
-                  title: Watermark
+                  default: false
                   description: Whether to add a watermark logo, with the watermark positioned at
                     the bottom right corner of the video
-                  default: false
+                  enum: []
+                  title: Watermark
+                  type: boolean
               required:
                 - model
                 - prompt
+              title: WAN 2.7 Text to Video
+              type: object
             example:
               model: wan2.7-t2v
               prompt: A premium product photograph on a dark studio set, precise typography,
@@ -120,26 +135,38 @@ paths:
           content:
             application/json:
               schema:
-                type: object
-                title: Task Submit Response
                 description: Standard response for task submission
+                example:
+                  code: 200
+                  data:
+                    task_id: video-task-abc123
+                  message: success
                 properties:
                   code:
+                    description: ""
+                    example: 200
                     type: integer
                   data:
-                    type: object
-                    title: Task Submit Data
                     description: Data content for task submission
                     properties:
                       task_id:
-                        type: string
                         description: generatation task id
+                        example: video-task-abc123
+                        type: string
+                    required:
+                      - task_id
+                    title: Task Submit Data
+                    type: object
                   message:
+                    description: ""
+                    example: success
                     type: string
                 required:
                   - code
                   - message
                   - data
+                title: Task Submit Response
+                type: object
               example:
                 code: 200
                 message: success

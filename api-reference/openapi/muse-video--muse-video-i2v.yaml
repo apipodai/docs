@@ -2,7 +2,14 @@ openapi: 3.1.0
 info:
   title: MU Video Image to Video API
   version: 1.0.0
-  description: MU Video Image to Video builds 5-to-60-second 720p clips from a prompt plus a required first frame and an optional last frame, with five aspect ratios, seven style presets and native voice and sound. In APIPod, the public model ID is muse-video-i2v. It supports image-to-video and returns results through asynchronous video tasks.
+  description: Muse Video Image-to-Video model supports video generation from the
+    first frame or both the first and last frames, with native synchronized
+    audio generation (character dialogue, ambient sounds). It only outputs 720P
+    resolution. Available durations are 5 / 10 / 20 / 30 seconds or 40 / 50 / 60
+    seconds. Aspect ratios include landscape 16:9, portrait 9:16, square 1:1,
+    4:3 and 3:4. In APIPod, the public model ID is muse-video-i2v. It supports
+    image-to-video, accepts text and image inputs, and returns results through
+    asynchronous video tasks.
 servers:
   - url: https://api.apipod.ai
     description: Production
@@ -10,7 +17,14 @@ paths:
   /v1/videos/generations:
     post:
       summary: Create Generation Task
-      description: MU Video Image to Video builds 5-to-60-second 720p clips from a prompt plus a required first frame and an optional last frame, with five aspect ratios, seven style presets and native voice and sound. In APIPod, the public model ID is muse-video-i2v. It supports image-to-video and returns results through asynchronous video tasks.
+      description: Muse Video Image-to-Video model supports video generation from the
+        first frame or both the first and last frames, with native synchronized
+        audio generation (character dialogue, ambient sounds). It only outputs
+        720P resolution. Available durations are 5 / 10 / 20 / 30 seconds or 40
+        / 50 / 60 seconds. Aspect ratios include landscape 16:9, portrait 9:16,
+        square 1:1, 4:3 and 3:4. In APIPod, the public model ID is
+        muse-video-i2v. It supports image-to-video, accepts text and image
+        inputs, and returns results through asynchronous video tasks.
       operationId: create-muse-video-muse-video-i2v
       tags:
         - MU Video Image to Video
@@ -21,30 +35,46 @@ paths:
         content:
           application/json:
             schema:
-              type: object
-              title: MU Video Image to Video
+              description: ""
               properties:
                 model:
-                  type: string
-                  title: Model ID
                   description: Public APIPod model ID.
+                  title: Model ID
+                  type: string
                   const: muse-video-i2v
                 prompt:
-                  type: string
-                  title: Prompt
-                  description: Describe the video to generate. Required, up to 4000
-                    characters.
+                  description: ""
+                  maxLength: 4005
                   minLength: 1
-                  maxLength: 4000
-                first_frame_image:
+                  title: Prompt
                   type: string
-                  title: First Frame Image
-                  description: Required. Public URL of the first frame image. Pass a
-                    second URL in image_urls (up to two) to use it as the last frame.
+                image_urls:
+                  description: ""
+                  title: Image Urls
+                  type: array
+                  items:
+                    type: string
+                aspect_ratio:
+                  default: 16:9
+                  description: ""
+                  enum:
+                    - 16:9
+                    - 9:16
+                    - 1:1
+                    - 4:3
+                    - 3:4
+                  title: Aspect Ratio
+                  type: string
+                resolution:
+                  default: 720p
+                  description: ""
+                  enum:
+                    - 720p
+                  title: Resolution
+                  type: string
                 duration:
-                  type: integer
-                  title: Duration
-                  description: Video duration in seconds.
+                  default: 5
+                  description: ""
                   enum:
                     - 5
                     - 10
@@ -53,54 +83,27 @@ paths:
                     - 40
                     - 50
                     - 60
-                  default: 5
-                aspect_ratio:
-                  type: string
-                  title: Aspect Ratio
-                  description: Aspect ratio of the generated video.
-                  enum:
-                    - 16:9
-                    - 9:16
-                    - 1:1
-                    - 4:3
-                    - 3:4
-                  default: 16:9
-                resolution:
-                  type: string
-                  title: Resolution
-                  description: Output resolution. MU Video currently supports 720p only.
-                  enum:
-                    - 720p
-                  default: 720p
-                style_preset:
-                  type: string
-                  title: Style Preset
-                  description: Visual style preset applied to the video.
-                  enum:
-                    - none
-                    - cinematic_realistic
-                    - 2d_anime
-                    - 3d_xianxia
-                    - american_comic
-                    - cyberpunk_neon
-                    - ecommerce_ugc
-                  default: none
+                  title: Duration
+                  type: integer
                 generate_audio:
-                  type: boolean
-                  title: Generate Audio
-                  description: Whether to generate voice and sound. Set to false to mute
-                    voices.
                   default: true
+                  description: ""
+                  title: Generate Audio
+                  type: boolean
               required:
                 - model
                 - prompt
-                - first_frame_image
+              title: Muse Video I2V
+              type: object
             example:
               model: muse-video-i2v
-              prompt: A corgi surfing at sunset, cinematic, slow motion
-              duration: 10
-              aspect_ratio: "16:9"
-              style_preset: cinematic_realistic
+              prompt: Animate the subject with a slow camera push-in, natural motion, and soft
+                cinematic lighting.
+              image_urls:
+                - https://cdn.example.com/reference-1.jpg
+              aspect_ratio: 16:9
+              resolution: 720p
+              duration: 5
               generate_audio: true
       responses:
         "200":
@@ -108,26 +111,38 @@ paths:
           content:
             application/json:
               schema:
-                type: object
-                title: Task Submit Response
                 description: Standard response for task submission
+                example:
+                  code: 200
+                  data:
+                    task_id: video-task-abc123
+                  message: success
                 properties:
                   code:
+                    description: ""
+                    example: 200
                     type: integer
                   data:
-                    type: object
-                    title: Task Submit Data
                     description: Data content for task submission
                     properties:
                       task_id:
-                        type: string
                         description: generatation task id
+                        example: video-task-abc123
+                        type: string
+                    required:
+                      - task_id
+                    title: Task Submit Data
+                    type: object
                   message:
+                    description: ""
+                    example: success
                     type: string
                 required:
                   - code
                   - message
                   - data
+                title: Task Submit Response
+                type: object
               example:
                 code: 200
                 message: success
@@ -142,11 +157,13 @@ paths:
               -H "Content-Type: application/json" \
               -d '{
               "model": "muse-video-i2v",
-              "prompt": "A corgi surfing at sunset, cinematic, slow motion",
-              "first_frame_image": "https://cdn.example.com/first-frame.jpg",
-              "duration": 10,
+              "prompt": "Animate the subject with a slow camera push-in, natural motion, and soft cinematic lighting.",
+              "image_urls": [
+                "https://cdn.example.com/reference-1.jpg"
+              ],
               "aspect_ratio": "16:9",
-              "style_preset": "cinematic_realistic",
+              "resolution": "720p",
+              "duration": 5,
               "generate_audio": true
             }'
         - lang: Python
@@ -159,11 +176,13 @@ paths:
 
             payload = {
               "model": "muse-video-i2v",
-              "prompt": "A corgi surfing at sunset, cinematic, slow motion",
-              "first_frame_image": "https://cdn.example.com/first-frame.jpg",
-              "duration": 10,
+              "prompt": "Animate the subject with a slow camera push-in, natural motion, and soft cinematic lighting.",
+              "image_urls": [
+                "https://cdn.example.com/reference-1.jpg"
+              ],
               "aspect_ratio": "16:9",
-              "style_preset": "cinematic_realistic",
+              "resolution": "720p",
+              "duration": 5,
               "generate_audio": True
             }
 
@@ -200,11 +219,13 @@ paths:
                 payload := map[string]any{}
                 if err := json.Unmarshal([]byte(`{
               "model": "muse-video-i2v",
-              "prompt": "A corgi surfing at sunset, cinematic, slow motion",
-              "first_frame_image": "https://cdn.example.com/first-frame.jpg",
-              "duration": 10,
+              "prompt": "Animate the subject with a slow camera push-in, natural motion, and soft cinematic lighting.",
+              "image_urls": [
+                "https://cdn.example.com/reference-1.jpg"
+              ],
               "aspect_ratio": "16:9",
-              "style_preset": "cinematic_realistic",
+              "resolution": "720p",
+              "duration": 5,
               "generate_audio": true
             }`), &payload); err != nil {
                     panic(err)
@@ -243,11 +264,13 @@ paths:
             async fn main() -> Result<(), Box<dyn std::error::Error>> {
                 let payload = json!({
               "model": "muse-video-i2v",
-              "prompt": "A corgi surfing at sunset, cinematic, slow motion",
-              "first_frame_image": "https://cdn.example.com/first-frame.jpg",
-              "duration": 10,
+              "prompt": "Animate the subject with a slow camera push-in, natural motion, and soft cinematic lighting.",
+              "image_urls": [
+                "https://cdn.example.com/reference-1.jpg"
+              ],
               "aspect_ratio": "16:9",
-              "style_preset": "cinematic_realistic",
+              "resolution": "720p",
+              "duration": 5,
               "generate_audio": true
             });
                 let response = Client::new()
@@ -274,12 +297,13 @@ paths:
               body: JSON.stringify(
               {
                 "model": "muse-video-i2v",
-                "prompt": "A corgi surfing at sunset, cinematic, slow motion",
-                "first_frame_image": "https://cdn.example.com/first-frame.jpg",
-              "first_frame_image": "https://cdn.example.com/first-frame.jpg",
-                "duration": 10,
+                "prompt": "Animate the subject with a slow camera push-in, natural motion, and soft cinematic lighting.",
+                "image_urls": [
+                  "https://cdn.example.com/reference-1.jpg"
+                ],
                 "aspect_ratio": "16:9",
-                "style_preset": "cinematic_realistic",
+                "resolution": "720p",
+                "duration": 5,
                 "generate_audio": true
               }
               ),

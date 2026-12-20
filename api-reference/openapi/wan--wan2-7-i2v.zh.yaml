@@ -23,66 +23,76 @@ paths:
         content:
           application/json:
             schema:
-              type: object
-              title: WAN 2.7 Image to Video
+              description: ""
               properties:
                 model:
-                  type: string
-                  title: Model ID
                   description: APIPod 公开模型 ID。
+                  title: Model ID
+                  type: string
                   const: wan2.7-i2v
                 prompt:
-                  type: string
+                  description: 生成或编辑指令。 最大字符串长度：5000。 最小字符串长度：null。
+                  enum: []
                   title: Prompt
-                  description: 生成或编辑指令。 最大字符串长度：5000。
-                prompt_extend:
-                  type: boolean
-                  title: Prompt Extend
-                  description: 是否启用智能提示词改写。启用后会使用大模型改写输入提示词，可改善短提示词的生成效果，但会增加处理时间。
-                  default: ""
-                negative_prompt:
                   type: string
-                  title: Negative Prompt
-                  description: 是否启用智能提示词改写。启用后会使用大模型改写输入提示词，可改善短提示词的生成效果，但会增加处理时间。 最大字符串长度：500。
+                prompt_extend:
+                  default: ""
+                  description: 是否启用智能提示词改写。启用后会使用大模型改写输入提示词，可改善短提示词的生成效果，但会增加处理时间。
+                  enum: []
+                  title: Prompt Extend
+                  type: boolean
+                negative_prompt:
                   default: low resolution, errors, worst quality, poor quality, incomplete, extra
                     fingers, poor aspect ratio.
+                  description: 是否启用智能提示词改写。启用后会使用大模型改写输入提示词，可改善短提示词的生成效果，但会增加处理时间。 最大字符串长度：500。
+                    最小字符串长度：null。
+                  enum: []
+                  title: Negative Prompt
+                  type: string
                 image_urls:
-                  type: array
+                  description: 可公开访问的源图片或参考图 URL。 最大字符串长度：null。 最小字符串长度：null。
+                  enum: []
                   title: Image Urls
-                  description: 可公开访问的源图片或参考图 URL。
+                  type: array
                   items:
                     type: string
                 audio_url:
-                  type: string
+                  description: 可公开访问的源音频 URL。 最大字符串长度：null。 最小字符串长度：null。
+                  enum: []
                   title: Audio Url
-                  description: 可公开访问的源音频 URL。
+                  type: string
                 video_url:
-                  type: string
-                  title: Extend Video
-                  description: 可公开访问的源视频 URL。
                   default: ""
-                resolution:
+                  description: 可公开访问的源视频 URL。 最大字符串长度：null。 最小字符串长度：null。
+                  enum: []
+                  title: Extend Video
                   type: string
-                  title: Resolution
-                  description: 输出分辨率档位。
+                resolution:
+                  default: 1080P
+                  description: 输出分辨率档位。 最大字符串长度：null。 最小字符串长度：null。
                   enum:
                     - 720P
                     - 1080P
-                  default: 1080P
+                  title: Resolution
+                  type: string
                 duration:
-                  type: integer
-                  title: Duration
-                  description: 视频时长，单位为秒。 最小值：2。 最大值：15。
                   default: 5
+                  description: 视频时长，单位为秒。 最小值：2。 最大值：15。
+                  enum: []
+                  title: Duration
+                  type: integer
                 watermark:
-                  type: boolean
-                  title: Watermark
-                  description: 添加上游水印。
                   default: false
+                  description: 添加上游水印。
+                  enum: []
+                  title: Watermark
+                  type: boolean
               required:
                 - model
                 - prompt
                 - image_urls
+              title: WAN 2.7 Image to Video
+              type: object
             example:
               model: wan2.7-i2v
               prompt: Animate the subject with a slow camera push-in, natural motion, and soft
@@ -97,28 +107,38 @@ paths:
           content:
             application/json:
               schema:
-                type: object
-                title: Task Submit Response
                 description: Standard response for task submission
+                example:
+                  code: 200
+                  data:
+                    task_id: video-task-abc123
+                  message: success
                 properties:
                   code:
-                    type: integer
                     description: HTTP 状态码。
+                    example: 200
+                    type: integer
                   data:
-                    type: object
-                    title: Task Submit Data
                     description: 响应数据。
                     properties:
                       task_id:
-                        type: string
                         description: 用于查询任务状态的 APIPod 任务 ID。
+                        example: video-task-abc123
+                        type: string
+                    required:
+                      - task_id
+                    title: Task Submit Data
+                    type: object
                   message:
-                    type: string
                     description: 响应消息。
+                    example: success
+                    type: string
                 required:
                   - code
                   - message
                   - data
+                title: Task Submit Response
+                type: object
               example:
                 code: 200
                 message: success

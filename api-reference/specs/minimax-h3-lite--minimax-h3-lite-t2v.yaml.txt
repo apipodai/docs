@@ -1,0 +1,375 @@
+{
+  "components": {
+    "schemas": {
+      "Input": {
+        "description": "Generate 4-30 second videos at 480p, 768P, 1080p, or 2K from text prompts with high-speed post-trained MiniMax H3 and optional Fast Mode.",
+        "properties": {
+          "aspect_ratio": {
+            "default": "16:9",
+            "description": "Output aspect ratio (default 16:9).",
+            "enum": [
+              "21:9",
+              "16:9",
+              "4:3",
+              "1:1",
+              "3:4",
+              "9:16"
+            ],
+            "title": "Aspect Ratio",
+            "type": "string",
+            "x-apipod-ui": {
+              "component": "button-group"
+            }
+          },
+          "context_ir_enabled": {
+            "default": "true",
+            "description": "Optional context enhancement switch; inherits default behavior when omitted.",
+            "title": "Context IR Enhancement",
+            "type": "boolean",
+            "x-apipod-ui": {
+              "component": "switch"
+            }
+          },
+          "duration": {
+            "default": 5,
+            "description": "Output video duration in seconds (4-30s for 480p/768P; 4-15s for 1080p/2K). Durations over 15s (16-30s) apply a 2x multiplier.",
+            "maximum": 30,
+            "minimum": 4,
+            "title": "Duration (seconds)",
+            "type": "integer",
+            "x-apipod-ui": {
+              "component": "slider",
+              "step": 1
+            }
+          },
+          "model": {
+            "description": "模型标识符",
+            "title": "Model ID",
+            "type": "string",
+            "x-apipod-ui": {
+              "component": "hidden",
+              "value": "{modelId}"
+            }
+          },
+          "prompt": {
+            "description": "Text description of the video scene and motion (up to 4,000 characters).",
+            "maxLength": 4000,
+            "title": "Prompt",
+            "type": "string",
+            "x-apipod-ui": {
+              "component": "textarea"
+            }
+          },
+          "resolution": {
+            "default": "768P",
+            "description": "Output resolution: 480p, 768P (default), 1080p, or 2K.",
+            "enum": [
+              "480p",
+              "768P",
+              "1080p",
+              "2K"
+            ],
+            "title": "Resolution",
+            "type": "string",
+            "x-apipod-ui": {
+              "component": "button-group"
+            }
+          }
+        },
+        "required": [
+          "model",
+          "prompt"
+        ],
+        "title": "MiniMax H3 Lite Text to Video",
+        "type": "object",
+        "x-apipod-order-properties": [
+          "model",
+          "prompt",
+          "duration",
+          "resolution",
+          "aspect_ratio",
+          "context_ir_enabled"
+        ]
+      },
+      "Output": {
+        "x-apipod-display": {
+          "component": "video",
+          "streaming": false
+        }
+      },
+      "SubmitResponse": {
+        "description": "Standard response for task submission",
+        "example": {
+          "code": 200,
+          "data": {
+            "task_id": "video-task-abc123"
+          },
+          "message": "success"
+        },
+        "properties": {
+          "code": {
+            "description": "",
+            "example": 200,
+            "type": "integer"
+          },
+          "data": {
+            "description": "Data content for task submission",
+            "properties": {
+              "task_id": {
+                "description": "generation task id",
+                "example": "video-task-abc123",
+                "type": "string"
+              }
+            },
+            "required": [
+              "task_id"
+            ],
+            "title": "Task Submit Data",
+            "type": "object"
+          },
+          "message": {
+            "description": "",
+            "example": "success",
+            "type": "string"
+          }
+        },
+        "required": [
+          "code",
+          "message",
+          "data"
+        ],
+        "title": "Task Submit Response",
+        "type": "object"
+      },
+      "TaskStatusResponse": {
+        "description": "Standard response for task status polling",
+        "example": {
+          "code": 200,
+          "data": {
+            "completed_at": 1796736000,
+            "result": [
+              "https://s.apipod.ai/videos/2026/12/08/xxx.mp4"
+            ],
+            "status": "completed",
+            "task_id": "video-task-abc123"
+          },
+          "message": "success"
+        },
+        "properties": {
+          "code": {
+            "description": "",
+            "example": 200,
+            "type": "integer"
+          },
+          "data": {
+            "description": "Data content for task status",
+            "properties": {
+              "completed_at": {
+                "description": "completed timestamp",
+                "example": 1796736000,
+                "type": "integer"
+              },
+              "result": {
+                "description": "generated video url list",
+                "items": {
+                  "description": "video url",
+                  "example": "https://s.apipod.ai/videos/2026/12/08/xxx.mp4",
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "status": {
+                "description": "task status",
+                "enum": [
+                  "pending",
+                  "processing",
+                  "completed",
+                  "failed"
+                ],
+                "example": "completed",
+                "type": "string"
+              },
+              "task_id": {
+                "description": "generation task id",
+                "example": "video-task-abc123",
+                "type": "string"
+              }
+            },
+            "required": [
+              "task_id",
+              "status"
+            ],
+            "title": "Task Status Data",
+            "type": "object"
+          },
+          "message": {
+            "description": "",
+            "example": "success",
+            "type": "string"
+          }
+        },
+        "required": [
+          "code",
+          "message",
+          "data"
+        ],
+        "title": "Task Status Response",
+        "type": "object"
+      }
+    },
+    "securitySchemes": {
+      "apiKeyAuth": {
+        "description": "APIPod API Key",
+        "in": "header",
+        "name": "Authorization",
+        "type": "apiKey"
+      }
+    }
+  },
+  "info": {
+    "description": "Generate 4-30 second videos at 480p, 768P, 1080p, or 2K from text prompts with high-speed post-trained MiniMax H3 and optional Fast Mode.",
+    "title": "MiniMax H3 Lite Text to Video",
+    "version": "1.0.0",
+    "x-apipod-metadata": {
+      "category": "",
+      "modelId": "minimax-h3-lite-t2v",
+      "modelType": "video",
+      "provider": "minimax"
+    }
+  },
+  "openapi": "3.0.4",
+  "paths": {
+    "/v1/videos/generations": {
+      "post": {
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Input"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SubmitResponse"
+                }
+              }
+            },
+            "description": "Success"
+          }
+        },
+        "security": [
+          {
+            "apiKeyAuth": []
+          }
+        ],
+        "summary": "video API",
+        "x-apipod-async": {
+          "polling": {
+            "completedValues": [
+              "completed"
+            ],
+            "failedValues": [
+              "failed",
+              "error"
+            ],
+            "interval": 2000,
+            "maxAttempts": 600,
+            "outputField": "data.result",
+            "statusField": "data.status"
+          },
+          "statusMethod": "GET",
+          "statusPath": "/v1/videos/status/{task_id}",
+          "statusResponseFields": [
+            {
+              "description": "generation task id",
+              "example": "video-task-abc123",
+              "name": "task_id",
+              "required": true,
+              "type": "string"
+            },
+            {
+              "description": "task status",
+              "enumValues": [
+                "pending",
+                "processing",
+                "completed",
+                "failed"
+              ],
+              "example": "completed",
+              "name": "status",
+              "required": true,
+              "type": "string"
+            },
+            {
+              "description": "generated video url list",
+              "items": {
+                "description": "video url",
+                "example": "https://s.apipod.ai/videos/2026/12/08/xxx.mp4",
+                "name": "url",
+                "type": "string"
+              },
+              "name": "result",
+              "type": "array"
+            },
+            {
+              "description": "completed timestamp",
+              "example": 1796736000,
+              "name": "completed_at",
+              "type": "integer"
+            }
+          ],
+          "submitResponseFields": [
+            {
+              "description": "generation task id",
+              "example": "video-task-abc123",
+              "name": "task_id",
+              "required": true,
+              "type": "string"
+            }
+          ],
+          "taskIdField": "data.task_id"
+        },
+        "x-apipod-mode": "async"
+      }
+    },
+    "/v1/videos/status/{task_id}": {
+      "get": {
+        "parameters": [
+          {
+            "in": "path",
+            "name": "task_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TaskStatusResponse"
+                }
+              }
+            },
+            "description": "Task status"
+          }
+        },
+        "security": [
+          {
+            "apiKeyAuth": []
+          }
+        ],
+        "summary": "MiniMax H3 Lite Text to Video Task Status",
+        "x-apipod-mode": "async-status"
+      }
+    }
+  }
+}

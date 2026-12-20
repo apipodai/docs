@@ -1,0 +1,362 @@
+{
+  "components": {
+    "schemas": {
+      "Input": {
+        "description": "Higgsfield Genjutsu Motion Transfer transfers the movement, choreography, and camera motion from a 1-30s source MP4 video onto characters from 1-10 reference images. Output duration and aspect ratio follow the source video.",
+        "properties": {
+          "image_urls": {
+            "description": "Required. 1-10 public HTTPS reference image URLs of the target character, outfit, or scene.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Reference Images",
+            "type": "array",
+            "x-apipod-ui": {
+              "component": "image-upload",
+              "maxCount": 10
+            }
+          },
+          "model": {
+            "description": "模型标识符",
+            "title": "Model ID",
+            "type": "string",
+            "x-apipod-ui": {
+              "component": "hidden",
+              "value": "{modelId}"
+            }
+          },
+          "prompt": {
+            "default": "",
+            "description": "Optional text direction up to 5000 characters. You may omit it or reference assets with @video_1 and @image_1.",
+            "maxLength": 5000,
+            "title": "Prompt (Optional)",
+            "type": "string",
+            "x-apipod-ui": {
+              "component": "textarea"
+            }
+          },
+          "resolution": {
+            "default": "720p",
+            "description": "Output video resolution (480p, 720p, or 1080p; default 720p).",
+            "enum": [
+              "480p",
+              "720p",
+              "1080p"
+            ],
+            "title": "Resolution",
+            "type": "string",
+            "x-apipod-ui": {
+              "component": "button-group"
+            }
+          },
+          "video_urls": {
+            "description": "Required. Exactly 1 public HTTPS MP4 video URL (1-30s). Output duration and aspect ratio follow this video (billed at a 4-second minimum).",
+            "items": {
+              "type": "string"
+            },
+            "title": "Source Video",
+            "type": "array",
+            "x-apipod-ui": {
+              "component": "video-upload",
+              "maxCount": 1,
+              "maxDuration": 30
+            }
+          }
+        },
+        "required": [
+          "model",
+          "video_urls",
+          "image_urls"
+        ],
+        "title": "Genjutsu Motion Transfer",
+        "type": "object",
+        "x-apipod-order-properties": [
+          "model",
+          "prompt",
+          "video_urls",
+          "image_urls",
+          "resolution"
+        ]
+      },
+      "Output": {
+        "x-apipod-display": {
+          "component": "video",
+          "streaming": false
+        }
+      },
+      "SubmitResponse": {
+        "description": "Standard response for task submission",
+        "example": {
+          "code": 200,
+          "data": {
+            "task_id": "video-task-abc123"
+          },
+          "message": "success"
+        },
+        "properties": {
+          "code": {
+            "description": "",
+            "example": 200,
+            "type": "integer"
+          },
+          "data": {
+            "description": "Data content for task submission",
+            "properties": {
+              "task_id": {
+                "description": "generation task id",
+                "example": "video-task-abc123",
+                "type": "string"
+              }
+            },
+            "required": [
+              "task_id"
+            ],
+            "title": "Task Submit Data",
+            "type": "object"
+          },
+          "message": {
+            "description": "",
+            "example": "success",
+            "type": "string"
+          }
+        },
+        "required": [
+          "code",
+          "message",
+          "data"
+        ],
+        "title": "Task Submit Response",
+        "type": "object"
+      },
+      "TaskStatusResponse": {
+        "description": "Standard response for task status polling",
+        "example": {
+          "code": 200,
+          "data": {
+            "completed_at": 1795651200,
+            "result": [
+              "https://s.apipod.ai/videos/2026/11/26/xxx.mp4"
+            ],
+            "status": "completed",
+            "task_id": "video-task-abc123"
+          },
+          "message": "success"
+        },
+        "properties": {
+          "code": {
+            "description": "",
+            "example": 200,
+            "type": "integer"
+          },
+          "data": {
+            "description": "Data content for task status",
+            "properties": {
+              "completed_at": {
+                "description": "completed timestamp",
+                "example": 1795651200,
+                "type": "integer"
+              },
+              "result": {
+                "description": "generated video url list",
+                "items": {
+                  "description": "video url",
+                  "example": "https://s.apipod.ai/videos/2026/11/26/xxx.mp4",
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "status": {
+                "description": "task status",
+                "enum": [
+                  "pending",
+                  "processing",
+                  "completed",
+                  "failed"
+                ],
+                "example": "completed",
+                "type": "string"
+              },
+              "task_id": {
+                "description": "generation task id",
+                "example": "video-task-abc123",
+                "type": "string"
+              }
+            },
+            "required": [
+              "task_id",
+              "status"
+            ],
+            "title": "Task Status Data",
+            "type": "object"
+          },
+          "message": {
+            "description": "",
+            "example": "success",
+            "type": "string"
+          }
+        },
+        "required": [
+          "code",
+          "message",
+          "data"
+        ],
+        "title": "Task Status Response",
+        "type": "object"
+      }
+    },
+    "securitySchemes": {
+      "apiKeyAuth": {
+        "description": "APIPod API Key",
+        "in": "header",
+        "name": "Authorization",
+        "type": "apiKey"
+      }
+    }
+  },
+  "info": {
+    "description": "Higgsfield Genjutsu Motion Transfer transfers the movement, choreography, and camera motion from a 1-30s source MP4 video onto characters from 1-10 reference images. Output duration and aspect ratio follow the source video.",
+    "title": "Genjutsu Motion Transfer",
+    "version": "1.0.0",
+    "x-apipod-metadata": {
+      "category": "",
+      "modelId": "genjutsu-1.0-motion-transfer",
+      "modelType": "video",
+      "provider": "higgsfield"
+    }
+  },
+  "openapi": "3.0.4",
+  "paths": {
+    "/v1/videos/generations": {
+      "post": {
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Input"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SubmitResponse"
+                }
+              }
+            },
+            "description": "Success"
+          }
+        },
+        "security": [
+          {
+            "apiKeyAuth": []
+          }
+        ],
+        "summary": "video API",
+        "x-apipod-async": {
+          "polling": {
+            "completedValues": [
+              "completed"
+            ],
+            "failedValues": [
+              "failed",
+              "error"
+            ],
+            "interval": 5000,
+            "maxAttempts": 360,
+            "outputField": "data.result",
+            "statusField": "data.status"
+          },
+          "statusMethod": "GET",
+          "statusPath": "/v1/videos/status/{task_id}",
+          "statusResponseFields": [
+            {
+              "description": "generation task id",
+              "example": "video-task-abc123",
+              "name": "task_id",
+              "required": true,
+              "type": "string"
+            },
+            {
+              "description": "task status",
+              "enumValues": [
+                "pending",
+                "processing",
+                "completed",
+                "failed"
+              ],
+              "example": "completed",
+              "name": "status",
+              "required": true,
+              "type": "string"
+            },
+            {
+              "description": "generated video url list",
+              "items": {
+                "description": "video url",
+                "example": "https://s.apipod.ai/videos/2026/11/26/xxx.mp4",
+                "name": "url",
+                "type": "string"
+              },
+              "name": "result",
+              "type": "array"
+            },
+            {
+              "description": "completed timestamp",
+              "example": 1795651200,
+              "name": "completed_at",
+              "type": "integer"
+            }
+          ],
+          "submitResponseFields": [
+            {
+              "description": "generation task id",
+              "example": "video-task-abc123",
+              "name": "task_id",
+              "required": true,
+              "type": "string"
+            }
+          ],
+          "taskIdField": "data.task_id"
+        },
+        "x-apipod-mode": "async"
+      }
+    },
+    "/v1/videos/status/{task_id}": {
+      "get": {
+        "parameters": [
+          {
+            "in": "path",
+            "name": "task_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TaskStatusResponse"
+                }
+              }
+            },
+            "description": "Task status"
+          }
+        },
+        "security": [
+          {
+            "apiKeyAuth": []
+          }
+        ],
+        "summary": "Genjutsu Motion Transfer Task Status",
+        "x-apipod-mode": "async-status"
+      }
+    }
+  }
+}

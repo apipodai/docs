@@ -1,0 +1,485 @@
+{
+  "components": {
+    "schemas": {
+      "Input": {
+        "description": "Google DeepMind Nano Banana 3 (gemini-nano-banana-3) via native Gemini generateContent: 1K-8K resolution, 14 aspect ratios, native RGBA transparency, 3-6 full-canvas layer decomposition, editable layered SVG (svg_layering), direct 1-14 image upsampling (upscale), binary hard mask editing, configurable thinking_level, and Google Web & Image Search grounding.",
+        "properties": {
+          "aspect_ratio": {
+            "default": "auto",
+            "description": "Output aspect ratio (14 official ratios including ultra-wide banners, or auto).",
+            "enum": [
+              "auto",
+              "1:1",
+              "2:3",
+              "3:2",
+              "3:4",
+              "4:3",
+              "4:5",
+              "5:4",
+              "9:16",
+              "16:9",
+              "21:9",
+              "1:4",
+              "4:1",
+              "1:8",
+              "8:1"
+            ],
+            "title": "Aspect Ratio",
+            "type": "string",
+            "x-apipod-ui": {
+              "component": "select"
+            }
+          },
+          "background": {
+            "default": "auto",
+            "description": "Set transparent for native 32-bit RGBA PNG cutouts (requires PNG output). Keep auto for multi-layer decomposition.",
+            "enum": [
+              "auto",
+              "opaque",
+              "transparent"
+            ],
+            "title": "Background",
+            "type": "string",
+            "x-apipod-ui": {
+              "component": "button-group"
+            }
+          },
+          "google_search": {
+            "default": false,
+            "description": "Enable Google Web Search grounding for up-to-date factual visual context.",
+            "enum": [],
+            "title": "Google Web Search",
+            "type": "boolean",
+            "x-apipod-ui": {
+              "component": "switch"
+            }
+          },
+          "image_search": {
+            "default": false,
+            "description": "Enable Google Image Search grounding for real-world visual references.",
+            "enum": [],
+            "title": "Google Image Search",
+            "type": "boolean",
+            "x-apipod-ui": {
+              "component": "switch"
+            }
+          },
+          "image_urls": {
+            "description": "Up to 14 reference image URLs or base64 data URIs (<= 20MB each). When mask_url is provided, image_urls[0] acts as the BASE_IMAGE.",
+            "enum": [],
+            "title": "Reference Images",
+            "type": "array",
+            "x-apipod-ui": {
+              "component": "image-upload",
+              "maxCount": 14
+            }
+          },
+          "mask_url": {
+            "description": "Optional binary black/white PNG mask (same size as image_urls[0]). White pixels are edited; black pixels stay strictly locked. Cannot be combined with task=upscale or task=svg_layering.",
+            "enum": [],
+            "title": "Hard Mask (Binary PNG)",
+            "type": "string",
+            "x-apipod-ui": {
+              "component": "image-upload"
+            }
+          },
+          "model": {
+            "description": "模型标识符",
+            "title": "Model ID",
+            "type": "string",
+            "x-apipod-ui": {
+              "component": "hidden",
+              "value": "{modelId}"
+            }
+          },
+          "output_format": {
+            "default": "png",
+            "description": "Raster output container. Use png for transparent backgrounds or layer decomposition.",
+            "enum": [
+              "png",
+              "jpeg"
+            ],
+            "title": "Output Format",
+            "type": "string",
+            "x-apipod-ui": {
+              "component": "button-group"
+            }
+          },
+          "prompt": {
+            "description": "Text instruction for generation, editing, layer decomposition, segmentation, dense perception, or SVG creation. Optional when task is upscale.",
+            "enum": [],
+            "maxLength": 32000,
+            "title": "Prompt",
+            "type": "string",
+            "x-apipod-ui": {
+              "component": "textarea"
+            }
+          },
+          "resolution": {
+            "default": "1K",
+            "description": "Output resolution tier. 512px is not supported on Nano Banana 3.",
+            "enum": [
+              "1K",
+              "2K",
+              "4K",
+              "8K"
+            ],
+            "title": "Resolution",
+            "type": "string",
+            "x-apipod-ui": {
+              "component": "button-group"
+            }
+          },
+          "task": {
+            "default": "",
+            "description": "Optional specialized workflow: svg_layering outputs editable layered SVG (<text> + <g>) plus PNG preview; upscale directly upsamples 1-14 input images to 2K/4K/8K.",
+            "enum": [
+              "svg_layering",
+              "upscale"
+            ],
+            "maxLength": 32000,
+            "title": "Specialized Task",
+            "type": "string",
+            "x-apipod-ui": {
+              "component": "select"
+            }
+          },
+          "thinking_level": {
+            "default": "medium",
+            "description": "Configurable visual reasoning depth before rendering.",
+            "enum": [
+              "minimal",
+              "medium",
+              "high"
+            ],
+            "title": "Thinking Level",
+            "type": "string",
+            "x-apipod-ui": {
+              "component": "button-group"
+            }
+          }
+        },
+        "required": [
+          "model"
+        ],
+        "title": "Nano Banana 3",
+        "type": "object",
+        "x-apipod-examples": [
+          {
+            "id": "ex_ad92d7f9",
+            "name": "Alps deep winter landscape photography",
+            "output": {
+              "media": [
+                "https://s.apipod.ai/images/2026/12/10/300b5392-9a22-4348-b9d4-bc985dcdeecc.jpg"
+              ]
+            },
+            "values": {
+              "aspect_ratio": "16:9",
+              "background": "auto",
+              "google_search": true,
+              "image_search": true,
+              "image_urls": [],
+              "output_format": "png",
+              "prompt": "Cinematic landscape photograph at blue hour in the depth of an alpine winter. A short vintage mountain train of three carriages crosses a curved stone viaduct with exactly seven arches spanning a frozen gorge. The carriages are lacquered deep red (#8E1B1B) with cream window frames and a fine gold pinstripe; warm tungsten light glows from every window, revealing empty upholstered seats and brass luggage racks inside, with no passengers visible. Along the side of the middle carriage, hand-painted gold serif lettering reads exactly \"APIPod EXPRESS\", and a small cream enamel plate beside the door reads \"APIpod.ai · Car 3\". Light snow is falling; fresh snow sits on the carriage roofs and along every ledge of the viaduct, which is built from rough-cut grey limestone blocks with visible mortar joints and icicles hanging beneath each arch. Behind it, steep spruce forests heavy with snow climb toward jagged peaks that still hold a faint pink alpenglow (#E9B7B0) against a deep cobalt sky (#1E2E52). A thin plume of white steam drifts back from the locomotive. Composition: three-quarter view from a slightly elevated vantage across the gorge, the train in the left-center third, the arches leading the eye diagonally, open sky in the upper right. Medium-format look, 90mm lens at f/8, everything sharp from the snow-laden spruce branches in the near foreground to the distant ridge; fine natural grain, restrained grading, no lens flare, no oversaturation. Built to be zoomed into: individual snowflakes, mortar joints, rivets and the painted lettering must all hold up at full resolution.",
+              "resolution": "1K",
+              "thinking_level": "high"
+            }
+          }
+        ],
+        "x-apipod-order-properties": [
+          "model",
+          "prompt",
+          "image_urls",
+          "mask_url",
+          "task",
+          "background",
+          "resolution",
+          "aspect_ratio",
+          "output_format",
+          "thinking_level",
+          "image_search",
+          "google_search"
+        ]
+      },
+      "Output": {
+        "x-apipod-display": {
+          "component": "markdown",
+          "streaming": false
+        }
+      },
+      "SubmitResponse": {
+        "description": "Standard response for task submission",
+        "example": {
+          "code": 200,
+          "data": {
+            "task_id": "ea481e2e-4900-4f68-bf6b-f32416ff10b3"
+          },
+          "message": "success"
+        },
+        "properties": {
+          "code": {
+            "description": "",
+            "example": 200,
+            "type": "integer"
+          },
+          "data": {
+            "description": "Data content for task submission",
+            "properties": {
+              "task_id": {
+                "description": "generatation task id",
+                "example": "ea481e2e-4900-4f68-bf6b-f32416ff10b3",
+                "type": "string"
+              }
+            },
+            "required": [
+              "task_id"
+            ],
+            "title": "Task Submit Data",
+            "type": "object"
+          },
+          "message": {
+            "description": "",
+            "example": "success",
+            "type": "string"
+          }
+        },
+        "required": [
+          "code",
+          "message",
+          "data"
+        ],
+        "title": "Task Submit Response",
+        "type": "object"
+      },
+      "TaskStatusResponse": {
+        "description": "Standard response for task status polling",
+        "example": {
+          "code": 200,
+          "data": {
+            "completed_at": 1764559663,
+            "result": [
+              "https://s.apipod.ai/images/2025/12/01/xxx.png"
+            ],
+            "status": "completed",
+            "task_id": "ea481e2e-4900-4f68-bf6b-f32416ff10b3"
+          },
+          "message": "success"
+        },
+        "properties": {
+          "code": {
+            "description": "",
+            "example": 200,
+            "type": "integer"
+          },
+          "data": {
+            "description": "Data content for task status",
+            "properties": {
+              "completed_at": {
+                "description": "completed timestamp",
+                "example": 1764559663,
+                "type": "integer"
+              },
+              "result": {
+                "description": "generated image url list",
+                "items": {
+                  "description": "image url",
+                  "example": "https://s.apipod.ai/images/2025/12/01/xxx.png",
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "status": {
+                "description": "task status",
+                "enum": [
+                  "pending",
+                  "processing",
+                  "completed",
+                  "failed"
+                ],
+                "example": "completed",
+                "type": "string"
+              },
+              "task_id": {
+                "description": "generatation task id",
+                "example": "ea481e2e-4900-4f68-bf6b-f32416ff10b3",
+                "type": "string"
+              }
+            },
+            "required": [
+              "task_id",
+              "status"
+            ],
+            "title": "Task Status Data",
+            "type": "object"
+          },
+          "message": {
+            "description": "",
+            "example": "success",
+            "type": "string"
+          }
+        },
+        "required": [
+          "code",
+          "message",
+          "data"
+        ],
+        "title": "Task Status Response",
+        "type": "object"
+      }
+    },
+    "securitySchemes": {
+      "apiKeyAuth": {
+        "description": "APIPod API Key",
+        "in": "header",
+        "name": "Authorization",
+        "type": "apiKey"
+      }
+    }
+  },
+  "info": {
+    "description": "Google DeepMind Nano Banana 3 (gemini-nano-banana-3) via native Gemini generateContent: 1K-8K resolution, 14 aspect ratios, native RGBA transparency, 3-6 full-canvas layer decomposition, editable layered SVG (svg_layering), direct 1-14 image upsampling (upscale), binary hard mask editing, configurable thinking_level, and Google Web & Image Search grounding.",
+    "title": "Nano Banana 3",
+    "version": "1.0.0",
+    "x-apipod-metadata": {
+      "category": "",
+      "modelId": "nano-banana-3",
+      "modelType": "image",
+      "provider": "google"
+    }
+  },
+  "openapi": "3.0.4",
+  "paths": {
+    "/v1/images/generations": {
+      "post": {
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Input"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SubmitResponse"
+                }
+              }
+            },
+            "description": "Success"
+          }
+        },
+        "security": [
+          {
+            "apiKeyAuth": []
+          }
+        ],
+        "summary": "image API",
+        "x-apipod-async": {
+          "polling": {
+            "completedValues": [
+              "completed"
+            ],
+            "failedValues": [
+              "failed",
+              "error"
+            ],
+            "interval": 2000,
+            "maxAttempts": 900,
+            "outputField": "data.result",
+            "statusField": "data.status"
+          },
+          "statusMethod": "GET",
+          "statusPath": "/v1/images/status/{task_id}",
+          "statusResponseFields": [
+            {
+              "description": "generatation task id",
+              "example": "ea481e2e-4900-4f68-bf6b-f32416ff10b3",
+              "name": "task_id",
+              "required": true,
+              "type": "string"
+            },
+            {
+              "description": "task status",
+              "enumValues": [
+                "pending",
+                "processing",
+                "completed",
+                "failed"
+              ],
+              "example": "completed",
+              "name": "status",
+              "required": true,
+              "type": "string"
+            },
+            {
+              "description": "generated image url list",
+              "items": {
+                "description": "image url",
+                "example": "https://s.apipod.ai/images/2025/12/01/xxx.png",
+                "name": "url",
+                "type": "string"
+              },
+              "name": "result",
+              "type": "array"
+            },
+            {
+              "description": "completed timestamp",
+              "example": 1764559663,
+              "name": "completed_at",
+              "type": "integer"
+            }
+          ],
+          "submitResponseFields": [
+            {
+              "description": "generatation task id",
+              "example": "ea481e2e-4900-4f68-bf6b-f32416ff10b3",
+              "name": "task_id",
+              "required": true,
+              "type": "string"
+            }
+          ],
+          "taskIdField": "data.task_id"
+        },
+        "x-apipod-mode": "async"
+      }
+    },
+    "/v1/images/status/{task_id}": {
+      "get": {
+        "parameters": [
+          {
+            "in": "path",
+            "name": "task_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TaskStatusResponse"
+                }
+              }
+            },
+            "description": "Task status"
+          }
+        },
+        "security": [
+          {
+            "apiKeyAuth": []
+          }
+        ],
+        "summary": "Nano Banana 3 Task Status",
+        "x-apipod-mode": "async-status"
+      }
+    }
+  }
+}

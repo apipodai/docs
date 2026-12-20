@@ -2,8 +2,8 @@ openapi: 3.1.0
 info:
   title: WAN 3.0 Spicy Image to Video API
   version: 1.0.0
-  description: Wan 3.0 Spicy 图生视频是阿里 Wan Video模型的独立任务模式，将首帧图片生成视频，并在公开契约中支持尾帧控制。在
-    APIPod 中，公开模型 ID 为 wan3.0-spicy-i2v，支持图生视频；接受文本、图片输入，并通过异步视频任务返回结果。
+  description: Wan 3.0 图生视频是阿里 Wan Video模型的独立任务模式，将首帧图片生成视频，并在公开契约中支持尾帧控制。在 APIPod
+    中，公开模型 ID 为 wan3.0-spicy-i2v，支持图生视频；接受文本、图片输入，并通过异步视频任务返回结果。
 servers:
   - url: https://api.apipod.ai
     description: 生产环境
@@ -11,8 +11,8 @@ paths:
   /v1/videos/generations:
     post:
       summary: 创建生成任务
-      description: Wan 3.0 Spicy 图生视频是阿里 Wan Video模型的独立任务模式，将首帧图片生成视频，并在公开契约中支持尾帧控制。在
-        APIPod 中，公开模型 ID 为 wan3.0-spicy-i2v，支持图生视频；接受文本、图片输入，并通过异步视频任务返回结果。
+      description: Wan 3.0 图生视频是阿里 Wan Video模型的独立任务模式，将首帧图片生成视频，并在公开契约中支持尾帧控制。在 APIPod
+        中，公开模型 ID 为 wan3.0-spicy-i2v，支持图生视频；接受文本、图片输入，并通过异步视频任务返回结果。
       operationId: create-wan-wan3-0-spicy-i2v
       tags:
         - WAN 3.0 Spicy Image to Video
@@ -23,38 +23,44 @@ paths:
         content:
           application/json:
             schema:
-              type: object
-              title: WAN 3.0 Spicy 图生视频
+              description: ""
               properties:
                 model:
-                  type: string
-                  title: Model ID
                   description: APIPod 公开模型 ID。
+                  title: Model ID
+                  type: string
                   const: wan3.0-spicy-i2v
                 prompt:
-                  type: string
-                  title: Prompt
                   description: 生成或编辑指令。 最大字符串长度：20000。 最小字符串长度：0。
+                  enum: []
+                  title: Prompt
+                  type: string
                 image_urls:
+                  description: 可公开访问的源图片或参考图 URL。 最大字符串长度：null。 最小字符串长度：null。
+                  enum: []
+                  title: First & Last Frame Image
                   type: array
-                  title: Image Urls
-                  description: "首帧图片 URL，可选追加尾帧：传 1 个 URL 为首帧图生视频，传 2 个 URL 为首尾帧图生视频。"
-                  minItems: 1
-                  maxItems: 2
                   items:
                     type: string
+                duration:
+                  default: 5
+                  description: 视频时长，单位为秒。 最小值：2。 最大值：30。
+                  enum:
+                    - -1
+                  title: Duration
+                  type: integer
                 resolution:
-                  type: string
-                  title: Resolution
+                  default: 1080P
+                  description: 输出分辨率档位。 最大字符串长度：null。 最小字符串长度：null。
                   enum:
                     - 480P
                     - 720P
                     - 1080P
-                  default: 1080P
-                  description: 输出分辨率档位。
-                aspect_ratio:
+                  title: Resolution
                   type: string
-                  title: Aspect Ratio
+                aspect_ratio:
+                  default: adaptive
+                  description: 输出宽高比。 最大字符串长度：null。 最小字符串长度：null。
                   enum:
                     - adaptive
                     - 16:9
@@ -62,47 +68,47 @@ paths:
                     - 1:1
                     - 3:4
                     - 9:16
-                  default: adaptive
-                  description: 输出宽高比。
-                duration:
-                  type: integer
-                  title: Duration
-                  default: 5
-                  minimum: 2
-                  maximum: 30
-                  description: 视频时长，单位为秒。 最小值：2。 最大值：30。
-                generate_audio:
+                  title: Aspect Ratio
+                  type: string
+                prompt_extend:
+                  default: ""
+                  description: 是否启用智能提示词改写。
+                  enum: []
+                  title: Prompt Extend
                   type: boolean
-                  title: Generate Audio
+                generate_audio:
                   default: true
                   description: 为视频生成同步音频。
-                prompt_extend:
+                  enum: []
+                  title: Generate Audio
                   type: boolean
-                  title: Prompt Extend
-                  description: "是否由上游改写（扩写）提示词后再生成。不传则使用上游默认值（true）；设为 false 可让生成贴近字面提示词。"
                 watermark:
-                  type: boolean
-                  title: Watermark
                   default: false
                   description: 添加上游水印。
-                enable_safety_checker:
+                  enum: []
+                  title: Watermark
                   type: boolean
-                  title: Safety Checker
+                enable_safety_checker:
+                  default: true
                   description: 是否启用 APIPod 输入内容安全预检（非受限地区 API 默认 false，仅在显式设为 true 时执行预检；同时兼容
                     safety_checker 别名）。受限地区始终强制审核，传 false 将返回 403。此参数仅控制 APIPod
                     预检，不会透传给上游。
-                  default: false
+                  title: Safety Checker
+                  type: boolean
               required:
                 - model
+                - image_urls
+              title: Wan 3.0 Spicy I2V API
+              type: object
             example:
               model: wan3.0-spicy-i2v
               prompt: Animate the subject with a slow camera push-in, natural motion, and soft
                 cinematic lighting.
               image_urls:
-                - https://example.com/first-frame.png
+                - https://cdn.example.com/reference-1.jpg
+              duration: 5
               resolution: 1080P
               aspect_ratio: adaptive
-              duration: 5
               generate_audio: true
       responses:
         "200":
@@ -110,28 +116,38 @@ paths:
           content:
             application/json:
               schema:
-                type: object
-                title: Task Submit Response
                 description: Standard response for task submission
+                example:
+                  code: 200
+                  data:
+                    task_id: video-task-abc123
+                  message: success
                 properties:
                   code:
-                    type: integer
                     description: HTTP 状态码。
+                    example: 200
+                    type: integer
                   data:
-                    type: object
-                    title: Task Submit Data
                     description: 响应数据。
                     properties:
                       task_id:
-                        type: string
                         description: 用于查询任务状态的 APIPod 任务 ID。
+                        example: video-task-abc123
+                        type: string
+                    required:
+                      - task_id
+                    title: Task Submit Data
+                    type: object
                   message:
-                    type: string
                     description: 响应消息。
+                    example: success
+                    type: string
                 required:
                   - code
                   - message
                   - data
+                title: Task Submit Response
+                type: object
               example:
                 code: 200
                 message: success
@@ -147,10 +163,12 @@ paths:
               -d '{
               "model": "wan3.0-spicy-i2v",
               "prompt": "Animate the subject with a slow camera push-in, natural motion, and soft cinematic lighting.",
-              "image_urls": ["https://example.com/first-frame.png"],
+              "image_urls": [
+                "https://cdn.example.com/reference-1.jpg"
+              ],
+              "duration": 5,
               "resolution": "1080P",
               "aspect_ratio": "adaptive",
-              "duration": 5,
               "generate_audio": true
             }'
         - lang: Python
@@ -164,10 +182,12 @@ paths:
             payload = {
               "model": "wan3.0-spicy-i2v",
               "prompt": "Animate the subject with a slow camera push-in, natural motion, and soft cinematic lighting.",
-              "image_urls": ["https://example.com/first-frame.png"],
+              "image_urls": [
+                "https://cdn.example.com/reference-1.jpg"
+              ],
+              "duration": 5,
               "resolution": "1080P",
               "aspect_ratio": "adaptive",
-              "duration": 5,
               "generate_audio": True
             }
 
@@ -205,10 +225,12 @@ paths:
                 if err := json.Unmarshal([]byte(`{
               "model": "wan3.0-spicy-i2v",
               "prompt": "Animate the subject with a slow camera push-in, natural motion, and soft cinematic lighting.",
-              "image_urls": ["https://example.com/first-frame.png"],
+              "image_urls": [
+                "https://cdn.example.com/reference-1.jpg"
+              ],
+              "duration": 5,
               "resolution": "1080P",
               "aspect_ratio": "adaptive",
-              "duration": 5,
               "generate_audio": true
             }`), &payload); err != nil {
                     panic(err)
@@ -248,10 +270,12 @@ paths:
                 let payload = json!({
               "model": "wan3.0-spicy-i2v",
               "prompt": "Animate the subject with a slow camera push-in, natural motion, and soft cinematic lighting.",
-              "image_urls": ["https://example.com/first-frame.png"],
+              "image_urls": [
+                "https://cdn.example.com/reference-1.jpg"
+              ],
+              "duration": 5,
               "resolution": "1080P",
               "aspect_ratio": "adaptive",
-              "duration": 5,
               "generate_audio": true
             });
                 let response = Client::new()
@@ -279,10 +303,12 @@ paths:
               {
                 "model": "wan3.0-spicy-i2v",
                 "prompt": "Animate the subject with a slow camera push-in, natural motion, and soft cinematic lighting.",
-                "image_urls": ["https://example.com/first-frame.png"],
+                "image_urls": [
+                  "https://cdn.example.com/reference-1.jpg"
+                ],
+                "duration": 5,
                 "resolution": "1080P",
                 "aspect_ratio": "adaptive",
-                "duration": 5,
                 "generate_audio": true
               }
               ),

@@ -29,54 +29,64 @@ paths:
         content:
           application/json:
             schema:
-              type: object
-              title: WAN 2.7 Image Edit
+              description: ""
               properties:
                 model:
-                  type: string
-                  title: Model ID
                   description: Public APIPod model ID.
+                  title: Model ID
+                  type: string
                   const: wan2.7-image-edit
                 prompt:
-                  type: string
-                  title: Prompt
-                  minLength: 1
+                  description: ""
+                  enum: []
                   maxLength: 5000
+                  minLength: 1
+                  title: Prompt
+                  type: string
                 image_urls:
-                  type: array
-                  title: Image Urls
                   description: The positive prompt for the edit image generation.
+                  enum: []
+                  maxLength: null
+                  minLength: null
+                  title: Image Urls
+                  type: array
                   items:
                     type: string
                 size:
-                  type: string
-                  title: Size
+                  default: 1K
                   description: Output image resolution parameters.
                   enum:
                     - 1K
                     - 2K
-                  default: 1K
+                  maxLength: null
+                  minLength: null
+                  title: Size
+                  type: string
                 watermark:
-                  type: boolean
-                  title: Watermark
+                  default: false
                   description: Whether to add a watermark, which will be placed in the bottom
                     right corner of the image.
-                  default: false
+                  enum: []
+                  title: Watermark
+                  type: boolean
                 n:
-                  type: integer
-                  title: Number of  images
+                  default: 1
+                  description: ""
                   enum:
                     - 1
                     - 2
                     - 3
                     - 4
-                  default: 1
-                  minimum: 1
                   maximum: 4
+                  minimum: 1
+                  title: Number of  images
+                  type: integer
               required:
                 - model
                 - prompt
                 - image_urls
+              title: WAN 2.7 Image Edit
+              type: object
             example:
               model: wan2.7-image-edit
               prompt: Animate the subject with a slow camera push-in, natural motion, and soft
@@ -91,26 +101,38 @@ paths:
           content:
             application/json:
               schema:
-                type: object
-                title: Task Submit Response
                 description: Standard response for task submission
+                example:
+                  code: 200
+                  data:
+                    task_id: ea481e2e-4900-4f68-bf6b-f32416ff10b3
+                  message: success
                 properties:
                   code:
+                    description: ""
+                    example: 200
                     type: integer
                   data:
-                    type: object
-                    title: Task Submit Data
                     description: Data content for task submission
                     properties:
                       task_id:
-                        type: string
                         description: generatation task id
+                        example: ea481e2e-4900-4f68-bf6b-f32416ff10b3
+                        type: string
+                    required:
+                      - task_id
+                    title: Task Submit Data
+                    type: object
                   message:
+                    description: ""
+                    example: success
                     type: string
                 required:
                   - code
                   - message
                   - data
+                title: Task Submit Response
+                type: object
               example:
                 code: 200
                 message: success

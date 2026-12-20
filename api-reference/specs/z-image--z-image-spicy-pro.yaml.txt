@@ -1,0 +1,373 @@
+{
+  "components": {
+    "schemas": {
+      "Input": {
+        "description": "",
+        "properties": {
+          "aspect_ratio": {
+            "default": "1:1",
+            "description": "Output aspect ratio.",
+            "enum": [
+              "1:1",
+              "2:3",
+              "3:2",
+              "3:4",
+              "4:3",
+              "16:9",
+              "9:16"
+            ],
+            "title": "Aspect Ratio",
+            "type": "string",
+            "x-apipod-ui": {
+              "component": "button-group"
+            }
+          },
+          "enable_safety_checker": {
+            "default": true,
+            "description": "Enable content moderation for request inputs. Automated filtering cannot guarantee everything is caught; please put your own safeguards in place if stricter control is needed. Disabling this option requires account authorization, and upstream safety checks cannot be disabled.",
+            "title": "Safety Checker",
+            "type": "boolean",
+            "x-apipod-ui": {
+              "component": "switch",
+              "order": 999,
+              "requiresPermission": "allow_disable_safety_checker"
+            }
+          },
+          "model": {
+            "description": "",
+            "title": "Model ID",
+            "type": "string",
+            "x-apipod-ui": {
+              "component": "hidden",
+              "value": "{modelId}"
+            }
+          },
+          "prompt": {
+            "default": "",
+            "description": "Describe the content of the image to be generated.",
+            "maxLength": 2000,
+            "minLength": 1,
+            "title": "Prompt",
+            "type": "string",
+            "x-apipod-ui": {
+              "component": "textarea"
+            }
+          },
+          "prompt_extend": {
+            "default": false,
+            "description": "Rewrite and expand the prompt before generation.",
+            "title": "Prompt Extend",
+            "type": "boolean",
+            "x-apipod-ui": {
+              "component": "switch"
+            }
+          },
+          "seed": {
+            "default": 0,
+            "description": "Random seed (0-2147483647).",
+            "maximum": 2147483647,
+            "minimum": 0,
+            "title": "Seed",
+            "type": "integer",
+            "x-apipod-ui": {
+              "component": "slider"
+            }
+          }
+        },
+        "required": [
+          "model",
+          "prompt"
+        ],
+        "title": "Z-Image Spicy Pro",
+        "type": "object",
+        "x-apipod-order-properties": [
+          "model",
+          "prompt",
+          "aspect_ratio",
+          "prompt_extend",
+          "seed",
+          "enable_safety_checker"
+        ]
+      },
+      "Output": {
+        "x-apipod-display": {
+          "component": "image",
+          "streaming": false
+        }
+      },
+      "SubmitResponse": {
+        "description": "Standard response for task submission",
+        "example": {
+          "code": 200,
+          "data": {
+            "task_id": "ea481e2e-4900-4f68-bf6b-f32416ff10b3"
+          },
+          "message": "success"
+        },
+        "properties": {
+          "code": {
+            "description": "",
+            "example": 200,
+            "type": "integer"
+          },
+          "data": {
+            "description": "Data content for task submission",
+            "properties": {
+              "task_id": {
+                "description": "generatation task id",
+                "example": "ea481e2e-4900-4f68-bf6b-f32416ff10b3",
+                "type": "string"
+              }
+            },
+            "required": [
+              "task_id"
+            ],
+            "title": "Task Submit Data",
+            "type": "object"
+          },
+          "message": {
+            "description": "",
+            "example": "success",
+            "type": "string"
+          }
+        },
+        "required": [
+          "code",
+          "message",
+          "data"
+        ],
+        "title": "Task Submit Response",
+        "type": "object"
+      },
+      "TaskStatusResponse": {
+        "description": "Standard response for task status polling",
+        "example": {
+          "code": 200,
+          "data": {
+            "completed_at": 1764559663,
+            "result": [
+              "https://s.apipod.ai/images/2025/12/01/xxx.png"
+            ],
+            "status": "completed",
+            "task_id": "ea481e2e-4900-4f68-bf6b-f32416ff10b3"
+          },
+          "message": "success"
+        },
+        "properties": {
+          "code": {
+            "description": "",
+            "example": 200,
+            "type": "integer"
+          },
+          "data": {
+            "description": "Data content for task status",
+            "properties": {
+              "completed_at": {
+                "description": "completed timestamp",
+                "example": 1764559663,
+                "type": "integer"
+              },
+              "result": {
+                "description": "generated image url list",
+                "items": {
+                  "description": "image url",
+                  "example": "https://s.apipod.ai/images/2025/12/01/xxx.png",
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "status": {
+                "description": "task status",
+                "enum": [
+                  "pending",
+                  "processing",
+                  "completed",
+                  "failed"
+                ],
+                "example": "completed",
+                "type": "string"
+              },
+              "task_id": {
+                "description": "generatation task id",
+                "example": "ea481e2e-4900-4f68-bf6b-f32416ff10b3",
+                "type": "string"
+              }
+            },
+            "required": [
+              "task_id",
+              "status"
+            ],
+            "title": "Task Status Data",
+            "type": "object"
+          },
+          "message": {
+            "description": "",
+            "example": "success",
+            "type": "string"
+          }
+        },
+        "required": [
+          "code",
+          "message",
+          "data"
+        ],
+        "title": "Task Status Response",
+        "type": "object"
+      }
+    },
+    "securitySchemes": {
+      "apiKeyAuth": {
+        "description": "APIPod API Key",
+        "in": "header",
+        "name": "Authorization",
+        "type": "apiKey"
+      }
+    }
+  },
+  "info": {
+    "description": "",
+    "title": "Z-Image Spicy Pro",
+    "version": "1.0.0",
+    "x-apipod-metadata": {
+      "category": "",
+      "modelId": "z-image-spicy-pro",
+      "modelType": "image",
+      "provider": "alibaba"
+    }
+  },
+  "openapi": "3.0.4",
+  "paths": {
+    "/v1/images/generations": {
+      "post": {
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Input"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SubmitResponse"
+                }
+              }
+            },
+            "description": "Success"
+          }
+        },
+        "security": [
+          {
+            "apiKeyAuth": []
+          }
+        ],
+        "summary": "image API",
+        "x-apipod-async": {
+          "polling": {
+            "completedValues": [
+              "completed"
+            ],
+            "failedValues": [
+              "failed",
+              "error"
+            ],
+            "interval": 2000,
+            "maxAttempts": 300,
+            "outputField": "data.result",
+            "statusField": "data.status"
+          },
+          "statusMethod": "GET",
+          "statusPath": "/v1/images/status/{task_id}",
+          "statusResponseFields": [
+            {
+              "description": "generatation task id",
+              "example": "ea481e2e-4900-4f68-bf6b-f32416ff10b3",
+              "name": "task_id",
+              "required": true,
+              "type": "string"
+            },
+            {
+              "description": "task status",
+              "enumValues": [
+                "pending",
+                "processing",
+                "completed",
+                "failed"
+              ],
+              "example": "completed",
+              "name": "status",
+              "required": true,
+              "type": "string"
+            },
+            {
+              "description": "generated image url list",
+              "items": {
+                "description": "image url",
+                "example": "https://s.apipod.ai/images/2025/12/01/xxx.png",
+                "name": "url",
+                "type": "string"
+              },
+              "name": "result",
+              "type": "array"
+            },
+            {
+              "description": "completed timestamp",
+              "example": 1764559663,
+              "name": "completed_at",
+              "type": "integer"
+            }
+          ],
+          "submitResponseFields": [
+            {
+              "description": "generatation task id",
+              "example": "ea481e2e-4900-4f68-bf6b-f32416ff10b3",
+              "name": "task_id",
+              "required": true,
+              "type": "string"
+            }
+          ],
+          "taskIdField": "data.task_id"
+        },
+        "x-apipod-mode": "async"
+      }
+    },
+    "/v1/images/status/{task_id}": {
+      "get": {
+        "parameters": [
+          {
+            "in": "path",
+            "name": "task_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TaskStatusResponse"
+                }
+              }
+            },
+            "description": "Task status"
+          }
+        },
+        "security": [
+          {
+            "apiKeyAuth": []
+          }
+        ],
+        "summary": "Z-Image Spicy Pro Task Status",
+        "x-apipod-mode": "async-status"
+      }
+    }
+  }
+}

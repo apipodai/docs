@@ -5,8 +5,8 @@ info:
   description: Wan 3.0 Reference to Video is a dedicated task mode in Alibaba's
     Wan video family that uses image, video, audio, file, or web references to
     guide generation. In APIPod, the public model ID is wan3.0-r2v. It supports
-    image-to-video and video-to-video, accepts text, image, audio, video and
-    file inputs, and returns results through asynchronous video tasks.
+    reference-to-video, accepts text, image, audio, video and file inputs, and
+    returns results through asynchronous video tasks.
 servers:
   - url: https://api.apipod.ai
     description: Production
@@ -17,9 +17,8 @@ paths:
       description: Wan 3.0 Reference to Video is a dedicated task mode in Alibaba's
         Wan video family that uses image, video, audio, file, or web references
         to guide generation. In APIPod, the public model ID is wan3.0-r2v. It
-        supports image-to-video and video-to-video, accepts text, image, audio,
-        video and file inputs, and returns results through asynchronous video
-        tasks.
+        supports reference-to-video, accepts text, image, audio, video and file
+        inputs, and returns results through asynchronous video tasks.
       operationId: create-wan-wan3-0-r2v
       tags:
         - WAN 3.0 Reference to Video
@@ -30,73 +29,86 @@ paths:
         content:
           application/json:
             schema:
-              type: object
-              title: WAN 3.0 Reference to Video
+              description: ""
               properties:
                 model:
-                  type: string
-                  title: Model ID
                   description: Public APIPod model ID.
+                  title: Model ID
+                  type: string
                   const: wan3.0-r2v
                 prompt:
-                  type: string
-                  title: Prompt
                   description: Text prompt used to describe the expected generated video content.
-                  minLength: 0
+                  enum: []
                   maxLength: 20000
+                  minLength: 0
+                  title: Prompt
+                  type: string
                 image_urls:
-                  type: array
-                  title: Reference Images
                   description: Refer to the images, up to 10.
+                  enum: []
+                  title: Reference Images
+                  type: array
                   items:
                     type: string
                 video_urls:
-                  type: array
-                  title: Reference Videos
                   description: Reference videos. Maximum 5 clips, total duration no more than 15
                     seconds.
+                  enum: []
+                  title: Reference Videos
+                  type: array
                   items:
                     type: string
                 audio_urls:
-                  type: array
-                  title: Reference Audio
                   description: Refer to the audio, with a maximum of 5 segments and a total
                     duration no more than 15 seconds.
+                  enum: []
+                  title: Reference Audio
+                  type: array
                   items:
                     type: string
                 file_url:
-                  type: string
-                  title: Reference File
+                  default: ""
                   description: Reference File, maximum one, cannot be input together with link
                     url. support
                     format：docx、doc、xlsx、xls、pptx、ppt、pdf、txt、key、pages、numbers、md。
-                  default: ""
-                link_url:
+                  enum: []
+                  maxLength: null
+                  minLength: null
+                  title: Reference File
                   type: string
-                  title: Reference Link
+                link_url:
+                  default: ""
                   description: The URL address of the public web page. Only public web pages that
                     do not require login are supported for parsing. Cannot be
                     input together with file.
-                  default: ""
+                  enum: []
+                  maxLength: null
+                  minLength: null
+                  title: Reference Link
+                  type: string
                 duration:
-                  type: integer
-                  title: Duration
+                  default: 5
+                  description: ""
                   enum:
                     - -1
-                  default: 5
-                  minimum: 2
                   maximum: 51
+                  minimum: 2
+                  title: Duration
+                  type: integer
                 resolution:
-                  type: string
-                  title: Resolution
+                  default: 1080P
+                  description: ""
                   enum:
                     - 480P
                     - 720P
                     - 1080P
-                  default: 1080P
-                aspect_ratio:
+                  maxLength: null
+                  minLength: null
+                  title: Resolution
                   type: string
-                  title: Aspect Ratio
+                aspect_ratio:
+                  default: adaptive
+                  description: ""
                   enum:
                     - adaptive
                     - 16:9
@@ -104,17 +116,26 @@ paths:
                     - 1:1
                     - 3:4
                     - 9:16
-                  default: adaptive
+                  maxLength: null
+                  minLength: null
+                  title: Aspect Ratio
+                  type: string
                 generate_audio:
-                  type: boolean
-                  title: Generate Audio
                   default: true
-                watermark:
+                  description: ""
+                  enum: []
+                  title: Generate Audio
                   type: boolean
-                  title: Watermark
+                watermark:
                   default: false
+                  description: ""
+                  enum: []
+                  title: Watermark
+                  type: boolean
               required:
                 - model
+              title: WAN 3.0 参考生视频
+              type: object
             example:
               model: wan3.0-r2v
               prompt: A premium product photograph on a dark studio set, precise typography,
@@ -135,26 +156,38 @@ paths:
           content:
             application/json:
               schema:
-                type: object
-                title: Task Submit Response
                 description: Standard response for task submission
+                example:
+                  code: 200
+                  data:
+                    task_id: video-task-abc123
+                  message: success
                 properties:
                   code:
+                    description: ""
+                    example: 200
                     type: integer
                   data:
-                    type: object
-                    title: Task Submit Data
                     description: Data content for task submission
                     properties:
                       task_id:
-                        type: string
                         description: generatation task id
+                        example: video-task-abc123
+                        type: string
+                    required:
+                      - task_id
+                    title: Task Submit Data
+                    type: object
                   message:
+                    description: ""
+                    example: success
                     type: string
                 required:
                   - code
                   - message
                   - data
+                title: Task Submit Response
+                type: object
               example:
                 code: 200
                 message: success

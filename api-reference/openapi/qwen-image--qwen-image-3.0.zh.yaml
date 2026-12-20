@@ -25,53 +25,83 @@ paths:
         content:
           application/json:
             schema:
-              type: object
-              title: Qwen Image 3.0
+              description: ""
               properties:
-                aspect_ratio:
+                model:
+                  description: APIPod 公开模型 ID。
+                  title: Model ID
                   type: string
-                  title: Aspect Ratio
-                  description: 输出宽高比，与 resolution 搭配使用；接受 1:8 到 8:1 的任意比例。
+                  const: qwen-image-3.0
+                prompt:
+                  description: 生成或编辑指令。 最大字符串长度：5000。
+                  enum: []
+                  title: Prompt
+                  type: string
+                image_urls:
+                  description: 可公开访问的源图片或参考图 URL。
+                  enum: []
+                  title: Image Urls
+                  type: array
+                  items:
+                    type: string
+                resolution:
+                  default: 1K
+                  description: 输出分辨率档位。 最大字符串长度：5000。
                   enum:
-                    - auto
+                    - 1K
+                    - 2K
+                  title: Resolution
+                  type: string
+                aspect_ratio:
+                  default: 16:9
+                  description: 输出宽高比。
+                  enum:
                     - 1:1
-                    - 1:2
-                    - 2:1
-                    - 1:3
-                    - 3:1
                     - 1:4
-                    - 4:1
                     - 1:8
-                    - 8:1
                     - 2:3
                     - 3:2
                     - 3:4
+                    - 4:1
                     - 4:3
                     - 4:5
                     - 5:4
+                    - 8:1
                     - 9:16
                     - 16:9
-                    - 9:21
                     - 21:9
-                enable_thinking:
-                  type: boolean
-                  title: Enable Thinking
-                  description: 渲染前先推理以提升出图质量，但会增加耗时。仅在 prompt_extend 开启时生效；上游默认开启。
-                image_urls:
-                  type: array
-                  title: Reference Images
-                  description: 可选。不传即为文生图；传入 1 到 3 张图片后，同一模型切换为指令式编辑。每张输入图片在出图价格之外另行计费 $0.003。
-                  items:
-                    type: string
-                    title: Image URL
-                model:
+                  title: Aspect Ratio
                   type: string
-                  title: Model ID
-                  description: APIPod 公开模型 ID。
-                  const: qwen-image-3.0
+                prompt_extend:
+                  default: true
+                  description: 是否启用智能提示词改写。
+                  enum: []
+                  title: Prompt Extend
+                  type: boolean
+                prompt_extend_mode:
+                  default: direct
+                  description: prompt_extend 开启时的提示词改写模式：direct（默认）同时支持文生图与图片编辑；agent
+                    改写更精细，仅支持文生图。
+                  enum:
+                    - direct
+                    - agent
+                  title: Prompt Extend Mode
+                  type: string
+                enable_thinking:
+                  default: true
+                  description: 开启后模型会增强推理能力以提升出图质量，但会增加生成耗时。
+                  enum: []
+                  title: Enable Thinking
+                  type: boolean
+                watermark:
+                  default: false
+                  description: 添加上游水印。
+                  enum: []
+                  title: Watermark
+                  type: boolean
                 n:
-                  type: integer
-                  title: Number of images
+                  default: 1
+                  description: 生成图片数量。 最小值：1。 最大值：6。
                   enum:
                     - 1
                     - 2
@@ -79,83 +109,58 @@ paths:
                     - 4
                     - 5
                     - 6
-                  default: 1
-                  description: 单次请求生成的图片数量；每张返回的图片分别计费。 最小值：1。 最大值：6。
-                prompt:
-                  type: string
-                  title: Prompt
-                  description: 要生成的内容；传入 image_urls 时则为编辑指令。提示词最长约 4.5k token。 最大字符串长度：32000。
-                prompt_extend:
-                  type: boolean
-                  title: Prompt Extend
-                  description: 渲染前先扩写简短提示词（增加 3 到 5 秒）；提示词已精确详尽时建议关闭。
-                  default: true
-                prompt_extend_mode:
-                  type: string
-                  title: Prompt Extend Mode
-                  description: prompt_extend 开启时的提示词改写方式。direct（默认）文生图与编辑均可用；agent 改写更精细，仅支持文生图。
-                  enum:
-                    - direct
-                    - agent
-                resolution:
-                  type: string
-                  title: Resolution
-                  description: 推荐的输出档位；与 aspect_ratio 搭配时由 API 换算出精确像素。未传 size 的请求按 2K 档计费。
-                  enum:
-                    - 1K
-                    - 2K
-                  default: 2K
-                seed:
+                  title: Number of images
                   type: integer
-                  title: Seed
-                  description: 随机种子；复用同一种子可获得更稳定的结果。 最小值：0。 最大值：2147483647。
-                size:
-                  type: string
-                  title: Size
-                  description: 精确像素覆盖，格式为「宽*高」；总像素须在 512*512 到 2048*2048 之间、比例 1:8 到 8:1。优先级高于 resolution 与 aspect_ratio；不传则由模型自选。
-                watermark:
-                  type: boolean
-                  title: Watermark
-                  description: 在右下角添加 AI 生成的水印。
-                  default: false
               required:
                 - model
                 - prompt
+              title: Qwen Image 3.0 API
+              type: object
             example:
-              aspect_ratio: 16:9
               model: qwen-image-3.0
-              n: 1
               prompt: A premium product photograph on a dark studio set, precise typography,
                 soft rim lighting, highly detailed.
-              resolution: 2K
+              resolution: 1K
+              aspect_ratio: 16:9
+              n: 1
       responses:
         "200":
           description: 任务已受理
           content:
             application/json:
               schema:
-                type: object
-                title: Task Submit Response
                 description: Standard response for task submission
+                example:
+                  code: 200
+                  data:
+                    task_id: ea481e2e-4900-4f68-bf6b-f32416ff10b3
+                  message: success
                 properties:
                   code:
-                    type: integer
                     description: HTTP 状态码。
+                    example: 200
+                    type: integer
                   data:
-                    type: object
-                    title: Task Submit Data
                     description: 响应数据。
                     properties:
                       task_id:
-                        type: string
                         description: 用于查询任务状态的 APIPod 任务 ID。
+                        example: ea481e2e-4900-4f68-bf6b-f32416ff10b3
+                        type: string
+                    required:
+                      - task_id
+                    title: Task Submit Data
+                    type: object
                   message:
-                    type: string
                     description: 响应消息。
+                    example: success
+                    type: string
                 required:
                   - code
                   - message
                   - data
+                title: Task Submit Response
+                type: object
               example:
                 code: 200
                 message: success
@@ -169,12 +174,11 @@ paths:
               -H "Authorization: Bearer $APIPOD_API_KEY" \
               -H "Content-Type: application/json" \
               -d '{
-              "aspect_ratio": "16:9",
               "model": "qwen-image-3.0",
-              "n": 1,
               "prompt": "A premium product photograph on a dark studio set, precise typography, soft rim lighting, highly detailed.",
-              "resolution": "2K"
-              
+              "resolution": "1K",
+              "aspect_ratio": "16:9",
+              "n": 1
             }'
         - lang: Python
           label: Python
@@ -185,12 +189,11 @@ paths:
 
 
             payload = {
-              "aspect_ratio": "16:9",
               "model": "qwen-image-3.0",
-              "n": 1,
               "prompt": "A premium product photograph on a dark studio set, precise typography, soft rim lighting, highly detailed.",
-              "resolution": "2K"
-              
+              "resolution": "1K",
+              "aspect_ratio": "16:9",
+              "n": 1
             }
 
 
@@ -225,12 +228,11 @@ paths:
             func main() {
                 payload := map[string]any{}
                 if err := json.Unmarshal([]byte(`{
-              "aspect_ratio": "16:9",
               "model": "qwen-image-3.0",
-              "n": 1,
               "prompt": "A premium product photograph on a dark studio set, precise typography, soft rim lighting, highly detailed.",
-              "resolution": "2K"
-              
+              "resolution": "1K",
+              "aspect_ratio": "16:9",
+              "n": 1
             }`), &payload); err != nil {
                     panic(err)
                 }
@@ -267,12 +269,11 @@ paths:
 
             async fn main() -> Result<(), Box<dyn std::error::Error>> {
                 let payload = json!({
-              "aspect_ratio": "16:9",
               "model": "qwen-image-3.0",
-              "n": 1,
               "prompt": "A premium product photograph on a dark studio set, precise typography, soft rim lighting, highly detailed.",
-              "resolution": "2K"
-              
+              "resolution": "1K",
+              "aspect_ratio": "16:9",
+              "n": 1
             });
                 let response = Client::new()
                     .post("https://api.apipod.ai/v1/images/generations")
@@ -297,12 +298,11 @@ paths:
               },
               body: JSON.stringify(
               {
-                "aspect_ratio": "16:9",
                 "model": "qwen-image-3.0",
-                "n": 1,
                 "prompt": "A premium product photograph on a dark studio set, precise typography, soft rim lighting, highly detailed.",
-                "resolution": "2K"
-                
+                "resolution": "1K",
+                "aspect_ratio": "16:9",
+                "n": 1
               }
               ),
             });

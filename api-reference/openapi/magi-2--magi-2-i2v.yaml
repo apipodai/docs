@@ -2,7 +2,11 @@ openapi: 3.1.0
 info:
   title: MAGI-2 Image to Video API
   version: 1.0.0
-  description: Sand AI MAGI-2 Image to Video animates a first frame and optional last frame into 4-30 second 1080p, 25 fps native audio-video clips. In APIPod, the public model ID is magi-2-i2v.
+  description: Sand AI MAGI-2 Image to Video animates a first frame with an
+    optional last frame into 4-30 second 1080p, 25 fps native audio-video clips.
+    Reference frames in prompts using @first_frame and @last_frame. In APIPod,
+    the public model ID is magi-2-i2v. It supports image-to-video, accepts text
+    and image inputs, and returns results through asynchronous video tasks.
 servers:
   - url: https://api.apipod.ai
     description: Production
@@ -10,7 +14,12 @@ paths:
   /v1/videos/generations:
     post:
       summary: Create Generation Task
-      description: Sand AI MAGI-2 Image to Video animates a first frame and optional last frame into 4-30 second 1080p, 25 fps clips with synchronized native audio. Reference frames with @first_frame and @last_frame.
+      description: Sand AI MAGI-2 Image to Video animates a first frame with an
+        optional last frame into 4-30 second 1080p, 25 fps native audio-video
+        clips. Reference frames in prompts using @first_frame and @last_frame.
+        In APIPod, the public model ID is magi-2-i2v. It supports
+        image-to-video, accepts text and image inputs, and returns results
+        through asynchronous video tasks.
       operationId: create-magi-2-magi-2-i2v
       tags:
         - MAGI-2 Image to Video
@@ -21,47 +30,34 @@ paths:
         content:
           application/json:
             schema:
-              type: object
-              title: MAGI-2 Image to Video
+              description: Sand AI MAGI-2 Image to Video animates a first frame and optional
+                last frame into 4-30 second 1080p, 25 fps native audio-video
+                clips.
               properties:
                 model:
-                  type: string
-                  title: Model ID
                   description: Public APIPod model ID.
+                  title: Model ID
+                  type: string
                   const: magi-2-i2v
                 prompt:
-                  type: string
-                  title: Prompt
-                  description: Required, up to 8000 characters. Reference frames as @first_frame and @last_frame.
-                  minLength: 1
+                  description: Required. Text description up to 8000 characters. Reference frames
+                    with @first_frame and @last_frame.
                   maxLength: 8000
+                  minLength: 1
+                  title: Prompt
+                  type: string
                 image_urls:
+                  description: First frame image is required; an optional second image serves as
+                    the last frame. Must be public HTTPS URLs (<30 MB, 16-10000
+                    px, <=16 MP).
+                  title: First / Last Frame
                   type: array
-                  title: First / Last Frame Images
-                  description: Required. 1-2 public HTTPS image URLs (first frame required, optional second image as last frame).
                   items:
                     type: string
-                    description: Public HTTPS image URL (<30 MB, <=16 MP, 16-10000 px).
-                  minItems: 1
-                  maxItems: 2
-                duration:
-                  type: integer
-                  title: Duration
-                  description: Output video duration in seconds (4-30, default 5).
-                  minimum: 4
-                  maximum: 30
-                  default: 5
-                resolution:
-                  type: string
-                  title: Resolution
-                  description: Output resolution. MAGI-2 supports 1080p only.
-                  enum:
-                    - 1080p
-                  default: 1080p
                 aspect_ratio:
-                  type: string
-                  title: Aspect Ratio
-                  description: Output aspect ratio. Does not auto-follow first frame; set explicitly to match your input image.
+                  default: 16:9
+                  description: Output aspect ratio. Does not auto-match first_frame; set
+                    explicitly to match your input image.
                   enum:
                     - 21:9
                     - 16:9
@@ -69,29 +65,44 @@ paths:
                     - 1:1
                     - 3:4
                     - 9:16
-                  default: 16:9
-                generate_audio:
-                  type: boolean
-                  title: Generate Audio
-                  description: Generate synchronized native audio alongside the video.
-                  default: true
-                callback_url:
+                  title: Aspect Ratio
                   type: string
-                  title: Callback URL
-                  description: Optional webhook URL to receive task completion notifications.
+                duration:
+                  default: 5
+                  description: Output video duration in seconds (4-30, default 5). Actual output
+                    is ~0.24s longer.
+                  maximum: 30
+                  minimum: 4
+                  title: Duration
+                  type: integer
+                resolution:
+                  default: 1080p
+                  description: Output resolution. MAGI-2 outputs native 1080p at 25 fps.
+                  enum:
+                    - 1080p
+                  title: Resolution
+                  type: string
+                generate_audio:
+                  default: true
+                  description: Generate synchronized native audio (dialogue, foley, ambient sound)
+                    alongside the video.
+                  title: Generate Audio
+                  type: boolean
               required:
                 - model
                 - prompt
                 - image_urls
+              title: MAGI-2 Image to Video
+              type: object
             example:
               model: magi-2-i2v
-              prompt: Starting from @first_frame, slow dolly in as morning sunlight sweeps across the studio desk and settles on @last_frame.
+              prompt: Animate the subject with a slow camera push-in, natural motion, and soft
+                cinematic lighting.
               image_urls:
-                - https://cdn.example.com/studio-start.png
-                - https://cdn.example.com/studio-end.png
-              duration: 8
+                - https://cdn.example.com/reference-1.jpg
+              aspect_ratio: 16:9
+              duration: 5
               resolution: 1080p
-              aspect_ratio: "16:9"
               generate_audio: true
       responses:
         "200":
@@ -99,23 +110,38 @@ paths:
           content:
             application/json:
               schema:
-                type: object
-                title: Task Submit Response
+                description: Standard response for task submission
+                example:
+                  code: 200
+                  data:
+                    task_id: video-task-abc123
+                  message: success
                 properties:
                   code:
+                    description: ""
+                    example: 200
                     type: integer
                   data:
-                    type: object
+                    description: Data content for task submission
                     properties:
                       task_id:
-                        type: string
                         description: generation task id
+                        example: video-task-abc123
+                        type: string
+                    required:
+                      - task_id
+                    title: Task Submit Data
+                    type: object
                   message:
+                    description: ""
+                    example: success
                     type: string
                 required:
                   - code
                   - message
                   - data
+                title: Task Submit Response
+                type: object
               example:
                 code: 200
                 message: success
@@ -130,21 +156,35 @@ paths:
               -H "Content-Type: application/json" \
               -d '{
               "model": "magi-2-i2v",
-              "prompt": "Starting from @first_frame, slow dolly in as morning sunlight sweeps across the studio desk and settles on @last_frame.",
+              "prompt": "Animate the subject with a slow camera push-in, natural motion, and soft cinematic lighting.",
               "image_urls": [
-                "https://cdn.example.com/studio-start.png",
-                "https://cdn.example.com/studio-end.png"
+                "https://cdn.example.com/reference-1.jpg"
               ],
-              "duration": 8,
-              "resolution": "1080p",
               "aspect_ratio": "16:9",
+              "duration": 5,
+              "resolution": "1080p",
               "generate_audio": true
             }'
         - lang: Python
           label: Python
           source: >-
             import os
+
             import requests
+
+
+            payload = {
+              "model": "magi-2-i2v",
+              "prompt": "Animate the subject with a slow camera push-in, natural motion, and soft cinematic lighting.",
+              "image_urls": [
+                "https://cdn.example.com/reference-1.jpg"
+              ],
+              "aspect_ratio": "16:9",
+              "duration": 5,
+              "resolution": "1080p",
+              "generate_audio": True
+            }
+
 
             response = requests.post(
                 "https://api.apipod.ai/v1/videos/generations",
@@ -152,42 +192,127 @@ paths:
                     "Authorization": f"Bearer {os.environ['APIPOD_API_KEY']}",
                     "Content-Type": "application/json",
                 },
-                json={
-                    "model": "magi-2-i2v",
-                    "prompt": "Starting from @first_frame, slow dolly in as morning sunlight sweeps across the studio desk.",
-                    "image_urls": ["https://cdn.example.com/studio-start.png"],
-                    "duration": 8,
-                    "resolution": "1080p",
-                    "aspect_ratio": "16:9",
-                    "generate_audio": True,
-                },
+                json=payload,
                 timeout=60,
             )
+
             response.raise_for_status()
+
             print(response.json())
-        - lang: JavaScript
-          label: Node.js
+        - lang: Go
+          label: Go
           source: >-
-            const response = await fetch("https://api.apipod.ai/v1/videos/generations", {
+            package main
+
+
+            import (
+                "bytes"
+                "encoding/json"
+                "fmt"
+                "net/http"
+                "os"
+            )
+
+
+            func main() {
+                payload := map[string]any{}
+                if err := json.Unmarshal([]byte(`{
+              "model": "magi-2-i2v",
+              "prompt": "Animate the subject with a slow camera push-in, natural motion, and soft cinematic lighting.",
+              "image_urls": [
+                "https://cdn.example.com/reference-1.jpg"
+              ],
+              "aspect_ratio": "16:9",
+              "duration": 5,
+              "resolution": "1080p",
+              "generate_audio": true
+            }`), &payload); err != nil {
+                    panic(err)
+                }
+                body, err := json.Marshal(payload)
+                if err != nil {
+                    panic(err)
+                }
+
+                req, err := http.NewRequest(http.MethodPost, "https://api.apipod.ai/v1/videos/generations", bytes.NewReader(body))
+                if err != nil {
+                    panic(err)
+                }
+                req.Header.Set("Authorization", "Bearer "+os.Getenv("APIPOD_API_KEY"))
+                req.Header.Set("Content-Type", "application/json")
+
+                resp, err := http.DefaultClient.Do(req)
+                if err != nil {
+                    panic(err)
+                }
+                defer resp.Body.Close()
+                fmt.Println(resp.Status)
+            }
+        - lang: Rust
+          label: Rust
+          source: >-
+            use reqwest::Client;
+
+            use serde_json::json;
+
+            use std::env;
+
+
+            #[tokio::main]
+
+            async fn main() -> Result<(), Box<dyn std::error::Error>> {
+                let payload = json!({
+              "model": "magi-2-i2v",
+              "prompt": "Animate the subject with a slow camera push-in, natural motion, and soft cinematic lighting.",
+              "image_urls": [
+                "https://cdn.example.com/reference-1.jpg"
+              ],
+              "aspect_ratio": "16:9",
+              "duration": 5,
+              "resolution": "1080p",
+              "generate_audio": true
+            });
+                let response = Client::new()
+                    .post("https://api.apipod.ai/v1/videos/generations")
+                    .bearer_auth(env::var("APIPOD_API_KEY")?)
+                    .json(&payload)
+                    .send()
+                    .await?
+                    .error_for_status()?;
+
+                println!("{}", response.text().await?);
+                Ok(())
+            }
+        - lang: JavaScript
+          label: JavaScript
+          source: >-
+            const response = await
+            fetch("https://api.apipod.ai/v1/videos/generations", {
               method: "POST",
               headers: {
                 Authorization: `Bearer ${process.env.APIPOD_API_KEY}`,
                 "Content-Type": "application/json",
               },
-              body: JSON.stringify({
-                model: "magi-2-i2v",
-                prompt: "Starting from @first_frame, slow dolly in as morning sunlight sweeps across the studio desk.",
-                image_urls: ["https://cdn.example.com/studio-start.png"],
-                duration: 8,
-                resolution: "1080p",
-                aspect_ratio: "16:9",
-                generate_audio: true,
-              }),
+              body: JSON.stringify(
+              {
+                "model": "magi-2-i2v",
+                "prompt": "Animate the subject with a slow camera push-in, natural motion, and soft cinematic lighting.",
+                "image_urls": [
+                  "https://cdn.example.com/reference-1.jpg"
+                ],
+                "aspect_ratio": "16:9",
+                "duration": 5,
+                "resolution": "1080p",
+                "generate_audio": true
+              }
+              ),
             });
+
 
             if (!response.ok) {
               throw new Error(`APIPod request failed: ${response.status} ${await response.text()}`);
             }
+
 
             console.log(await response.json());
 components:

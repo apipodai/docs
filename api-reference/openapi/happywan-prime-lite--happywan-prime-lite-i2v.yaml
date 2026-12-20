@@ -31,8 +31,51 @@ paths:
         content:
           application/json:
             schema:
+              description: Value-priced accelerated HappyWan Prime Image-to-Video API
+                supporting 1 first frame or 2 first+last frames at 10-45s and
+                480p/720p/1080p.
               properties:
+                model:
+                  description: Public APIPod model ID.
+                  title: Model ID
+                  type: string
+                  const: happywan-prime-lite-i2v
+                prompt:
+                  description: Describe the motion, camera movement, and sound from the starting
+                    frame.
+                  enum: []
+                  maxLength: 25000
+                  minLength: 1
+                  title: Prompt
+                  type: string
+                negative_prompt:
+                  default: ""
+                  description: Optional elements to avoid in the generated video.
+                  enum: []
+                  maxLength: 2500
+                  minLength: 1
+                  title: Negative Prompt
+                  type: string
+                image_urls:
+                  description: 1 image for first-frame animation, or 2 images for first+last frame
+                    transition (public HTTP/HTTPS URLs).
+                  enum: []
+                  items:
+                    type: string
+                  maxItems: 2
+                  minItems: 1
+                  title: First or Last Frame Image
+                  type: array
+                duration:
+                  default: 10
+                  description: Duration in seconds (10-45).
+                  enum: []
+                  maximum: 45
+                  minimum: 10
+                  title: duration
+                  type: integer
                 aspect_ratio:
+                  default: adaptive
                   description: Optional output aspect ratio; defaults to adaptive (follows the
                     first frame).
                   enum:
@@ -43,42 +86,7 @@ paths:
                     - 4:3
                     - 3:4
                     - 21:9
-                  type: string
-                callback_url:
-                  description: Optional webhook callback URL.
-                  format: uri
-                  type: string
-                duration:
-                  default: 10
-                  description: Duration in seconds (10-45).
-                  maximum: 45
-                  minimum: 10
-                  type: integer
-                image_urls:
-                  description: 1 image for first-frame animation, or 2 images for first+last frame
-                    transition (public HTTP/HTTPS URLs).
-                  items:
-                    format: uri
-                    type: string
-                  maxItems: 2
-                  minItems: 1
-                  type: array
-                model:
-                  enum:
-                    - happywan-prime-lite-i2v
-                  type: string
-                  const: happywan-prime-lite-i2v
-                  description: Public APIPod model ID.
-                  default: happywan-prime-lite-i2v
-                negative_prompt:
-                  description: Optional elements to avoid in the generated video.
-                  maxLength: 2500
-                  type: string
-                prompt:
-                  description: Describe the motion, camera movement, and sound from the starting
-                    frame.
-                  maxLength: 25000
-                  minLength: 1
+                  title: aspect_ratio
                   type: string
                 resolution:
                   default: 720p
@@ -88,20 +96,22 @@ paths:
                     - 480p
                     - 720p
                     - 1080p
+                  title: resolution
                   type: string
               required:
                 - model
                 - prompt
                 - image_urls
+              title: HappyWan Prime Lite Image to Video
               type: object
             example:
-              aspect_ratio: 16:9
-              duration: 10
-              image_urls:
-                - https://cdn.example.com/reference-1.jpg
               model: happywan-prime-lite-i2v
               prompt: Animate the subject with a slow camera push-in, natural motion, and soft
                 cinematic lighting.
+              image_urls:
+                - https://cdn.example.com/reference-1.jpg
+              duration: 10
+              aspect_ratio: adaptive
               resolution: 720p
       responses:
         "200":
@@ -109,12 +119,37 @@ paths:
           content:
             application/json:
               schema:
-                properties:
+                description: Standard response for task submission
+                example:
+                  code: 200
                   data:
+                    task_id: video-task-abc123
+                  message: success
+                properties:
+                  code:
+                    description: ""
+                    example: 200
+                    type: integer
+                  data:
+                    description: Data content for task submission
                     properties:
                       task_id:
+                        description: generation task id
+                        example: video-task-abc123
                         type: string
+                    required:
+                      - task_id
+                    title: Task Submit Data
                     type: object
+                  message:
+                    description: ""
+                    example: success
+                    type: string
+                required:
+                  - code
+                  - message
+                  - data
+                title: Task Submit Response
                 type: object
               example:
                 code: 200
@@ -129,13 +164,13 @@ paths:
               -H "Authorization: Bearer $APIPOD_API_KEY" \
               -H "Content-Type: application/json" \
               -d '{
-              "aspect_ratio": "16:9",
-              "duration": 10,
+              "model": "happywan-prime-lite-i2v",
+              "prompt": "Animate the subject with a slow camera push-in, natural motion, and soft cinematic lighting.",
               "image_urls": [
                 "https://cdn.example.com/reference-1.jpg"
               ],
-              "model": "happywan-prime-lite-i2v",
-              "prompt": "Animate the subject with a slow camera push-in, natural motion, and soft cinematic lighting.",
+              "duration": 10,
+              "aspect_ratio": "adaptive",
               "resolution": "720p"
             }'
         - lang: Python
@@ -147,13 +182,13 @@ paths:
 
 
             payload = {
-              "aspect_ratio": "16:9",
-              "duration": 10,
+              "model": "happywan-prime-lite-i2v",
+              "prompt": "Animate the subject with a slow camera push-in, natural motion, and soft cinematic lighting.",
               "image_urls": [
                 "https://cdn.example.com/reference-1.jpg"
               ],
-              "model": "happywan-prime-lite-i2v",
-              "prompt": "Animate the subject with a slow camera push-in, natural motion, and soft cinematic lighting.",
+              "duration": 10,
+              "aspect_ratio": "adaptive",
               "resolution": "720p"
             }
 
@@ -189,13 +224,13 @@ paths:
             func main() {
                 payload := map[string]any{}
                 if err := json.Unmarshal([]byte(`{
-              "aspect_ratio": "16:9",
-              "duration": 10,
+              "model": "happywan-prime-lite-i2v",
+              "prompt": "Animate the subject with a slow camera push-in, natural motion, and soft cinematic lighting.",
               "image_urls": [
                 "https://cdn.example.com/reference-1.jpg"
               ],
-              "model": "happywan-prime-lite-i2v",
-              "prompt": "Animate the subject with a slow camera push-in, natural motion, and soft cinematic lighting.",
+              "duration": 10,
+              "aspect_ratio": "adaptive",
               "resolution": "720p"
             }`), &payload); err != nil {
                     panic(err)
@@ -233,13 +268,13 @@ paths:
 
             async fn main() -> Result<(), Box<dyn std::error::Error>> {
                 let payload = json!({
-              "aspect_ratio": "16:9",
-              "duration": 10,
+              "model": "happywan-prime-lite-i2v",
+              "prompt": "Animate the subject with a slow camera push-in, natural motion, and soft cinematic lighting.",
               "image_urls": [
                 "https://cdn.example.com/reference-1.jpg"
               ],
-              "model": "happywan-prime-lite-i2v",
-              "prompt": "Animate the subject with a slow camera push-in, natural motion, and soft cinematic lighting.",
+              "duration": 10,
+              "aspect_ratio": "adaptive",
               "resolution": "720p"
             });
                 let response = Client::new()
@@ -265,13 +300,13 @@ paths:
               },
               body: JSON.stringify(
               {
-                "aspect_ratio": "16:9",
-                "duration": 10,
+                "model": "happywan-prime-lite-i2v",
+                "prompt": "Animate the subject with a slow camera push-in, natural motion, and soft cinematic lighting.",
                 "image_urls": [
                   "https://cdn.example.com/reference-1.jpg"
                 ],
-                "model": "happywan-prime-lite-i2v",
-                "prompt": "Animate the subject with a slow camera push-in, natural motion, and soft cinematic lighting.",
+                "duration": 10,
+                "aspect_ratio": "adaptive",
                 "resolution": "720p"
               }
               ),

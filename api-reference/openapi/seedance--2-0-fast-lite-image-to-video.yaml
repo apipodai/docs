@@ -2,16 +2,13 @@ openapi: 3.1.0
 info:
   title: Seedance 2.0 Fast Lite Image to Video API
   version: 1.0.0
-  description: "Seedance 2.0 Fast Lite Image to Video is a special-price
-    full-capability route that animates a required first-frame image and can use
-    an optional last frame where the public schema allows it. The Seedance
-    family emphasizes prompt following, coherent motion, multi-shot
-    storytelling, and synchronized audio. This is the special-price
-    full-capability route: media URLs are reviewed by the asset service before
-    submission, so plain public URLs still work in requests. In APIPod, the
-    public model ID is seedance-2.0-fast-lite-i2v. It supports image-to-video,
-    accepts text and image inputs, and returns results through asynchronous
-    video tasks."
+  description: Seedance 2.0 Fast Image to Video is a lower-latency route that
+    animates a required first-frame image and can use an optional last frame
+    where the public schema allows it. The Seedance family emphasizes prompt
+    following, coherent motion, multi-shot storytelling, and synchronized audio.
+    In APIPod, the public model ID is seedance-2.0-fast-lite-i2v. It supports
+    image-to-video, accepts text and image inputs, and returns results through
+    asynchronous video tasks.
 servers:
   - url: https://api.apipod.ai
     description: Production
@@ -19,16 +16,13 @@ paths:
   /v1/videos/generations:
     post:
       summary: Create Generation Task
-      description: "Seedance 2.0 Fast Lite Image to Video is a special-price
-        full-capability route that animates a required first-frame image and can
-        use an optional last frame where the public schema allows it. The
-        Seedance family emphasizes prompt following, coherent motion, multi-shot
-        storytelling, and synchronized audio. This is the special-price
-        full-capability route: media URLs are reviewed by the asset service
-        before submission, so plain public URLs still work in requests. In
-        APIPod, the public model ID is seedance-2.0-fast-lite-i2v. It supports
-        image-to-video, accepts text and image inputs, and returns results
-        through asynchronous video tasks."
+      description: Seedance 2.0 Fast Image to Video is a lower-latency route that
+        animates a required first-frame image and can use an optional last frame
+        where the public schema allows it. The Seedance family emphasizes prompt
+        following, coherent motion, multi-shot storytelling, and synchronized
+        audio. In APIPod, the public model ID is seedance-2.0-fast-lite-i2v. It
+        supports image-to-video, accepts text and image inputs, and returns
+        results through asynchronous video tasks.
       operationId: create-seedance-2-0-fast-lite-image-to-video
       tags:
         - Seedance 2.0 Fast Lite Image to Video
@@ -39,27 +33,37 @@ paths:
         content:
           application/json:
             schema:
-              type: object
-              title: Seedance 2.0 Fast Lite Image to Video
+              description: ""
               properties:
                 model:
-                  type: string
-                  title: Model ID
                   description: Public APIPod model ID.
+                  title: Model ID
+                  type: string
                   const: seedance-2.0-fast-lite-i2v
                 prompt:
-                  type: string
-                  title: Prompt
-                  maxLength: 30000
                   description: Generation or editing instructions, up to 30000 characters. It is
                     recommended to keep the prompt to no more than 500 Chinese
                     characters or 1,000 English words. Lengthy text will lead to
                     scattered information, and the model may ignore details and
                     only focus on key points, resulting in missing elements in
                     the generated video.
+                  enum: []
+                  maxLength: 30000
+                  minLength: 1
+                  title: Prompt
+                  type: string
+                image_urls:
+                  description: ""
+                  enum: []
+                  maxLength: null
+                  minLength: null
+                  title: Image Urls
+                  type: array
+                  items:
+                    type: string
                 duration:
-                  type: integer
-                  title: Duration
+                  default: 5
+                  description: ""
                   enum:
                     - 4
                     - 5
@@ -73,24 +77,21 @@ paths:
                     - 13
                     - 14
                     - 15
-                  default: 5
-                  minimum: 4
                   maximum: 15
-                image_urls:
-                  type: array
-                  title: Image Urls
-                  items:
-                    type: string
+                  minimum: 4
+                  title: Duration
+                  type: integer
                 resolution:
-                  type: string
-                  title: Resolution
+                  default: 720p
                   description: Generate video resolution.
                   enum:
                     - 720p
-                  default: 720p
-                aspect_ratio:
+                  maxLength: null
+                  minLength: null
+                  title: Resolution
                   type: string
-                  title: Aspect Ratio
+                aspect_ratio:
+                  default: 16:9
                   description: >
                     Aspect ratio of the generated video,When the ratio is
                     configured as adaptive,automatically select the closest
@@ -104,24 +105,40 @@ paths:
                     - 9:16
                     - 16:9
                     - 21:9
-                  default: 16:9
+                  maxLength: null
+                  minLength: null
+                  title: Aspect Ratio
+                  type: string
                 generate_audio:
-                  type: boolean
-                  title: Generate Audio
+                  default: true
                   description: Controls whether the generated video contains audio synchronized
                     with the visuals.
-                  default: true
+                  enum: []
+                  maxLength: null
+                  minLength: null
+                  title: Generate Audio
+                  type: boolean
+                watermark:
+                  default: false
+                  description: Whether the generated video contains a watermark.
+                  enum: []
+                  maxLength: null
+                  minLength: null
+                  title: Watermark
+                  type: boolean
               required:
                 - model
                 - prompt
                 - image_urls
+              title: Seedance 2.0 Fast 首尾帧(特价)
+              type: object
             example:
               model: seedance-2.0-fast-lite-i2v
               prompt: Animate the subject with a slow camera push-in, natural motion, and soft
                 cinematic lighting.
-              duration: 5
               image_urls:
                 - https://cdn.example.com/reference-1.jpg
+              duration: 5
               resolution: 720p
               aspect_ratio: 16:9
               generate_audio: true
@@ -131,26 +148,38 @@ paths:
           content:
             application/json:
               schema:
-                type: object
-                title: Task Submit Response
                 description: Standard response for task submission
+                example:
+                  code: 200
+                  data:
+                    task_id: video-task-abc123
+                  message: success
                 properties:
                   code:
+                    description: ""
+                    example: 200
                     type: integer
                   data:
-                    type: object
-                    title: Task Submit Data
                     description: Data content for task submission
                     properties:
                       task_id:
-                        type: string
                         description: generatation task id
+                        example: video-task-abc123
+                        type: string
+                    required:
+                      - task_id
+                    title: Task Submit Data
+                    type: object
                   message:
+                    description: ""
+                    example: success
                     type: string
                 required:
                   - code
                   - message
                   - data
+                title: Task Submit Response
+                type: object
               example:
                 code: 200
                 message: success
@@ -166,10 +195,10 @@ paths:
               -d '{
               "model": "seedance-2.0-fast-lite-i2v",
               "prompt": "Animate the subject with a slow camera push-in, natural motion, and soft cinematic lighting.",
-              "duration": 5,
               "image_urls": [
                 "https://cdn.example.com/reference-1.jpg"
               ],
+              "duration": 5,
               "resolution": "720p",
               "aspect_ratio": "16:9",
               "generate_audio": true
@@ -185,10 +214,10 @@ paths:
             payload = {
               "model": "seedance-2.0-fast-lite-i2v",
               "prompt": "Animate the subject with a slow camera push-in, natural motion, and soft cinematic lighting.",
-              "duration": 5,
               "image_urls": [
                 "https://cdn.example.com/reference-1.jpg"
               ],
+              "duration": 5,
               "resolution": "720p",
               "aspect_ratio": "16:9",
               "generate_audio": True
@@ -228,10 +257,10 @@ paths:
                 if err := json.Unmarshal([]byte(`{
               "model": "seedance-2.0-fast-lite-i2v",
               "prompt": "Animate the subject with a slow camera push-in, natural motion, and soft cinematic lighting.",
-              "duration": 5,
               "image_urls": [
                 "https://cdn.example.com/reference-1.jpg"
               ],
+              "duration": 5,
               "resolution": "720p",
               "aspect_ratio": "16:9",
               "generate_audio": true
@@ -273,10 +302,10 @@ paths:
                 let payload = json!({
               "model": "seedance-2.0-fast-lite-i2v",
               "prompt": "Animate the subject with a slow camera push-in, natural motion, and soft cinematic lighting.",
-              "duration": 5,
               "image_urls": [
                 "https://cdn.example.com/reference-1.jpg"
               ],
+              "duration": 5,
               "resolution": "720p",
               "aspect_ratio": "16:9",
               "generate_audio": true
@@ -306,10 +335,10 @@ paths:
               {
                 "model": "seedance-2.0-fast-lite-i2v",
                 "prompt": "Animate the subject with a slow camera push-in, natural motion, and soft cinematic lighting.",
-                "duration": 5,
                 "image_urls": [
                   "https://cdn.example.com/reference-1.jpg"
                 ],
+                "duration": 5,
                 "resolution": "720p",
                 "aspect_ratio": "16:9",
                 "generate_audio": true

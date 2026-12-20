@@ -4,7 +4,7 @@ info:
   version: 1.0.0
   description: Seedance 1.5 Pro 图生视频是标准路由，以必填首帧图片生成视频，并在公开 schema
     允许时使用可选尾帧。Seedance 系列强调提示词遵循、连贯运动、多镜头叙事和音画同步。在 APIPod 中，公开模型 ID 为
-    seedance-1.5-pro-i2v，支持图生视频；接受图片输入，并通过异步视频任务返回结果。
+    seedance-1.5-pro-i2v，支持图生视频；接受图片输入，并通过异步视频任务返回结果。当前 APIPod 模型目录将其标记为离线。
 servers:
   - url: https://api.apipod.ai
     description: 生产环境
@@ -14,7 +14,7 @@ paths:
       summary: 创建生成任务
       description: Seedance 1.5 Pro 图生视频是标准路由，以必填首帧图片生成视频，并在公开 schema
         允许时使用可选尾帧。Seedance 系列强调提示词遵循、连贯运动、多镜头叙事和音画同步。在 APIPod 中，公开模型 ID 为
-        seedance-1.5-pro-i2v，支持图生视频；接受图片输入，并通过异步视频任务返回结果。
+        seedance-1.5-pro-i2v，支持图生视频；接受图片输入，并通过异步视频任务返回结果。当前 APIPod 模型目录将其标记为离线。
       operationId: create-seedance-seedance-1-5-pro-i2v
       tags:
         - Seedance 1.5 Pro Image to Video
@@ -25,22 +25,21 @@ paths:
         content:
           application/json:
             schema:
-              type: object
-              title: Seedance 1.5 Pro Image to Video
+              description: ""
               properties:
                 model:
-                  type: string
-                  title: Model ID
                   description: APIPod 公开模型 ID。
+                  title: Model ID
+                  type: string
                   const: seedance-1.5-pro-i2v
                 prompt:
-                  type: string
+                  description: 生成或编辑指令。 最大字符串长度：2000。 最小字符串长度：null。
+                  enum: []
                   title: Prompt
-                  description: 生成或编辑指令。 最大字符串长度：2000。
+                  type: string
                 duration:
-                  type: integer
-                  title: Duration
-                  description: 视频时长，单位为秒。
+                  default: 5
+                  description: 视频时长，单位为秒。 最小值：null。 最大值：null。
                   enum:
                     - 4
                     - 5
@@ -51,26 +50,27 @@ paths:
                     - 10
                     - 11
                     - 12
-                  default: 5
+                  title: Duration
+                  type: integer
                 image_urls:
-                  type: array
-                  title: First and last frames
                   description: 可公开访问的源图片或参考图 URL。
+                  enum: []
+                  title: First and last frames
+                  type: array
                   items:
                     type: string
                 resolution:
-                  type: string
-                  title: Resolution
-                  description: 输出分辨率档位。
+                  default: 720p
+                  description: 输出分辨率档位。 最大字符串长度：null。 最小字符串长度：null。
                   enum:
                     - 480p
                     - 720p
                     - 1080p
-                  default: 720p
-                aspect_ratio:
+                  title: Resolution
                   type: string
-                  title: Aspect Ratio
-                  description: 输出宽高比。
+                aspect_ratio:
+                  default: adaptive
+                  description: 输出宽高比。 最大字符串长度：null。 最小字符串长度：null。
                   enum:
                     - adaptive
                     - 16:9
@@ -79,23 +79,28 @@ paths:
                     - 3:4
                     - 9:16
                     - 21:9
-                  default: adaptive
+                  title: Aspect Ratio
+                  type: string
                 camera_fixed:
-                  type: boolean
-                  title: Camera Fixed
-                  description: 启用后保持镜头视角静止稳定；关闭后允许动态镜头运动。
                   default: false
-                generate_audio:
+                  description: 启用后保持镜头视角静止稳定；关闭后允许动态镜头运动。
+                  enum: []
+                  title: Camera Fixed
                   type: boolean
-                  title: Generate Audio
-                  description: 为视频生成同步音频。
+                generate_audio:
                   default: true
+                  description: 为视频生成同步音频。
+                  enum: []
+                  title: Generate Audio
+                  type: boolean
               required:
                 - model
                 - prompt
                 - duration
                 - image_urls
                 - aspect_ratio
+              title: Seedance 1.5 Pro Image to Video
+              type: object
             example:
               model: seedance-1.5-pro-i2v
               prompt: Animate the subject with a slow camera push-in, natural motion, and soft
@@ -112,28 +117,38 @@ paths:
           content:
             application/json:
               schema:
-                type: object
-                title: Task Submit Response
                 description: Standard response for task submission
+                example:
+                  code: 200
+                  data:
+                    task_id: video-task-abc123
+                  message: success
                 properties:
                   code:
-                    type: integer
                     description: HTTP 状态码。
+                    example: 200
+                    type: integer
                   data:
-                    type: object
-                    title: Task Submit Data
                     description: 响应数据。
                     properties:
                       task_id:
-                        type: string
                         description: 用于查询任务状态的 APIPod 任务 ID。
+                        example: video-task-abc123
+                        type: string
+                    required:
+                      - task_id
+                    title: Task Submit Data
+                    type: object
                   message:
-                    type: string
                     description: 响应消息。
+                    example: success
+                    type: string
                 required:
                   - code
                   - message
                   - data
+                title: Task Submit Response
+                type: object
               example:
                 code: 200
                 message: success

@@ -2,10 +2,8 @@ openapi: 3.1.0
 info:
   title: Seedance 2.0 Lite Image to Video API
   version: 1.0.0
-  description: Seedance 2.0 Lite 图生视频是特价版满血路由，以必填首帧图片生成视频，并在公开 schema
-    允许时使用可选尾帧。Seedance
-    系列强调提示词遵循、连贯运动、多镜头叙事和音画同步。该模型为特价版满血路由：真人素材在提交生成前会经素材服务统一送审，请求中直接传入公开 URL
-    即可。在 APIPod 中，公开模型 ID 为
+  description: Seedance 2.0 图生视频是标准路由，以必填首帧图片生成视频，并在公开 schema 允许时使用可选尾帧。Seedance
+    系列强调提示词遵循、连贯运动、多镜头叙事和音画同步。在 APIPod 中，公开模型 ID 为
     seedance-2.0-lite-i2v，支持图生视频；接受文本、图片输入，并通过异步视频任务返回结果。
 servers:
   - url: https://api.apipod.ai
@@ -14,10 +12,8 @@ paths:
   /v1/videos/generations:
     post:
       summary: 创建生成任务
-      description: Seedance 2.0 Lite 图生视频是特价版满血路由，以必填首帧图片生成视频，并在公开 schema
-        允许时使用可选尾帧。Seedance
-        系列强调提示词遵循、连贯运动、多镜头叙事和音画同步。该模型为特价版满血路由：真人素材在提交生成前会经素材服务统一送审，请求中直接传入公开 URL
-        即可。在 APIPod 中，公开模型 ID 为
+      description: Seedance 2.0 图生视频是标准路由，以必填首帧图片生成视频，并在公开 schema 允许时使用可选尾帧。Seedance
+        系列强调提示词遵循、连贯运动、多镜头叙事和音画同步。在 APIPod 中，公开模型 ID 为
         seedance-2.0-lite-i2v，支持图生视频；接受文本、图片输入，并通过异步视频任务返回结果。
       operationId: create-seedance-2-0-lite-image-to-video
       tags:
@@ -29,30 +25,38 @@ paths:
         content:
           application/json:
             schema:
-              type: object
-              title: Seedance 2.0 Lite Image to Video
+              description: ""
               properties:
                 model:
-                  type: string
-                  title: Model ID
                   description: APIPod 公开模型 ID。
+                  title: Model ID
+                  type: string
                   const: seedance-2.0-lite-i2v
                 prompt:
-                  type: string
+                  description: 生成或编辑指令。 最大字符串长度：30000。 最小字符串长度：1。
+                  enum: []
                   title: Prompt
-                  description: 生成或编辑指令。 最大字符串长度：30000。
+                  type: string
                 image_urls:
-                  type: array
+                  description: 可公开访问的源图片或参考图 URL。
+                  enum: []
                   title: Image Urls
+                  type: array
                   items:
                     type: string
-                  description: 可公开访问的源图片或参考图 URL。
-                duration:
-                  type: integer
-                  title: Duration
+                resolution:
+                  default: 720p
+                  description: 输出分辨率档位。 最大字符串长度：null。 最小字符串长度：null。
                   enum:
-                    - 4
+                    - 720p
+                  title: Resolution
+                  type: string
+                duration:
+                  default: 5
+                  description: 视频时长，单位为秒。 最小值：4。 最大值：15。
+                  enum:
                     - 5
+                    - 4
                     - 6
                     - 7
                     - 8
@@ -63,46 +67,67 @@ paths:
                     - 13
                     - 14
                     - 15
-                  default: 5
-                  description: 视频时长，单位为秒。 最小值：4。 最大值：15。
-                resolution:
-                  type: string
-                  title: Resolution
-                  description: 输出分辨率档位。
-                  enum:
-                    - 720p
-                  default: 720p
+                    - -1
+                  title: Duration
+                  type: integer
                 aspect_ratio:
-                  type: string
-                  title: Aspect Ratio
-                  description: 输出宽高比。
+                  default: adaptive
+                  description: 输出宽高比。 最大字符串长度：null。 最小字符串长度：null。
                   enum:
                     - adaptive
-                    - 4:3
                     - 1:1
                     - 3:4
+                    - 4:3
                     - 9:16
                     - 16:9
                     - 21:9
-                  default: 16:9
+                  title: Aspect Ratio
+                  type: string
                 generate_audio:
-                  type: boolean
-                  title: Generate Audio
-                  description: 为视频生成同步音频。
                   default: true
+                  description: 为视频生成同步音频。
+                  enum: []
+                  title: Generate Audio
+                  type: boolean
+                web_search:
+                  default: false
+                  description: 在通道支持时允许检索实时信息。
+                  enum: []
+                  title: Web Search
+                  type: boolean
+                watermark:
+                  default: false
+                  description: 添加上游水印。
+                  enum: []
+                  title: Watermark
+                  type: boolean
+                return_last_frame:
+                  default: false
+                  description: ""
+                  enum: []
+                  title: Return Last Frame
+                  type: boolean
+                real_person:
+                  default: true
+                  description: 参考素材是否包含真人（人脸）。默认为 true，会在创建任务前送审并替换为 assetId:// 引用；仅在确认素材不含人脸时设为
+                    false，以跳过审核并直接透传素材 URL。
+                  title: Real Person
+                  type: boolean
               required:
                 - model
                 - prompt
                 - image_urls
+              title: Seedance 2.0 图生视频(Lite)
+              type: object
             example:
               model: seedance-2.0-lite-i2v
               prompt: Animate the subject with a slow camera push-in, natural motion, and soft
                 cinematic lighting.
               image_urls:
                 - https://cdn.example.com/reference-1.jpg
-              duration: 5
               resolution: 720p
-              aspect_ratio: 16:9
+              duration: 5
+              aspect_ratio: adaptive
               generate_audio: true
       responses:
         "200":
@@ -110,28 +135,38 @@ paths:
           content:
             application/json:
               schema:
-                type: object
-                title: Task Submit Response
                 description: Standard response for task submission
+                example:
+                  code: 200
+                  data:
+                    task_id: video-task-abc123
+                  message: success
                 properties:
                   code:
-                    type: integer
                     description: HTTP 状态码。
+                    example: 200
+                    type: integer
                   data:
-                    type: object
-                    title: Task Submit Data
                     description: 响应数据。
                     properties:
                       task_id:
-                        type: string
                         description: 用于查询任务状态的 APIPod 任务 ID。
+                        example: video-task-abc123
+                        type: string
+                    required:
+                      - task_id
+                    title: Task Submit Data
+                    type: object
                   message:
-                    type: string
                     description: 响应消息。
+                    example: success
+                    type: string
                 required:
                   - code
                   - message
                   - data
+                title: Task Submit Response
+                type: object
               example:
                 code: 200
                 message: success
@@ -150,9 +185,9 @@ paths:
               "image_urls": [
                 "https://cdn.example.com/reference-1.jpg"
               ],
-              "duration": 5,
               "resolution": "720p",
-              "aspect_ratio": "16:9",
+              "duration": 5,
+              "aspect_ratio": "adaptive",
               "generate_audio": true
             }'
         - lang: Python
@@ -169,9 +204,9 @@ paths:
               "image_urls": [
                 "https://cdn.example.com/reference-1.jpg"
               ],
-              "duration": 5,
               "resolution": "720p",
-              "aspect_ratio": "16:9",
+              "duration": 5,
+              "aspect_ratio": "adaptive",
               "generate_audio": True
             }
 
@@ -212,9 +247,9 @@ paths:
               "image_urls": [
                 "https://cdn.example.com/reference-1.jpg"
               ],
-              "duration": 5,
               "resolution": "720p",
-              "aspect_ratio": "16:9",
+              "duration": 5,
+              "aspect_ratio": "adaptive",
               "generate_audio": true
             }`), &payload); err != nil {
                     panic(err)
@@ -257,9 +292,9 @@ paths:
               "image_urls": [
                 "https://cdn.example.com/reference-1.jpg"
               ],
-              "duration": 5,
               "resolution": "720p",
-              "aspect_ratio": "16:9",
+              "duration": 5,
+              "aspect_ratio": "adaptive",
               "generate_audio": true
             });
                 let response = Client::new()
@@ -290,9 +325,9 @@ paths:
                 "image_urls": [
                   "https://cdn.example.com/reference-1.jpg"
                 ],
-                "duration": 5,
                 "resolution": "720p",
-                "aspect_ratio": "16:9",
+                "duration": 5,
+                "aspect_ratio": "adaptive",
                 "generate_audio": true
               }
               ),

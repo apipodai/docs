@@ -7,7 +7,8 @@ info:
     transformation instructions across one or more source images. In APIPod, the
     public model ID is seedream-v4.5-edit. It supports image generation and
     editing, accepts image and text inputs, and returns results through
-    asynchronous image tasks.
+    asynchronous image tasks. The current APIPod model catalog marks it as
+    offline.
 servers:
   - url: https://api.apipod.ai
     description: Production
@@ -20,7 +21,8 @@ paths:
         transformation instructions across one or more source images. In APIPod,
         the public model ID is seedream-v4.5-edit. It supports image generation
         and editing, accepts image and text inputs, and returns results through
-        asynchronous image tasks.
+        asynchronous image tasks. The current APIPod model catalog marks it as
+        offline.
       operationId: create-seedream-4-5-image-to-image
       tags:
         - Seedream V4.5 Image to Image
@@ -31,35 +33,41 @@ paths:
         content:
           application/json:
             schema:
-              type: object
-              title: Seedream V4.5 Edit
+              description: ""
               properties:
                 model:
-                  type: string
-                  title: Model ID
                   description: Public APIPod model ID.
+                  title: Model ID
+                  type: string
                   const: seedream-v4.5-edit
                 prompt:
-                  type: string
-                  title: Prompt
                   description: Describe the content of the image to be edit.
+                  enum: []
                   maxLength: 4000
+                  minLength: null
+                  title: Prompt
+                  type: string
                 image_urls:
-                  type: array
+                  description: ""
+                  enum: []
+                  maxLength: null
+                  minLength: null
                   title: Input Images
+                  type: array
                   items:
                     type: string
                 quality:
-                  type: string
-                  title: Quality
+                  default: 2K
                   description: Output image resolution.
                   enum:
                     - 2K
                     - 4K
-                  default: 2K
-                aspect_ratio:
+                  maxLength: null
+                  minLength: null
+                  title: Quality
                   type: string
-                  title: Aspect ratio
+                aspect_ratio:
+                  default: 1:1
                   description: The generated image's width and height aspect ratio.
                   enum:
                     - 1:1
@@ -70,16 +78,24 @@ paths:
                     - 16:9
                     - 9:16
                     - 21:9
-                  default: 1:1
-                callback_url:
+                  maxLength: null
+                  minLength: null
+                  title: Aspect ratio
                   type: string
-                  title: Callback URL
-                  description: Callback Notifications URL.
+                callback_url:
                   default: ""
+                  description: Callback Notifications URL.
+                  enum: []
+                  maxLength: null
+                  minLength: null
+                  title: Callback URL
+                  type: string
               required:
                 - model
                 - prompt
                 - image_urls
+              title: Seedream V4.5 Edit
+              type: object
             example:
               model: seedream-v4.5-edit
               prompt: Animate the subject with a slow camera push-in, natural motion, and soft
@@ -94,26 +110,38 @@ paths:
           content:
             application/json:
               schema:
-                type: object
-                title: Task Submit Response
                 description: Standard response for task submission
+                example:
+                  code: 200
+                  data:
+                    task_id: ea481e2e-4900-4f68-bf6b-f32416ff10b3
+                  message: success
                 properties:
                   code:
+                    description: ""
+                    example: 200
                     type: integer
                   data:
-                    type: object
-                    title: Task Submit Data
                     description: Data content for task submission
                     properties:
                       task_id:
-                        type: string
                         description: generatation task id
+                        example: ea481e2e-4900-4f68-bf6b-f32416ff10b3
+                        type: string
+                    required:
+                      - task_id
+                    title: Task Submit Data
+                    type: object
                   message:
+                    description: ""
+                    example: success
                     type: string
                 required:
                   - code
                   - message
                   - data
+                title: Task Submit Response
+                type: object
               example:
                 code: 200
                 message: success

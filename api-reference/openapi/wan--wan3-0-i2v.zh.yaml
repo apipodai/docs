@@ -23,38 +23,42 @@ paths:
         content:
           application/json:
             schema:
-              type: object
-              title: WAN 3.0 图生视频
+              description: ""
               properties:
                 model:
-                  type: string
-                  title: Model ID
                   description: APIPod 公开模型 ID。
+                  title: Model ID
+                  type: string
                   const: wan3.0-i2v
                 prompt:
-                  type: string
-                  title: Prompt
                   description: 生成或编辑指令。 最大字符串长度：20000。 最小字符串长度：0。
-                image_urls:
-                  type: array
-                  title: Image Urls
-                  description: "首帧图片 URL，可选追加尾帧：传 1 个 URL 为首帧图生视频，传 2 个 URL 为首尾帧图生视频。"
-                  minItems: 1
-                  maxItems: 2
-                  items:
-                    type: string
-                resolution:
+                  enum: []
+                  title: Prompt
                   type: string
-                  title: Resolution
+                first_frame_image:
+                  default: ""
+                  description: 最大字符串长度：null。 最小字符串长度：null。
+                  enum: []
+                  title: First Frame Image
+                  type: string
+                last_frame_image:
+                  default: ""
+                  description: 最大字符串长度：null。 最小字符串长度：null。
+                  enum: []
+                  title: Last Frame Image
+                  type: string
+                resolution:
+                  default: 1080P
+                  description: 输出分辨率档位。 最大字符串长度：null。 最小字符串长度：null。
                   enum:
                     - 480P
                     - 720P
                     - 1080P
-                  default: 1080P
-                  description: 输出分辨率档位。
-                aspect_ratio:
+                  title: Resolution
                   type: string
-                  title: Aspect Ratio
+                aspect_ratio:
+                  default: adaptive
+                  description: 输出宽高比。 最大字符串长度：null。 最小字符串长度：null。
                   enum:
                     - adaptive
                     - 16:9
@@ -62,33 +66,35 @@ paths:
                     - 1:1
                     - 3:4
                     - 9:16
-                  default: adaptive
-                  description: 输出宽高比。
+                  title: Aspect Ratio
+                  type: string
                 duration:
-                  type: integer
-                  title: Duration
-                  enum:
-                    - -1
                   default: 5
                   description: 视频时长，单位为秒。 最小值：2。 最大值：30。
+                  enum:
+                    - -1
+                  title: Duration
+                  type: integer
                 generate_audio:
-                  type: boolean
-                  title: Generate Audio
                   default: true
                   description: 为视频生成同步音频。
-                watermark:
+                  enum: []
+                  title: Generate Audio
                   type: boolean
-                  title: Watermark
+                watermark:
                   default: false
                   description: 添加上游水印。
+                  enum: []
+                  title: Watermark
+                  type: boolean
               required:
                 - model
+              title: WAN 3.0 图生视频
+              type: object
             example:
               model: wan3.0-i2v
               prompt: Animate the subject with a slow camera push-in, natural motion, and soft
                 cinematic lighting.
-              image_urls:
-                - https://example.com/first-frame.png
               resolution: 1080P
               aspect_ratio: adaptive
               duration: 5
@@ -99,28 +105,38 @@ paths:
           content:
             application/json:
               schema:
-                type: object
-                title: Task Submit Response
                 description: Standard response for task submission
+                example:
+                  code: 200
+                  data:
+                    task_id: video-task-abc123
+                  message: success
                 properties:
                   code:
-                    type: integer
                     description: HTTP 状态码。
+                    example: 200
+                    type: integer
                   data:
-                    type: object
-                    title: Task Submit Data
                     description: 响应数据。
                     properties:
                       task_id:
-                        type: string
                         description: 用于查询任务状态的 APIPod 任务 ID。
+                        example: video-task-abc123
+                        type: string
+                    required:
+                      - task_id
+                    title: Task Submit Data
+                    type: object
                   message:
-                    type: string
                     description: 响应消息。
+                    example: success
+                    type: string
                 required:
                   - code
                   - message
                   - data
+                title: Task Submit Response
+                type: object
               example:
                 code: 200
                 message: success
@@ -136,7 +152,6 @@ paths:
               -d '{
               "model": "wan3.0-i2v",
               "prompt": "Animate the subject with a slow camera push-in, natural motion, and soft cinematic lighting.",
-              "image_urls": ["https://example.com/first-frame.png"],
               "resolution": "1080P",
               "aspect_ratio": "adaptive",
               "duration": 5,
@@ -153,7 +168,6 @@ paths:
             payload = {
               "model": "wan3.0-i2v",
               "prompt": "Animate the subject with a slow camera push-in, natural motion, and soft cinematic lighting.",
-              "image_urls": ["https://example.com/first-frame.png"],
               "resolution": "1080P",
               "aspect_ratio": "adaptive",
               "duration": 5,
@@ -194,7 +208,6 @@ paths:
                 if err := json.Unmarshal([]byte(`{
               "model": "wan3.0-i2v",
               "prompt": "Animate the subject with a slow camera push-in, natural motion, and soft cinematic lighting.",
-              "image_urls": ["https://example.com/first-frame.png"],
               "resolution": "1080P",
               "aspect_ratio": "adaptive",
               "duration": 5,
@@ -237,7 +250,6 @@ paths:
                 let payload = json!({
               "model": "wan3.0-i2v",
               "prompt": "Animate the subject with a slow camera push-in, natural motion, and soft cinematic lighting.",
-              "image_urls": ["https://example.com/first-frame.png"],
               "resolution": "1080P",
               "aspect_ratio": "adaptive",
               "duration": 5,
@@ -268,7 +280,6 @@ paths:
               {
                 "model": "wan3.0-i2v",
                 "prompt": "Animate the subject with a slow camera push-in, natural motion, and soft cinematic lighting.",
-                "image_urls": ["https://example.com/first-frame.png"],
                 "resolution": "1080P",
                 "aspect_ratio": "adaptive",
                 "duration": 5,

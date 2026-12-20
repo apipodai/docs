@@ -4,7 +4,7 @@ info:
   version: 1.0.0
   description: Sora 2 VIP 是 APIPod 为 Sora 2 提供的官方供应商路由 ID，公开契约支持 4、8、12
     秒视频以及可选首帧图片。在 APIPod 中，公开模型 ID 为
-    sora-2-vip，支持文生视频、图生视频；接受文本、图片输入，并通过异步视频任务返回结果。
+    sora-2-vip，支持文生视频、图生视频；接受文本、图片输入，并通过异步视频任务返回结果。当前 APIPod 模型目录将其标记为离线。
 servers:
   - url: https://api.apipod.ai
     description: 生产环境
@@ -14,7 +14,7 @@ paths:
       summary: 创建生成任务
       description: Sora 2 VIP 是 APIPod 为 Sora 2 提供的官方供应商路由 ID，公开契约支持 4、8、12
         秒视频以及可选首帧图片。在 APIPod 中，公开模型 ID 为
-        sora-2-vip，支持文生视频、图生视频；接受文本、图片输入，并通过异步视频任务返回结果。
+        sora-2-vip，支持文生视频、图生视频；接受文本、图片输入，并通过异步视频任务返回结果。当前 APIPod 模型目录将其标记为离线。
       operationId: create-sora-2-sora-2-vip
       tags:
         - Sora 2 Official API
@@ -25,41 +25,44 @@ paths:
         content:
           application/json:
             schema:
-              type: object
-              title: Sora 2(VIP)
+              description: ""
               properties:
                 model:
-                  type: string
-                  title: Model ID
                   description: APIPod 公开模型 ID。
+                  title: Model ID
+                  type: string
                   const: sora-2-vip
                 prompt:
-                  type: string
+                  description: 生成或编辑指令。 最大字符串长度：4000。 最小字符串长度：null。
+                  enum: []
                   title: Prompt
-                  description: 生成或编辑指令。 最大字符串长度：4000。
-                image_url:
                   type: string
+                image_url:
+                  description: 可公开访问的源图片 URL。 最大字符串长度：null。 最小字符串长度：null。
+                  enum: []
                   title: Image Url
-                  description: 可公开访问的源图片 URL。
+                  type: string
                 duration:
-                  type: integer
-                  title: Duration
-                  description: 视频时长，单位为秒。
+                  default: 8
+                  description: 视频时长，单位为秒。 最小值：null。 最大值：null。
                   enum:
                     - 8
                     - 12
-                  default: 8
+                  title: Duration
+                  type: integer
                 aspect_ratio:
-                  type: string
-                  title: Aspect Ratio
-                  description: 输出宽高比。
+                  default: 9:16
+                  description: 输出宽高比。 最大字符串长度：null。 最小字符串长度：null。
                   enum:
                     - 9:16
                     - 16:9
-                  default: 9:16
+                  title: Aspect Ratio
+                  type: string
               required:
                 - model
                 - prompt
+              title: Sora 2(VIP)
+              type: object
             example:
               model: sora-2-vip
               prompt: A cinematic tracking shot through a rain-soaked neon street, realistic
@@ -73,28 +76,38 @@ paths:
           content:
             application/json:
               schema:
-                type: object
-                title: Task Submit Response
                 description: Standard response for task submission
+                example:
+                  code: 200
+                  data:
+                    task_id: video-task-abc123
+                  message: success
                 properties:
                   code:
-                    type: integer
                     description: HTTP 状态码。
+                    example: 200
+                    type: integer
                   data:
-                    type: object
-                    title: Task Submit Data
                     description: 响应数据。
                     properties:
                       task_id:
-                        type: string
                         description: 用于查询任务状态的 APIPod 任务 ID。
+                        example: video-task-abc123
+                        type: string
+                    required:
+                      - task_id
+                    title: Task Submit Data
+                    type: object
                   message:
-                    type: string
                     description: 响应消息。
+                    example: success
+                    type: string
                 required:
                   - code
                   - message
                   - data
+                title: Task Submit Response
+                type: object
               example:
                 code: 200
                 message: success

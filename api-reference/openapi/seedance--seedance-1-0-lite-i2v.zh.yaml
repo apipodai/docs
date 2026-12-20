@@ -25,27 +25,28 @@ paths:
         content:
           application/json:
             schema:
-              type: object
-              title: Seedance 1.0 Lite Image to Video
+              description: ""
               properties:
                 model:
-                  type: string
-                  title: Model ID
                   description: APIPod 公开模型 ID。
+                  title: Model ID
+                  type: string
                   const: seedance-1.0-lite-i2v
                 prompt:
-                  type: string
+                  description: 生成或编辑指令。 最大字符串长度：2000。 最小字符串长度：null。
+                  enum: []
                   title: Prompt
-                  description: 生成或编辑指令。 最大字符串长度：2000。
+                  type: string
                 image_urls:
-                  type: array
+                  description: 可公开访问的源图片或参考图 URL。 最大字符串长度：null。 最小字符串长度：null。
+                  enum: []
                   title: Start End Frames
+                  type: array
                   items:
                     type: string
-                  description: 可公开访问的源图片或参考图 URL。
                 duration:
-                  type: integer
-                  title: Duration
+                  default: 5
+                  description: 视频时长，单位为秒。 最大字符串长度：null。 最小字符串长度：null。 最小值：null。 最大值：null。
                   enum:
                     - 4
                     - 5
@@ -56,25 +57,26 @@ paths:
                     - 10
                     - 11
                     - 12
-                  default: 5
-                  description: 视频时长，单位为秒。
+                  title: Duration
+                  type: integer
                 resolution:
-                  type: string
-                  title: Resolution
+                  default: 480p
+                  description: 输出分辨率档位。 最大字符串长度：null。 最小字符串长度：null。
                   enum:
                     - 480p
                     - 720p
                     - 1080p
-                  default: 480p
-                  description: 输出分辨率档位。
-                camera_fixed:
-                  type: boolean
-                  title: Camera Fixed
-                  default: false
-                  description: 是否保持镜头视角固定。
-                aspect_ratio:
+                  title: Resolution
                   type: string
-                  title: Aspect Ratio
+                camera_fixed:
+                  default: false
+                  description: 是否保持镜头视角固定。 最大字符串长度：null。 最小字符串长度：null。
+                  enum: []
+                  title: Camera Fixed
+                  type: boolean
+                aspect_ratio:
+                  default: adaptive
+                  description: 输出宽高比。 最大字符串长度：null。 最小字符串长度：null。
                   enum:
                     - adaptive
                     - 16:9
@@ -83,12 +85,14 @@ paths:
                     - 3:4
                     - 9:16
                     - 21:9
-                  default: adaptive
-                  description: 输出宽高比。
+                  title: Aspect Ratio
+                  type: string
               required:
                 - model
                 - prompt
                 - image_urls
+              title: Seedance 1.0 Lite Image to Video
+              type: object
             example:
               model: seedance-1.0-lite-i2v
               prompt: Animate the subject with a slow camera push-in, natural motion, and soft
@@ -104,28 +108,38 @@ paths:
           content:
             application/json:
               schema:
-                type: object
-                title: Task Submit Response
                 description: Standard response for task submission
+                example:
+                  code: 200
+                  data:
+                    task_id: video-task-abc123
+                  message: success
                 properties:
                   code:
-                    type: integer
                     description: HTTP 状态码。
+                    example: 200
+                    type: integer
                   data:
-                    type: object
-                    title: Task Submit Data
                     description: 响应数据。
                     properties:
                       task_id:
-                        type: string
                         description: 用于查询任务状态的 APIPod 任务 ID。
+                        example: video-task-abc123
+                        type: string
+                    required:
+                      - task_id
+                    title: Task Submit Data
+                    type: object
                   message:
-                    type: string
                     description: 响应消息。
+                    example: success
+                    type: string
                 required:
                   - code
                   - message
                   - data
+                title: Task Submit Response
+                type: object
               example:
                 code: 200
                 message: success

@@ -1,31 +1,12 @@
 {
-  "openapi": "3.0.4",
-  "info": {
-    "title": "WAN 2.7 Image Pro",
-    "version": "1.0.0",
-    "x-apipod-metadata": {
-      "modelId": "wan2.7-image-pro",
-      "modelType": "image",
-      "provider": "alibaba"
-    }
-  },
   "components": {
-    "securitySchemes": {
-      "apiKeyAuth": {
-        "type": "apiKey",
-        "in": "header",
-        "name": "Authorization",
-        "description": "APIPod API Key"
-      }
-    },
     "schemas": {
       "Input": {
-        "type": "object",
-        "title": "WAN 2.7 Image Pro",
+        "description": "",
         "properties": {
           "aspect_ratio": {
-            "type": "string",
-            "title": "Aspect Ratio",
+            "default": "16:9",
+            "description": "",
             "enum": [
               "1:1",
               "1:4",
@@ -42,53 +23,64 @@
               "9:16",
               "21:9"
             ],
-            "default": "16:9",
+            "maxLength": null,
+            "minLength": null,
+            "title": "Aspect Ratio",
+            "type": "string",
             "x-apipod-ui": {
               "component": "button-group"
             }
           },
           "model": {
-            "type": "string",
-            "title": "Model ID",
             "description": "模型标识符",
+            "title": "Model ID",
+            "type": "string",
             "x-apipod-ui": {
               "component": "hidden",
               "value": "{modelId}"
             }
           },
           "n": {
-            "type": "integer",
-            "title": "Number of images",
+            "default": 1,
+            "description": "",
             "enum": [
               "1",
               "2",
               "3",
               "4"
             ],
-            "default": 1,
+            "maximum": null,
+            "minimum": null,
+            "title": "Number of images",
+            "type": "integer",
             "x-apipod-ui": {
               "component": "button-group"
             }
           },
           "prompt": {
-            "type": "string",
-            "title": "Prompt",
             "default": "",
+            "description": "",
+            "enum": [],
             "maxLength": 5000,
+            "minLength": null,
+            "title": "Prompt",
+            "type": "string",
             "x-apipod-ui": {
               "component": "textarea"
             }
           },
           "size": {
-            "type": "string",
-            "title": "Size",
+            "default": "2K",
             "description": "Output image resolution.",
             "enum": [
               "1K",
               "2K",
               "4K"
             ],
-            "default": "2K",
+            "maxLength": null,
+            "minLength": null,
+            "title": "Size",
+            "type": "string",
             "x-apipod-ui": {
               "component": "button-group",
               "labels": {
@@ -98,19 +90,21 @@
             }
           },
           "thinking_mode": {
-            "type": "boolean",
-            "title": "Thinking Mode",
-            "description": "when enabled, the model will enhance reasoning capabilities to improve image generation quality, but it will increase generation time.",
             "default": true,
+            "description": "when enabled, the model will enhance reasoning capabilities to improve image generation quality, but it will increase generation time.",
+            "enum": [],
+            "title": "Thinking Mode",
+            "type": "boolean",
             "x-apipod-ui": {
               "component": "switch"
             }
           },
           "watermark": {
-            "type": "boolean",
-            "title": "Watermark",
-            "description": "Whether to add a watermark, which will be placed in the bottom right corner of the image.",
             "default": false,
+            "description": "Whether to add a watermark, which will be placed in the bottom right corner of the image.",
+            "enum": [],
+            "title": "Watermark",
+            "type": "boolean",
             "x-apipod-ui": {
               "component": "switch"
             }
@@ -120,6 +114,8 @@
           "model",
           "prompt"
         ],
+        "title": "WAN 2.7 Image Pro",
+        "type": "object",
         "x-apipod-order-properties": [
           "model",
           "prompt",
@@ -131,31 +127,44 @@
         ]
       },
       "Output": {
-        "type": "",
         "x-apipod-display": {
-          "component": "image"
+          "component": "image",
+          "streaming": false
         }
       },
       "SubmitResponse": {
-        "type": "object",
-        "title": "Task Submit Response",
         "description": "Standard response for task submission",
+        "example": {
+          "code": 200,
+          "data": {
+            "task_id": "ea481e2e-4900-4f68-bf6b-f32416ff10b3"
+          },
+          "message": "success"
+        },
         "properties": {
           "code": {
+            "description": "",
+            "example": 200,
             "type": "integer"
           },
           "data": {
-            "type": "object",
-            "title": "Task Submit Data",
             "description": "Data content for task submission",
             "properties": {
               "task_id": {
-                "type": "string",
-                "description": "generatation task id"
+                "description": "generatation task id",
+                "example": "ea481e2e-4900-4f68-bf6b-f32416ff10b3",
+                "type": "string"
               }
-            }
+            },
+            "required": [
+              "task_id"
+            ],
+            "title": "Task Submit Data",
+            "type": "object"
           },
           "message": {
+            "description": "",
+            "example": "success",
             "type": "string"
           }
         },
@@ -163,50 +172,74 @@
           "code",
           "message",
           "data"
-        ]
+        ],
+        "title": "Task Submit Response",
+        "type": "object"
       },
       "TaskStatusResponse": {
-        "type": "object",
-        "title": "Task Status Response",
         "description": "Standard response for task status polling",
+        "example": {
+          "code": 200,
+          "data": {
+            "completed_at": 1764559663,
+            "result": [
+              "https://s.apipod.ai/images/2025/12/01/xxx.png"
+            ],
+            "status": "completed",
+            "task_id": "ea481e2e-4900-4f68-bf6b-f32416ff10b3"
+          },
+          "message": "success"
+        },
         "properties": {
           "code": {
+            "description": "",
+            "example": 200,
             "type": "integer"
           },
           "data": {
-            "type": "object",
-            "title": "Task Status Data",
             "description": "Data content for task status",
             "properties": {
               "completed_at": {
-                "type": "integer",
-                "description": "completed timestamp"
+                "description": "completed timestamp",
+                "example": 1764559663,
+                "type": "integer"
               },
               "result": {
-                "type": "array",
                 "description": "generated image url list",
                 "items": {
-                  "type": "string",
-                  "description": "image url"
-                }
+                  "description": "image url",
+                  "example": "https://s.apipod.ai/images/2025/12/01/xxx.png",
+                  "type": "string"
+                },
+                "type": "array"
               },
               "status": {
-                "type": "string",
                 "description": "task status",
                 "enum": [
                   "pending",
                   "processing",
                   "completed",
                   "failed"
-                ]
+                ],
+                "example": "completed",
+                "type": "string"
               },
               "task_id": {
-                "type": "string",
-                "description": "generatation task id"
+                "description": "generatation task id",
+                "example": "ea481e2e-4900-4f68-bf6b-f32416ff10b3",
+                "type": "string"
               }
-            }
+            },
+            "required": [
+              "task_id",
+              "status"
+            ],
+            "title": "Task Status Data",
+            "type": "object"
           },
           "message": {
+            "description": "",
+            "example": "success",
             "type": "string"
           }
         },
@@ -214,63 +247,138 @@
           "code",
           "message",
           "data"
-        ]
+        ],
+        "title": "Task Status Response",
+        "type": "object"
+      }
+    },
+    "securitySchemes": {
+      "apiKeyAuth": {
+        "description": "APIPod API Key",
+        "in": "header",
+        "name": "Authorization",
+        "type": "apiKey"
       }
     }
   },
+  "info": {
+    "description": "",
+    "title": "WAN 2.7 Image Pro",
+    "version": "1.0.0",
+    "x-apipod-metadata": {
+      "category": "",
+      "modelId": "wan2.7-image-pro",
+      "modelType": "image",
+      "provider": "alibaba"
+    }
+  },
+  "openapi": "3.0.4",
   "paths": {
     "/v1/images/generations": {
       "post": {
-        "summary": "image API",
         "requestBody": {
-          "required": true,
           "content": {
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/Input"
               }
             }
-          }
+          },
+          "required": true
         },
         "responses": {
           "200": {
-            "description": "Success",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/SubmitResponse"
                 }
               }
-            }
+            },
+            "description": "Success"
           }
         },
-        "x-apipod-mode": "async",
+        "security": [
+          {
+            "apiKeyAuth": []
+          }
+        ],
+        "summary": "image API",
         "x-apipod-async": {
-          "taskIdField": "data.task_id",
-          "statusPath": "/v1/images/status/{task_id}",
           "polling": {
-            "interval": 2000,
-            "maxAttempts": 300,
-            "statusField": "data.status",
-            "outputField": "data.result",
             "completedValues": [
               "completed"
             ],
             "failedValues": [
               "failed",
               "error"
-            ]
-          }
-        }
+            ],
+            "interval": 2000,
+            "maxAttempts": 300,
+            "outputField": "data.result",
+            "statusField": "data.status"
+          },
+          "statusMethod": "GET",
+          "statusPath": "/v1/images/status/{task_id}",
+          "statusResponseFields": [
+            {
+              "description": "generatation task id",
+              "example": "ea481e2e-4900-4f68-bf6b-f32416ff10b3",
+              "name": "task_id",
+              "required": true,
+              "type": "string"
+            },
+            {
+              "description": "task status",
+              "enumValues": [
+                "pending",
+                "processing",
+                "completed",
+                "failed"
+              ],
+              "example": "completed",
+              "name": "status",
+              "required": true,
+              "type": "string"
+            },
+            {
+              "description": "generated image url list",
+              "items": {
+                "description": "image url",
+                "example": "https://s.apipod.ai/images/2025/12/01/xxx.png",
+                "name": "url",
+                "type": "string"
+              },
+              "name": "result",
+              "type": "array"
+            },
+            {
+              "description": "completed timestamp",
+              "example": 1764559663,
+              "name": "completed_at",
+              "type": "integer"
+            }
+          ],
+          "submitResponseFields": [
+            {
+              "description": "generatation task id",
+              "example": "ea481e2e-4900-4f68-bf6b-f32416ff10b3",
+              "name": "task_id",
+              "required": true,
+              "type": "string"
+            }
+          ],
+          "taskIdField": "data.task_id"
+        },
+        "x-apipod-mode": "async"
       }
     },
     "/v1/images/status/{task_id}": {
       "get": {
-        "summary": "WAN 2.7 Image Pro Task Status",
         "parameters": [
           {
-            "name": "task_id",
             "in": "path",
+            "name": "task_id",
             "required": true,
             "schema": {
               "type": "string"
@@ -279,16 +387,22 @@
         ],
         "responses": {
           "200": {
-            "description": "Task status",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/TaskStatusResponse"
                 }
               }
-            }
+            },
+            "description": "Task status"
           }
         },
+        "security": [
+          {
+            "apiKeyAuth": []
+          }
+        ],
+        "summary": "WAN 2.7 Image Pro Task Status",
         "x-apipod-mode": "async-status"
       }
     }

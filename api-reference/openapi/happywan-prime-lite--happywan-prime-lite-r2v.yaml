@@ -33,7 +33,73 @@ paths:
         content:
           application/json:
             schema:
+              description: Value-priced accelerated HappyWan Prime Reference-to-Video API
+                fusing up to 50 images, 10 videos, and 10 audios into 10-45s
+                clips with native audio.
               properties:
+                model:
+                  description: Public APIPod model ID.
+                  title: Model ID
+                  type: string
+                  const: happywan-prime-lite-r2v
+                prompt:
+                  description: Prompt referencing your uploaded images, videos, and audio assets.
+                  enum: []
+                  maxLength: 25000
+                  minLength: 1
+                  title: Prompt
+                  type: string
+                negative_prompt:
+                  default: ""
+                  description: Optional elements to avoid in the generated video.
+                  enum: []
+                  maxLength: 2500
+                  minLength: 1
+                  title: Negative Prompt
+                  type: string
+                image_urls:
+                  description: Up to 50 public HTTP(S) reference image URLs.
+                  enum: []
+                  items:
+                    type: string
+                  maxItems: 50
+                  title: Reference Images
+                  type: array
+                video_urls:
+                  description: Up to 10 public HTTP(S) reference video URLs (no extra input-video
+                    surcharge).
+                  enum: []
+                  items:
+                    type: string
+                  maxItems: 10
+                  title: Reference Videos
+                  type: array
+                audio_urls:
+                  description: Up to 10 public HTTP(S) reference audio URLs (each <= 10s; requires
+                    at least 1 image or video).
+                  enum: []
+                  items:
+                    type: string
+                  maxItems: 10
+                  title: Reference Audios
+                  type: array
+                duration:
+                  default: 10
+                  description: Duration in seconds (10-45).
+                  enum: []
+                  maximum: 45
+                  minimum: 10
+                  title: Duration
+                  type: integer
+                resolution:
+                  default: 720p
+                  description: Output video resolution
+                  enum:
+                    - 480p
+                    - 720p
+                    - 1080p
+                  title: Resolution
+                  type: string
                 aspect_ratio:
                   default: 16:9
                   description: Output aspect ratio.
@@ -45,94 +111,63 @@ paths:
                     - 3:4
                     - 21:9
                     - adaptive
+                  title: Aspect Ratio
                   type: string
-                audio_urls:
-                  description: Up to 10 public HTTP(S) reference audio URLs (each <= 10s; requires
-                    at least 1 image or video).
-                  items:
-                    format: uri
-                    type: string
-                  maxItems: 10
-                  type: array
-                callback_url:
-                  description: Optional webhook callback URL.
-                  format: uri
-                  type: string
-                duration:
-                  default: 10
-                  description: Duration in seconds (10-45).
-                  maximum: 45
-                  minimum: 10
-                  type: integer
-                image_urls:
-                  description: Up to 50 public HTTP(S) reference image URLs.
-                  items:
-                    format: uri
-                    type: string
-                  maxItems: 50
-                  type: array
-                model:
-                  enum:
-                    - happywan-prime-lite-r2v
-                  type: string
-                  const: happywan-prime-lite-r2v
-                  description: Public APIPod model ID.
-                  default: happywan-prime-lite-r2v
-                negative_prompt:
-                  description: Optional elements to avoid in the generated video.
-                  maxLength: 2500
-                  type: string
-                prompt:
-                  description: Prompt referencing your uploaded images, video, and audio assets.
-                  maxLength: 25000
-                  minLength: 1
-                  type: string
-                resolution:
-                  default: 720p
-                  description: Output video resolution ($0.042/s at 480p, $0.084/s at 720p,
-                    $0.168/s at 1080p).
-                  enum:
-                    - 480p
-                    - 720p
-                    - 1080p
-                  type: string
-                video_urls:
-                  description: Up to 10 public HTTP(S) reference video URLs (no extra input-video
-                    surcharge).
-                  items:
-                    format: uri
-                    type: string
-                  maxItems: 10
-                  type: array
               required:
                 - model
                 - prompt
+              title: HappyWan Prime Lite Reference to Video
               type: object
             example:
-              aspect_ratio: 16:9
-              audio_urls:
-                - https://cdn.example.com/reference.mp3
-              duration: 10
-              image_urls:
-                - https://cdn.example.com/reference-1.jpg
               model: happywan-prime-lite-r2v
               prompt: A cinematic tracking shot through a rain-soaked neon street, realistic
                 motion, synchronized ambient sound.
-              resolution: 720p
+              image_urls:
+                - https://cdn.example.com/reference-1.jpg
               video_urls:
                 - https://cdn.example.com/reference.mp4
+              audio_urls:
+                - https://cdn.example.com/reference.mp3
+              duration: 10
+              resolution: 720p
+              aspect_ratio: 16:9
       responses:
         "200":
           description: Task accepted
           content:
             application/json:
               schema:
-                properties:
+                description: Standard response for task submission
+                example:
+                  code: 200
                   data:
+                    task_id: video-task-abc123
+                  message: success
+                properties:
+                  code:
+                    description: ""
+                    example: 200
+                    type: integer
+                  data:
+                    description: Data content for task submission
                     properties:
                       task_id:
+                        description: generation task id
+                        example: video-task-abc123
                         type: string
+                    required:
+                      - task_id
+                    title: Task Submit Data
                     type: object
+                  message:
+                    description: ""
+                    example: success
+                    type: string
+                required:
+                  - code
+                  - message
+                  - data
+                title: Task Submit Response
                 type: object
               example:
                 code: 200
@@ -147,20 +182,20 @@ paths:
               -H "Authorization: Bearer $APIPOD_API_KEY" \
               -H "Content-Type: application/json" \
               -d '{
-              "aspect_ratio": "16:9",
+              "model": "happywan-prime-lite-r2v",
+              "prompt": "A cinematic tracking shot through a rain-soaked neon street, realistic motion, synchronized ambient sound.",
+              "image_urls": [
+                "https://cdn.example.com/reference-1.jpg"
+              ],
+              "video_urls": [
+                "https://cdn.example.com/reference.mp4"
+              ],
               "audio_urls": [
                 "https://cdn.example.com/reference.mp3"
               ],
               "duration": 10,
-              "image_urls": [
-                "https://cdn.example.com/reference-1.jpg"
-              ],
-              "model": "happywan-prime-lite-r2v",
-              "prompt": "A cinematic tracking shot through a rain-soaked neon street, realistic motion, synchronized ambient sound.",
               "resolution": "720p",
-              "video_urls": [
-                "https://cdn.example.com/reference.mp4"
-              ]
+              "aspect_ratio": "16:9"
             }'
         - lang: Python
           label: Python
@@ -171,20 +206,20 @@ paths:
 
 
             payload = {
-              "aspect_ratio": "16:9",
+              "model": "happywan-prime-lite-r2v",
+              "prompt": "A cinematic tracking shot through a rain-soaked neon street, realistic motion, synchronized ambient sound.",
+              "image_urls": [
+                "https://cdn.example.com/reference-1.jpg"
+              ],
+              "video_urls": [
+                "https://cdn.example.com/reference.mp4"
+              ],
               "audio_urls": [
                 "https://cdn.example.com/reference.mp3"
               ],
               "duration": 10,
-              "image_urls": [
-                "https://cdn.example.com/reference-1.jpg"
-              ],
-              "model": "happywan-prime-lite-r2v",
-              "prompt": "A cinematic tracking shot through a rain-soaked neon street, realistic motion, synchronized ambient sound.",
               "resolution": "720p",
-              "video_urls": [
-                "https://cdn.example.com/reference.mp4"
-              ]
+              "aspect_ratio": "16:9"
             }
 
 
@@ -219,20 +254,20 @@ paths:
             func main() {
                 payload := map[string]any{}
                 if err := json.Unmarshal([]byte(`{
-              "aspect_ratio": "16:9",
+              "model": "happywan-prime-lite-r2v",
+              "prompt": "A cinematic tracking shot through a rain-soaked neon street, realistic motion, synchronized ambient sound.",
+              "image_urls": [
+                "https://cdn.example.com/reference-1.jpg"
+              ],
+              "video_urls": [
+                "https://cdn.example.com/reference.mp4"
+              ],
               "audio_urls": [
                 "https://cdn.example.com/reference.mp3"
               ],
               "duration": 10,
-              "image_urls": [
-                "https://cdn.example.com/reference-1.jpg"
-              ],
-              "model": "happywan-prime-lite-r2v",
-              "prompt": "A cinematic tracking shot through a rain-soaked neon street, realistic motion, synchronized ambient sound.",
               "resolution": "720p",
-              "video_urls": [
-                "https://cdn.example.com/reference.mp4"
-              ]
+              "aspect_ratio": "16:9"
             }`), &payload); err != nil {
                     panic(err)
                 }
@@ -269,20 +304,20 @@ paths:
 
             async fn main() -> Result<(), Box<dyn std::error::Error>> {
                 let payload = json!({
-              "aspect_ratio": "16:9",
+              "model": "happywan-prime-lite-r2v",
+              "prompt": "A cinematic tracking shot through a rain-soaked neon street, realistic motion, synchronized ambient sound.",
+              "image_urls": [
+                "https://cdn.example.com/reference-1.jpg"
+              ],
+              "video_urls": [
+                "https://cdn.example.com/reference.mp4"
+              ],
               "audio_urls": [
                 "https://cdn.example.com/reference.mp3"
               ],
               "duration": 10,
-              "image_urls": [
-                "https://cdn.example.com/reference-1.jpg"
-              ],
-              "model": "happywan-prime-lite-r2v",
-              "prompt": "A cinematic tracking shot through a rain-soaked neon street, realistic motion, synchronized ambient sound.",
               "resolution": "720p",
-              "video_urls": [
-                "https://cdn.example.com/reference.mp4"
-              ]
+              "aspect_ratio": "16:9"
             });
                 let response = Client::new()
                     .post("https://api.apipod.ai/v1/videos/generations")
@@ -307,20 +342,20 @@ paths:
               },
               body: JSON.stringify(
               {
-                "aspect_ratio": "16:9",
+                "model": "happywan-prime-lite-r2v",
+                "prompt": "A cinematic tracking shot through a rain-soaked neon street, realistic motion, synchronized ambient sound.",
+                "image_urls": [
+                  "https://cdn.example.com/reference-1.jpg"
+                ],
+                "video_urls": [
+                  "https://cdn.example.com/reference.mp4"
+                ],
                 "audio_urls": [
                   "https://cdn.example.com/reference.mp3"
                 ],
                 "duration": 10,
-                "image_urls": [
-                  "https://cdn.example.com/reference-1.jpg"
-                ],
-                "model": "happywan-prime-lite-r2v",
-                "prompt": "A cinematic tracking shot through a rain-soaked neon street, realistic motion, synchronized ambient sound.",
                 "resolution": "720p",
-                "video_urls": [
-                  "https://cdn.example.com/reference.mp4"
-                ]
+                "aspect_ratio": "16:9"
               }
               ),
             });

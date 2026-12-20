@@ -4,7 +4,7 @@ info:
   version: 1.0.0
   description: Seedream 5.0 Lite 是 APIPod 在 Seedream 5
     系列中开放的效率型文生图路由，面向提示词驱动和灵活的高分辨率图片生成。在 APIPod 中，公开模型 ID 为
-    seedream-5.0-lite，支持文生图；接受文本输入，并通过异步图片任务返回结果。
+    seedream-5.0-lite，支持文生图；接受文本输入，并通过异步图片任务返回结果。当前 APIPod 模型目录将其标记为离线。
 servers:
   - url: https://api.apipod.ai
     description: 生产环境
@@ -14,7 +14,7 @@ paths:
       summary: 创建生成任务
       description: Seedream 5.0 Lite 是 APIPod 在 Seedream 5
         系列中开放的效率型文生图路由，面向提示词驱动和灵活的高分辨率图片生成。在 APIPod 中，公开模型 ID 为
-        seedream-5.0-lite，支持文生图；接受文本输入，并通过异步图片任务返回结果。
+        seedream-5.0-lite，支持文生图；接受文本输入，并通过异步图片任务返回结果。当前 APIPod 模型目录将其标记为离线。
       operationId: create-seedream-5-0-lite-text-to-image
       tags:
         - Seedream 5.0 Lite Text to Image
@@ -25,30 +25,29 @@ paths:
         content:
           application/json:
             schema:
-              type: object
-              title: Seedream 5.0 Lite
+              description: ""
               properties:
                 model:
-                  type: string
-                  title: Model ID
                   description: APIPod 公开模型 ID。
+                  title: Model ID
+                  type: string
                   const: seedream-5.0-lite
                 prompt:
-                  type: string
+                  description: 生成或编辑指令。 最大字符串长度：2000。 最小字符串长度：null。
+                  enum: []
                   title: Prompt
-                  description: 生成或编辑指令。 最大字符串长度：2000。
-                quality:
                   type: string
-                  title: Quality
-                  description: 输出质量或图片分辨率档位。
+                quality:
+                  default: 2K
+                  description: 输出质量或图片分辨率档位。 最大字符串长度：null。 最小字符串长度：null。
                   enum:
                     - 2K
                     - 3K
-                  default: 2K
-                aspect_ratio:
+                  title: Quality
                   type: string
-                  title: Aspect Ratio
-                  description: 输出宽高比。
+                aspect_ratio:
+                  default: 1:1
+                  description: 输出宽高比。 最大字符串长度：null。 最小字符串长度：null。
                   enum:
                     - 1:1
                     - 2:3
@@ -58,10 +57,13 @@ paths:
                     - 16:9
                     - 9:16
                     - 21:9
-                  default: 1:1
+                  title: Aspect Ratio
+                  type: string
               required:
                 - model
                 - prompt
+              title: Seedream 5.0 Lite
+              type: object
             example:
               model: seedream-5.0-lite
               prompt: A premium product photograph on a dark studio set, precise typography,
@@ -74,28 +76,38 @@ paths:
           content:
             application/json:
               schema:
-                type: object
-                title: Task Submit Response
                 description: Standard response for task submission
+                example:
+                  code: 200
+                  data:
+                    task_id: ea481e2e-4900-4f68-bf6b-f32416ff10b3
+                  message: success
                 properties:
                   code:
-                    type: integer
                     description: HTTP 状态码。
+                    example: 200
+                    type: integer
                   data:
-                    type: object
-                    title: Task Submit Data
                     description: 响应数据。
                     properties:
                       task_id:
-                        type: string
                         description: 用于查询任务状态的 APIPod 任务 ID。
+                        example: ea481e2e-4900-4f68-bf6b-f32416ff10b3
+                        type: string
+                    required:
+                      - task_id
+                    title: Task Submit Data
+                    type: object
                   message:
-                    type: string
                     description: 响应消息。
+                    example: success
+                    type: string
                 required:
                   - code
                   - message
                   - data
+                title: Task Submit Response
+                type: object
               example:
                 code: 200
                 message: success

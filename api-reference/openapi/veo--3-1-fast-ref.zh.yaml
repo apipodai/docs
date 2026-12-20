@@ -4,7 +4,7 @@ info:
   version: 1.0.0
   description: Veo 3.1 Fast Ref 是 Google Veo 3.1 的多参考图视频路由，可使用最多 3
     张主体或风格参考图控制角色、光线和色调的一致性。在 APIPod 中，公开模型 ID 为
-    veo3-1-fast-ref，支持图生视频；接受文本、图片输入，并通过异步视频任务返回结果。
+    veo3-1-fast-ref，支持参考生视频；接受文本、图片输入，并通过异步视频任务返回结果。
 servers:
   - url: https://api.apipod.ai
     description: 生产环境
@@ -14,7 +14,7 @@ paths:
       summary: 创建生成任务
       description: Veo 3.1 Fast Ref 是 Google Veo 3.1 的多参考图视频路由，可使用最多 3
         张主体或风格参考图控制角色、光线和色调的一致性。在 APIPod 中，公开模型 ID 为
-        veo3-1-fast-ref，支持图生视频；接受文本、图片输入，并通过异步视频任务返回结果。
+        veo3-1-fast-ref，支持参考生视频；接受文本、图片输入，并通过异步视频任务返回结果。
       operationId: create-veo-3-1-fast-ref
       tags:
         - Veo 3.1 Fast Reference
@@ -25,55 +25,53 @@ paths:
         content:
           application/json:
             schema:
-              type: object
-              title: VEO 3.1 Fast Reference
+              description: ""
               properties:
                 model:
-                  type: string
-                  title: Model ID
                   description: APIPod 公开模型 ID。
+                  title: Model ID
+                  type: string
                   const: veo3-1-fast-ref
                 prompt:
-                  type: string
+                  description: 生成或编辑指令。 最大字符串长度：4000。 最小字符串长度：1。
+                  enum: []
                   title: Prompt
-                  description: 生成或编辑指令。 最大字符串长度：4000。
+                  type: string
                 image_urls:
-                  type: array
+                  description: 可公开访问的源图片或参考图 URL。
                   title: Reference images
+                  type: array
                   items:
                     type: string
-                  description: 可公开访问的源图片或参考图 URL。
-                aspect_ratio:
+                resolution:
+                  default: 720p
+                  description: 输出分辨率档位。
+                  enum:
+                    - 720p
+                    - 1080p
+                  title: Resolution
                   type: string
-                  title: Aspect ratio
+                aspect_ratio:
+                  default: 16:9
                   description: 输出宽高比。
                   enum:
                     - 16:9
                     - 9:16
-                  default: 16:9
-                resolution:
+                  title: Aspect ratio
                   type: string
-                  title: Resolution
-                  description: 输出分辨率，支持 720p 和 1080p；4k 输出请使用对应的 -4k 模型。
-                  enum:
-                    - 720p
-                    - 1080p
-                  default: 720p
-                callback_url:
-                  type: string
-                  title: Callback URL
-                  description: 接收任务完成通知的 HTTPS 地址。
-                  default: ""
               required:
                 - model
                 - prompt
                 - image_urls
+              title: VEO 3.1 Fast Reference
+              type: object
             example:
               model: veo3-1-fast-ref
               prompt: A cinematic tracking shot through a rain-soaked neon street, realistic
                 motion, synchronized ambient sound.
               image_urls:
                 - https://cdn.example.com/reference-1.jpg
+              resolution: 720p
               aspect_ratio: 16:9
       responses:
         "200":
@@ -81,28 +79,38 @@ paths:
           content:
             application/json:
               schema:
-                type: object
-                title: Task Submit Response
                 description: Standard response for task submission
+                example:
+                  code: 200
+                  data:
+                    task_id: video-task-abc123
+                  message: success
                 properties:
                   code:
-                    type: integer
                     description: HTTP 状态码。
+                    example: 200
+                    type: integer
                   data:
-                    type: object
-                    title: Task Submit Data
                     description: 响应数据。
                     properties:
                       task_id:
-                        type: string
                         description: 用于查询任务状态的 APIPod 任务 ID。
+                        example: video-task-abc123
+                        type: string
+                    required:
+                      - task_id
+                    title: Task Submit Data
+                    type: object
                   message:
-                    type: string
                     description: 响应消息。
+                    example: success
+                    type: string
                 required:
                   - code
                   - message
                   - data
+                title: Task Submit Response
+                type: object
               example:
                 code: 200
                 message: success
@@ -121,6 +129,7 @@ paths:
               "image_urls": [
                 "https://cdn.example.com/reference-1.jpg"
               ],
+              "resolution": "720p",
               "aspect_ratio": "16:9"
             }'
         - lang: Python
@@ -137,6 +146,7 @@ paths:
               "image_urls": [
                 "https://cdn.example.com/reference-1.jpg"
               ],
+              "resolution": "720p",
               "aspect_ratio": "16:9"
             }
 
@@ -177,6 +187,7 @@ paths:
               "image_urls": [
                 "https://cdn.example.com/reference-1.jpg"
               ],
+              "resolution": "720p",
               "aspect_ratio": "16:9"
             }`), &payload); err != nil {
                     panic(err)
@@ -219,6 +230,7 @@ paths:
               "image_urls": [
                 "https://cdn.example.com/reference-1.jpg"
               ],
+              "resolution": "720p",
               "aspect_ratio": "16:9"
             });
                 let response = Client::new()
@@ -249,6 +261,7 @@ paths:
                 "image_urls": [
                   "https://cdn.example.com/reference-1.jpg"
                 ],
+                "resolution": "720p",
                 "aspect_ratio": "16:9"
               }
               ),

@@ -1,0 +1,506 @@
+{
+  "components": {
+    "schemas": {
+      "Input": {
+        "description": "",
+        "properties": {
+          "aspect_ratio": {
+            "default": "auto",
+            "description": "Aspect ratio of the output image. ",
+            "enum": [
+              "auto",
+              "1:1",
+              "1:2",
+              "1:3",
+              "2:1",
+              "2:3",
+              "3:1",
+              "3:2",
+              "3:4",
+              "4:3",
+              "4:5",
+              "5:4",
+              "16:9",
+              "9:16",
+              "21:9",
+              "9:21"
+            ],
+            "title": "Aspect Ratio",
+            "type": "string",
+            "x-apipod-ui": {
+              "component": "select"
+            }
+          },
+          "background": {
+            "default": "auto",
+            "description": "Background for image generation: transparent requires PNG or WebP output format.",
+            "enum": [
+              "auto",
+              "opaque",
+              "transparent"
+            ],
+            "title": "Background",
+            "type": "string",
+            "x-apipod-logic": [
+              {
+                "action": "disableOption",
+                "neq": "png",
+                "targetOption": "transparent",
+                "when": "output_format"
+              }
+            ],
+            "x-apipod-ui": {
+              "component": "button-group"
+            }
+          },
+          "complexity": {
+            "default": "high",
+            "description": "Independent of image quality, defaults to high, with no additional fees and no increase in image token consumption. It mainly controls the complexity of generated images.",
+            "enum": [
+              "low",
+              "medium",
+              "high"
+            ],
+            "title": "Complexity",
+            "type": "string",
+            "x-apipod-ui": {
+              "component": "button-group"
+            }
+          },
+          "frame_count": {
+            "default": 9,
+            "description": "Number of frames. auto value is 9,this parameter is supported only when the output format is GIF.",
+            "maximum": 64,
+            "minimum": 2,
+            "title": "Frame Count",
+            "type": "integer",
+            "x-apipod-logic": [
+              {
+                "action": "hide",
+                "neq": "gif",
+                "targetOption": "",
+                "when": "output_format"
+              }
+            ],
+            "x-apipod-ui": {
+              "component": "number-input"
+            }
+          },
+          "frame_duration_ms": {
+            "default": 200,
+            "description": "Duration of each frame in milliseconds. default is 200ms, you can also pass any integer from 20 to 2000; values are rounded to a multiple of 10 ms. This parameter is supported only when the output format is GIF.\n",
+            "maximum": 2000,
+            "minimum": 20,
+            "title": "Frame Duration Ms",
+            "type": "integer",
+            "x-apipod-logic": [
+              {
+                "action": "hide",
+                "neq": "gif",
+                "targetOption": "",
+                "when": "output_format"
+              }
+            ],
+            "x-apipod-ui": {
+              "component": "number-input"
+            }
+          },
+          "image_urls": {
+            "description": "Up to 16 publicly accessible HTTP(S) reference image links. After inputting, it enters edit mode. ",
+            "enum": [],
+            "title": "Image Urls",
+            "type": "array",
+            "x-apipod-ui": {
+              "component": "image-upload",
+              "maxCount": 16
+            }
+          },
+          "model": {
+            "description": "模型标识符",
+            "title": "Model ID",
+            "type": "string",
+            "x-apipod-ui": {
+              "component": "hidden",
+              "value": "{modelId}"
+            }
+          },
+          "output_format": {
+            "default": "png",
+            "description": "Output format. gif is only available for text-to-image and does not support output_compression or transparent backgrounds; svg is not available on GPT Image 2.6 Lite.",
+            "enum": [
+              "png",
+              "jpeg",
+              "webp",
+              "gif"
+            ],
+            "title": "Output Format",
+            "type": "string",
+            "x-apipod-ui": {
+              "component": "button-group"
+            }
+          },
+          "prompt": {
+            "default": "",
+            "description": "Content to generate or modify: subject, scene, composition, style, lighting, and parts that must remain unchanged. ",
+            "maxLength": 20000,
+            "minLength": 1,
+            "title": "Prompt",
+            "type": "string",
+            "x-apipod-ui": {
+              "component": "textarea"
+            }
+          },
+          "quality": {
+            "default": "auto",
+            "description": "Image generation quality. The higher the quality, the more Tokens are consumed for output, and the higher the cost.",
+            "enum": [
+              "auto",
+              "low",
+              "medium",
+              "high",
+              "xhigh",
+              "max"
+            ],
+            "title": "Quality",
+            "type": "string",
+            "x-apipod-ui": {
+              "component": "button-group"
+            }
+          },
+          "resolution": {
+            "default": "1K",
+            "description": "The resolution of the generated image works together with the output aspect ratio. This field is ignored when exact pixel values are passed using size.",
+            "enum": [
+              "1K",
+              "2K",
+              "4K"
+            ],
+            "title": "Resolution",
+            "type": "string",
+            "x-apipod-ui": {
+              "component": "button-group"
+            }
+          }
+        },
+        "required": [
+          "model",
+          "prompt"
+        ],
+        "title": "GPT Image 2.6 Flare Lite",
+        "type": "object",
+        "x-apipod-examples": [
+          {
+            "id": "ex_c917e283",
+            "name": "Straight-on editorial architectural photo at blue hour of a quie",
+            "output": {
+              "media": [
+                "https://s.apipod.ai/images/2026/11/06/4dbd510a-b353-4ab3-9a80-54e27885ec10.png"
+              ]
+            },
+            "values": {
+              "aspect_ratio": "16:9",
+              "background": "auto",
+              "complexity": "high",
+              "output_format": "png",
+              "prompt": "Editorial architectural photograph of a contemporary neighborhood storefront at blue hour, glowing warmly against the dusk. Above the entrance, a warm-white neon sign in flowing hand-bent cursive reads exactly \"APIPod.ai\", the only text in the scene. Large windows reveal a cozy, lived-in interior: wood shelves styled with books and ceramics, lush trailing plants, and soft pendant lighting. Potted plants and a bicycle rest by the entrance, and golden light spills across the wet pavement in gentle reflections. Straight-on composition, realistic materials, quiet street with no people.",
+              "quality": "auto",
+              "resolution": "1K"
+            }
+          }
+        ],
+        "x-apipod-order-properties": [
+          "model",
+          "prompt",
+          "image_urls",
+          "output_format",
+          "background",
+          "complexity",
+          "quality",
+          "aspect_ratio",
+          "resolution",
+          "frame_count",
+          "frame_duration_ms"
+        ]
+      },
+      "Output": {
+        "x-apipod-display": {
+          "component": "image",
+          "streaming": false
+        }
+      },
+      "SubmitResponse": {
+        "description": "Standard response for task submission",
+        "example": {
+          "code": 200,
+          "data": {
+            "task_id": "ea481e2e-4900-4f68-bf6b-f32416ff10b3"
+          },
+          "message": "success"
+        },
+        "properties": {
+          "code": {
+            "description": "",
+            "example": 200,
+            "type": "integer"
+          },
+          "data": {
+            "description": "Data content for task submission",
+            "properties": {
+              "task_id": {
+                "description": "generatation task id",
+                "example": "ea481e2e-4900-4f68-bf6b-f32416ff10b3",
+                "type": "string"
+              }
+            },
+            "required": [
+              "task_id"
+            ],
+            "title": "Task Submit Data",
+            "type": "object"
+          },
+          "message": {
+            "description": "",
+            "example": "success",
+            "type": "string"
+          }
+        },
+        "required": [
+          "code",
+          "message",
+          "data"
+        ],
+        "title": "Task Submit Response",
+        "type": "object"
+      },
+      "TaskStatusResponse": {
+        "description": "Standard response for task status polling",
+        "example": {
+          "code": 200,
+          "data": {
+            "completed_at": 1764559663,
+            "result": [
+              "https://s.apipod.ai/images/2025/12/01/xxx.png"
+            ],
+            "status": "completed",
+            "task_id": "ea481e2e-4900-4f68-bf6b-f32416ff10b3"
+          },
+          "message": "success"
+        },
+        "properties": {
+          "code": {
+            "description": "",
+            "example": 200,
+            "type": "integer"
+          },
+          "data": {
+            "description": "Data content for task status",
+            "properties": {
+              "completed_at": {
+                "description": "completed timestamp",
+                "example": 1764559663,
+                "type": "integer"
+              },
+              "result": {
+                "description": "generated image url list",
+                "items": {
+                  "description": "image url",
+                  "example": "https://s.apipod.ai/images/2025/12/01/xxx.png",
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "status": {
+                "description": "task status",
+                "enum": [
+                  "pending",
+                  "processing",
+                  "completed",
+                  "failed"
+                ],
+                "example": "completed",
+                "type": "string"
+              },
+              "task_id": {
+                "description": "generatation task id",
+                "example": "ea481e2e-4900-4f68-bf6b-f32416ff10b3",
+                "type": "string"
+              }
+            },
+            "required": [
+              "task_id",
+              "status"
+            ],
+            "title": "Task Status Data",
+            "type": "object"
+          },
+          "message": {
+            "description": "",
+            "example": "success",
+            "type": "string"
+          }
+        },
+        "required": [
+          "code",
+          "message",
+          "data"
+        ],
+        "title": "Task Status Response",
+        "type": "object"
+      }
+    },
+    "securitySchemes": {
+      "apiKeyAuth": {
+        "description": "APIPod API Key",
+        "in": "header",
+        "name": "Authorization",
+        "type": "apiKey"
+      }
+    }
+  },
+  "info": {
+    "description": "",
+    "title": "GPT Image 2.6 Sunburst Lite",
+    "version": "1.0.0",
+    "x-apipod-metadata": {
+      "category": "",
+      "modelId": "gpt-image-2.6-sunburst-lite",
+      "modelType": "image",
+      "provider": "openai"
+    }
+  },
+  "openapi": "3.0.4",
+  "paths": {
+    "/v1/images/generations": {
+      "post": {
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Input"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SubmitResponse"
+                }
+              }
+            },
+            "description": "Success"
+          }
+        },
+        "security": [
+          {
+            "apiKeyAuth": []
+          }
+        ],
+        "summary": "image API",
+        "x-apipod-async": {
+          "polling": {
+            "completedValues": [
+              "completed"
+            ],
+            "failedValues": [
+              "failed",
+              "error"
+            ],
+            "interval": 3000,
+            "maxAttempts": 900,
+            "outputField": "data.result",
+            "statusField": "data.status"
+          },
+          "statusMethod": "GET",
+          "statusPath": "/v1/images/status/{task_id}",
+          "statusResponseFields": [
+            {
+              "description": "generatation task id",
+              "example": "ea481e2e-4900-4f68-bf6b-f32416ff10b3",
+              "name": "task_id",
+              "required": true,
+              "type": "string"
+            },
+            {
+              "description": "task status",
+              "enumValues": [
+                "pending",
+                "processing",
+                "completed",
+                "failed"
+              ],
+              "example": "completed",
+              "name": "status",
+              "required": true,
+              "type": "string"
+            },
+            {
+              "description": "generated image url list",
+              "items": {
+                "description": "image url",
+                "example": "https://s.apipod.ai/images/2025/12/01/xxx.png",
+                "name": "url",
+                "type": "string"
+              },
+              "name": "result",
+              "type": "array"
+            },
+            {
+              "description": "completed timestamp",
+              "example": 1764559663,
+              "name": "completed_at",
+              "type": "integer"
+            }
+          ],
+          "submitResponseFields": [
+            {
+              "description": "generatation task id",
+              "example": "ea481e2e-4900-4f68-bf6b-f32416ff10b3",
+              "name": "task_id",
+              "required": true,
+              "type": "string"
+            }
+          ],
+          "taskIdField": "data.task_id"
+        },
+        "x-apipod-mode": "async"
+      }
+    },
+    "/v1/images/status/{task_id}": {
+      "get": {
+        "parameters": [
+          {
+            "in": "path",
+            "name": "task_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TaskStatusResponse"
+                }
+              }
+            },
+            "description": "Task status"
+          }
+        },
+        "security": [
+          {
+            "apiKeyAuth": []
+          }
+        ],
+        "summary": "GPT Image 2.6 Sunburst Lite Task Status",
+        "x-apipod-mode": "async-status"
+      }
+    }
+  }
+}

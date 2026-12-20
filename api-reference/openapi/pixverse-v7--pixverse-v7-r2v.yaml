@@ -3,12 +3,9 @@ info:
   title: PixVerse V7 Reference to Video API
   version: 1.0.0
   description: PixVerse V7 Reference to Video accepts multimodal combinations of
-    up to 30 images, 5 reference videos (3-30s each, <= 30s total), and 5 audio
-    clips (total <= 40) for character consistency, product replacement in
-    existing footage, and localized ad production. When reference videos are
-    provided, billed seconds equal output duration plus total reference video
-    duration (capped at 90s); reference images, reference audio, and generated
-    audio add no extra cost. In APIPod, the public model ID is pixverse-v7-r2v.
+    up to 30 images, 5 reference videos, and 5 audio clips (total <= 40) for
+    character consistency, product replacement in existing footage, and
+    localized ad production. In APIPod, the public model ID is pixverse-v7-r2v.
     It supports reference-to-video, accepts text, image, video and audio inputs,
     and returns results through asynchronous video tasks.
 servers:
@@ -19,12 +16,9 @@ paths:
     post:
       summary: Create Generation Task
       description: PixVerse V7 Reference to Video accepts multimodal combinations of
-        up to 30 images, 5 reference videos (3-30s each, <= 30s total), and 5
-        audio clips (total <= 40) for character consistency, product replacement
-        in existing footage, and localized ad production. When reference videos
-        are provided, billed seconds equal output duration plus total reference
-        video duration (capped at 90s); reference images, reference audio, and
-        generated audio add no extra cost. In APIPod, the public model ID is
+        up to 30 images, 5 reference videos, and 5 audio clips (total <= 40) for
+        character consistency, product replacement in existing footage, and
+        localized ad production. In APIPod, the public model ID is
         pixverse-v7-r2v. It supports reference-to-video, accepts text, image,
         video and audio inputs, and returns results through asynchronous video
         tasks.
@@ -55,19 +49,26 @@ paths:
                   title: Prompt
                   type: string
                 image_urls:
-                  description: Up to 30 reference image URLs (combined images + videos + audios <= 40). Supports JPG, JPEG, PNG, WEBP; max 10MB per image; max 4096px per side.
+                  description: Up to 30 reference image URLs (combined images + videos + audios <=
+                    40). Supports JPG, JPEG, PNG, WEBP; max 10MB per image; max
+                    4096px per side.
                   title: Reference Images
                   type: array
                   items:
                     type: string
                 video_urls:
-                  description: Up to 5 reference video URLs (3-30s each, <= 30s combined; total refs <= 40). Supports MP4, MOV, WebM; max 50MB per video. Reference video duration is added to output duration for billing (up to 90 billed seconds).
+                  description: Up to 5 reference video URLs (3-30s each, <= 30s combined; total
+                    refs <= 40). Supports MP4, MOV, WebM; max 50MB per video.
+                    Reference video duration is added to output duration for
+                    billing (up to 90 billed seconds).
                   items:
                     type: string
                   title: Reference Videos
                   type: array
                 audio_urls:
-                  description: Up to 5 reference audio URLs (requires at least 1 reference image or video; total refs <= 40). Supports MP3, M4A, WAV, AAC; 3-30s each, <= 30s combined; max 15MB per audio.
+                  description: Up to 5 reference audio URLs (requires at least 1 reference image
+                    or video; total refs <= 40). Supports MP3, M4A, WAV, AAC;
+                    3-30s each, <= 30s combined; max 15MB per audio.
                   items:
                     type: string
                   title: Reference Audios

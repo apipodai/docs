@@ -1,0 +1,363 @@
+{
+  "components": {
+    "schemas": {
+      "Input": {
+        "description": "",
+        "properties": {
+          "audio_urls": {
+            "description": "Required. Audio track from 5 seconds up to 15 minutes. Output video duration follows this audio.",
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 1,
+            "minItems": 1,
+            "title": "Speech Audio",
+            "type": "array",
+            "x-apipod-ui": {
+              "component": "audio-upload",
+              "maxCount": 1
+            }
+          },
+          "enable_transcription": {
+            "default": true,
+            "description": "Transcribe audio to guide lip sync. Disable for singing, music, laughter, or non-speech audio.",
+            "title": "Enable Transcription",
+            "type": "boolean",
+            "x-apipod-ui": {
+              "component": "switch"
+            }
+          },
+          "image_urls": {
+            "description": "Required. Exactly 1 image to animate (aspect ratio between 0.4 and 2.5).",
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 1,
+            "minItems": 1,
+            "title": "Portrait Image",
+            "type": "array",
+            "x-apipod-ui": {
+              "component": "image-upload",
+              "maxCount": 1
+            }
+          },
+          "model": {
+            "const": "minimax-h3-max-lip-sync",
+            "description": "Model ID",
+            "title": "Model ID",
+            "type": "string",
+            "x-apipod-ui": {
+              "component": "hidden",
+              "value": "{modelId}"
+            }
+          },
+          "resolution": {
+            "default": "768P",
+            "description": "Output resolution (480P, 768P, 1080P, or 2K).",
+            "enum": [
+              "480P",
+              "768P",
+              "1080P",
+              "2K"
+            ],
+            "title": "Resolution",
+            "type": "string",
+            "x-apipod-ui": {
+              "component": "button-group"
+            }
+          },
+          "seed": {
+            "description": "Optional random seed (0 to 2147483647).",
+            "maximum": 2147483647,
+            "minimum": 0,
+            "title": "Seed",
+            "type": "integer",
+            "x-apipod-ui": {
+              "component": "text"
+            }
+          }
+        },
+        "required": [
+          "model",
+          "image_urls",
+          "audio_urls"
+        ],
+        "title": "MiniMax H3 Max Lip Sync",
+        "type": "object",
+        "x-apipod-order-properties": [
+          "model",
+          "image_urls",
+          "audio_urls",
+          "resolution",
+          "enable_transcription",
+          "seed"
+        ]
+      },
+      "Output": {
+        "x-apipod-display": {
+          "component": "video",
+          "streaming": false
+        }
+      },
+      "SubmitResponse": {
+        "description": "Standard response for task submission",
+        "example": {
+          "code": 200,
+          "data": {
+            "task_id": "video-task-abc123"
+          },
+          "message": "success"
+        },
+        "properties": {
+          "code": {
+            "description": "",
+            "example": 200,
+            "type": "integer"
+          },
+          "data": {
+            "description": "Data content for task submission",
+            "properties": {
+              "task_id": {
+                "description": "generation task id",
+                "example": "video-task-abc123",
+                "type": "string"
+              }
+            },
+            "required": [
+              "task_id"
+            ],
+            "title": "Task Submit Data",
+            "type": "object"
+          },
+          "message": {
+            "description": "",
+            "example": "success",
+            "type": "string"
+          }
+        },
+        "required": [
+          "code",
+          "message",
+          "data"
+        ],
+        "title": "Task Submit Response",
+        "type": "object"
+      },
+      "TaskStatusResponse": {
+        "description": "Standard response for task status",
+        "example": {
+          "code": 200,
+          "data": {
+            "completed_at": 1795824000,
+            "result": [
+              "https://s.apipod.ai/videos/2026/11/29/xxx.mp4"
+            ],
+            "status": "completed",
+            "task_id": "video-task-abc123"
+          },
+          "message": "success"
+        },
+        "properties": {
+          "code": {
+            "description": "",
+            "example": 200,
+            "type": "integer"
+          },
+          "data": {
+            "description": "Data content for task status",
+            "properties": {
+              "completed_at": {
+                "description": "completed timestamp",
+                "example": 1795824000,
+                "type": "integer"
+              },
+              "result": {
+                "description": "generated video url list",
+                "items": {
+                  "description": "video url",
+                  "example": "https://s.apipod.ai/videos/2026/11/29/xxx.mp4",
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "status": {
+                "description": "task status",
+                "example": "completed",
+                "type": "string"
+              },
+              "task_id": {
+                "description": "generation task id",
+                "example": "video-task-abc123",
+                "type": "string"
+              }
+            },
+            "required": [
+              "task_id",
+              "status"
+            ],
+            "title": "Task Status Data",
+            "type": "object"
+          },
+          "message": {
+            "description": "",
+            "example": "success",
+            "type": "string"
+          }
+        },
+        "required": [
+          "code",
+          "message",
+          "data"
+        ],
+        "title": "Task Status Response",
+        "type": "object"
+      }
+    }
+  },
+  "info": {
+    "description": "Generate lip-synced talking video from 1 portrait image and 1 audio track (5s to 15min) at 480P, 768P, 1080P, or 2K.",
+    "title": "MiniMax H3 Max Lip Sync",
+    "version": "1.0.0",
+    "x-apipod-metadata": {
+      "category": "",
+      "modelId": "minimax-h3-max-lip-sync",
+      "modelType": "video",
+      "provider": "fal"
+    }
+  },
+  "openapi": "3.0.4",
+  "paths": {
+    "/v1/videos/generations": {
+      "post": {
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Input"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SubmitResponse"
+                }
+              }
+            },
+            "description": "Success"
+          }
+        },
+        "security": [
+          {
+            "apiKeyAuth": []
+          }
+        ],
+        "summary": "video API",
+        "x-apipod-async": {
+          "polling": {
+            "completedValues": [
+              "completed"
+            ],
+            "failedValues": [
+              "failed",
+              "error"
+            ],
+            "interval": 5000,
+            "maxAttempts": 360,
+            "outputField": "data.result",
+            "statusField": "data.status"
+          },
+          "statusMethod": "GET",
+          "statusPath": "/v1/videos/status/{task_id}",
+          "statusResponseFields": [
+            {
+              "description": "generation task id",
+              "example": "video-task-abc123",
+              "name": "task_id",
+              "required": true,
+              "type": "string"
+            },
+            {
+              "description": "task status",
+              "enumValues": [
+                "pending",
+                "processing",
+                "completed",
+                "failed"
+              ],
+              "example": "completed",
+              "name": "status",
+              "required": true,
+              "type": "string"
+            },
+            {
+              "description": "generated video url list",
+              "items": {
+                "description": "video url",
+                "example": "https://s.apipod.ai/videos/2026/11/29/xxx.mp4",
+                "name": "url",
+                "type": "string"
+              },
+              "name": "result",
+              "type": "array"
+            },
+            {
+              "description": "completed timestamp",
+              "example": 1795824000,
+              "name": "completed_at",
+              "type": "integer"
+            }
+          ],
+          "submitResponseFields": [
+            {
+              "description": "generation task id",
+              "example": "video-task-abc123",
+              "name": "task_id",
+              "required": true,
+              "type": "string"
+            }
+          ],
+          "taskIdField": "data.task_id"
+        },
+        "x-apipod-mode": "async"
+      }
+    },
+    "/v1/videos/status/{task_id}": {
+      "get": {
+        "parameters": [
+          {
+            "in": "path",
+            "name": "task_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TaskStatusResponse"
+                }
+              }
+            },
+            "description": "Task status"
+          }
+        },
+        "security": [
+          {
+            "apiKeyAuth": []
+          }
+        ],
+        "summary": "MiniMax H3 Max Lip Sync Task Status",
+        "x-apipod-mode": "async-status"
+      }
+    }
+  }
+}

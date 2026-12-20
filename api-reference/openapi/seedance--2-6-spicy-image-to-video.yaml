@@ -1,16 +1,13 @@
 openapi: 3.1.0
 info:
-  title: Seedance 2.6 Spicy Image to Video API
+  title: Seedance 2.6 Spicy I2V API
   version: 1.0.0
-  description: Seedance 2.6 Spicy Image to Video is the official full-capability
-    discount route that animates a first frame (and optionally a last frame)
-    into video. The Seedance family emphasizes prompt following, coherent
-    motion, multi-shot storytelling, and synchronized audio. This is a
-    full-capability variant where media URLs are reviewed by the asset service
-    before the task is submitted, so plain public URLs still work in requests.
-    In APIPod, the public model ID is seedance-2.6-spicy-i2v. It supports
-    image-to-video, accepts text and image inputs, and returns results through
-    asynchronous video tasks.
+  description: Seedance 2.6 Spicy Image to Video animates a single opening frame
+    or interpolates first and last keyframes into 4-30s 720p/1080p/4K clips with
+    synchronized audio and automatic source aspect ratio lock. In APIPod, the
+    public model ID is seedance-2.6-spicy-i2v. It supports image-to-video,
+    accepts text and image inputs, and returns results through asynchronous
+    video tasks.
 servers:
   - url: https://api.apipod.ai
     description: Production
@@ -18,18 +15,15 @@ paths:
   /v1/videos/generations:
     post:
       summary: Create Generation Task
-      description: Seedance 2.6 Spicy Image to Video is the official full-capability
-        discount route that animates a first frame (and optionally a last frame)
-        into video. The Seedance family emphasizes prompt following, coherent
-        motion, multi-shot storytelling, and synchronized audio. This is a
-        full-capability variant where media URLs are reviewed by the asset
-        service before the task is submitted, so plain public URLs still work in
-        requests. In APIPod, the public model ID is seedance-2.6-spicy-i2v. It
-        supports image-to-video, accepts text and image inputs, and returns
-        results through asynchronous video tasks.
+      description: Seedance 2.6 Spicy Image to Video animates a single opening frame
+        or interpolates first and last keyframes into 4-30s 720p/1080p/4K clips
+        with synchronized audio and automatic source aspect ratio lock. In
+        APIPod, the public model ID is seedance-2.6-spicy-i2v. It supports
+        image-to-video, accepts text and image inputs, and returns results
+        through asynchronous video tasks.
       operationId: create-seedance-2-6-spicy-image-to-video
       tags:
-        - Seedance 2.6 Spicy Image to Video
+        - Seedance 2.6 Spicy I2V
       security:
         - bearerAuth: []
       requestBody:
@@ -37,37 +31,38 @@ paths:
         content:
           application/json:
             schema:
-              type: object
-              title: Seedance 2.6 Spicy Image to Video
+              description: ""
               properties:
                 model:
-                  type: string
-                  title: Model ID
                   description: Public APIPod model ID.
+                  enum:
+                    - seedance-2.6-spicy-i2v
+                  title: Model ID
+                  type: string
                   const: seedance-2.6-spicy-i2v
                 prompt:
-                  type: string
-                  title: Prompt
                   description: Generation or editing instructions, up to 30000 characters. It is
                     recommended to keep the prompt to no more than 500 Chinese
                     characters or 1,000 English words. Lengthy text will lead to
                     scattered information, and the model may ignore details and
                     only focus on key points, resulting in missing elements in
                     the generated video.
+                  enum: []
                   maxLength: 30000
+                  minLength: 1
+                  title: Prompt
+                  type: string
                 image_urls:
-                  type: array
+                  description: ""
+                  enum: []
                   title: Image Urls
-                  description: First frame image URL; a second URL is used as the last frame
-                    constraint. 1 to 2 images are supported.
-                  minItems: 1
-                  maxItems: 2
+                  type: array
                   items:
                     type: string
                 duration:
-                  type: integer
-                  title: Duration
-                  description: Video duration in seconds, from 4 to 30.
+                  default: 4
+                  description: "Output video duration in seconds: 4 to 30 seconds (default 4), or
+                    -1 for automatic duration."
                   enum:
                     - -1
                     - 4
@@ -97,47 +92,56 @@ paths:
                     - 28
                     - 29
                     - 30
-                  default: 4
-                  minimum: 4
-                  maximum: 30
+                  title: Duration
+                  type: integer
                 resolution:
-                  type: string
-                  title: Resolution
-                  description: Generate video resolution.
+                  default: 720p
+                  description: "Output video resolution: 720p (default, $0.2527/s), 1080p
+                    ($0.6221/s), or native 4k ($1.0109/s). 480p is not
+                    supported."
                   enum:
                     - 720p
                     - 1080p
                     - 4k
-                  default: 720p
-                output_format:
+                  maxLength: null
+                  minLength: null
+                  title: Resolution
                   type: string
-                  title: Output Format
+                web_search:
+                  default: false
+                  description: ""
+                  enum: []
+                  title: Web Search
+                  type: boolean
+                generate_audio:
+                  default: true
+                  description: ""
+                  enum: []
+                  title: Generate Audio
+                  type: boolean
+                output_format:
+                  default: mp4
                   description: "Output container format: mp4 (default) or mov."
                   enum:
                     - mp4
                     - mov
-                  default: mp4
-                  x-apipod-ui:
-                    component: button-group
-                generate_audio:
-                  type: boolean
-                  title: Generate Audio
-                  description: Controls whether the generated video contains audio synchronized
-                    with the visuals.
-                  default: true
+                  title: Output Format
+                  type: string
                 enable_safety_checker:
-                  type: boolean
+                  default: true
+                  description: Enable content moderation for request inputs. Automated filtering
+                    cannot guarantee everything is caught; please put your own
+                    safeguards in place if stricter control is needed. Disabling
+                    this option requires account authorization, and upstream
+                    safety checks cannot be disabled.
                   title: Safety Checker
-                  description: "Enable APIPod content moderation for request inputs (default:
-                    false for non-restricted API requests; also accepts alias
-                    safety_checker). Set to true to enable input moderation.
-                    Restricted regions always enforce moderation and return HTTP
-                    403 if set to false. Upstream provider safety checks are
-                    unaffected."
-                  default: false
+                  type: boolean
               required:
                 - model
                 - prompt
+                - image_urls
+              title: Seedance 2.5 Spicy I2V API
+              type: object
             example:
               model: seedance-2.6-spicy-i2v
               prompt: Animate the subject with a slow camera push-in, natural motion, and soft
@@ -153,26 +157,38 @@ paths:
           content:
             application/json:
               schema:
-                type: object
-                title: Task Submit Response
                 description: Standard response for task submission
+                example:
+                  code: 200
+                  data:
+                    task_id: video-task-abc123
+                  message: success
                 properties:
                   code:
+                    description: ""
+                    example: 200
                     type: integer
                   data:
-                    type: object
-                    title: Task Submit Data
                     description: Data content for task submission
                     properties:
                       task_id:
-                        type: string
                         description: generatation task id
+                        example: video-task-abc123
+                        type: string
+                    required:
+                      - task_id
+                    title: Task Submit Data
+                    type: object
                   message:
+                    description: ""
+                    example: success
                     type: string
                 required:
                   - code
                   - message
                   - data
+                title: Task Submit Response
+                type: object
               example:
                 code: 200
                 message: success

@@ -1,10 +1,10 @@
 openapi: 3.1.0
 info:
-  title: Seedream 5.0 Flash 图层拆分 API
+  title: Seedream 5.0 Flash Layer API
   version: 1.0.0
-  description: Seedream 5.0 Flash 图层拆分是 Seedream 5 系列中更快速的图层拆分模式。在 APIPod 中，公开模型
-    ID 为 seedream-5.0-flash-layer，接受提示词与 image_url 传入的 1 个图片地址，输出底图和最多 16 个透明
-    PNG 图层，result 中每一项都是包含 url、z_index、位置框、名称和描述的对象，按次计费。
+  description: Seedream 5.0 Flash 图层拆分是更快速的图层拆分模式：输入 1 张设计图，输出底图和最多 16 个透明 PNG
+    图层，每个图层附带 z_index、位置框、名称和描述。在 APIPod 中，公开模型 ID 为
+    seedream-5.0-flash-layer，支持图片生成与编辑；接受文本、图片输入，并通过异步图片任务返回结果。
 servers:
   - url: https://api.apipod.ai
     description: 生产环境
@@ -12,12 +12,12 @@ paths:
   /v1/images/generations:
     post:
       summary: 创建生成任务
-      description: Seedream 5.0 Flash 图层拆分是 Seedream 5 系列中更快速的图层拆分模式。在 APIPod 中，公开模型
-        ID 为 seedream-5.0-flash-layer，接受提示词与 image_url 传入的 1 个图片地址，输出底图和最多 16
-        个透明 PNG 图层，result 中每一项都是包含 url、z_index、位置框、名称和描述的对象，按次计费。
+      description: Seedream 5.0 Flash 图层拆分是更快速的图层拆分模式：输入 1 张设计图，输出底图和最多 16 个透明 PNG
+        图层，每个图层附带 z_index、位置框、名称和描述。在 APIPod 中，公开模型 ID 为
+        seedream-5.0-flash-layer，支持图片生成与编辑；接受文本、图片输入，并通过异步图片任务返回结果。
       operationId: create-seedream-5-0-flash-layer
       tags:
-        - Seedream 5.0 Flash 图层拆分
+        - Seedream 5.0 Flash Layer
       security:
         - bearerAuth: []
       requestBody:
@@ -25,41 +25,56 @@ paths:
         content:
           application/json:
             schema:
-              type: object
-              title: Seedream 5.0 Flash 图层拆分
+              description: ""
               properties:
                 model:
-                  type: string
-                  title: Model ID
                   description: APIPod 公开模型 ID。
+                  title: Model ID
+                  type: string
                   const: seedream-5.0-flash-layer
                 prompt:
-                  type: string
+                  description: 可选。描述要拆出的主体或文字；可使用 <bbox>x1 y1 x2 y2</bbox>（0–1000 归一化坐标）精确定位目标元素。
+                    最大字符串长度：2000。 最小字符串长度：1。
+                  enum: []
                   title: Prompt
-                  description: 生成或编辑指令。 最大字符串长度：2000。
-                image_url:
                   type: string
-                  title: Image Url
-                  description: 待拆分图片的公网可访问 URL，将被拆成一张底图和最多 16 个透明 PNG 图层。
+                image_urls:
+                  description: 可公开访问的源图片或参考图 URL。 最少项目数：1。 最多项目数：1。
+                  enum: []
+                  title: Image Urls
+                  type: array
+                  items:
+                    type: string
                 quality:
-                  type: string
-                  title: Quality
-                  description: 输出质量或图片分辨率档位。
+                  default: auto
+                  description: 输出质量或图片分辨率档位。 最大字符串长度：null。 最小字符串长度：null。
                   enum:
                     - auto
                     - 1K
                     - 1.5K
                     - 2K
-                  default: auto
+                  title: Quality
+                  type: string
+                output_format:
+                  default: png
+                  description: 输出图片格式。 最大字符串长度：null。 最小字符串长度：null。
+                  enum:
+                    - png
+                    - jpeg
+                  title: Output format
+                  type: string
               required:
                 - model
                 - prompt
-                - image_url
+                - image_urls
+              title: Seedream 5.0 Flash Layer
+              type: object
             example:
               model: seedream-5.0-flash-layer
               prompt: A premium product photograph on a dark studio set, precise typography,
                 soft rim lighting, highly detailed.
-              image_url: https://cdn.example.com/reference.jpg
+              image_urls:
+                - https://cdn.example.com/reference-1.jpg
               quality: auto
       responses:
         "200":
@@ -67,28 +82,38 @@ paths:
           content:
             application/json:
               schema:
-                type: object
-                title: Task Submit Response
                 description: Standard response for task submission
+                example:
+                  code: 200
+                  data:
+                    task_id: ea481e2e-4900-4f68-bf6b-f32416ff10b3
+                  message: success
                 properties:
                   code:
-                    type: integer
                     description: HTTP 状态码。
+                    example: 200
+                    type: integer
                   data:
-                    type: object
-                    title: Task Submit Data
                     description: 响应数据。
                     properties:
                       task_id:
-                        type: string
                         description: 用于查询任务状态的 APIPod 任务 ID。
+                        example: ea481e2e-4900-4f68-bf6b-f32416ff10b3
+                        type: string
+                    required:
+                      - task_id
+                    title: Task Submit Data
+                    type: object
                   message:
-                    type: string
                     description: 响应消息。
+                    example: success
+                    type: string
                 required:
                   - code
                   - message
                   - data
+                title: Task Submit Response
+                type: object
               example:
                 code: 200
                 message: success
@@ -104,7 +129,9 @@ paths:
               -d '{
               "model": "seedream-5.0-flash-layer",
               "prompt": "A premium product photograph on a dark studio set, precise typography, soft rim lighting, highly detailed.",
-              "image_url": "https://cdn.example.com/reference.jpg",
+              "image_urls": [
+                "https://cdn.example.com/reference-1.jpg"
+              ],
               "quality": "auto"
             }'
         - lang: Python
@@ -118,7 +145,9 @@ paths:
             payload = {
               "model": "seedream-5.0-flash-layer",
               "prompt": "A premium product photograph on a dark studio set, precise typography, soft rim lighting, highly detailed.",
-              "image_url": "https://cdn.example.com/reference.jpg",
+              "image_urls": [
+                "https://cdn.example.com/reference-1.jpg"
+              ],
               "quality": "auto"
             }
 
@@ -156,7 +185,9 @@ paths:
                 if err := json.Unmarshal([]byte(`{
               "model": "seedream-5.0-flash-layer",
               "prompt": "A premium product photograph on a dark studio set, precise typography, soft rim lighting, highly detailed.",
-              "image_url": "https://cdn.example.com/reference.jpg",
+              "image_urls": [
+                "https://cdn.example.com/reference-1.jpg"
+              ],
               "quality": "auto"
             }`), &payload); err != nil {
                     panic(err)
@@ -196,7 +227,9 @@ paths:
                 let payload = json!({
               "model": "seedream-5.0-flash-layer",
               "prompt": "A premium product photograph on a dark studio set, precise typography, soft rim lighting, highly detailed.",
-              "image_url": "https://cdn.example.com/reference.jpg",
+              "image_urls": [
+                "https://cdn.example.com/reference-1.jpg"
+              ],
               "quality": "auto"
             });
                 let response = Client::new()
@@ -224,7 +257,9 @@ paths:
               {
                 "model": "seedream-5.0-flash-layer",
                 "prompt": "A premium product photograph on a dark studio set, precise typography, soft rim lighting, highly detailed.",
-                "image_url": "https://cdn.example.com/reference.jpg",
+                "image_urls": [
+                  "https://cdn.example.com/reference-1.jpg"
+                ],
                 "quality": "auto"
               }
               ),

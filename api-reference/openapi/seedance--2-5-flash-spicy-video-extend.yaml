@@ -2,14 +2,14 @@ openapi: 3.1.0
 info:
   title: Seedance 2.5 Flash Spicy Video Extend API
   version: 1.0.0
-  description: Seedance 2.5 Flash Spicy Video Extend pins the omni-reference task
-    type to video extension. Provide the source video and describe the forward
-    or backward continuation; the output is 4-30 seconds and the aspect ratio
-    automatically follows the source video (not settable; any passed value is
-    ignored). Constraints are validated at submission time, so incompatible
-    parameters fail fast instead of erroring asynchronously. In APIPod, the
-    public model ID is seedance-2.5-flash-spicy-extend, and results are returned
-    through asynchronous video tasks.
+  description: "Seedance 2.5 Flash Spicy Video Extend pins the upstream
+    omni-reference task type to video extension: provide the source video and
+    describe the continuation (forward or backward); the output is 4-30 seconds
+    at 480P / 720P with an adaptive aspect ratio. Routed through a
+    relaxed-moderation upstream. In APIPod, the public model ID is
+    seedance-2.5-flash-spicy-extend. It supports video-to-video, accepts text,
+    image, audio and video inputs, and returns results through asynchronous
+    video tasks."
 servers:
   - url: https://api.apipod.ai
     description: Production
@@ -17,15 +17,15 @@ paths:
   /v1/videos/generations:
     post:
       summary: Create Generation Task
-      description: Seedance 2.5 Flash Spicy Video Extend pins the omni-reference task
-        type to video extension. Provide the source video and describe the
-        forward or backward continuation; the output is 4-30 seconds and the
-        aspect ratio automatically follows the source video (not settable; any
-        passed value is ignored). Constraints are validated at submission time,
-        so incompatible parameters fail fast instead of erroring asynchronously.
-        In APIPod, the public model ID is seedance-2.5-flash-spicy-extend, and
-        results are returned through asynchronous video tasks.
-      operationId: create-seedance-2-5-spicy-video-extend
+      description: "Seedance 2.5 Flash Spicy Video Extend pins the upstream
+        omni-reference task type to video extension: provide the source video
+        and describe the continuation (forward or backward); the output is 4-30
+        seconds at 480P / 720P with an adaptive aspect ratio. Routed through a
+        relaxed-moderation upstream. In APIPod, the public model ID is
+        seedance-2.5-flash-spicy-extend. It supports video-to-video, accepts
+        text, image, audio and video inputs, and returns results through
+        asynchronous video tasks."
+      operationId: create-seedance-2-5-flash-spicy-video-extend
       tags:
         - Seedance 2.5 Flash Spicy Video Extend
       security:
@@ -35,124 +35,95 @@ paths:
         content:
           application/json:
             schema:
-              type: object
-              title: Seedance 2.5 Flash Spicy Video Extend
+              description: ""
               properties:
                 model:
-                  type: string
-                  title: Model ID
                   description: Public APIPod model ID.
+                  title: Model ID
+                  type: string
                   const: seedance-2.5-flash-spicy-extend
                 prompt:
-                  type: string
-                  title: Prompt
-                  description: Continuation instructions, up to 30000 characters. Use explicit
-                    extension wording such as extend the video forward or
-                    continue the story backward, and address materials
-                    explicitly with @视频N / @图N tokens (for example, 延长@视频1). It
-                    is recommended to keep the prompt to no more than 500
-                    Chinese characters or 1,000 English words.
+                  description: Generation or editing instructions, up to 30000 characters. It is
+                    recommended to keep the prompt to no more than 500 Chinese
+                    characters or 1,000 English words. Lengthy text will lead to
+                    scattered information, and the model may ignore details and
+                    only focus on key points, resulting in missing elements in
+                    the generated video.
                   maxLength: 30000
+                  minLength: 1
+                  title: Prompt
+                  type: string
                 image_urls:
-                  type: array
+                  description: Reference image URLs. Up to 10 images are supported; each image
+                    must be smaller than 30 MB.
                   title: Image Urls
-                  description: Optional reference image URLs (for example the character or style
-                    to keep). Up to 10 images are supported; each image must be
-                    smaller than 30 MB.
-                  maxItems: 10
+                  type: array
                   items:
                     type: string
                 video_urls:
-                  type: array
-                  title: Video Urls
-                  description: Reference video URLs. At least one is required (the source video to
-                    extend); up to 5 videos are supported.
-                  minItems: 1
-                  maxItems: 5
+                  description: Reference video URLs; at least one is required (the source video to
+                    extend). Up to 5 videos are supported.
                   items:
                     type: string
-                audio_urls:
+                  title: Video Urls
                   type: array
+                audio_urls:
+                  description: Reference audio URLs. Up to 5 audios are supported; each audio
+                    lasts 2-30 seconds and the total duration of all audios must
+                    not exceed 30 seconds. Audio cannot be uploaded alone; at
+                    least one reference video or image must be included.
                   title: Audio Urls
-                  description: Optional reference audio URLs. Up to 5 audios are supported; each
-                    audio lasts 2-30 seconds. Audio cannot be provided on its
-                    own.
-                  maxItems: 5
+                  type: array
                   items:
                     type: string
                 duration:
-                  type: integer
-                  title: Duration
-                  description: Output video duration in seconds, from 4 to 30.
-                  enum:
-                    - 4
-                    - 5
-                    - 6
-                    - 7
-                    - 8
-                    - 9
-                    - 10
-                    - 11
-                    - 12
-                    - 13
-                    - 14
-                    - 15
-                    - 16
-                    - 17
-                    - 18
-                    - 19
-                    - 20
-                    - 21
-                    - 22
-                    - 23
-                    - 24
-                    - 25
-                    - 26
-                    - 27
-                    - 28
-                    - 29
-                    - 30
                   default: 4
-                  minimum: 4
+                  description: ""
                   maximum: 30
+                  minimum: 4
+                  title: Duration
+                  type: integer
                 resolution:
-                  type: string
-                  title: Resolution
-                  description: Generate video resolution.
+                  default: 720p
+                  description: ""
                   enum:
                     - 480p
                     - 720p
-                  default: 720p
-                output_format:
+                  title: Resolution
                   type: string
-                  title: Output Format
-                  description: "Output container format: mp4 (default) or mov."
+                generate_audio:
+                  default: true
+                  description: ""
+                  title: Generate Audio
+                  type: boolean
+                web_search:
+                  default: false
+                  description: ""
+                  title: Web Search
+                  type: boolean
+                output_format:
+                  default: mp4
+                  description: Output container format, mp4 (default) or mov.
                   enum:
                     - mp4
                     - mov
-                  default: mp4
-                  x-apipod-ui:
-                    component: button-group
-                generate_audio:
-                  type: boolean
-                  title: Generate Audio
-                  description: Controls whether the generated video contains audio synchronized
-                    with the visuals.
-                  default: true
+                  title: Output Format
+                  type: string
                 enable_safety_checker:
-                  type: boolean
+                  default: true
+                  description: Enable content moderation for request inputs. Automated filtering
+                    cannot guarantee everything is caught; please put your own
+                    safeguards in place if stricter control is needed. Disabling
+                    this option requires account authorization, and upstream
+                    safety checks cannot be disabled.
                   title: Safety Checker
-                  description: "Enable APIPod content moderation for request inputs (default:
-                    false for non-restricted API requests; also accepts alias
-                    safety_checker). Set to true to enable input moderation.
-                    Restricted regions always enforce moderation and return HTTP
-                    403 if set to false. Upstream provider safety checks are
-                    unaffected."
-                  default: false
+                  type: boolean
               required:
                 - model
                 - prompt
                 - video_urls
+              title: Seedance 2.5 Flash Spicy Video Extend API
+              type: object
             example:
               model: seedance-2.5-flash-spicy-extend
               prompt: A cinematic tracking shot through a rain-soaked neon street, realistic
@@ -168,31 +139,38 @@ paths:
           content:
             application/json:
               schema:
-                type: object
-                title: Task Submit Response
                 description: Standard response for task submission
+                example:
+                  code: 200
+                  data:
+                    task_id: video-task-abc123
+                  message: success
                 properties:
                   code:
+                    description: ""
+                    example: 200
                     type: integer
                   data:
-                    type: object
-                    title: Task Submit Data
                     description: Data content for task submission
                     properties:
                       task_id:
-                        type: string
                         description: generatation task id
+                        example: video-task-abc123
+                        type: string
+                    required:
+                      - task_id
+                    title: Task Submit Data
+                    type: object
                   message:
+                    description: ""
+                    example: success
                     type: string
                 required:
                   - code
                   - message
                   - data
-                example:
-                  code: 200
-                  message: success
-                  data:
-                    task_id: vid_task_01JEXAMPLE
+                title: Task Submit Response
+                type: object
               example:
                 code: 200
                 message: success

@@ -5,8 +5,9 @@ info:
   description: Grok Imagine 1.5 Fast is a fast route for longer clips and multiple
     reference images in xAI's Grok Imagine video family, intended for short
     clips with coherent motion and synchronized audio. In APIPod, the public
-    model ID is grok-imagine-1.5-fast. It supports image-to-video, accepts text
-    and image inputs, and returns results through asynchronous video tasks.
+    model ID is grok-imagine-1.5-fast. It supports text-to-video and
+    reference-to-video, accepts text and image inputs, and returns results
+    through asynchronous video tasks.
 servers:
   - url: https://api.apipod.ai
     description: Production
@@ -17,9 +18,9 @@ paths:
       description: Grok Imagine 1.5 Fast is a fast route for longer clips and multiple
         reference images in xAI's Grok Imagine video family, intended for short
         clips with coherent motion and synchronized audio. In APIPod, the public
-        model ID is grok-imagine-1.5-fast. It supports image-to-video, accepts
-        text and image inputs, and returns results through asynchronous video
-        tasks.
+        model ID is grok-imagine-1.5-fast. It supports text-to-video and
+        reference-to-video, accepts text and image inputs, and returns results
+        through asynchronous video tasks.
       operationId: create-grok-imagine-1-5-grok-imagine-1-5-fast
       tags:
         - Grok Imagine Video 1.5 Fast
@@ -30,50 +31,63 @@ paths:
         content:
           application/json:
             schema:
-              type: object
-              title: Grok Imageine Video 1.5 Fast
+              description: ""
               properties:
                 model:
-                  type: string
-                  title: Model ID
                   description: Public APIPod model ID.
+                  title: Model ID
+                  type: string
                   const: grok-imagine-1.5-fast
                 prompt:
-                  type: string
-                  title: Prompt
+                  description: ""
+                  enum: []
                   maxLength: 4000
+                  minLength: null
+                  title: Prompt
+                  type: string
                 image_urls:
-                  type: array
-                  title: Image Urls
                   description: Optional, up to 7 reference images are supported.
+                  enum: []
+                  title: Image Urls
+                  type: array
                   items:
                     type: string
                 resolution:
-                  type: string
-                  title: Resolution
+                  default: 720p
+                  description: ""
                   enum:
                     - 480p
                     - 720p
-                  default: 720p
-                duration:
-                  type: integer
-                  title: Duration
-                  default: 10
-                  minimum: 6
-                  maximum: 30
-                aspect_ratio:
+                  maxLength: null
+                  minLength: null
+                  title: Resolution
                   type: string
-                  title: Aspect Ratio
+                duration:
+                  default: 10
+                  description: ""
+                  enum: []
+                  maximum: 30
+                  minimum: 6
+                  title: Duration
+                  type: integer
+                aspect_ratio:
+                  default: 16:9
+                  description: ""
                   enum:
                     - 1:1
                     - 9:16
                     - 16:9
                     - 3:2
                     - 2:3
-                  default: 16:9
+                  maxLength: null
+                  minLength: null
+                  title: Aspect Ratio
+                  type: string
               required:
                 - model
                 - prompt
+              title: Grok Imageine Video 1.5 Fast
+              type: object
             example:
               model: grok-imagine-1.5-fast
               prompt: A cinematic tracking shot through a rain-soaked neon street, realistic
@@ -87,26 +101,38 @@ paths:
           content:
             application/json:
               schema:
-                type: object
-                title: Task Submit Response
                 description: Standard response for task submission
+                example:
+                  code: 200
+                  data:
+                    task_id: video-task-abc123
+                  message: success
                 properties:
                   code:
+                    description: ""
+                    example: 200
                     type: integer
                   data:
-                    type: object
-                    title: Task Submit Data
                     description: Data content for task submission
                     properties:
                       task_id:
-                        type: string
                         description: generatation task id
+                        example: video-task-abc123
+                        type: string
+                    required:
+                      - task_id
+                    title: Task Submit Data
+                    type: object
                   message:
+                    description: ""
+                    example: success
                     type: string
                 required:
                   - code
                   - message
                   - data
+                title: Task Submit Response
+                type: object
               example:
                 code: 200
                 message: success

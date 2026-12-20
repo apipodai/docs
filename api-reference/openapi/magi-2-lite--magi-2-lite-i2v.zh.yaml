@@ -1,19 +1,23 @@
 openapi: 3.1.0
 info:
-  title: MAGI-2 Lite 图生视频 API
+  title: MAGI-2 Lite Image to Video API
   version: 1.0.0
-  description: Sand AI MAGI-2 低价渠道图生视频，支持首帧与可选尾帧输入，单次生成 4-30 秒固定 1080p 原生有声视频。在 APIPod 中，公开模型 ID 为 magi-2-lite-i2v。
+  description: Sand AI MAGI-2 低价渠道图生视频，支持首帧与可选尾帧输入（仅收 JPG/PNG、短边 ≥300px、长边
+    ≤6000px、宽高比 0.4-2.5），生成 4-30 秒 1080p 原生有声视频，平均耗时约 700 秒。在 APIPod 中，公开模型 ID 为
+    magi-2-lite-i2v，支持图生视频；接受文本、图片输入，并通过异步视频任务返回结果。
 servers:
   - url: https://api.apipod.ai
     description: 生产环境
 paths:
   /v1/videos/generations:
     post:
-      summary: 创建视频生成任务
-      description: Sand AI MAGI-2 低价渠道图生视频，支持 1-2 张 JPG/PNG 首尾帧图片，平均耗时约 700 秒。公开模型 ID 为 magi-2-lite-i2v。
+      summary: 创建生成任务
+      description: Sand AI MAGI-2 低价渠道图生视频，支持首帧与可选尾帧输入（仅收 JPG/PNG、短边 ≥300px、长边
+        ≤6000px、宽高比 0.4-2.5），生成 4-30 秒 1080p 原生有声视频，平均耗时约 700 秒。在 APIPod 中，公开模型
+        ID 为 magi-2-lite-i2v，支持图生视频；接受文本、图片输入，并通过异步视频任务返回结果。
       operationId: create-magi-2-lite-magi-2-lite-i2v
       tags:
-        - MAGI-2 Lite 图生视频
+        - MAGI-2 Lite Image to Video
       security:
         - bearerAuth: []
       requestBody:
@@ -21,47 +25,39 @@ paths:
         content:
           application/json:
             schema:
-              type: object
-              title: MAGI-2 Lite 图生视频
+              description: ""
               properties:
                 model:
-                  type: string
-                  title: 模型 ID
-                  description: APIPod 公开模型 ID。
                   const: magi-2-lite-i2v
-                prompt:
+                  description: APIPod 公开模型 ID。
+                  title: Model ID
                   type: string
-                  title: 提示词
-                  description: 必填，最多 8000 个字符；可用 @Image1、@Image2 分别引用首帧与尾帧。
-                  minLength: 1
-                  maxLength: 8000
-                image_urls:
+                prompt:
+                  description: 生成或编辑指令。 最大字符串长度：8000。 最小字符串长度：1。
+                  title: Prompt
+                  type: string
+                start_end_frames:
+                  description: 1 至 2 张可公开访问的 JPG/PNG 图片 URL（首帧必填，第二张为可选尾帧）。短边 >=300 px，长边 <=6000
+                    px，宽高比 0.4–2.5。
+                  title: First / Last Frame
                   type: array
-                  title: 首尾帧图片
-                  description: 必填，1-2 个公开 HTTPS JPG/PNG 图片地址（首帧必填、第二张为可选尾帧；要求短边 ≥300 px、长边 ≤6000 px、宽高比 0.4-2.5）。
                   items:
                     type: string
-                    description: 公开 HTTPS JPG/PNG 图片地址。
-                  minItems: 1
-                  maxItems: 2
                 duration:
-                  type: integer
-                  title: 时长（秒）
-                  description: 输出视频秒数，取值 4-30，默认 5。
-                  minimum: 4
-                  maximum: 30
                   default: 5
+                  description: 视频时长，单位为秒。 最小值：4。 最大值：30。
+                  title: Duration
+                  type: integer
                 resolution:
-                  type: string
-                  title: 分辨率
-                  description: 输出分辨率，固定为 1080p。
+                  default: 1080p
+                  description: 输出分辨率档位。
                   enum:
                     - 1080p
-                  default: 1080p
-                aspect_ratio:
+                  title: Resolution
                   type: string
-                  title: 画幅
-                  description: 可选输出视频宽高比。
+                aspect_ratio:
+                  default: 16:9
+                  description: 输出宽高比。
                   enum:
                     - 21:9
                     - 16:9
@@ -69,46 +65,59 @@ paths:
                     - 1:1
                     - 3:4
                     - 9:16
-                callback_url:
+                  title: Aspect Ratio
                   type: string
-                  title: 回调地址
-                  description: 可选，任务终态 Webhook 回调地址。
               required:
                 - model
                 - prompt
-                - image_urls
+                - start_end_frames
+              title: MAGI-2 Lite Image to Video
+              type: object
             example:
               model: magi-2-lite-i2v
-              prompt: 从 @Image1 缓慢推进镜头，晨光掠过桌面最终定格在 @Image2
-              image_urls:
-                - https://cdn.example.com/studio-start.png
-                - https://cdn.example.com/studio-end.png
-              duration: 8
+              prompt: Animate the subject with a slow camera push-in, natural motion, and soft
+                cinematic lighting.
+              duration: 5
               resolution: 1080p
-              aspect_ratio: "16:9"
+              aspect_ratio: 16:9
       responses:
         "200":
           description: 任务已受理
           content:
             application/json:
               schema:
-                type: object
-                title: 任务提交响应
+                description: Standard response for task submission
+                example:
+                  code: 200
+                  data:
+                    task_id: video-task-abc123
+                  message: success
                 properties:
                   code:
+                    description: HTTP 状态码。
+                    example: 200
                     type: integer
                   data:
-                    type: object
+                    description: 响应数据。
                     properties:
                       task_id:
+                        description: 用于查询任务状态的 APIPod 任务 ID。
+                        example: video-task-abc123
                         type: string
-                        description: 生成任务 ID
+                    required:
+                      - task_id
+                    title: Task Submit Data
+                    type: object
                   message:
+                    description: 响应消息。
+                    example: success
                     type: string
                 required:
                   - code
                   - message
                   - data
+                title: Task Submit Response
+                type: object
               example:
                 code: 200
                 message: success
@@ -123,12 +132,8 @@ paths:
               -H "Content-Type: application/json" \
               -d '{
               "model": "magi-2-lite-i2v",
-              "prompt": "从 @Image1 缓慢推进镜头，晨光掠过桌面最终定格在 @Image2",
-              "image_urls": [
-                "https://cdn.example.com/studio-start.png",
-                "https://cdn.example.com/studio-end.png"
-              ],
-              "duration": 8,
+              "prompt": "Animate the subject with a slow camera push-in, natural motion, and soft cinematic lighting.",
+              "duration": 5,
               "resolution": "1080p",
               "aspect_ratio": "16:9"
             }'
@@ -136,7 +141,18 @@ paths:
           label: Python
           source: >-
             import os
+
             import requests
+
+
+            payload = {
+              "model": "magi-2-lite-i2v",
+              "prompt": "Animate the subject with a slow camera push-in, natural motion, and soft cinematic lighting.",
+              "duration": 5,
+              "resolution": "1080p",
+              "aspect_ratio": "16:9"
+            }
+
 
             response = requests.post(
                 "https://api.apipod.ai/v1/videos/generations",
@@ -144,38 +160,115 @@ paths:
                     "Authorization": f"Bearer {os.environ['APIPOD_API_KEY']}",
                     "Content-Type": "application/json",
                 },
-                json={
-                    "model": "magi-2-lite-i2v",
-                    "prompt": "从 @Image1 缓慢推进镜头，晨光掠过桌面",
-                    "image_urls": ["https://cdn.example.com/studio-start.png"],
-                    "duration": 8,
-                    "resolution": "1080p",
-                },
+                json=payload,
                 timeout=60,
             )
+
             response.raise_for_status()
+
             print(response.json())
-        - lang: JavaScript
-          label: Node.js
+        - lang: Go
+          label: Go
           source: >-
-            const response = await fetch("https://api.apipod.ai/v1/videos/generations", {
+            package main
+
+
+            import (
+                "bytes"
+                "encoding/json"
+                "fmt"
+                "net/http"
+                "os"
+            )
+
+
+            func main() {
+                payload := map[string]any{}
+                if err := json.Unmarshal([]byte(`{
+              "model": "magi-2-lite-i2v",
+              "prompt": "Animate the subject with a slow camera push-in, natural motion, and soft cinematic lighting.",
+              "duration": 5,
+              "resolution": "1080p",
+              "aspect_ratio": "16:9"
+            }`), &payload); err != nil {
+                    panic(err)
+                }
+                body, err := json.Marshal(payload)
+                if err != nil {
+                    panic(err)
+                }
+
+                req, err := http.NewRequest(http.MethodPost, "https://api.apipod.ai/v1/videos/generations", bytes.NewReader(body))
+                if err != nil {
+                    panic(err)
+                }
+                req.Header.Set("Authorization", "Bearer "+os.Getenv("APIPOD_API_KEY"))
+                req.Header.Set("Content-Type", "application/json")
+
+                resp, err := http.DefaultClient.Do(req)
+                if err != nil {
+                    panic(err)
+                }
+                defer resp.Body.Close()
+                fmt.Println(resp.Status)
+            }
+        - lang: Rust
+          label: Rust
+          source: >-
+            use reqwest::Client;
+
+            use serde_json::json;
+
+            use std::env;
+
+
+            #[tokio::main]
+
+            async fn main() -> Result<(), Box<dyn std::error::Error>> {
+                let payload = json!({
+              "model": "magi-2-lite-i2v",
+              "prompt": "Animate the subject with a slow camera push-in, natural motion, and soft cinematic lighting.",
+              "duration": 5,
+              "resolution": "1080p",
+              "aspect_ratio": "16:9"
+            });
+                let response = Client::new()
+                    .post("https://api.apipod.ai/v1/videos/generations")
+                    .bearer_auth(env::var("APIPOD_API_KEY")?)
+                    .json(&payload)
+                    .send()
+                    .await?
+                    .error_for_status()?;
+
+                println!("{}", response.text().await?);
+                Ok(())
+            }
+        - lang: JavaScript
+          label: JavaScript
+          source: >-
+            const response = await
+            fetch("https://api.apipod.ai/v1/videos/generations", {
               method: "POST",
               headers: {
                 Authorization: `Bearer ${process.env.APIPOD_API_KEY}`,
                 "Content-Type": "application/json",
               },
-              body: JSON.stringify({
-                model: "magi-2-lite-i2v",
-                prompt: "从 @Image1 缓慢推进镜头，晨光掠过桌面",
-                image_urls: ["https://cdn.example.com/studio-start.png"],
-                duration: 8,
-                resolution: "1080p",
-              }),
+              body: JSON.stringify(
+              {
+                "model": "magi-2-lite-i2v",
+                "prompt": "Animate the subject with a slow camera push-in, natural motion, and soft cinematic lighting.",
+                "duration": 5,
+                "resolution": "1080p",
+                "aspect_ratio": "16:9"
+              }
+              ),
             });
+
 
             if (!response.ok) {
               throw new Error(`APIPod request failed: ${response.status} ${await response.text()}`);
             }
+
 
             console.log(await response.json());
 components:
@@ -184,4 +277,4 @@ components:
       type: http
       scheme: bearer
       bearerFormat: APIPod API key
-      description: 在 Authorization 请求头中使用 Bearer Token 传递 APIPod API Key。
+      description: 在 Authorization 请求头中使用 Bearer APIPod_API_KEY。

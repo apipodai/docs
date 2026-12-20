@@ -29,26 +29,35 @@ paths:
         content:
           application/json:
             schema:
-              type: object
-              title: Motion Control
+              description: ""
               properties:
                 model:
-                  type: string
-                  title: Model ID
                   description: Public APIPod model ID.
+                  title: Model ID
+                  type: string
                   const: motion-control-m1
                 image_url:
-                  type: string
+                  default: ""
+                  description: ""
+                  enum: []
+                  maxLength: null
+                  minLength: null
                   title: "Add your character "
-                  default: ""
-                video_url:
                   type: string
-                  title: Add motion video to copy
+                video_url:
                   default: ""
+                  description: ""
+                  enum: []
+                  maxLength: null
+                  minLength: null
+                  title: Add motion video to copy
+                  type: string
               required:
                 - model
                 - image_url
                 - video_url
+              title: Motion Control
+              type: object
             example:
               model: motion-control-m1
               image_url: https://cdn.example.com/reference.jpg
@@ -59,26 +68,38 @@ paths:
           content:
             application/json:
               schema:
-                type: object
-                title: Task Submit Response
                 description: Standard response for task submission
+                example:
+                  code: 200
+                  data:
+                    task_id: video-task-abc123
+                  message: success
                 properties:
                   code:
+                    description: ""
+                    example: 200
                     type: integer
                   data:
-                    type: object
-                    title: Task Submit Data
                     description: Data content for task submission
                     properties:
                       task_id:
-                        type: string
                         description: generatation task id
+                        example: video-task-abc123
+                        type: string
+                    required:
+                      - task_id
+                    title: Task Submit Data
+                    type: object
                   message:
+                    description: ""
+                    example: success
                     type: string
                 required:
                   - code
                   - message
                   - data
+                title: Task Submit Response
+                type: object
               example:
                 code: 200
                 message: success

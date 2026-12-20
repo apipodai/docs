@@ -1,95 +1,61 @@
 {
-  "openapi": "3.0.4",
-  "info": {
-    "title": "VEO 3.1 Fast",
-    "version": "1.0.0",
-    "description": "Google Veo 3.1 Fast",
-    "x-apipod-metadata": {
-      "modelId": "veo3.1-fast",
-      "modelType": "video",
-      "provider": "google"
-    }
-  },
   "components": {
-    "securitySchemes": {
-      "apiKeyAuth": {
-        "type": "apiKey",
-        "in": "header",
-        "name": "Authorization",
-        "description": "APIPod API Key"
-      }
-    },
     "schemas": {
       "Input": {
-        "type": "object",
-        "title": "VEO 3.1 Fast",
         "description": "Google Veo 3.1 Fast",
         "properties": {
           "aspect_ratio": {
-            "type": "string",
-            "title": "Aspect ratio",
+            "default": "16:9",
             "description": "the generated video width and height aspect ratio.",
             "enum": [
               "16:9",
               "9:16"
             ],
-            "default": "16:9",
+            "title": "Aspect ratio",
+            "type": "string",
             "x-apipod-ui": {
               "component": "button-group"
-            }
-          },
-          "resolution": {
-            "type": "string",
-            "title": "Resolution",
-            "description": "Output resolution. Available values are 720p and 1080p. 4k output requires a dedicated -4k model variant.",
-            "enum": [
-              "720p",
-              "1080p"
-            ],
-            "default": "720p",
-            "x-apipod-ui": {
-              "component": "button-group"
-            }
-          },
-          "callback_url": {
-            "type": "string",
-            "title": "Callback URL",
-            "description": "Callback Notifications URL.",
-            "default": "",
-            "x-apipod-ui": {
-              "component": "hidden"
             }
           },
           "image_urls": {
-            "type": "array",
-            "title": "Reference frame",
             "description": "The referenced start frame or end frame image.",
-            "default": "",
+            "title": "Reference frame",
+            "type": "array",
             "x-apipod-ui": {
-              "component": "double-image",
-              "defaultImages": [
-                "https://s.apipod.ai/images/1765695966889_1760692286355u4eowxge.jpeg",
-                "https://s.apipod.ai/images/1765695982898_176069229591485nyseyf.jpeg"
-              ]
+              "component": "double-image"
             }
           },
           "model": {
-            "type": "string",
+            "description": "",
             "title": "Model ID",
-            "description": "模型标识符",
+            "type": "string",
             "x-apipod-ui": {
               "component": "hidden",
               "value": "{modelId}"
             }
           },
           "prompt": {
-            "type": "string",
-            "title": "Prompt",
+            "default": "",
             "description": "Describe the content of the video to be generated.",
-            "default": "The camera performs a smooth 180-degree arc shot, starting with the front-facing view of the singer and circling around her to seamlessly end on the POV shot from behind her on stage. The singer sings “when you look me in the eyes, I can see a million stars.",
             "maxLength": 4000,
+            "minLength": 1,
+            "title": "Prompt",
+            "type": "string",
             "x-apipod-ui": {
               "component": "textarea"
+            }
+          },
+          "resolution": {
+            "default": "720p",
+            "description": "",
+            "enum": [
+              "720p",
+              "1080p"
+            ],
+            "title": "Resolution",
+            "type": "string",
+            "x-apipod-ui": {
+              "component": "button-group"
             }
           }
         },
@@ -97,43 +63,75 @@
           "model",
           "prompt"
         ],
+        "title": "VEO 3.1 Fast",
+        "type": "object",
+        "x-apipod-examples": [
+          {
+            "id": "ex_cda53f17",
+            "name": "Singer POV perspective",
+            "output": {
+              "media": [
+                "https://s.apipod.ai/videos/2026/10/23/d396ae36-f538-4e6e-adb9-0d1004353ff8.mp4"
+              ]
+            },
+            "values": {
+              "aspect_ratio": "16:9",
+              "image_urls": [],
+              "prompt": "The camera performs a smooth 180-degree arc shot, starting with the front-facing view of the singer and circling around her to seamlessly end on the POV shot from behind her on stage. The singer sings “when you look me in the eyes, I can see a million stars.",
+              "resolution": "720p"
+            }
+          }
+        ],
         "x-apipod-order-properties": [
           "model",
           "prompt",
           "image_urls",
-          "aspect_ratio",
-          "callback_url"
+          "resolution",
+          "aspect_ratio"
         ]
       },
       "Output": {
-        "type": "",
         "x-apipod-display": {
           "component": "video",
           "previewMedia": [
             "https://s.apipod.ai/videos/2025/12/14/b81caa47-3455-449b-880b-e227059b0d6e.mp4"
-          ]
+          ],
+          "streaming": false
         }
       },
       "SubmitResponse": {
-        "type": "object",
-        "title": "Task Submit Response",
         "description": "Standard response for task submission",
+        "example": {
+          "code": 200,
+          "data": {
+            "task_id": "video-task-abc123"
+          },
+          "message": "success"
+        },
         "properties": {
           "code": {
+            "description": "",
+            "example": 200,
             "type": "integer"
           },
           "data": {
-            "type": "object",
-            "title": "Task Submit Data",
             "description": "Data content for task submission",
             "properties": {
               "task_id": {
-                "type": "string",
-                "description": "任务唯一标识"
+                "description": "任务唯一标识",
+                "example": "video-task-abc123",
+                "type": "string"
               }
-            }
+            },
+            "required": [
+              "task_id"
+            ],
+            "title": "Task Submit Data",
+            "type": "object"
           },
           "message": {
+            "description": "",
+            "example": "success",
             "type": "string"
           }
         },
@@ -141,64 +139,97 @@
           "code",
           "message",
           "data"
-        ]
+        ],
+        "title": "Task Submit Response",
+        "type": "object"
       },
       "TaskStatusResponse": {
-        "type": "object",
-        "title": "Task Status Response",
         "description": "Standard response for task status polling",
+        "example": {
+          "code": 200,
+          "data": {
+            "completed_at": 1764559663,
+            "result": {
+              "duration": 5,
+              "height": 1080,
+              "url": "https://s.apipod.ai/videos/2025/12/01/xxx.mp4",
+              "width": 1920
+            },
+            "status": "completed",
+            "task_id": "video-task-abc123"
+          },
+          "message": "success"
+        },
         "properties": {
           "code": {
+            "description": "",
+            "example": 200,
             "type": "integer"
           },
           "data": {
-            "type": "object",
-            "title": "Task Status Data",
             "description": "Data content for task status",
             "properties": {
               "completed_at": {
-                "type": "integer",
-                "description": "完成时间戳"
+                "description": "完成时间戳",
+                "example": 1764559663,
+                "type": "integer"
               },
               "result": {
-                "type": "object",
                 "description": "生成的视频信息",
                 "properties": {
                   "duration": {
-                    "type": "number",
-                    "description": "视频时长（秒）"
+                    "description": "视频时长（秒）",
+                    "example": 5,
+                    "type": "number"
                   },
                   "height": {
-                    "type": "integer",
-                    "description": "视频高度"
+                    "description": "视频高度",
+                    "example": 1080,
+                    "type": "integer"
                   },
                   "url": {
-                    "type": "string",
-                    "description": "视频 URL"
+                    "description": "视频 URL",
+                    "example": "https://s.apipod.ai/videos/2025/12/01/xxx.mp4",
+                    "type": "string"
                   },
                   "width": {
-                    "type": "integer",
-                    "description": "视频宽度"
+                    "description": "视频宽度",
+                    "example": 1920,
+                    "type": "integer"
                   }
-                }
+                },
+                "required": [
+                  "url"
+                ],
+                "type": "object"
               },
               "status": {
-                "type": "string",
                 "description": "任务状态",
                 "enum": [
                   "pending",
                   "processing",
                   "completed",
                   "failed"
-                ]
+                ],
+                "example": "completed",
+                "type": "string"
               },
               "task_id": {
-                "type": "string",
-                "description": "任务唯一标识"
+                "description": "任务唯一标识",
+                "example": "video-task-abc123",
+                "type": "string"
               }
-            }
+            },
+            "required": [
+              "task_id",
+              "status"
+            ],
+            "title": "Task Status Data",
+            "type": "object"
           },
           "message": {
+            "description": "",
+            "example": "success",
             "type": "string"
           }
         },
@@ -206,63 +237,159 @@
           "code",
           "message",
           "data"
-        ]
+        ],
+        "title": "Task Status Response",
+        "type": "object"
+      }
+    },
+    "securitySchemes": {
+      "apiKeyAuth": {
+        "description": "APIPod API Key",
+        "in": "header",
+        "name": "Authorization",
+        "type": "apiKey"
       }
     }
   },
+  "info": {
+    "description": "Google Veo 3.1 Fast",
+    "title": "VEO 3.1 Fast",
+    "version": "1.0.0",
+    "x-apipod-metadata": {
+      "category": "",
+      "modelId": "veo3.1-fast",
+      "modelType": "video",
+      "provider": "google"
+    }
+  },
+  "openapi": "3.0.4",
   "paths": {
     "/v1/videos/generations": {
       "post": {
-        "summary": "video API",
         "requestBody": {
-          "required": true,
           "content": {
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/Input"
               }
             }
-          }
+          },
+          "required": true
         },
         "responses": {
           "200": {
-            "description": "Success",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/SubmitResponse"
                 }
               }
-            }
+            },
+            "description": "Success"
           }
         },
-        "x-apipod-mode": "async",
+        "security": [
+          {
+            "apiKeyAuth": []
+          }
+        ],
+        "summary": "video API",
         "x-apipod-async": {
-          "taskIdField": "data.task_id",
-          "statusPath": "/v1/videos/status/{task_id}",
           "polling": {
-            "interval": 3000,
-            "maxAttempts": 200,
-            "statusField": "data.status",
-            "outputField": "data.result",
             "completedValues": [
               "completed"
             ],
             "failedValues": [
               "failed",
               "error"
-            ]
-          }
-        }
+            ],
+            "interval": 3000,
+            "maxAttempts": 200,
+            "outputField": "data.result",
+            "statusField": "data.status"
+          },
+          "statusMethod": "GET",
+          "statusPath": "/v1/videos/status/{task_id}",
+          "statusResponseFields": [
+            {
+              "description": "任务唯一标识",
+              "example": "video-task-abc123",
+              "name": "task_id",
+              "required": true,
+              "type": "string"
+            },
+            {
+              "description": "任务状态",
+              "enumValues": [
+                "pending",
+                "processing",
+                "completed",
+                "failed"
+              ],
+              "example": "completed",
+              "name": "status",
+              "required": true,
+              "type": "string"
+            },
+            {
+              "description": "生成的视频信息",
+              "name": "result",
+              "properties": [
+                {
+                  "description": "视频 URL",
+                  "example": "https://s.apipod.ai/videos/2025/12/01/xxx.mp4",
+                  "name": "url",
+                  "required": true,
+                  "type": "string"
+                },
+                {
+                  "description": "视频时长（秒）",
+                  "example": 5,
+                  "name": "duration",
+                  "type": "number"
+                },
+                {
+                  "description": "视频宽度",
+                  "example": 1920,
+                  "name": "width",
+                  "type": "integer"
+                },
+                {
+                  "description": "视频高度",
+                  "example": 1080,
+                  "name": "height",
+                  "type": "integer"
+                }
+              ],
+              "type": "object"
+            },
+            {
+              "description": "完成时间戳",
+              "example": 1764559663,
+              "name": "completed_at",
+              "type": "integer"
+            }
+          ],
+          "submitResponseFields": [
+            {
+              "description": "任务唯一标识",
+              "example": "video-task-abc123",
+              "name": "task_id",
+              "required": true,
+              "type": "string"
+            }
+          ],
+          "taskIdField": "data.task_id"
+        },
+        "x-apipod-mode": "async"
       }
     },
     "/v1/videos/status/{task_id}": {
       "get": {
-        "summary": "VEO 3.1 Fast Task Status",
         "parameters": [
           {
-            "name": "task_id",
             "in": "path",
+            "name": "task_id",
             "required": true,
             "schema": {
               "type": "string"
@@ -271,16 +398,22 @@
         ],
         "responses": {
           "200": {
-            "description": "Task status",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/TaskStatusResponse"
                 }
               }
-            }
+            },
+            "description": "Task status"
           }
         },
+        "security": [
+          {
+            "apiKeyAuth": []
+          }
+        ],
+        "summary": "VEO 3.1 Fast Task Status",
         "x-apipod-mode": "async-status"
       }
     }

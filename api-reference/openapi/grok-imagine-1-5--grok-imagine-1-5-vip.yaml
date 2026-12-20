@@ -3,9 +3,8 @@ info:
   title: Grok Imagine 1.5 VIP API
   version: 1.0.0
   description: Grok Imagine 1.5 VIP is APIPod's official-channel image-to-video
-    route for Grok Imagine 1.5. It requires a source image and supports 480p,
-    720p or 1080p clips up to 15 seconds, with up to three narration voices on
-    the GA official upstream. In APIPod, the public model ID is
+    route for Grok Imagine 1.5. It requires a source image and supports 480p or
+    720p clips up to 15 seconds. In APIPod, the public model ID is
     grok-imagine-1.5-vip. It supports image-to-video, accepts text and image
     inputs, and returns results through asynchronous video tasks.
 servers:
@@ -16,9 +15,8 @@ paths:
     post:
       summary: Create Generation Task
       description: Grok Imagine 1.5 VIP is APIPod's official-channel image-to-video
-        route for Grok Imagine 1.5. It requires a source image and supports
-        480p, 720p or 1080p clips up to 15 seconds, with up to three narration
-        voices on the GA official upstream. In APIPod, the public model ID is
+        route for Grok Imagine 1.5. It requires a source image and supports 480p
+        or 720p clips up to 15 seconds. In APIPod, the public model ID is
         grok-imagine-1.5-vip. It supports image-to-video, accepts text and image
         inputs, and returns results through asynchronous video tasks.
       operationId: create-grok-imagine-1-5-grok-imagine-1-5-vip
@@ -31,39 +29,50 @@ paths:
         content:
           application/json:
             schema:
-              type: object
-              title: Grok Imagine 1.5 Video VIP
+              description: ""
               properties:
                 model:
-                  type: string
-                  title: Model ID
                   description: Public APIPod model ID.
+                  title: Model ID
+                  type: string
                   const: grok-imagine-1.5-vip
                 prompt:
-                  type: string
-                  title: Prompt
+                  description: ""
+                  enum: []
                   maxLength: 4000
+                  minLength: 1
+                  title: Prompt
+                  type: string
                 image_url:
-                  type: string
-                  title: First Frame Image
                   default: ""
-                duration:
-                  type: integer
-                  title: Duration
-                  default: 8
-                  minimum: 1
-                  maximum: 15
-                resolution:
+                  description: ""
+                  enum: []
+                  maxLength: null
+                  minLength: null
+                  title: First Frame Image
                   type: string
-                  title: Resolution
+                resolution:
+                  default: 720p
+                  description: ""
                   enum:
                     - 480p
                     - 720p
                     - 1080p
-                  default: 720p
-                aspect_ratio:
+                  maxLength: null
+                  minLength: null
+                  title: Resolution
                   type: string
-                  title: Aspect Ratio
+                duration:
+                  default: 10
+                  description: ""
+                  enum: []
+                  maximum: 15
+                  minimum: 1
+                  title: Duration
+                  type: integer
+                aspect_ratio:
+                  default: 16:9
+                  description: ""
                   enum:
                     - 1:1
                     - 16:9
@@ -72,53 +81,23 @@ paths:
                     - 3:4
                     - 3:2
                     - 2:3
-                  default: 16:9
-                voice_ids:
-                  type: array
-                  title: Narration Voice IDs
-                  description: Up to 3 narration voices for the generated video (official GA 1.5
-                    upstream only).
-                  items:
-                    type: string
-                    enum:
-                      - carina
-                      - zagan
-                      - helix
-                      - orion
-                      - luna
-                      - iris
-                      - altair
-                      - zenith
-                      - perseus
-                      - helios
-                      - lux
-                      - kepler
-                      - rigel
-                      - cosmo
-                      - celeste
-                      - ursa
-                      - sirius
-                      - lumen
-                      - castor
-                      - naksh
-                      - atlas
-                      - ara
-                      - eve
-                      - leo
-                      - rex
-                      - sal
-                  maxItems: 3
+                  maxLength: null
+                  minLength: null
+                  title: Aspect Ratio
+                  type: string
               required:
                 - model
                 - prompt
                 - image_url
+              title: Grok Imagine 1.5 Video VIP
+              type: object
             example:
               model: grok-imagine-1.5-vip
               prompt: A cinematic tracking shot through a rain-soaked neon street, realistic
                 motion, synchronized ambient sound.
               image_url: https://cdn.example.com/reference.jpg
-              duration: 8
               resolution: 720p
+              duration: 10
               aspect_ratio: 16:9
       responses:
         "200":
@@ -126,26 +105,38 @@ paths:
           content:
             application/json:
               schema:
-                type: object
-                title: Task Submit Response
                 description: Standard response for task submission
+                example:
+                  code: 200
+                  data:
+                    task_id: video-task-abc123
+                  message: success
                 properties:
                   code:
+                    description: ""
+                    example: 200
                     type: integer
                   data:
-                    type: object
-                    title: Task Submit Data
                     description: Data content for task submission
                     properties:
                       task_id:
-                        type: string
                         description: generatation task id
+                        example: video-task-abc123
+                        type: string
+                    required:
+                      - task_id
+                    title: Task Submit Data
+                    type: object
                   message:
+                    description: ""
+                    example: success
                     type: string
                 required:
                   - code
                   - message
                   - data
+                title: Task Submit Response
+                type: object
               example:
                 code: 200
                 message: success
@@ -162,8 +153,8 @@ paths:
               "model": "grok-imagine-1.5-vip",
               "prompt": "A cinematic tracking shot through a rain-soaked neon street, realistic motion, synchronized ambient sound.",
               "image_url": "https://cdn.example.com/reference.jpg",
-              "duration": 8,
               "resolution": "720p",
+              "duration": 10,
               "aspect_ratio": "16:9"
             }'
         - lang: Python
@@ -178,8 +169,8 @@ paths:
               "model": "grok-imagine-1.5-vip",
               "prompt": "A cinematic tracking shot through a rain-soaked neon street, realistic motion, synchronized ambient sound.",
               "image_url": "https://cdn.example.com/reference.jpg",
-              "duration": 8,
               "resolution": "720p",
+              "duration": 10,
               "aspect_ratio": "16:9"
             }
 
@@ -218,8 +209,8 @@ paths:
               "model": "grok-imagine-1.5-vip",
               "prompt": "A cinematic tracking shot through a rain-soaked neon street, realistic motion, synchronized ambient sound.",
               "image_url": "https://cdn.example.com/reference.jpg",
-              "duration": 8,
               "resolution": "720p",
+              "duration": 10,
               "aspect_ratio": "16:9"
             }`), &payload); err != nil {
                     panic(err)
@@ -260,8 +251,8 @@ paths:
               "model": "grok-imagine-1.5-vip",
               "prompt": "A cinematic tracking shot through a rain-soaked neon street, realistic motion, synchronized ambient sound.",
               "image_url": "https://cdn.example.com/reference.jpg",
-              "duration": 8,
               "resolution": "720p",
+              "duration": 10,
               "aspect_ratio": "16:9"
             });
                 let response = Client::new()
@@ -290,8 +281,8 @@ paths:
                 "model": "grok-imagine-1.5-vip",
                 "prompt": "A cinematic tracking shot through a rain-soaked neon street, realistic motion, synchronized ambient sound.",
                 "image_url": "https://cdn.example.com/reference.jpg",
-                "duration": 8,
                 "resolution": "720p",
+                "duration": 10,
                 "aspect_ratio": "16:9"
               }
               ),

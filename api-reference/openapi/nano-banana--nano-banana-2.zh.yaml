@@ -25,28 +25,28 @@ paths:
         content:
           application/json:
             schema:
-              type: object
-              title: Nano Banana 2
+              description: ""
               properties:
                 model:
-                  type: string
-                  title: Model ID
                   description: APIPod 公开模型 ID。
+                  title: Model ID
+                  type: string
                   const: nano-banana-2
                 prompt:
-                  type: string
+                  description: 生成或编辑指令。 最大字符串长度：3993。 最小字符串长度：null。
+                  enum: []
                   title: Prompt
-                  description: 生成或编辑指令。 最大字符串长度：3993。
+                  type: string
                 image_urls:
-                  type: array
+                  description: 可公开访问的源图片或参考图 URL。
+                  enum: []
                   title: Input Images
+                  type: array
                   items:
                     type: string
-                  description: 可公开访问的源图片或参考图 URL。
                 aspect_ratio:
-                  type: string
-                  title: Aspect Ratio
-                  description: 输出宽高比。
+                  default: 1:1
+                  description: 输出宽高比。 最大字符串长度：null。 最小字符串长度：null。
                   enum:
                     - 1:1
                     - 1:4
@@ -62,20 +62,23 @@ paths:
                     - 9:16
                     - 16:9
                     - 21:9
-                  default: 1:1
-                quality:
+                  title: Aspect Ratio
                   type: string
-                  title: Quality
-                  description: 输出质量或图片分辨率档位。
+                quality:
+                  default: 1K
+                  description: 输出质量或图片分辨率档位。 最大字符串长度：null。 最小字符串长度：null。
                   enum:
                     - 512px
                     - 1K
                     - 2K
                     - 4K
-                  default: 1K
+                  title: Quality
+                  type: string
               required:
                 - model
                 - prompt
+              title: Nano Banana 2
+              type: object
             example:
               model: nano-banana-2
               prompt: A premium product photograph on a dark studio set, precise typography,
@@ -88,28 +91,38 @@ paths:
           content:
             application/json:
               schema:
-                type: object
-                title: Task Submit Response
                 description: Standard response for task submission
+                example:
+                  code: 200
+                  data:
+                    task_id: ea481e2e-4900-4f68-bf6b-f32416ff10b3
+                  message: success
                 properties:
                   code:
-                    type: integer
                     description: HTTP 状态码。
+                    example: 200
+                    type: integer
                   data:
-                    type: object
-                    title: Task Submit Data
                     description: 响应数据。
                     properties:
                       task_id:
-                        type: string
                         description: 用于查询任务状态的 APIPod 任务 ID。
+                        example: ea481e2e-4900-4f68-bf6b-f32416ff10b3
+                        type: string
+                    required:
+                      - task_id
+                    title: Task Submit Data
+                    type: object
                   message:
-                    type: string
                     description: 响应消息。
+                    example: success
+                    type: string
                 required:
                   - code
                   - message
                   - data
+                title: Task Submit Response
+                type: object
               example:
                 code: 200
                 message: success

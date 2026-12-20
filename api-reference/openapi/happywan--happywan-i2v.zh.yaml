@@ -35,11 +35,11 @@ paths:
                   title: Prompt
                   type: string
                 first_frame_image:
-                  description: 显式指定的首帧图片 URL（与参考素材互斥）。
+                  description: 显式指定的首帧图片 URL。
                   title: First Frame Image
                   type: string
                 last_frame_image:
-                  description: 显式指定的尾帧图片 URL（可单独使用以触发仅尾帧图生视频）。
+                  description: 显式指定的尾帧图片 URL，可单独传入用于仅尾帧生成。
                   title: Last Frame Image
                   type: string
                 duration:
@@ -84,7 +84,7 @@ paths:
                   type: boolean
                 return_last_frame:
                   default: false
-                  description: 随成片一同返回无水印尾帧图片（JPEG 格式）。
+                  description: 在返回视频的同时返回尾帧图片（JPEG 格式，无水印）。
                   title: Return Last Frame
                   type: boolean
                 watermark:

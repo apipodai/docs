@@ -32,37 +32,40 @@ paths:
         content:
           application/json:
             schema:
-              type: object
-              title: Gemini 3 Pro Image (Nano Banana Pro)
               description: Google 最强的图片生成模型
               properties:
                 model:
-                  type: string
-                  title: Model ID
                   description: Public APIPod model ID.
+                  title: Model ID
+                  type: string
                   const: nano-banana-pro
                 prompt:
-                  type: string
-                  title: Prompt
                   description: Describe the content of the image to be generated.
+                  enum: []
                   maxLength: 4000
+                  minLength: null
+                  title: Prompt
+                  type: string
                 image_urls:
-                  type: array
+                  description: ""
+                  enum: []
                   title: Input Images
+                  type: array
                   items:
                     type: string
                 quality:
-                  type: string
-                  title: Quality
+                  default: 1K
                   description: Output image resolution.
                   enum:
                     - 1K
                     - 2K
                     - 4K
-                  default: 1K
-                aspect_ratio:
+                  maxLength: null
+                  minLength: null
+                  title: Quality
                   type: string
-                  title: Aspect ratio
+                aspect_ratio:
+                  default: 1:1
                   description: the generated image's width and height aspect ratio.
                   enum:
                     - 1:1
@@ -75,15 +78,23 @@ paths:
                     - 9:16
                     - 16:9
                     - 21:9
-                  default: 1:1
-                callback_url:
+                  maxLength: null
+                  minLength: null
+                  title: Aspect ratio
                   type: string
-                  title: Callback URL
-                  description: Callback Notifications URL.
+                callback_url:
                   default: ""
+                  description: Callback Notifications URL.
+                  enum: []
+                  maxLength: null
+                  minLength: null
+                  title: Callback URL
+                  type: string
               required:
                 - model
                 - prompt
+              title: Gemini 3 Pro Image (Nano Banana Pro)
+              type: object
             example:
               model: nano-banana-pro
               prompt: A premium product photograph on a dark studio set, precise typography,
@@ -96,26 +107,38 @@ paths:
           content:
             application/json:
               schema:
-                type: object
-                title: Task Submit Response
                 description: Standard response for task submission
+                example:
+                  code: 200
+                  data:
+                    task_id: ea481e2e-4900-4f68-bf6b-f32416ff10b3
+                  message: success
                 properties:
                   code:
+                    description: ""
+                    example: 200
                     type: integer
                   data:
-                    type: object
-                    title: Task Submit Data
                     description: Data content for task submission
                     properties:
                       task_id:
-                        type: string
                         description: 任务唯一标识
+                        example: ea481e2e-4900-4f68-bf6b-f32416ff10b3
+                        type: string
+                    required:
+                      - task_id
+                    title: Task Submit Data
+                    type: object
                   message:
+                    description: ""
+                    example: success
                     type: string
                 required:
                   - code
                   - message
                   - data
+                title: Task Submit Response
+                type: object
               example:
                 code: 200
                 message: success

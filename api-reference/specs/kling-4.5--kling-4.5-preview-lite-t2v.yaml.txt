@@ -91,13 +91,30 @@
         ],
         "title": "Kling 4.5 Preview Lite Text to Video",
         "type": "object",
+        "x-apipod-examples": [
+          {
+            "id": "ex_c230d45d",
+            "name": "Dynamic Snorricam Body-Mounted Tracking Shot",
+            "output": {
+              "media": [
+                "https://s.apipod.ai/admin/2026/12/18/220938fa-1acb-4253-b211-16a96681ecea.mp4"
+              ]
+            },
+            "values": {
+              "aspect_ratio": "16:9",
+              "duration": 5,
+              "prompt": "Dynamic Snorricam body-mounted tracking shot locked onto the protagonist's face while the surrounding environment accelerates past, maintaining tight ocular focus, visceral handheld micro-vibration, and synchronized spatial footsteps.",
+              "resolution": "480p"
+            }
+          }
+        ],
         "x-apipod-order-properties": [
           "model",
           "prompt",
           "negative_prompt",
           "duration",
-          "resolution",
-          "aspect_ratio"
+          "aspect_ratio",
+          "resolution"
         ]
       },
       "Output": {

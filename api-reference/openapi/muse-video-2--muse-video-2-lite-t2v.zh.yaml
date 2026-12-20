@@ -2,9 +2,9 @@ openapi: 3.1.0
 info:
   title: Muse Video 2 Lite Text to Video API
   version: 1.0.0
-  description: Muse Video 2 标准版 5 折特价文生视频：支持 12 档离散时长（5–60 秒）、720p（$0.02/秒）与
-    1080p（$0.03/秒）及 3 种画幅（16:9 / 9:16 / 1:1）。在 APIPod 中，公开模型 ID 为
-    muse-video-2-lite-t2v，支持文生视频；接受文本输入，并通过异步视频任务返回结果。
+  description: Muse Video 2 Lite 文生视频（muse-video-2-lite-t2v）以标准版 5 折起提供最高 60 秒
+    720p/1080p 视频生成，覆盖 12 档离散时长（5–10、15、20、30、40、50、60 秒）与 3 种画幅（16:9 / 9:16 /
+    1:1）。在 APIPod 中，公开模型 ID 为 muse-video-2-lite-t2v，支持文生视频；接受文本输入，并通过异步视频任务返回结果。
 servers:
   - url: https://api.apipod.ai
     description: 生产环境
@@ -12,8 +12,9 @@ paths:
   /v1/videos/generations:
     post:
       summary: 创建生成任务
-      description: Muse Video 2 标准版 5 折特价文生视频：支持 12 档离散时长（5–60 秒）、720p（$0.02/秒）与
-        1080p（$0.03/秒）及 3 种画幅（16:9 / 9:16 / 1:1）。在 APIPod 中，公开模型 ID 为
+      description: Muse Video 2 Lite 文生视频（muse-video-2-lite-t2v）以标准版 5 折起提供最高 60 秒
+        720p/1080p 视频生成，覆盖 12 档离散时长（5–10、15、20、30、40、50、60 秒）与 3 种画幅（16:9 / 9:16
+        / 1:1）。在 APIPod 中，公开模型 ID 为
         muse-video-2-lite-t2v，支持文生视频；接受文本输入，并通过异步视频任务返回结果。
       operationId: create-muse-video-2-muse-video-2-lite-t2v
       tags:
@@ -25,29 +26,21 @@ paths:
         content:
           application/json:
             schema:
+              description: Half-price Muse Video 2 Text-to-Video API generating 5-60s clips at
+                720p or 1080p.
               properties:
                 model:
-                  const: muse-video-2-lite-t2v
                   description: APIPod 公开模型 ID。
                   title: Model ID
                   type: string
+                  const: muse-video-2-lite-t2v
                 prompt:
-                  description: 生成提示词。最大字符串长度：8000，最小字符串长度：1。
-                  maxLength: 8000
-                  minLength: 1
-                  title: Prompt
-                  type: string
-                resolution:
-                  default: 720p
-                  description: 输出分辨率（720p $0.02/秒，1080p $0.03/秒）。
-                  enum:
-                    - 720p
-                    - 1080p
-                  title: Resolution
+                  description: 生成或编辑指令。 最大字符串长度：8000。 最小字符串长度：1。
+                  title: prompt
                   type: string
                 duration:
                   default: 10
-                  description: 视频时长（秒），可选 5、6、7、8、9、10、15、20、30、40、50 或 60。
+                  description: 视频时长，单位为秒。
                   enum:
                     - 5
                     - 6
@@ -61,21 +54,24 @@ paths:
                     - 40
                     - 50
                     - 60
-                  title: Duration
+                  title: duration
                   type: integer
+                resolution:
+                  default: 720p
+                  description: 输出分辨率档位。
+                  enum:
+                    - 720p
+                    - 1080p
+                  title: resolution
+                  type: string
                 aspect_ratio:
                   default: 16:9
-                  description: 输出画幅比例。
+                  description: 输出宽高比。
                   enum:
                     - 16:9
                     - 9:16
                     - 1:1
-                  title: Aspect Ratio
-                  type: string
-                callback_url:
-                  description: 可选 Webhook 回调地址。
-                  format: uri
-                  title: Callback URL
+                  title: aspect_ratio
                   type: string
               required:
                 - model
@@ -84,9 +80,10 @@ paths:
               type: object
             example:
               model: muse-video-2-lite-t2v
-              prompt: 清晨薄雾中，一列复古蒸汽火车驶过高山石拱桥，航拍镜头缓缓跟随。
-              resolution: 720p
+              prompt: A cinematic tracking shot through a rain-soaked neon street, realistic
+                motion, synchronized ambient sound.
               duration: 10
+              resolution: 720p
               aspect_ratio: 16:9
       responses:
         "200":
@@ -94,32 +91,30 @@ paths:
           content:
             application/json:
               schema:
-                description: 任务提交标准响应
                 example:
                   code: 200
                   data:
-                    task_id: video-task-abc123
+                    task_id: task-abc123
                   message: success
                 properties:
                   code:
-                    description: HTTP 状态码。
                     example: 200
                     type: integer
+                    description: HTTP 状态码。
                   data:
-                    description: 响应数据。
                     properties:
                       task_id:
                         description: 用于查询任务状态的 APIPod 任务 ID。
-                        example: video-task-abc123
+                        example: task-abc123
                         type: string
                     required:
                       - task_id
-                    title: Task Submit Data
                     type: object
+                    description: 响应数据。
                   message:
-                    description: 状态说明。
                     example: success
                     type: string
+                    description: 响应消息。
                 required:
                   - code
                   - message
@@ -140,9 +135,9 @@ paths:
               -H "Content-Type: application/json" \
               -d '{
               "model": "muse-video-2-lite-t2v",
-              "prompt": "清晨薄雾中，一列复古蒸汽火车驶过高山石拱桥，航拍镜头缓缓跟随。",
-              "resolution": "720p",
+              "prompt": "A cinematic tracking shot through a rain-soaked neon street, realistic motion, synchronized ambient sound.",
               "duration": 10,
+              "resolution": "720p",
               "aspect_ratio": "16:9"
             }'
         - lang: Python
@@ -155,9 +150,9 @@ paths:
 
             payload = {
               "model": "muse-video-2-lite-t2v",
-              "prompt": "清晨薄雾中，一列复古蒸汽火车驶过高山石拱桥，航拍镜头缓缓跟随。",
-              "resolution": "720p",
+              "prompt": "A cinematic tracking shot through a rain-soaked neon street, realistic motion, synchronized ambient sound.",
               "duration": 10,
+              "resolution": "720p",
               "aspect_ratio": "16:9"
             }
 
@@ -175,6 +170,82 @@ paths:
             response.raise_for_status()
 
             print(response.json())
+        - lang: Go
+          label: Go
+          source: >-
+            package main
+
+
+            import (
+                "bytes"
+                "encoding/json"
+                "fmt"
+                "net/http"
+                "os"
+            )
+
+
+            func main() {
+                payload := map[string]any{}
+                if err := json.Unmarshal([]byte(`{
+              "model": "muse-video-2-lite-t2v",
+              "prompt": "A cinematic tracking shot through a rain-soaked neon street, realistic motion, synchronized ambient sound.",
+              "duration": 10,
+              "resolution": "720p",
+              "aspect_ratio": "16:9"
+            }`), &payload); err != nil {
+                    panic(err)
+                }
+                body, err := json.Marshal(payload)
+                if err != nil {
+                    panic(err)
+                }
+
+                req, err := http.NewRequest(http.MethodPost, "https://api.apipod.ai/v1/videos/generations", bytes.NewReader(body))
+                if err != nil {
+                    panic(err)
+                }
+                req.Header.Set("Authorization", "Bearer "+os.Getenv("APIPOD_API_KEY"))
+                req.Header.Set("Content-Type", "application/json")
+
+                resp, err := http.DefaultClient.Do(req)
+                if err != nil {
+                    panic(err)
+                }
+                defer resp.Body.Close()
+                fmt.Println(resp.Status)
+            }
+        - lang: Rust
+          label: Rust
+          source: >-
+            use reqwest::Client;
+
+            use serde_json::json;
+
+            use std::env;
+
+
+            #[tokio::main]
+
+            async fn main() -> Result<(), Box<dyn std::error::Error>> {
+                let payload = json!({
+              "model": "muse-video-2-lite-t2v",
+              "prompt": "A cinematic tracking shot through a rain-soaked neon street, realistic motion, synchronized ambient sound.",
+              "duration": 10,
+              "resolution": "720p",
+              "aspect_ratio": "16:9"
+            });
+                let response = Client::new()
+                    .post("https://api.apipod.ai/v1/videos/generations")
+                    .bearer_auth(env::var("APIPOD_API_KEY")?)
+                    .json(&payload)
+                    .send()
+                    .await?
+                    .error_for_status()?;
+
+                println!("{}", response.text().await?);
+                Ok(())
+            }
         - lang: JavaScript
           label: JavaScript
           source: >-
@@ -185,13 +256,15 @@ paths:
                 Authorization: `Bearer ${process.env.APIPOD_API_KEY}`,
                 "Content-Type": "application/json",
               },
-              body: JSON.stringify({
-                model: "muse-video-2-lite-t2v",
-                prompt: "清晨薄雾中，一列复古蒸汽火车驶过高山石拱桥，航拍镜头缓缓跟随。",
-                resolution: "720p",
-                duration: 10,
-                aspect_ratio: "16:9",
-              }),
+              body: JSON.stringify(
+              {
+                "model": "muse-video-2-lite-t2v",
+                "prompt": "A cinematic tracking shot through a rain-soaked neon street, realistic motion, synchronized ambient sound.",
+                "duration": 10,
+                "resolution": "720p",
+                "aspect_ratio": "16:9"
+              }
+              ),
             });
 
 
@@ -207,4 +280,4 @@ components:
       type: http
       scheme: bearer
       bearerFormat: APIPod API key
-      description: 在 Authorization 请求头中以 Bearer Token 传入 APIPod API Key。
+      description: 在 Authorization 请求头中使用 Bearer APIPod_API_KEY。

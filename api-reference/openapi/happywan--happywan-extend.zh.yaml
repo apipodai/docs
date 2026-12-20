@@ -81,7 +81,7 @@ paths:
                   type: boolean
                 return_last_frame:
                   default: false
-                  description: 随成片一同返回无水印尾帧图片（JPEG 格式）。
+                  description: 在返回视频的同时返回尾帧图片（JPEG 格式，无水印）。
                   title: Return Last Frame
                   type: boolean
                 watermark:

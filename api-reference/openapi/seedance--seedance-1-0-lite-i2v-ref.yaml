@@ -7,8 +7,8 @@ info:
     public schema allows it. The Seedance family emphasizes prompt following,
     coherent motion, multi-shot storytelling, and synchronized audio. In APIPod,
     the public model ID is seedance-1.0-lite-i2v-ref. It supports
-    image-to-video, accepts text and image inputs, and returns results through
-    asynchronous video tasks.
+    reference-to-video, accepts text and image inputs, and returns results
+    through asynchronous video tasks.
 servers:
   - url: https://api.apipod.ai
     description: Production
@@ -21,7 +21,7 @@ paths:
         the public schema allows it. The Seedance family emphasizes prompt
         following, coherent motion, multi-shot storytelling, and synchronized
         audio. In APIPod, the public model ID is seedance-1.0-lite-i2v-ref. It
-        supports image-to-video, accepts text and image inputs, and returns
+        supports reference-to-video, accepts text and image inputs, and returns
         results through asynchronous video tasks.
       operationId: create-seedance-seedance-1-0-lite-i2v-ref
       tags:
@@ -33,21 +33,23 @@ paths:
         content:
           application/json:
             schema:
-              type: object
-              title: Seedance 1.0 Lite Image to video reference
+              description: ""
               properties:
                 model:
-                  type: string
-                  title: Model ID
                   description: Public APIPod model ID.
+                  title: Model ID
+                  type: string
                   const: seedance-1.0-lite-i2v-ref
                 prompt:
-                  type: string
-                  title: Prompt
+                  description: ""
+                  enum: []
                   maxLength: 2000
+                  minLength: null
+                  title: Prompt
+                  type: string
                 duration:
-                  type: integer
-                  title: Duration
+                  default: 5
+                  description: ""
                   enum:
                     - 4
                     - 5
@@ -58,22 +60,32 @@ paths:
                     - 10
                     - 11
                     - 12
-                  default: 5
+                  maximum: null
+                  minimum: null
+                  title: Duration
+                  type: integer
                 image_urls:
-                  type: array
+                  description: ""
+                  enum: []
+                  maxLength: null
+                  minLength: null
                   title: Reference Images
+                  type: array
                   items:
                     type: string
                 resolution:
-                  type: string
-                  title: Resolution
+                  default: 720p
+                  description: ""
                   enum:
                     - 480p
                     - 720p
-                  default: 720p
-                aspect_ratio:
+                  maxLength: null
+                  minLength: null
+                  title: Resolution
                   type: string
-                  title: Aspect Ratio
+                aspect_ratio:
+                  default: adaptive
+                  description: ""
                   enum:
                     - adaptive
                     - 16:9
@@ -82,15 +94,24 @@ paths:
                     - 3:4
                     - 9:16
                     - 21:9
-                  default: adaptive
-                callback_url:
+                  maxLength: null
+                  minLength: null
+                  title: Aspect Ratio
                   type: string
-                  title: Callback URL
+                callback_url:
                   default: ""
+                  description: ""
+                  enum: []
+                  maxLength: null
+                  minLength: null
+                  title: Callback URL
+                  type: string
               required:
                 - model
                 - prompt
                 - image_urls
+              title: Seedance 1.0 Lite Image to video reference
+              type: object
             example:
               model: seedance-1.0-lite-i2v-ref
               prompt: A cinematic tracking shot through a rain-soaked neon street, realistic
@@ -106,26 +127,38 @@ paths:
           content:
             application/json:
               schema:
-                type: object
-                title: Task Submit Response
                 description: Standard response for task submission
+                example:
+                  code: 200
+                  data:
+                    task_id: video-task-abc123
+                  message: success
                 properties:
                   code:
+                    description: ""
+                    example: 200
                     type: integer
                   data:
-                    type: object
-                    title: Task Submit Data
                     description: Data content for task submission
                     properties:
                       task_id:
-                        type: string
                         description: generatation task id
+                        example: video-task-abc123
+                        type: string
+                    required:
+                      - task_id
+                    title: Task Submit Data
+                    type: object
                   message:
+                    description: ""
+                    example: success
                     type: string
                 required:
                   - code
                   - message
                   - data
+                title: Task Submit Response
+                type: object
               example:
                 code: 200
                 message: success

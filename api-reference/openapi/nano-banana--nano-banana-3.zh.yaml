@@ -2,12 +2,11 @@ openapi: 3.1.0
 info:
   title: Nano Banana 3 API
   version: 1.0.0
-  description: Nano Banana 3 是 Google DeepMind 推出的新一代专业图像生成与精准编辑模型（gemini-nano-banana-3）。在
-    APIPod 中，公开模型 ID 为 nano-banana-3，底层完全兼容 Google 官方原生 generateContent
-    协议。支持 1K、2K、4K、8K 四档分辨率与 14 种官方画幅（不支持 512px），支持原生 RGBA 透明底 PNG、单次 3–6
+  description: Nano Banana 3（gemini-nano-banana-3）支持 1K/2K/4K/8K 四档分辨率与 14
+    种官方画幅，原生输出 RGBA 透明底 PNG 并支持保透明二次编辑；支持单次请求 3–6
     层全画布图层拆解、单/多目标与红框标选抠图、可提示密集视觉感知、可编辑分层 SVG（task=svg_layering）、1–14
-    张图直出超分（task=upscale）、二值硬蒙版像素锁定编辑（mask_url + image_urls[0]）、三档视觉思考深度（thinking_level）以及
-    Google 网页与图片搜索增强。
+    张图直出超分（task=upscale）、二值硬蒙版像素保护重绘、三档视觉思考深度及 Google 网页与图片搜索增强。在 APIPod 中，公开模型
+    ID 为 nano-banana-3，支持文生图、图片生成与编辑；接受文本、图片输入，并通过异步图片任务返回结果。
 servers:
   - url: https://api.apipod.ai
     description: 生产环境
@@ -15,12 +14,11 @@ paths:
   /v1/images/generations:
     post:
       summary: 创建生成任务
-      description: Nano Banana 3 是 Google DeepMind 推出的新一代专业图像生成与精准编辑模型（gemini-nano-banana-3）。在
-        APIPod 中，公开模型 ID 为 nano-banana-3，底层完全兼容 Google 官方原生 generateContent
-        协议。支持 1K、2K、4K、8K 四档分辨率与 14 种官方画幅（不支持 512px），支持原生 RGBA 透明底 PNG、单次
-        3–6 层全画布图层拆解、单/多目标与红框标选抠图、可提示密集视觉感知、可编辑分层
-        SVG（task=svg_layering）、1–14 张图直出超分（task=upscale）、二值硬蒙版像素锁定编辑（mask_url +
-        image_urls[0]）、三档视觉思考深度（thinking_level）以及 Google 网页与图片搜索增强。
+      description: Nano Banana 3（gemini-nano-banana-3）支持 1K/2K/4K/8K 四档分辨率与 14
+        种官方画幅，原生输出 RGBA 透明底 PNG 并支持保透明二次编辑；支持单次请求 3–6
+        层全画布图层拆解、单/多目标与红框标选抠图、可提示密集视觉感知、可编辑分层 SVG（task=svg_layering）、1–14
+        张图直出超分（task=upscale）、二值硬蒙版像素保护重绘、三档视觉思考深度及 Google 网页与图片搜索增强。在 APIPod
+        中，公开模型 ID 为 nano-banana-3，支持文生图、图片生成与编辑；接受文本、图片输入，并通过异步图片任务返回结果。
       operationId: create-nano-banana-nano-banana-3
       tags:
         - Nano Banana 3
@@ -31,149 +29,164 @@ paths:
         content:
           application/json:
             schema:
-              type: object
-              title: Nano Banana 3
+              description: "Google DeepMind Nano Banana 3 (gemini-nano-banana-3) via native
+                Gemini generateContent: 1K-8K resolution, 14 aspect ratios,
+                native RGBA transparency, 3-6 full-canvas layer decomposition,
+                editable layered SVG (svg_layering), direct 1-14 image
+                upsampling (upscale), binary hard mask editing, configurable
+                thinking_level, and Google Web & Image Search grounding."
               properties:
                 model:
-                  type: string
-                  title: Model ID
                   description: APIPod 公开模型 ID。
+                  title: Model ID
+                  type: string
                   const: nano-banana-3
                 prompt:
-                  type: string
+                  description: 生成或编辑指令。 最大字符串长度：32000。
+                  enum: []
                   title: Prompt
-                  description: 图像生成、编辑、图层拆解、目标分割、密集视觉感知或矢量 SVG 的提示词；最大长度 32,000 字符。仅在 task=upscale 时可省略。
+                  type: string
                 image_urls:
-                  type: array
+                  description: 可公开访问的源图片或参考图 URL。
+                  enum: []
                   title: Reference Images
-                  description: 最多 14 张参考图 URL 或 base64 data URI（单张 ≤ 20MB）。传入 mask_url 时，image_urls[0] 会自动标注为底图（BASE_IMAGE）；task=upscale 时必填（1–14 张）。
+                  type: array
                   items:
                     type: string
                 mask_url:
+                  description: 可选的黑白二值 PNG 蒙版（尺寸须与 image_urls[0] 一致）。白色区域会被编辑，黑色区域严格锁定。不能与
+                    task=upscale 或 task=svg_layering 同时使用。
+                  enum: []
+                  title: Hard Mask (Binary PNG)
                   type: string
-                  title: Hard Mask URL
-                  description: 可选的二值黑白 PNG 硬蒙版（URL 或 base64 data URI，需与 image_urls[0] 同尺寸）。白色区域可修改，黑色区域像素严格锁定不变；需配合 image_urls 使用，不可与 task=upscale 或 task=svg_layering 组合。
-                resolution:
-                  type: string
-                  title: Resolution
-                  description: 输出分辨率档位（1K / 2K / 4K / 8K），不支持 512px。
+                task:
+                  default: ""
+                  description: "Optional specialized workflow: svg_layering outputs editable
+                    layered SVG (<text> + <g>) plus PNG preview; upscale
+                    directly upsamples 1-14 input images to 2K/4K/8K.
+                    最大字符串长度：32000。"
                   enum:
-                    - 1K
-                    - 2K
-                    - 4K
-                    - 8K
-                  default: 1K
-                quality:
+                    - svg_layering
+                    - upscale
+                  title: Specialized Task
                   type: string
-                  title: Quality (兼容别名)
-                  description: 兼容旧客户端的分辨率别名（1K / 2K / 4K / 8K）；同时传 resolution 与 quality 时以 resolution 为准。
-                  enum:
-                    - 1K
-                    - 2K
-                    - 4K
-                    - 8K
-                aspect_ratio:
-                  type: string
-                  title: Aspect Ratio
-                  description: 输出宽高比，覆盖官方全部 14 种比例（含 1:4 / 4:1 / 1:8 / 8:1 超宽横幅）或 auto 自动跟随模型/参考图。
-                  enum:
-                    - auto
-                    - 1:1
-                    - 1:4
-                    - 1:8
-                    - 2:3
-                    - 3:2
-                    - 3:4
-                    - 4:1
-                    - 4:3
-                    - 4:5
-                    - 5:4
-                    - 8:1
-                    - 9:16
-                    - 16:9
-                    - 21:9
-                  default: auto
                 background:
-                  type: string
-                  title: Background
-                  description: 背景透明模式。设为 transparent 可输出原生 32 位 RGBA 透明底 PNG（不可与 output_format=jpeg 同时使用）；图层拆解时建议保持 auto 以保留 Layer 0 不透明背景。
+                  default: auto
+                  description: 背景处理模式。
                   enum:
                     - auto
                     - opaque
                     - transparent
-                output_format:
+                  title: Background
                   type: string
-                  title: Output Format
-                  description: 位图输出容器格式（png 或 jpeg）。透明背景与图层拆解请使用 png；jpeg 不可与 background=transparent 或 task=svg_layering 组合。
+                resolution:
+                  default: 1K
+                  description: 输出分辨率档位。
+                  enum:
+                    - 1K
+                    - 2K
+                    - 4K
+                    - 8K
+                  title: Resolution
+                  type: string
+                aspect_ratio:
+                  default: auto
+                  description: 输出宽高比。
+                  enum:
+                    - auto
+                    - 1:1
+                    - 2:3
+                    - 3:2
+                    - 3:4
+                    - 4:3
+                    - 4:5
+                    - 5:4
+                    - 9:16
+                    - 16:9
+                    - 21:9
+                    - 1:4
+                    - 4:1
+                    - 1:8
+                    - 8:1
+                  title: Aspect Ratio
+                  type: string
+                output_format:
+                  default: png
+                  description: 输出图片格式。
                   enum:
                     - png
                     - jpeg
-                task:
+                  title: Output Format
                   type: string
-                  title: Specialized Task
-                  description: 可选专项任务模式。svg_layering 输出可编辑分层矢量 SVG（image/svg+xml，含实时 <text> 与 <g> 组）及一张 PNG 预览图；upscale 将 1–14 张参考图无损构图直接超分至 2K / 4K / 8K。
-                  enum:
-                    - svg_layering
-                    - upscale
                 thinking_level:
-                  type: string
-                  title: Thinking Level
-                  description: 渲染前的视觉思考深度（minimal / medium / high）。
+                  default: medium
+                  description: 可配置的渲染前视觉推理深度。
                   enum:
                     - minimal
                     - medium
                     - high
-                google_search:
-                  type: boolean
-                  title: Google Web Search
-                  description: 是否启用 Google 网页搜索增强，用于补充实时事实视觉上下文。
-                image_search:
-                  type: boolean
-                  title: Google Image Search
-                  description: 是否启用 Google 图片搜索增强，用于检索真实世界视觉参考。
-                callback_url:
+                  title: Thinking Level
                   type: string
-                  title: Callback URL
-                  description: 可选的 Webhook 回调地址，异步任务完成或失败时自动通知。
+                image_search:
+                  default: false
+                  description: 开启 Google 图片搜索联网增强，以获取真实世界的视觉参考。
+                  enum: []
+                  title: Google Image Search
+                  type: boolean
+                google_search:
+                  default: false
+                  description: 在通道支持时允许使用 Google Search 联网。
+                  enum: []
+                  title: Google Web Search
+                  type: boolean
               required:
                 - model
+              title: Nano Banana 3
+              type: object
             example:
               model: nano-banana-3
-              prompt: A brass steampunk compass game icon with crisp silhouette edges,
-                zero white outline, zero outer glow, and zero drop shadow.
-              resolution: 2K
-              aspect_ratio: 1:1
-              background: transparent
-              output_format: png
-              thinking_level: high
+              prompt: A premium product photograph on a dark studio set, precise typography,
+                soft rim lighting, highly detailed.
+              resolution: 1K
+              aspect_ratio: auto
       responses:
         "200":
           description: 任务已受理
           content:
             application/json:
               schema:
-                type: object
-                title: Task Submit Response
-                description: 任务提交标准响应
+                description: Standard response for task submission
+                example:
+                  code: 200
+                  data:
+                    task_id: ea481e2e-4900-4f68-bf6b-f32416ff10b3
+                  message: success
                 properties:
                   code:
-                    type: integer
                     description: HTTP 状态码。
+                    example: 200
+                    type: integer
                   data:
-                    type: object
-                    title: Task Submit Data
                     description: 响应数据。
                     properties:
                       task_id:
-                        type: string
                         description: 用于查询任务状态的 APIPod 任务 ID。
+                        example: ea481e2e-4900-4f68-bf6b-f32416ff10b3
+                        type: string
+                    required:
+                      - task_id
+                    title: Task Submit Data
+                    type: object
                   message:
-                    type: string
                     description: 响应消息。
+                    example: success
+                    type: string
                 required:
                   - code
                   - message
                   - data
+                title: Task Submit Response
+                type: object
               example:
                 code: 200
                 message: success
@@ -188,12 +201,9 @@ paths:
               -H "Content-Type: application/json" \
               -d '{
               "model": "nano-banana-3",
-              "prompt": "A brass steampunk compass game icon with crisp silhouette edges, zero white outline, zero outer glow, and zero drop shadow.",
-              "resolution": "2K",
-              "aspect_ratio": "1:1",
-              "background": "transparent",
-              "output_format": "png",
-              "thinking_level": "high"
+              "prompt": "A premium product photograph on a dark studio set, precise typography, soft rim lighting, highly detailed.",
+              "resolution": "1K",
+              "aspect_ratio": "auto"
             }'
         - lang: Python
           label: Python
@@ -205,12 +215,9 @@ paths:
 
             payload = {
               "model": "nano-banana-3",
-              "prompt": "A brass steampunk compass game icon with crisp silhouette edges, zero white outline, zero outer glow, and zero drop shadow.",
-              "resolution": "2K",
-              "aspect_ratio": "1:1",
-              "background": "transparent",
-              "output_format": "png",
-              "thinking_level": "high"
+              "prompt": "A premium product photograph on a dark studio set, precise typography, soft rim lighting, highly detailed.",
+              "resolution": "1K",
+              "aspect_ratio": "auto"
             }
 
 
@@ -243,14 +250,14 @@ paths:
 
 
             func main() {
-                payload := map[string]any{
-                    "model":          "nano-banana-3",
-                    "prompt":         "A brass steampunk compass game icon with crisp silhouette edges, zero white outline, zero outer glow, and zero drop shadow.",
-                    "resolution":     "2K",
-                    "aspect_ratio":   "1:1",
-                    "background":     "transparent",
-                    "output_format":  "png",
-                    "thinking_level": "high",
+                payload := map[string]any{}
+                if err := json.Unmarshal([]byte(`{
+              "model": "nano-banana-3",
+              "prompt": "A premium product photograph on a dark studio set, precise typography, soft rim lighting, highly detailed.",
+              "resolution": "1K",
+              "aspect_ratio": "auto"
+            }`), &payload); err != nil {
+                    panic(err)
                 }
                 body, err := json.Marshal(payload)
                 if err != nil {
@@ -285,14 +292,11 @@ paths:
 
             async fn main() -> Result<(), Box<dyn std::error::Error>> {
                 let payload = json!({
-                    "model": "nano-banana-3",
-                    "prompt": "A brass steampunk compass game icon with crisp silhouette edges, zero white outline, zero outer glow, and zero drop shadow.",
-                    "resolution": "2K",
-                    "aspect_ratio": "1:1",
-                    "background": "transparent",
-                    "output_format": "png",
-                    "thinking_level": "high"
-                });
+              "model": "nano-banana-3",
+              "prompt": "A premium product photograph on a dark studio set, precise typography, soft rim lighting, highly detailed.",
+              "resolution": "1K",
+              "aspect_ratio": "auto"
+            });
                 let response = Client::new()
                     .post("https://api.apipod.ai/v1/images/generations")
                     .bearer_auth(env::var("APIPOD_API_KEY")?)
@@ -314,16 +318,14 @@ paths:
                 Authorization: `Bearer ${process.env.APIPOD_API_KEY}`,
                 "Content-Type": "application/json",
               },
-              body: JSON.stringify({
-                model: "nano-banana-3",
-                prompt:
-                  "A brass steampunk compass game icon with crisp silhouette edges, zero white outline, zero outer glow, and zero drop shadow.",
-                resolution: "2K",
-                aspect_ratio: "1:1",
-                background: "transparent",
-                output_format: "png",
-                thinking_level: "high",
-              }),
+              body: JSON.stringify(
+              {
+                "model": "nano-banana-3",
+                "prompt": "A premium product photograph on a dark studio set, precise typography, soft rim lighting, highly detailed.",
+                "resolution": "1K",
+                "aspect_ratio": "auto"
+              }
+              ),
             });
 
 
@@ -339,4 +341,4 @@ components:
       type: http
       scheme: bearer
       bearerFormat: APIPod API key
-      description: 在 Authorization 请求头中使用您的 APIPod API Key 作为 Bearer 令牌。
+      description: 在 Authorization 请求头中使用 Bearer APIPod_API_KEY。

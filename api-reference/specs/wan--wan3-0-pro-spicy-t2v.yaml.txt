@@ -1,31 +1,11 @@
 {
-  "openapi": "3.0.4",
-  "info": {
-    "title": "WAN 3.0 Pro Spicy Text to Video",
-    "version": "1.0.0",
-    "x-apipod-metadata": {
-      "modelId": "wan3.0-pro-spicy-t2v",
-      "modelType": "video",
-      "provider": "alibaba"
-    }
-  },
   "components": {
-    "securitySchemes": {
-      "apiKeyAuth": {
-        "type": "apiKey",
-        "in": "header",
-        "name": "Authorization",
-        "description": "APIPod API Key"
-      }
-    },
     "schemas": {
       "Input": {
-        "type": "object",
-        "title": "WAN 3.0 Pro Spicy Text to Video",
+        "description": "",
         "properties": {
           "aspect_ratio": {
-            "type": "string",
-            "title": "Aspect Ratio",
+            "default": "adaptive",
             "description": "Aspect ratio for generated videos.",
             "enum": [
               "adaptive",
@@ -35,130 +15,184 @@
               "3:4",
               "9:16"
             ],
-            "default": "adaptive",
+            "maxLength": null,
+            "minLength": null,
+            "title": "Aspect Ratio",
+            "type": "string",
             "x-apipod-ui": {
               "component": "button-group"
             }
           },
           "duration": {
-            "type": "integer",
-            "title": "Duration",
-            "description": "The duration of the generated video, in seconds.",
             "default": 5,
-            "minimum": 2,
+            "description": "The duration of the generated video, in seconds.",
+            "enum": [
+              "-1"
+            ],
             "maximum": 30,
+            "minimum": 2,
+            "title": "Duration",
+            "type": "integer",
             "x-apipod-ui": {
               "component": "slider"
             }
           },
-          "generate_audio": {
-            "type": "boolean",
-            "title": "Generate Audio",
-            "description": "Does the output video contain audio?",
+          "enable_safety_checker": {
             "default": true,
+            "description": "Enable content moderation for request inputs. Automated filtering cannot guarantee everything is caught; please put your own safeguards in place if stricter control is needed. Disabling this option requires account authorization, and upstream safety checks cannot be disabled.",
+            "title": "Safety Checker",
+            "type": "boolean",
+            "x-apipod-ui": {
+              "component": "switch",
+              "order": 999,
+              "requiresPermission": "allow_disable_safety_checker"
+            }
+          },
+          "generate_audio": {
+            "default": true,
+            "description": "Does the output video contain audio?",
+            "enum": [],
+            "title": "Generate Audio",
+            "type": "boolean",
             "x-apipod-ui": {
               "component": "switch"
             }
           },
           "model": {
-            "type": "string",
-            "title": "Model ID",
             "description": "模型标识符",
+            "title": "Model ID",
+            "type": "string",
             "x-apipod-ui": {
               "component": "hidden",
               "value": "{modelId}"
             }
           },
           "prompt": {
-            "type": "string",
-            "title": "Prompt",
-            "description": "Text prompt used to describe the expected generated video content.",
             "default": "",
-            "minLength": 1,
+            "description": "Text prompt used to describe the expected generated video content.",
+            "enum": [],
             "maxLength": 20000,
+            "minLength": 1,
+            "title": "Prompt",
+            "type": "string",
             "x-apipod-ui": {
               "component": "textarea"
             }
           },
           "prompt_extend": {
-            "type": "boolean",
+            "default": "",
+            "description": "Whether the upstream rewrites (expands) the prompt before generation. Omit to use the upstream default (true); set false to stay close to the literal prompt.",
+            "enum": [],
             "title": "Prompt Extend",
-            "description": "Whether the upstream rewrites (expands) the prompt before generation. Omit to use the upstream default (true); set false to keep generation close to the literal prompt.",
-            "default": true,
+            "type": "boolean",
             "x-apipod-ui": {
               "component": "switch"
             }
           },
           "resolution": {
-            "type": "string",
-            "title": "Resolution",
-            "description": "Resolution levels for video generation. The default value is 1080p.",
+            "default": "1080P",
+            "description": "Output resolution tier (case-insensitive).",
             "enum": [
               "1080P",
               "2K",
               "4K"
             ],
-            "default": "1080P",
+            "maxLength": null,
+            "minLength": null,
+            "title": "Resolution",
+            "type": "string",
             "x-apipod-ui": {
               "component": "button-group"
             }
           },
           "watermark": {
-            "type": "boolean",
-            "title": "Watermark",
             "default": false,
+            "description": "",
+            "enum": [],
+            "title": "Watermark",
+            "type": "boolean",
             "x-apipod-ui": {
               "component": "switch"
             }
-          },
-          "enable_safety_checker": {
-            "type": "boolean",
-            "title": "Safety Checker",
-            "description": "Enable APIPod content moderation for request inputs (default: false for non-restricted API requests; also accepts alias safety_checker). Set to true to enable input moderation. Restricted regions always enforce moderation and return HTTP 403 if set to false. Upstream provider safety checks are unaffected.",
-            "default": false
           }
         },
         "required": [
           "model",
           "prompt"
         ],
+        "title": "Wan 3.0 Pro Spicy T2V API",
+        "type": "object",
+        "x-apipod-examples": [
+          {
+            "id": "ex_97df4f62",
+            "name": "Neon rain, red dress with umbrella",
+            "output": {
+              "media": [
+                "https://s.apipod.ai/videos/2026/10/11/dc8ae00f-8df0-473c-979f-b492045a0c18.mp4"
+              ]
+            },
+            "values": {
+              "aspect_ratio": "16:9",
+              "duration": 5,
+              "generate_audio": true,
+              "prompt": "An elegant adult woman in a red evening dress walks beneath a clear umbrella on a neon-lit rainy street, natural movement, cinematic dolly-in.",
+              "prompt_extend": true,
+              "resolution": "1080P",
+              "watermark": false
+            }
+          }
+        ],
         "x-apipod-order-properties": [
           "model",
           "prompt",
-          "aspect_ratio",
-          "resolution",
           "duration",
-          "generate_audio",
+          "resolution",
+          "aspect_ratio",
           "prompt_extend",
-          "watermark"
+          "generate_audio",
+          "watermark",
+          "enable_safety_checker"
         ]
       },
       "Output": {
-        "type": "",
         "x-apipod-display": {
-          "component": "video"
+          "component": "video",
+          "streaming": false
         }
       },
       "SubmitResponse": {
-        "type": "object",
-        "title": "Task Submit Response",
         "description": "Standard response for task submission",
+        "example": {
+          "code": 200,
+          "data": {
+            "task_id": "video-task-abc123"
+          },
+          "message": "success"
+        },
         "properties": {
           "code": {
+            "description": "",
+            "example": 200,
             "type": "integer"
           },
           "data": {
-            "type": "object",
-            "title": "Task Submit Data",
             "description": "Data content for task submission",
             "properties": {
               "task_id": {
-                "type": "string",
-                "description": "generatation task id"
+                "description": "generatation task id",
+                "example": "video-task-abc123",
+                "type": "string"
               }
-            }
+            },
+            "required": [
+              "task_id"
+            ],
+            "title": "Task Submit Data",
+            "type": "object"
           },
           "message": {
+            "description": "",
+            "example": "success",
             "type": "string"
           }
         },
@@ -166,50 +200,74 @@
           "code",
           "message",
           "data"
-        ]
+        ],
+        "title": "Task Submit Response",
+        "type": "object"
       },
       "TaskStatusResponse": {
-        "type": "object",
-        "title": "Task Status Response",
         "description": "Standard response for task status polling",
+        "example": {
+          "code": 200,
+          "data": {
+            "completed_at": 1764559663,
+            "result": [
+              "https://s.apipod.ai/videos/2025/12/01/xxx.mp4"
+            ],
+            "status": "completed",
+            "task_id": "video-task-abc123"
+          },
+          "message": "success"
+        },
         "properties": {
           "code": {
+            "description": "",
+            "example": 200,
             "type": "integer"
           },
           "data": {
-            "type": "object",
-            "title": "Task Status Data",
             "description": "Data content for task status",
             "properties": {
               "completed_at": {
-                "type": "integer",
-                "description": "completed timestamp"
+                "description": "completed timestamp",
+                "example": 1764559663,
+                "type": "integer"
               },
               "result": {
-                "type": "array",
                 "description": "generated video url list",
                 "items": {
-                  "type": "string",
-                  "description": "video url"
-                }
+                  "description": "video url",
+                  "example": "https://s.apipod.ai/videos/2025/12/01/xxx.mp4",
+                  "type": "string"
+                },
+                "type": "array"
               },
               "status": {
-                "type": "string",
                 "description": "task status",
                 "enum": [
                   "pending",
                   "processing",
                   "completed",
                   "failed"
-                ]
+                ],
+                "example": "completed",
+                "type": "string"
               },
               "task_id": {
-                "type": "string",
-                "description": "generatation task id"
+                "description": "generatation task id",
+                "example": "video-task-abc123",
+                "type": "string"
               }
-            }
+            },
+            "required": [
+              "task_id",
+              "status"
+            ],
+            "title": "Task Status Data",
+            "type": "object"
           },
           "message": {
+            "description": "",
+            "example": "success",
             "type": "string"
           }
         },
@@ -217,63 +275,138 @@
           "code",
           "message",
           "data"
-        ]
+        ],
+        "title": "Task Status Response",
+        "type": "object"
+      }
+    },
+    "securitySchemes": {
+      "apiKeyAuth": {
+        "description": "APIPod API Key",
+        "in": "header",
+        "name": "Authorization",
+        "type": "apiKey"
       }
     }
   },
+  "info": {
+    "description": "",
+    "title": "Wan 3.0 Pro Spicy T2V API",
+    "version": "1.0.0",
+    "x-apipod-metadata": {
+      "category": "",
+      "modelId": "wan3.0-pro-spicy-t2v",
+      "modelType": "video",
+      "provider": "alibaba"
+    }
+  },
+  "openapi": "3.0.4",
   "paths": {
     "/v1/videos/generations": {
       "post": {
-        "summary": "video API",
         "requestBody": {
-          "required": true,
           "content": {
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/Input"
               }
             }
-          }
+          },
+          "required": true
         },
         "responses": {
           "200": {
-            "description": "Success",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/SubmitResponse"
                 }
               }
-            }
+            },
+            "description": "Success"
           }
         },
-        "x-apipod-mode": "async",
+        "security": [
+          {
+            "apiKeyAuth": []
+          }
+        ],
+        "summary": "video API",
         "x-apipod-async": {
-          "taskIdField": "data.task_id",
-          "statusPath": "/v1/videos/status/{task_id}",
           "polling": {
-            "interval": 3000,
-            "maxAttempts": 887,
-            "statusField": "data.status",
-            "outputField": "data.result",
             "completedValues": [
               "completed"
             ],
             "failedValues": [
               "failed",
               "error"
-            ]
-          }
-        }
+            ],
+            "interval": 3000,
+            "maxAttempts": 887,
+            "outputField": "data.result",
+            "statusField": "data.status"
+          },
+          "statusMethod": "GET",
+          "statusPath": "/v1/videos/status/{task_id}",
+          "statusResponseFields": [
+            {
+              "description": "generatation task id",
+              "example": "video-task-abc123",
+              "name": "task_id",
+              "required": true,
+              "type": "string"
+            },
+            {
+              "description": "task status",
+              "enumValues": [
+                "pending",
+                "processing",
+                "completed",
+                "failed"
+              ],
+              "example": "completed",
+              "name": "status",
+              "required": true,
+              "type": "string"
+            },
+            {
+              "description": "generated video url list",
+              "items": {
+                "description": "video url",
+                "example": "https://s.apipod.ai/videos/2025/12/01/xxx.mp4",
+                "name": "url",
+                "type": "string"
+              },
+              "name": "result",
+              "type": "array"
+            },
+            {
+              "description": "completed timestamp",
+              "example": 1764559663,
+              "name": "completed_at",
+              "type": "integer"
+            }
+          ],
+          "submitResponseFields": [
+            {
+              "description": "generatation task id",
+              "example": "video-task-abc123",
+              "name": "task_id",
+              "required": true,
+              "type": "string"
+            }
+          ],
+          "taskIdField": "data.task_id"
+        },
+        "x-apipod-mode": "async"
       }
     },
     "/v1/videos/status/{task_id}": {
       "get": {
-        "summary": "WAN 3.0 Pro Spicy Text to Video Task Status",
         "parameters": [
           {
-            "name": "task_id",
             "in": "path",
+            "name": "task_id",
             "required": true,
             "schema": {
               "type": "string"
@@ -282,16 +415,22 @@
         ],
         "responses": {
           "200": {
-            "description": "Task status",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/TaskStatusResponse"
                 }
               }
-            }
+            },
+            "description": "Task status"
           }
         },
+        "security": [
+          {
+            "apiKeyAuth": []
+          }
+        ],
+        "summary": "Wan 3.0 Pro Spicy T2V API Task Status",
         "x-apipod-mode": "async-status"
       }
     }

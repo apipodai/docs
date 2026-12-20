@@ -2,13 +2,10 @@ openapi: 3.1.0
 info:
   title: HappyWan Lite API
   version: 1.0.0
-  description: >-
-    HappyWan Lite is a value-priced All-in-One edition of HappyWan priced at 40%
-    off official per-second output rates: 480p $0.03/s, 720p $0.06/s (default),
-    and 1080p $0.12/s, with no extra per-second surcharge for reference videos.
-    A single endpoint (public model ID: happywan-lite) handles text-to-video,
-    first/last-frame image-to-video, and multimodal reference generation with
-    4-45s duration and up to 50 images, 10 videos, and 10 audio clips.
+  description: HappyWan Lite is a value-priced All-in-One video model at 40% off
+    official per-second rates ($0.03/s at 480p, $0.06/s at 720p, $0.12/s at
+    1080p) supporting 4-45s duration, first/last frames, and up to 50 images, 10
+    videos, and 10 audios. In APIPod, the public model ID is happywan-lite.
 servers:
   - url: https://api.apipod.ai
     description: Production
@@ -16,16 +13,11 @@ paths:
   /v1/videos/generations:
     post:
       summary: Create Generation Task
-      description: >-
-        All-in-one entry point for HappyWan Lite (public model ID:
-        happywan-lite). Supports text-to-video, first/last-frame image-to-video,
-        and multimodal reference generation (up to 50 images, 10 videos, and 10
-        audios) across 480p, 720p (default), and 1080p with 4-45s duration.
-        First/last frames (first_frame_image / last_frame_image) are mutually
-        exclusive with reference images (image_urls), and last_frame_image must
-        be paired with first_frame_image. Billed strictly by output duration at
-        40% off official rates ($0.03/s at 480p, $0.06/s at 720p, $0.12/s at
-        1080p).
+      description: HappyWan Lite is a value-priced All-in-One video model at 40% off
+        official per-second rates ($0.03/s at 480p, $0.06/s at 720p, $0.12/s at
+        1080p) supporting 4-45s duration, first/last frames, and up to 50
+        images, 10 videos, and 10 audios. In APIPod, the public model ID is
+        happywan-lite.
       operationId: create-happywan-lite-happywan-lite
       tags:
         - HappyWan Lite
@@ -47,19 +39,17 @@ paths:
                 prompt:
                   type: string
                   title: Prompt
-                  description: >-
-                    Text description of the video scene and motion (required,
-                    1-25,000 characters). When using image_urls as references,
-                    cite them in order as @图1..@图N (do not cite @图N when using
+                  description: Text description of the video scene and motion (required, 1-25,000
+                    characters). When using image_urls as references, cite them
+                    in order as @图1..@图N (do not cite @图N when using
                     first_frame_image/last_frame_image).
                   minLength: 1
                   maxLength: 25000
                 resolution:
                   type: string
                   title: Resolution
-                  description: >-
-                    Output video resolution (default 720p). Rates per output
-                    second: 480p $0.03/s, 720p $0.06/s, 1080p $0.12/s.
+                  description: "Output video resolution (default 720p). Rates per output second:
+                    480p $0.03/s, 720p $0.06/s, 1080p $0.12/s."
                   enum:
                     - 480p
                     - 720p
@@ -87,34 +77,28 @@ paths:
                 first_frame_image:
                   type: string
                   title: First Frame Image
-                  description: >-
-                    Optional explicit first frame public image URL. Mutually
-                    exclusive with image_urls (reference images). Do not cite
-                    @图N in prompt when using first/last frames.
+                  description: Optional explicit first frame public image URL. Mutually exclusive
+                    with image_urls (reference images). Do not cite @图N in
+                    prompt when using first/last frames.
                 last_frame_image:
                   type: string
                   title: Last Frame Image
-                  description: >-
-                    Optional explicit last frame public image URL. Must be
-                    paired with first_frame_image and cannot be combined with
-                    image_urls.
+                  description: Optional explicit last frame public image URL. Must be paired with
+                    first_frame_image and cannot be combined with image_urls.
                 image_urls:
                   type: array
                   title: Reference Images
-                  description: >-
-                    Optional reference image public URLs (up to 50 images;
-                    mutually exclusive with first_frame_image /
-                    last_frame_image). URLs must be publicly accessible with
-                    image/* Content-Type.
+                  description: Optional reference image public URLs (up to 50 images; mutually
+                    exclusive with first_frame_image / last_frame_image). URLs
+                    must be publicly accessible with image/* Content-Type.
                   maxItems: 50
                   items:
                     type: string
                 video_urls:
                   type: array
                   title: Reference Videos
-                  description: >-
-                    Optional reference video public URLs (up to 10 clips; no
-                    extra per-second reference surcharge). URLs must be publicly
+                  description: Optional reference video public URLs (up to 10 clips; no extra
+                    per-second reference surcharge). URLs must be publicly
                     accessible with video/* Content-Type.
                   maxItems: 10
                   items:
@@ -122,9 +106,8 @@ paths:
                 audio_urls:
                   type: array
                   title: Reference Audios
-                  description: >-
-                    Optional reference audio public URLs (up to 10 clips). URLs
-                    must be publicly accessible with audio/* Content-Type.
+                  description: Optional reference audio public URLs (up to 10 clips). URLs must be
+                    publicly accessible with audio/* Content-Type.
                   maxItems: 10
                   items:
                     type: string
@@ -137,7 +120,8 @@ paths:
                 - prompt
             example:
               model: happywan-lite
-              prompt: A lone traveler walks across a misty lantern-lit stone bridge at dusk, smooth cinematic dolly-in shot, warm reflections shimmering on the river below.
+              prompt: A cinematic tracking shot through a rain-soaked neon street, realistic
+                motion, synchronized ambient sound.
               resolution: 720p
               duration: 5
               aspect_ratio: 16:9
@@ -175,30 +159,33 @@ paths:
       x-codeSamples:
         - lang: Shell
           label: cURL
-          source: |-
+          source: >-
             curl https://api.apipod.ai/v1/videos/generations \
               -H "Authorization: Bearer $APIPOD_API_KEY" \
               -H "Content-Type: application/json" \
               -d '{
               "model": "happywan-lite",
-              "prompt": "A lone traveler walks across a misty lantern-lit stone bridge at dusk, smooth cinematic dolly-in shot, warm reflections shimmering on the river below.",
+              "prompt": "A cinematic tracking shot through a rain-soaked neon street, realistic motion, synchronized ambient sound.",
               "resolution": "720p",
               "duration": 5,
               "aspect_ratio": "16:9"
             }'
         - lang: Python
           label: Python
-          source: |-
+          source: >-
             import os
+
             import requests
 
+
             payload = {
-                "model": "happywan-lite",
-                "prompt": "A lone traveler walks across a misty lantern-lit stone bridge at dusk, smooth cinematic dolly-in shot, warm reflections shimmering on the river below.",
-                "resolution": "720p",
-                "duration": 5,
-                "aspect_ratio": "16:9",
+              "model": "happywan-lite",
+              "prompt": "A cinematic tracking shot through a rain-soaked neon street, realistic motion, synchronized ambient sound.",
+              "resolution": "720p",
+              "duration": 5,
+              "aspect_ratio": "16:9"
             }
+
 
             response = requests.post(
                 "https://api.apipod.ai/v1/videos/generations",
@@ -209,12 +196,15 @@ paths:
                 json=payload,
                 timeout=60,
             )
+
             response.raise_for_status()
+
             print(response.json())
         - lang: Go
           label: Go
-          source: |-
+          source: >-
             package main
+
 
             import (
                 "bytes"
@@ -224,13 +214,17 @@ paths:
                 "os"
             )
 
+
             func main() {
-                payload := map[string]any{
-                    "model":        "happywan-lite",
-                    "prompt":       "A lone traveler walks across a misty lantern-lit stone bridge at dusk, smooth cinematic dolly-in shot, warm reflections shimmering on the river below.",
-                    "resolution":   "720p",
-                    "duration":     5,
-                    "aspect_ratio": "16:9",
+                payload := map[string]any{}
+                if err := json.Unmarshal([]byte(`{
+              "model": "happywan-lite",
+              "prompt": "A cinematic tracking shot through a rain-soaked neon street, realistic motion, synchronized ambient sound.",
+              "resolution": "720p",
+              "duration": 5,
+              "aspect_ratio": "16:9"
+            }`), &payload); err != nil {
+                    panic(err)
                 }
                 body, err := json.Marshal(payload)
                 if err != nil {
@@ -253,20 +247,24 @@ paths:
             }
         - lang: Rust
           label: Rust
-          source: |-
+          source: >-
             use reqwest::Client;
+
             use serde_json::json;
+
             use std::env;
 
+
             #[tokio::main]
+
             async fn main() -> Result<(), Box<dyn std::error::Error>> {
                 let payload = json!({
-                    "model": "happywan-lite",
-                    "prompt": "A lone traveler walks across a misty lantern-lit stone bridge at dusk, smooth cinematic dolly-in shot, warm reflections shimmering on the river below.",
-                    "resolution": "720p",
-                    "duration": 5,
-                    "aspect_ratio": "16:9"
-                });
+              "model": "happywan-lite",
+              "prompt": "A cinematic tracking shot through a rain-soaked neon street, realistic motion, synchronized ambient sound.",
+              "resolution": "720p",
+              "duration": 5,
+              "aspect_ratio": "16:9"
+            });
                 let response = Client::new()
                     .post("https://api.apipod.ai/v1/videos/generations")
                     .bearer_auth(env::var("APIPOD_API_KEY")?)
@@ -280,25 +278,30 @@ paths:
             }
         - lang: JavaScript
           label: JavaScript
-          source: |-
-            const response = await fetch("https://api.apipod.ai/v1/videos/generations", {
+          source: >-
+            const response = await
+            fetch("https://api.apipod.ai/v1/videos/generations", {
               method: "POST",
               headers: {
                 Authorization: `Bearer ${process.env.APIPOD_API_KEY}`,
                 "Content-Type": "application/json",
               },
-              body: JSON.stringify({
-                model: "happywan-lite",
-                prompt: "A lone traveler walks across a misty lantern-lit stone bridge at dusk, smooth cinematic dolly-in shot, warm reflections shimmering on the river below.",
-                resolution: "720p",
-                duration: 5,
-                aspect_ratio: "16:9",
-              }),
+              body: JSON.stringify(
+              {
+                "model": "happywan-lite",
+                "prompt": "A cinematic tracking shot through a rain-soaked neon street, realistic motion, synchronized ambient sound.",
+                "resolution": "720p",
+                "duration": 5,
+                "aspect_ratio": "16:9"
+              }
+              ),
             });
+
 
             if (!response.ok) {
               throw new Error(`APIPod request failed: ${response.status} ${await response.text()}`);
             }
+
 
             console.log(await response.json());
 components:

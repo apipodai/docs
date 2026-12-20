@@ -2,7 +2,16 @@ openapi: 3.1.0
 info:
   title: MU Video Reference to Video API
   version: 1.0.0
-  description: MU Video Reference to Video builds 5-to-60-second 720p clips from a prompt plus 1-4 reference images, with five aspect ratios, seven style presets and native voice and sound. In APIPod, the public model ID is muse-video-r2v. It supports reference-to-video and returns results through asynchronous video tasks.
+  description: The Muse Video reference-to-video model supports native
+    simultaneous audio generation (character lines and ambient sounds). It
+    allows uploading up to 4 reference images (characters/objects/scenes) for
+    fusion generation. It only supports 720P resolution. Available durations
+    include 5/10/20/30 seconds or 40/50/60 seconds. Supported aspect ratios are
+    landscape 16:9, portrait 9:16, square 1:1, 4:3 and 3:4. The actual duration
+    of the final video may differ slightly from the selected duration
+    (occasionally shorter or longer). In APIPod, the public model ID is
+    muse-video-r2v. It supports reference-to-video, accepts text and image
+    inputs, and returns results through asynchronous video tasks.
 servers:
   - url: https://api.apipod.ai
     description: Production
@@ -10,7 +19,17 @@ paths:
   /v1/videos/generations:
     post:
       summary: Create Generation Task
-      description: MU Video Reference to Video builds 5-to-60-second 720p clips from a prompt plus 1-4 reference images, with five aspect ratios, seven style presets and native voice and sound. In APIPod, the public model ID is muse-video-r2v. It supports reference-to-video and returns results through asynchronous video tasks.
+      description: The Muse Video reference-to-video model supports native
+        simultaneous audio generation (character lines and ambient sounds). It
+        allows uploading up to 4 reference images (characters/objects/scenes)
+        for fusion generation. It only supports 720P resolution. Available
+        durations include 5/10/20/30 seconds or 40/50/60 seconds. Supported
+        aspect ratios are landscape 16:9, portrait 9:16, square 1:1, 4:3 and
+        3:4. The actual duration of the final video may differ slightly from the
+        selected duration (occasionally shorter or longer). In APIPod, the
+        public model ID is muse-video-r2v. It supports reference-to-video,
+        accepts text and image inputs, and returns results through asynchronous
+        video tasks.
       operationId: create-muse-video-muse-video-r2v
       tags:
         - MU Video Reference to Video
@@ -21,35 +40,26 @@ paths:
         content:
           application/json:
             schema:
-              type: object
-              title: MU Video Reference to Video
+              description: ""
               properties:
                 model:
-                  type: string
-                  title: Model ID
                   description: Public APIPod model ID.
+                  title: Model ID
+                  type: string
                   const: muse-video-r2v
                 prompt:
-                  type: string
-                  title: Prompt
-                  description: Describe the video to generate. Required, up to 4000
-                    characters.
-                  minLength: 1
+                  description: ""
                   maxLength: 4000
+                  minLength: 1
+                  title: Prompt
+                  type: string
                 image_urls:
+                  title: Image Urls
                   type: array
-                  title: Reference Images
-                  description: Required. 1-4 reference images of characters, products or
-                    scenes the video should stay consistent with.
                   items:
                     type: string
-                    description: Public image URL.
-                  minItems: 1
-                  maxItems: 4
                 duration:
-                  type: integer
-                  title: Duration
-                  description: Video duration in seconds.
+                  default: 5
                   enum:
                     - 5
                     - 10
@@ -58,54 +68,45 @@ paths:
                     - 40
                     - 50
                     - 60
-                  default: 5
-                aspect_ratio:
+                  title: Duration
+                  type: integer
+                resolution:
+                  default: 720p
+                  description: ""
+                  enum:
+                    - 720p
+                  title: Resolution
                   type: string
-                  title: Aspect Ratio
-                  description: Aspect ratio of the generated video.
+                aspect_ratio:
+                  default: 16:9
                   enum:
                     - 16:9
                     - 9:16
                     - 1:1
                     - 4:3
                     - 3:4
-                  default: 16:9
-                resolution:
+                  title: Aspect Ratio
                   type: string
-                  title: Resolution
-                  description: Output resolution. MU Video currently supports 720p only.
-                  enum:
-                    - 720p
-                  default: 720p
-                style_preset:
-                  type: string
-                  title: Style Preset
-                  description: Visual style preset applied to the video.
-                  enum:
-                    - none
-                    - cinematic_realistic
-                    - 2d_anime
-                    - 3d_xianxia
-                    - american_comic
-                    - cyberpunk_neon
-                    - ecommerce_ugc
-                  default: none
                 generate_audio:
-                  type: boolean
-                  title: Generate Audio
-                  description: Whether to generate voice and sound. Set to false to mute
-                    voices.
                   default: true
+                  description: ""
+                  title: Generate Audio
+                  type: boolean
               required:
                 - model
                 - prompt
                 - image_urls
+              title: Muse Video R2V
+              type: object
             example:
               model: muse-video-r2v
-              prompt: A corgi surfing at sunset, cinematic, slow motion
-              duration: 10
-              aspect_ratio: "16:9"
-              style_preset: cinematic_realistic
+              prompt: A cinematic tracking shot through a rain-soaked neon street, realistic
+                motion, synchronized ambient sound.
+              image_urls:
+                - https://cdn.example.com/reference-1.jpg
+              duration: 5
+              resolution: 720p
+              aspect_ratio: 16:9
               generate_audio: true
       responses:
         "200":
@@ -113,26 +114,38 @@ paths:
           content:
             application/json:
               schema:
-                type: object
-                title: Task Submit Response
                 description: Standard response for task submission
+                example:
+                  code: 200
+                  data:
+                    task_id: video-task-abc123
+                  message: success
                 properties:
                   code:
+                    description: ""
+                    example: 200
                     type: integer
                   data:
-                    type: object
-                    title: Task Submit Data
                     description: Data content for task submission
                     properties:
                       task_id:
-                        type: string
                         description: generatation task id
+                        example: video-task-abc123
+                        type: string
+                    required:
+                      - task_id
+                    title: Task Submit Data
+                    type: object
                   message:
+                    description: ""
+                    example: success
                     type: string
                 required:
                   - code
                   - message
                   - data
+                title: Task Submit Response
+                type: object
               example:
                 code: 200
                 message: success
@@ -147,11 +160,13 @@ paths:
               -H "Content-Type: application/json" \
               -d '{
               "model": "muse-video-r2v",
-              "prompt": "A corgi surfing at sunset, cinematic, slow motion",
-              "image_urls": ["https://cdn.example.com/ref-character.jpg", "https://cdn.example.com/ref-scene.jpg"],
-              "duration": 10,
+              "prompt": "A cinematic tracking shot through a rain-soaked neon street, realistic motion, synchronized ambient sound.",
+              "image_urls": [
+                "https://cdn.example.com/reference-1.jpg"
+              ],
+              "duration": 5,
+              "resolution": "720p",
               "aspect_ratio": "16:9",
-              "style_preset": "cinematic_realistic",
               "generate_audio": true
             }'
         - lang: Python
@@ -164,11 +179,13 @@ paths:
 
             payload = {
               "model": "muse-video-r2v",
-              "prompt": "A corgi surfing at sunset, cinematic, slow motion",
-              "image_urls": ["https://cdn.example.com/ref-character.jpg", "https://cdn.example.com/ref-scene.jpg"],
-              "duration": 10,
+              "prompt": "A cinematic tracking shot through a rain-soaked neon street, realistic motion, synchronized ambient sound.",
+              "image_urls": [
+                "https://cdn.example.com/reference-1.jpg"
+              ],
+              "duration": 5,
+              "resolution": "720p",
               "aspect_ratio": "16:9",
-              "style_preset": "cinematic_realistic",
               "generate_audio": True
             }
 
@@ -205,11 +222,13 @@ paths:
                 payload := map[string]any{}
                 if err := json.Unmarshal([]byte(`{
               "model": "muse-video-r2v",
-              "prompt": "A corgi surfing at sunset, cinematic, slow motion",
-              "image_urls": ["https://cdn.example.com/ref-character.jpg", "https://cdn.example.com/ref-scene.jpg"],
-              "duration": 10,
+              "prompt": "A cinematic tracking shot through a rain-soaked neon street, realistic motion, synchronized ambient sound.",
+              "image_urls": [
+                "https://cdn.example.com/reference-1.jpg"
+              ],
+              "duration": 5,
+              "resolution": "720p",
               "aspect_ratio": "16:9",
-              "style_preset": "cinematic_realistic",
               "generate_audio": true
             }`), &payload); err != nil {
                     panic(err)
@@ -248,11 +267,13 @@ paths:
             async fn main() -> Result<(), Box<dyn std::error::Error>> {
                 let payload = json!({
               "model": "muse-video-r2v",
-              "prompt": "A corgi surfing at sunset, cinematic, slow motion",
-              "image_urls": ["https://cdn.example.com/ref-character.jpg", "https://cdn.example.com/ref-scene.jpg"],
-              "duration": 10,
+              "prompt": "A cinematic tracking shot through a rain-soaked neon street, realistic motion, synchronized ambient sound.",
+              "image_urls": [
+                "https://cdn.example.com/reference-1.jpg"
+              ],
+              "duration": 5,
+              "resolution": "720p",
               "aspect_ratio": "16:9",
-              "style_preset": "cinematic_realistic",
               "generate_audio": true
             });
                 let response = Client::new()
@@ -279,12 +300,13 @@ paths:
               body: JSON.stringify(
               {
                 "model": "muse-video-r2v",
-                "prompt": "A corgi surfing at sunset, cinematic, slow motion",
-                "image_urls": ["https://cdn.example.com/ref-character.jpg", "https://cdn.example.com/ref-scene.jpg"],
-              "image_urls": ["https://cdn.example.com/ref-character.jpg", "https://cdn.example.com/ref-scene.jpg"],
-                "duration": 10,
+                "prompt": "A cinematic tracking shot through a rain-soaked neon street, realistic motion, synchronized ambient sound.",
+                "image_urls": [
+                  "https://cdn.example.com/reference-1.jpg"
+                ],
+                "duration": 5,
+                "resolution": "720p",
                 "aspect_ratio": "16:9",
-                "style_preset": "cinematic_realistic",
                 "generate_audio": true
               }
               ),

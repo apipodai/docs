@@ -4,23 +4,6 @@
       "Input": {
         "description": "PixVerse V7 First-Frame Image-to-Video API animating a single opening frame into 4-60s 480p-2K video with native audio.",
         "properties": {
-          "aspect_ratio": {
-            "default": "16:9",
-            "description": "Optional aspect ratio (omit to follow first frame).",
-            "enum": [
-              "16:9",
-              "9:16",
-              "4:3",
-              "3:4",
-              "1:1",
-              "21:9"
-            ],
-            "title": "Aspect Ratio",
-            "type": "string",
-            "x-apipod-ui": {
-              "component": "select"
-            }
-          },
           "duration": {
             "default": 5,
             "description": "Duration in seconds (4-60).",
@@ -40,7 +23,8 @@
             "title": "Generate Audio",
             "type": "boolean",
             "x-apipod-ui": {
-              "component": "switch"
+              "component": "switch",
+              "order": 5
             }
           },
           "image_urls": {

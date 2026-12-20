@@ -2,7 +2,15 @@ openapi: 3.1.0
 info:
   title: Seedance 2.5 Spicy Draft API
   version: 1.0.0
-  description: "Seedance 2.5 Spicy Draft is a two-stage workflow on a relaxed-moderation route (18+ only, not available in restricted regions): submit a normal request to create a low-cost 480p draft preview, then submit the completed draft's task ID as draft_task_id to render the 1080p or 4k final video. The final video reuses the draft prompt, media, duration, aspect ratio, seed, and audio setting, and always runs on the same generation account as the draft. In APIPod, the public model ID is seedance-2.5-spicy-draft, and results are returned through asynchronous video tasks."
+  description: Seedance 2.5 Spicy Draft on APIPod is a two-stage workflow on a
+    relaxed-moderation route (18+ only). Submit a normal Seedance 2.5 Spicy
+    request to get a low-cost 480p draft; once it completes, submit its APIPod
+    task ID as draft_task_id to render the 1080p or 4K final video reusing the
+    draft prompt, media, duration, aspect ratio, seed, and audio settings on the
+    same generation account. In APIPod, the public model ID is
+    seedance-2.5-spicy-draft. It supports image-to-video and video-to-video,
+    accepts text, image, audio and video inputs, and returns results through
+    asynchronous video tasks.
 servers:
   - url: https://api.apipod.ai
     description: Production
@@ -10,7 +18,15 @@ paths:
   /v1/videos/generations:
     post:
       summary: Create Generation Task
-      description: "Seedance 2.5 Spicy Draft is a two-stage workflow on a relaxed-moderation route (18+ only, not available in restricted regions): submit a normal request to create a low-cost 480p draft preview, then submit the completed draft's task ID as draft_task_id to render the 1080p or 4k final video. The final video reuses the draft prompt, media, duration, aspect ratio, seed, and audio setting, and always runs on the same generation account as the draft. In APIPod, the public model ID is seedance-2.5-spicy-draft, and results are returned through asynchronous video tasks."
+      description: Seedance 2.5 Spicy Draft on APIPod is a two-stage workflow on a
+        relaxed-moderation route (18+ only). Submit a normal Seedance 2.5 Spicy
+        request to get a low-cost 480p draft; once it completes, submit its
+        APIPod task ID as draft_task_id to render the 1080p or 4K final video
+        reusing the draft prompt, media, duration, aspect ratio, seed, and audio
+        settings on the same generation account. In APIPod, the public model ID
+        is seedance-2.5-spicy-draft. It supports image-to-video and
+        video-to-video, accepts text, image, audio and video inputs, and returns
+        results through asynchronous video tasks.
       operationId: create-seedance-2-5-spicy-draft
       tags:
         - Seedance 2.5 Spicy Draft
@@ -21,121 +37,118 @@ paths:
         content:
           application/json:
             schema:
-              type: object
-              title: Seedance 2.5 Spicy Draft
+              description: ""
               properties:
                 model:
-                  type: string
-                  title: Model ID
                   description: Public APIPod model ID.
+                  enum:
+                    - seedance-2.5-spicy-draft
+                  title: Model ID
+                  type: string
                   const: seedance-2.5-spicy-draft
                 draft_task_id:
-                  type: string
+                  default: ""
+                  description: Platform task ID of a completed seedance-2.5-spicy-draft preview
+                    created within the last 7 days by the same user. When set,
+                    creates the 1080p or 4k final video and reuses the draft
+                    prompt, media, duration, aspect ratio, seed, and audio
+                    setting; those fields cannot be set again.
                   title: Draft Task ID
-                  description: The data.task_id of a completed seedance-2.5-spicy-draft preview (from GET /v1/videos/status/{task_id}), created by the same user within the last 7 days. When set, creates the 1080p or 4k final video; only resolution, output_format, return_last_frame, watermark, and callback_url may be sent alongside it. Billing uses the target resolution and inherits the draft's input video tier and reference video duration (the draft video itself is not counted). Do not send an upstream task ID or a standard seedance-2.5-draft task ID.
-                prompt:
                   type: string
-                  title: Prompt
-                  description: "Draft stage: text instructions, up to 30000 characters; required unless media is provided. Final stage: not allowed (reused from the draft)."
+                prompt:
+                  description: Generation or editing instructions, up to 30000 characters. It is
+                    recommended to keep the prompt to no more than 500 Chinese
+                    characters or 1,000 English words. Lengthy text will lead to
+                    scattered information, and the model may ignore details and
+                    only focus on key points, resulting in missing elements in
+                    the generated video.
                   maxLength: 30000
+                  minLength: 0
+                  title: Prompt
+                  type: string
                 image_urls:
-                  type: array
+                  description: ""
                   title: Image Urls
-                  description: "Draft stage: reference image URLs, up to 30 images (1-2 images without other media are treated as first/last frames). Final stage: not allowed."
-                  maxItems: 30
+                  type: array
                   items:
                     type: string
                 video_urls:
-                  type: array
+                  description: ""
                   title: Video Urls
-                  description: "Draft stage: reference video URLs, up to 10 videos. When videos are present, billing adds the total input-video duration. Final stage: not allowed."
-                  maxItems: 10
+                  type: array
                   items:
                     type: string
                 audio_urls:
-                  type: array
+                  description: ""
                   title: Audio Urls
-                  description: "Draft stage: reference audio URLs, up to 10 audios; audio needs at least one image or video reference. Final stage: not allowed."
-                  maxItems: 10
+                  type: array
                   items:
                     type: string
                 duration:
-                  type: integer
-                  title: Duration
-                  description: "Draft stage: output duration in seconds, 4-30 (default 4), or -1 (auto duration, requires at least one reference video in video_urls for video edit/extend). Final stage: not allowed - the draft duration is reused and billed."
-                  enum:
-                    - -1
-                    - 4
-                    - 5
-                    - 6
-                    - 7
-                    - 8
-                    - 9
-                    - 10
-                    - 11
-                    - 12
-                    - 13
-                    - 14
-                    - 15
-                    - 16
-                    - 17
-                    - 18
-                    - 19
-                    - 20
-                    - 21
-                    - 22
-                    - 23
-                    - 24
-                    - 25
-                    - 26
-                    - 27
-                    - 28
-                    - 29
-                    - 30
                   default: 4
+                  description: ""
                   maximum: 30
-                aspect_ratio:
-                  type: string
-                  title: Aspect Ratio
-                  description: "Draft stage: output aspect ratio (default adaptive). Final stage: not allowed (reused from the draft)."
-                  enum:
-                    - adaptive
-                    - "16:9"
-                    - "4:3"
-                    - "1:1"
-                    - "3:4"
-                    - "9:16"
-                    - "21:9"
-                  default: adaptive
+                  minimum: 4
+                  title: Duration
+                  type: integer
                 resolution:
-                  type: string
-                  title: Resolution
-                  description: Draft previews support only 480p (filled in when omitted). Final videos created with draft_task_id support only 1080p or 4k (defaults to 1080p when omitted).
+                  default: ""
+                  description: Draft previews support only 480p (default when omitted). Final
+                    videos created with draft_task_id support 1080p or 4k
+                    (default 1080p when omitted).
                   enum:
                     - 480p
                     - 1080p
                     - 4k
-                generate_audio:
-                  type: boolean
-                  title: Generate Audio
-                  description: "Draft stage: whether to generate synchronized audio (default true). Final stage: not allowed (reused from the draft)."
-                  default: true
-                output_format:
+                  title: Resolution
                   type: string
-                  title: Output Format
-                  description: Output container format, mp4 (default) or mov. Allowed in both stages.
+                aspect_ratio:
+                  default: adaptive
+                  description: ""
+                  enum:
+                    - adaptive
+                    - 1:1
+                    - 3:4
+                    - 4:3
+                    - 9:16
+                    - 16:9
+                    - 21:9
+                  title: Aspect Ratio
+                  type: string
+                output_format:
+                  default: mp4
+                  description: Output container format.
                   enum:
                     - mp4
                     - mov
-                  default: mp4
+                  title: Output Format
+                  type: string
+                generate_audio:
+                  default: true
+                  description: ""
+                  title: Generate Audio
+                  type: boolean
+                enable_safety_checker:
+                  default: true
+                  description: Enable content moderation for request inputs. Automated filtering
+                    cannot guarantee everything is caught; please put your own
+                    safeguards in place if stricter control is needed. Disabling
+                    this option requires account authorization, and upstream
+                    safety checks cannot be disabled.
+                  title: Safety Checker
+                  type: boolean
               required:
                 - model
+                - resolution
+              title: Seedance 2.5 Spicy Draft API
+              type: object
             example:
               model: seedance-2.5-spicy-draft
-              prompt: A cinematic tracking shot through a rain-soaked neon street, realistic motion, synchronized ambient sound.
+              prompt: A cinematic tracking shot through a rain-soaked neon street, realistic
+                motion, synchronized ambient sound.
               duration: 4
-              aspect_ratio: adaptive
               resolution: 480p
+              aspect_ratio: adaptive
               generate_audio: true
       responses:
         "200":
@@ -143,26 +156,38 @@ paths:
           content:
             application/json:
               schema:
-                type: object
-                title: Task Submit Response
                 description: Standard response for task submission
+                example:
+                  code: 200
+                  data:
+                    task_id: video-task-abc123
+                  message: success
                 properties:
                   code:
+                    description: ""
+                    example: 200
                     type: integer
                   data:
-                    type: object
-                    title: Task Submit Data
                     description: Data content for task submission
                     properties:
                       task_id:
+                        description: generatation task id
+                        example: video-task-abc123
                         type: string
-                        description: generation task id
+                    required:
+                      - task_id
+                    title: Task Submit Data
+                    type: object
                   message:
+                    description: ""
+                    example: success
                     type: string
                 required:
                   - code
                   - message
                   - data
+                title: Task Submit Response
+                type: object
               example:
                 code: 200
                 message: success
@@ -179,8 +204,8 @@ paths:
               "model": "seedance-2.5-spicy-draft",
               "prompt": "A cinematic tracking shot through a rain-soaked neon street, realistic motion, synchronized ambient sound.",
               "duration": 4,
-              "aspect_ratio": "adaptive",
               "resolution": "480p",
+              "aspect_ratio": "adaptive",
               "generate_audio": true
             }'
         - lang: Python
@@ -195,8 +220,8 @@ paths:
               "model": "seedance-2.5-spicy-draft",
               "prompt": "A cinematic tracking shot through a rain-soaked neon street, realistic motion, synchronized ambient sound.",
               "duration": 4,
-              "aspect_ratio": "adaptive",
               "resolution": "480p",
+              "aspect_ratio": "adaptive",
               "generate_audio": True
             }
 
@@ -235,8 +260,8 @@ paths:
               "model": "seedance-2.5-spicy-draft",
               "prompt": "A cinematic tracking shot through a rain-soaked neon street, realistic motion, synchronized ambient sound.",
               "duration": 4,
-              "aspect_ratio": "adaptive",
               "resolution": "480p",
+              "aspect_ratio": "adaptive",
               "generate_audio": true
             }`), &payload); err != nil {
                     panic(err)
@@ -277,8 +302,8 @@ paths:
               "model": "seedance-2.5-spicy-draft",
               "prompt": "A cinematic tracking shot through a rain-soaked neon street, realistic motion, synchronized ambient sound.",
               "duration": 4,
-              "aspect_ratio": "adaptive",
               "resolution": "480p",
+              "aspect_ratio": "adaptive",
               "generate_audio": true
             });
                 let response = Client::new()
@@ -307,8 +332,8 @@ paths:
                 "model": "seedance-2.5-spicy-draft",
                 "prompt": "A cinematic tracking shot through a rain-soaked neon street, realistic motion, synchronized ambient sound.",
                 "duration": 4,
-                "aspect_ratio": "adaptive",
                 "resolution": "480p",
+                "aspect_ratio": "adaptive",
                 "generate_audio": true
               }
               ),

@@ -31,27 +31,28 @@ paths:
         content:
           application/json:
             schema:
-              type: object
-              title: Seedance 2.0 Text to Video
+              description: ""
               properties:
                 model:
-                  type: string
-                  title: Model ID
                   description: Public APIPod model ID.
+                  title: Model ID
+                  type: string
                   const: seedance-2.0-t2v
                 prompt:
-                  type: string
-                  title: Prompt
                   description: Generation or editing instructions, up to 30000 characters. It is
                     recommended to keep the prompt to no more than 500 Chinese
                     characters or 1,000 English words. Lengthy text will lead to
                     scattered information, and the model may ignore details and
                     only focus on key points, resulting in missing elements in
                     the generated video.
+                  enum: []
                   maxLength: 30000
+                  minLength: null
+                  title: Prompt
+                  type: string
                 duration:
-                  type: integer
-                  title: Duration
+                  default: 5
+                  description: ""
                   enum:
                     - 4
                     - 5
@@ -65,22 +66,24 @@ paths:
                     - 13
                     - 14
                     - 15
-                  default: 5
-                  minimum: 4
                   maximum: 15
+                  minimum: 4
+                  title: Duration
+                  type: integer
                 resolution:
-                  type: string
-                  title: Resolution
+                  default: 720p
                   description: Generate video resolution.
                   enum:
                     - 480p
                     - 720p
                     - 1080p
                     - 4k
-                  default: 720p
-                aspect_ratio:
+                  maxLength: null
+                  minLength: null
+                  title: Resolution
                   type: string
-                  title: Aspect Ratio
+                aspect_ratio:
+                  default: adaptive
                   description: Aspect ratio of the generated video,When the ratio is configured as
                     adaptive, the model will automatically adapt the aspect
                     ratio according to the generation scenario.
@@ -92,25 +95,53 @@ paths:
                     - 3:4
                     - 9:16
                     - 21:9
-                  default: adaptive
+                  maxLength: null
+                  minLength: null
+                  title: Aspect Ratio
+                  type: string
                 web_search:
-                  type: boolean
-                  title: Web Search
+                  default: false
                   description: After enabling, the model will independently decide whether to
                     search Internet content (such as products, weather, etc.)
                     based on the user's prompt. This can improve the timeliness
                     of generated videos but will also introduce a certain degree
                     of latency.
-                  default: false
-                generate_audio:
+                  enum: []
+                  maxLength: null
+                  minLength: null
+                  title: Web Search
                   type: boolean
-                  title: Generate Audio
+                generate_audio:
+                  default: true
                   description: Controls whether the generated video contains audio synchronized
                     with the visuals.
-                  default: true
+                  enum: []
+                  title: Generate Audio
+                  type: boolean
+                watermark:
+                  default: false
+                  description: Whether the generated video contains a watermark
+                  enum: []
+                  title: Watermark
+                  type: boolean
+                return_last_frame:
+                  default: false
+                  description: "Whether to return the last frame image of the generated video.
+                    Using this parameter enables the generation of multiple
+                    consecutive videos: taking the last frame of the previous
+                    generated video as the first frame of the next video task to
+                    quickly generate multiple consecutive videos, and the first
+                    item in the returned result is this image."
+                  enum: []
+                  maxLength: null
+                  minLength: null
+                  title: Retrun Last Frame
+                  type: boolean
               required:
                 - model
                 - prompt
+              title: Seedance 2.0 Text to Video
+              type: object
             example:
               model: seedance-2.0-t2v
               prompt: A cinematic tracking shot through a rain-soaked neon street, realistic
@@ -125,26 +156,38 @@ paths:
           content:
             application/json:
               schema:
-                type: object
-                title: Task Submit Response
                 description: Standard response for task submission
+                example:
+                  code: 200
+                  data:
+                    task_id: video-task-abc123
+                  message: success
                 properties:
                   code:
+                    description: ""
+                    example: 200
                     type: integer
                   data:
-                    type: object
-                    title: Task Submit Data
                     description: Data content for task submission
                     properties:
                       task_id:
-                        type: string
                         description: generatation task id
+                        example: video-task-abc123
+                        type: string
+                    required:
+                      - task_id
+                    title: Task Submit Data
+                    type: object
                   message:
+                    description: ""
+                    example: success
                     type: string
                 required:
                   - code
                   - message
                   - data
+                title: Task Submit Response
+                type: object
               example:
                 code: 200
                 message: success

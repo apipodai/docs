@@ -1,0 +1,466 @@
+{
+  "components": {
+    "schemas": {
+      "Input": {
+        "description": "",
+        "properties": {
+          "aspect_ratio": {
+            "default": "adaptive",
+            "description": "Output aspect ratio. Default adaptive follows reference assets.",
+            "enum": [
+              "adaptive",
+              "21:9",
+              "16:9",
+              "4:3",
+              "1:1",
+              "3:4",
+              "9:16"
+            ],
+            "title": "Aspect Ratio",
+            "type": "string",
+            "x-apipod-ui": {
+              "component": "button-group"
+            }
+          },
+          "audio_urls": {
+            "description": "Reference audio URLs (2-15s each, combined <= 15s). Cannot be combined with target_audio_url.",
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 12,
+            "title": "Reference Audios",
+            "type": "array",
+            "x-apipod-ui": {
+              "component": "audio-upload",
+              "maxCount": 6
+            }
+          },
+          "duration": {
+            "default": "5",
+            "description": "Video duration in seconds (1-15). Use at least 2s when target_audio_url is provided.",
+            "enum": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7",
+              "8",
+              "9",
+              "10",
+              "11",
+              "12",
+              "13",
+              "14",
+              "15"
+            ],
+            "title": "Duration",
+            "type": "integer",
+            "x-apipod-ui": {
+              "component": "select",
+              "labels": {
+                "1": "1s",
+                "2": "2s",
+                "3": "3s",
+                "4": "4s",
+                "5": "5s",
+                "6": "6s",
+                "7": "7s",
+                "8": "8s",
+                "9": "9s",
+                "10": "10s",
+                "11": "11s",
+                "12": "12s",
+                "13": "13s",
+                "14": "14s",
+                "15": "15s"
+              }
+            }
+          },
+          "image_urls": {
+            "description": "Subject/style reference image URLs. Combined images, videos, and audios must not exceed 12 files.",
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 12,
+            "title": "Reference Images",
+            "type": "array",
+            "x-apipod-ui": {
+              "component": "image-upload",
+              "maxCount": 12
+            }
+          },
+          "model": {
+            "const": "minimax-h3-max-r2v",
+            "description": "Model ID",
+            "title": "Model ID",
+            "type": "string",
+            "x-apipod-ui": {
+              "component": "hidden",
+              "value": "{modelId}"
+            }
+          },
+          "prompt": {
+            "default": "",
+            "description": "Text prompt referencing assets as Image 1, Image 2, Video 1, Audio 1, etc.",
+            "maxLength": 7000,
+            "minLength": 1,
+            "title": "Prompt",
+            "type": "string",
+            "x-apipod-ui": {
+              "component": "textarea"
+            }
+          },
+          "prompt_expansion_mode": {
+            "default": "balanced",
+            "description": "disabled skips prompt expansion; balanced rewrites in ~1s; quality spends up to ~30s on a richer prompt.",
+            "enum": [
+              "disabled",
+              "balanced",
+              "quality"
+            ],
+            "title": "Prompt Expansion",
+            "type": "string",
+            "x-apipod-ui": {
+              "component": "button-group",
+              "labels": {
+                "balanced": "Balanced",
+                "disabled": "Disabled",
+                "quality": "Quality"
+              }
+            }
+          },
+          "resolution": {
+            "default": "768P",
+            "description": "Native 480P/768P generation resolution or 1080P latent refinement.",
+            "enum": [
+              "480P",
+              "768P",
+              "1080P"
+            ],
+            "title": "Resolution",
+            "type": "string",
+            "x-apipod-ui": {
+              "component": "button-group"
+            }
+          },
+          "seed": {
+            "description": "Random seed. A random seed is selected when omitted.",
+            "title": "Seed",
+            "type": "integer",
+            "x-apipod-ui": {
+              "component": "text"
+            }
+          },
+          "target_audio_url": {
+            "description": "Optional audio clip (>=2s, max 15 MB) pinned as output soundtrack. Cannot be combined with reference audio_urls.",
+            "title": "Target Audio (Optional)",
+            "type": "string",
+            "x-apipod-ui": {
+              "component": "audio-upload",
+              "maxCount": 1
+            }
+          },
+          "video_urls": {
+            "description": "Motion/reference video URLs (2-15s each, combined <= 15s).",
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 12,
+            "title": "Reference Videos",
+            "type": "array",
+            "x-apipod-ui": {
+              "component": "video-upload",
+              "maxCount": 6
+            }
+          }
+        },
+        "required": [
+          "model",
+          "prompt"
+        ],
+        "title": "MiniMax H3 Max Reference to Video",
+        "type": "object",
+        "x-apipod-order-properties": [
+          "model",
+          "prompt",
+          "image_urls",
+          "video_urls",
+          "audio_urls",
+          "target_audio_url",
+          "prompt_expansion_mode",
+          "duration",
+          "resolution",
+          "aspect_ratio",
+          "seed"
+        ]
+      },
+      "Output": {
+        "x-apipod-display": {
+          "component": "video",
+          "streaming": false
+        }
+      },
+      "SubmitResponse": {
+        "description": "Standard response for task submission",
+        "example": {
+          "code": 200,
+          "data": {
+            "task_id": "video-task-abc123"
+          },
+          "message": "success"
+        },
+        "properties": {
+          "code": {
+            "description": "",
+            "example": 200,
+            "type": "integer"
+          },
+          "data": {
+            "description": "Data content for task submission",
+            "properties": {
+              "task_id": {
+                "description": "generation task id",
+                "example": "video-task-abc123",
+                "type": "string"
+              }
+            },
+            "required": [
+              "task_id"
+            ],
+            "title": "Task Submit Data",
+            "type": "object"
+          },
+          "message": {
+            "description": "",
+            "example": "success",
+            "type": "string"
+          }
+        },
+        "required": [
+          "code",
+          "message",
+          "data"
+        ],
+        "title": "Task Submit Response",
+        "type": "object"
+      },
+      "TaskStatusResponse": {
+        "description": "Standard response for task status",
+        "example": {
+          "code": 200,
+          "data": {
+            "completed_at": 1795824000,
+            "result": [
+              "https://s.apipod.ai/videos/2026/11/29/xxx.mp4"
+            ],
+            "status": "completed",
+            "task_id": "video-task-abc123"
+          },
+          "message": "success"
+        },
+        "properties": {
+          "code": {
+            "description": "",
+            "example": 200,
+            "type": "integer"
+          },
+          "data": {
+            "description": "Data content for task status",
+            "properties": {
+              "completed_at": {
+                "description": "completed timestamp",
+                "example": 1795824000,
+                "type": "integer"
+              },
+              "result": {
+                "description": "generated video url list",
+                "items": {
+                  "description": "video url",
+                  "example": "https://s.apipod.ai/videos/2026/11/29/xxx.mp4",
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "status": {
+                "description": "task status",
+                "example": "completed",
+                "type": "string"
+              },
+              "task_id": {
+                "description": "generation task id",
+                "example": "video-task-abc123",
+                "type": "string"
+              }
+            },
+            "required": [
+              "task_id",
+              "status"
+            ],
+            "title": "Task Status Data",
+            "type": "object"
+          },
+          "message": {
+            "description": "",
+            "example": "success",
+            "type": "string"
+          }
+        },
+        "required": [
+          "code",
+          "message",
+          "data"
+        ],
+        "title": "Task Status Response",
+        "type": "object"
+      }
+    }
+  },
+  "info": {
+    "description": "Multimodal Reference to Video supporting up to 12 combined reference images, videos, and audio clips at 480P, 768P, or 1080P.",
+    "title": "MiniMax H3 Max Reference to Video",
+    "version": "1.0.0",
+    "x-apipod-metadata": {
+      "category": "",
+      "modelId": "minimax-h3-max-r2v",
+      "modelType": "video",
+      "provider": "fal"
+    }
+  },
+  "openapi": "3.0.4",
+  "paths": {
+    "/v1/videos/generations": {
+      "post": {
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Input"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SubmitResponse"
+                }
+              }
+            },
+            "description": "Success"
+          }
+        },
+        "security": [
+          {
+            "apiKeyAuth": []
+          }
+        ],
+        "summary": "video API",
+        "x-apipod-async": {
+          "polling": {
+            "completedValues": [
+              "completed"
+            ],
+            "failedValues": [
+              "failed",
+              "error"
+            ],
+            "interval": 2000,
+            "maxAttempts": 600,
+            "outputField": "data.result",
+            "statusField": "data.status"
+          },
+          "statusMethod": "GET",
+          "statusPath": "/v1/videos/status/{task_id}",
+          "statusResponseFields": [
+            {
+              "description": "generation task id",
+              "example": "video-task-abc123",
+              "name": "task_id",
+              "required": true,
+              "type": "string"
+            },
+            {
+              "description": "task status",
+              "enumValues": [
+                "pending",
+                "processing",
+                "completed",
+                "failed"
+              ],
+              "example": "completed",
+              "name": "status",
+              "required": true,
+              "type": "string"
+            },
+            {
+              "description": "generated video url list",
+              "items": {
+                "description": "video url",
+                "example": "https://s.apipod.ai/videos/2026/11/29/xxx.mp4",
+                "name": "url",
+                "type": "string"
+              },
+              "name": "result",
+              "type": "array"
+            },
+            {
+              "description": "completed timestamp",
+              "example": 1795824000,
+              "name": "completed_at",
+              "type": "integer"
+            }
+          ],
+          "submitResponseFields": [
+            {
+              "description": "generation task id",
+              "example": "video-task-abc123",
+              "name": "task_id",
+              "required": true,
+              "type": "string"
+            }
+          ],
+          "taskIdField": "data.task_id"
+        },
+        "x-apipod-mode": "async"
+      }
+    },
+    "/v1/videos/status/{task_id}": {
+      "get": {
+        "parameters": [
+          {
+            "in": "path",
+            "name": "task_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TaskStatusResponse"
+                }
+              }
+            },
+            "description": "Task status"
+          }
+        },
+        "security": [
+          {
+            "apiKeyAuth": []
+          }
+        ],
+        "summary": "MiniMax H3 Max Reference to Video Task Status",
+        "x-apipod-mode": "async-status"
+      }
+    }
+  }
+}

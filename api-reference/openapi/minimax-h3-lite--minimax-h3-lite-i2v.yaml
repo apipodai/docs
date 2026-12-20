@@ -2,16 +2,12 @@ openapi: 3.1.0
 info:
   title: MiniMax H3 Lite Image to Video API
   version: 1.0.0
-  description: >-
-    MiniMax H3 Lite Image to Video is a post-trained high-speed, low-cost
-    edition of MiniMax H3 that animates a first frame, an end-only last frame,
-    or a first+last keyframe pair—optionally stacked with reference images (<= 9
-    images total). Generate 15s clips in under 40s across 480p, 768P, 1080p, and
-    2K with extended 4-30s single-shot duration. Public model ID:
-    minimax-h3-lite-i2v. Standard 4-15s pricing: 480p $0.0116/s, 768P $0.0149/s,
-    1080p $0.0232/s, 2K $0.0248/s; 16-30s (480p/768P only) is 2x; first 5
-    reference images are free and images 6-9 are $0.0189 each (scaled by the
-    16-30s 2x multiplier when applicable).
+  description: MiniMax H3 Image to Video is a dedicated mode in MiniMax's
+    multimodal H3 video family that uses a required first frame and an optional
+    last frame. APIPod currently exposes a 768P or 2K, 4-to-15-second
+    asynchronous contract for this family. In APIPod, the public model ID is
+    minimax-h3-lite-i2v. It supports image-to-video, accepts text and image
+    inputs, and returns results through asynchronous video tasks.
 servers:
   - url: https://api.apipod.ai
     description: Production
@@ -19,12 +15,13 @@ paths:
   /v1/videos/generations:
     post:
       summary: Create Generation Task
-      description: >-
-        Dedicated image-to-video entry point for MiniMax H3 Lite (public model
-        ID: minimax-h3-lite-i2v). Supports first-frame only, end-only last
-        frame, or first+last keyframes, optionally combined with
-        reference_images (<= 9 images total). When a first or last frame is
-        provided, aspect_ratio defaults to adaptive to match the input frame.
+      description: MiniMax H3 Image to Video is a dedicated mode in MiniMax's
+        multimodal H3 video family that uses a required first frame and an
+        optional last frame. APIPod currently exposes a 768P or 2K,
+        4-to-15-second asynchronous contract for this family. In APIPod, the
+        public model ID is minimax-h3-lite-i2v. It supports image-to-video,
+        accepts text and image inputs, and returns results through asynchronous
+        video tasks.
       operationId: create-minimax-h3-lite-minimax-h3-lite-i2v
       tags:
         - MiniMax H3 Lite Image to Video
@@ -35,84 +32,51 @@ paths:
         content:
           application/json:
             schema:
-              type: object
-              title: MiniMax H3 Lite Image to Video
+              description: Animate a first frame or first+last keyframe pair into 4-30 second
+                videos at 480p, 768P, 1080p, or 2K with optional Fast Mode.
               properties:
                 model:
-                  type: string
-                  title: Model ID
                   description: Public APIPod model ID.
+                  title: Model ID
+                  type: string
                   const: minimax-h3-lite-i2v
                 prompt:
-                  type: string
-                  title: Prompt
-                  description: Motion and transition prompt (required, 1-4,000 characters).
-                  minLength: 1
+                  description: Text description guiding motion and scene evolution (up to 4,000
+                    characters).
                   maxLength: 4000
+                  title: Prompt
+                  type: string
                 first_frame_image:
-                  type: string
+                  description: Explicit first frame image URL.
                   title: First Frame Image
-                  description: >-
-                    Explicit first frame image URL. May be paired with
-                    last_frame_image and reference_images (<= 9 images total).
+                  type: string
                 last_frame_image:
-                  type: string
+                  description: Optional explicit last frame image URL (requires
+                    first_frame_image).
                   title: Last Frame Image
-                  description: >-
-                    Explicit last frame image URL. May be supplied alone for
-                    end-only keyframe generation, or paired with
-                    first_frame_image and reference_images (<= 9 images total).
-                image_urls:
-                  type: array
-                  title: First / Last Frame URLs
-                  description: >-
-                    Shorthand keyframe URLs: 1 image for first frame or 2 images
-                    for first+last keyframes (total images across all image
-                    fields <= 9).
-                  maxItems: 9
-                  items:
-                    type: string
-                reference_images:
-                  type: array
-                  title: Reference Images
-                  description: >-
-                    Optional subject/style reference images stacked with the
-                    first/last frames (total images across all image fields <=
-                    9). First 5 reference images are free; images 6-9 are
-                    $0.0189 each (scaled by the 16-30s 2x multiplier when
-                    applicable).
-                  maxItems: 9
-                  items:
-                    type: string
-                resolution:
                   type: string
-                  title: Resolution
-                  description: >-
-                    Output video resolution. 480p and 768P support 4-30s; 1080p
-                    and 2K support 4-15s. Standard 4-15s rates: 480p $0.0116/s,
-                    768P $0.0149/s, 1080p $0.0232/s, 2K $0.0248/s.
+                duration:
+                  default: 5
+                  description: Output video duration in seconds (4-30s for 480p/768P; 4-15s for
+                    1080p/2K). Durations over 15s (16-30s) apply a 2x
+                    multiplier.
+                  maximum: 30
+                  minimum: 4
+                  title: Duration (seconds)
+                  type: integer
+                resolution:
+                  default: 768p
+                  description: "Output resolution: 480p, 768p (default), 1080p, or 2K."
                   enum:
                     - 480p
-                    - 768P
+                    - 768p
                     - 1080p
                     - 2K
-                  default: 768P
-                duration:
-                  type: integer
-                  title: Duration
-                  description: >-
-                    Video length in seconds (default 5). 480p and 768P support
-                    4-30s; 1080p and 2K support 4-15s. Clips of 16-30s are
-                    billed at 2x the base rate.
-                  minimum: 4
-                  maximum: 30
-                  default: 5
-                aspect_ratio:
+                  title: Resolution
                   type: string
-                  title: Aspect Ratio
-                  description: >-
-                    Output aspect ratio. Defaults to adaptive to follow the
-                    input first/last frame.
+                aspect_ratio:
+                  default: adaptive
+                  description: Output aspect ratio (default adaptive, matching the input frame).
                   enum:
                     - adaptive
                     - 21:9
@@ -121,28 +85,25 @@ paths:
                     - 1:1
                     - 3:4
                     - 9:16
-                  default: adaptive
-                context_ir_enabled:
-                  type: boolean
-                  title: Context IR Enabled
-                  description: >-
-                    Enable multimodal context enhancement. Enabled by default;
-                    explicitly set to false to disable.
-                  default: true
-                callback_url:
+                  title: Aspect Ratio
                   type: string
-                  title: Callback URL
-                  description: Optional webhook URL to receive task completion notifications.
+                context_ir_enabled:
+                  default: true
+                  description: Optional context enhancement switch; inherits default behavior when
+                    omitted.
+                  title: Context IR Enhancement
+                  type: boolean
               required:
                 - model
                 - prompt
+              title: MiniMax H3 Lite Image to Video
+              type: object
             example:
               model: minimax-h3-lite-i2v
-              prompt: The camera slowly dollies forward as lantern light flickers across the cobblestone alley and light rain begins to fall.
-              first_frame_image: https://cdn.example.com/first-frame.jpg
-              last_frame_image: https://cdn.example.com/last-frame.jpg
-              resolution: 1080p
+              prompt: Animate the subject with a slow camera push-in, natural motion, and soft
+                cinematic lighting.
               duration: 5
+              resolution: 768p
               aspect_ratio: adaptive
       responses:
         "200":
@@ -150,26 +111,38 @@ paths:
           content:
             application/json:
               schema:
-                type: object
-                title: Task Submit Response
                 description: Standard response for task submission
+                example:
+                  code: 200
+                  data:
+                    task_id: video-task-abc123
+                  message: success
                 properties:
                   code:
+                    description: ""
+                    example: 200
                     type: integer
                   data:
-                    type: object
-                    title: Task Submit Data
                     description: Data content for task submission
                     properties:
                       task_id:
-                        type: string
                         description: generation task id
+                        example: video-task-abc123
+                        type: string
+                    required:
+                      - task_id
+                    title: Task Submit Data
+                    type: object
                   message:
+                    description: ""
+                    example: success
                     type: string
                 required:
                   - code
                   - message
                   - data
+                title: Task Submit Response
+                type: object
               example:
                 code: 200
                 message: success
@@ -178,34 +151,33 @@ paths:
       x-codeSamples:
         - lang: Shell
           label: cURL
-          source: |-
+          source: >-
             curl https://api.apipod.ai/v1/videos/generations \
               -H "Authorization: Bearer $APIPOD_API_KEY" \
               -H "Content-Type: application/json" \
               -d '{
               "model": "minimax-h3-lite-i2v",
-              "prompt": "The camera slowly dollies forward as lantern light flickers across the cobblestone alley and light rain begins to fall.",
-              "first_frame_image": "https://cdn.example.com/first-frame.jpg",
-              "last_frame_image": "https://cdn.example.com/last-frame.jpg",
-              "resolution": "1080p",
+              "prompt": "Animate the subject with a slow camera push-in, natural motion, and soft cinematic lighting.",
               "duration": 5,
+              "resolution": "768p",
               "aspect_ratio": "adaptive"
             }'
         - lang: Python
           label: Python
-          source: |-
+          source: >-
             import os
+
             import requests
 
+
             payload = {
-                "model": "minimax-h3-lite-i2v",
-                "prompt": "The camera slowly dollies forward as lantern light flickers across the cobblestone alley and light rain begins to fall.",
-                "first_frame_image": "https://cdn.example.com/first-frame.jpg",
-                "last_frame_image": "https://cdn.example.com/last-frame.jpg",
-                "resolution": "1080p",
-                "duration": 5,
-                "aspect_ratio": "adaptive",
+              "model": "minimax-h3-lite-i2v",
+              "prompt": "Animate the subject with a slow camera push-in, natural motion, and soft cinematic lighting.",
+              "duration": 5,
+              "resolution": "768p",
+              "aspect_ratio": "adaptive"
             }
+
 
             response = requests.post(
                 "https://api.apipod.ai/v1/videos/generations",
@@ -216,12 +188,15 @@ paths:
                 json=payload,
                 timeout=60,
             )
+
             response.raise_for_status()
+
             print(response.json())
         - lang: Go
           label: Go
-          source: |-
+          source: >-
             package main
+
 
             import (
                 "bytes"
@@ -231,15 +206,17 @@ paths:
                 "os"
             )
 
+
             func main() {
-                payload := map[string]any{
-                    "model":             "minimax-h3-lite-i2v",
-                    "prompt":            "The camera slowly dollies forward as lantern light flickers across the cobblestone alley and light rain begins to fall.",
-                    "first_frame_image": "https://cdn.example.com/first-frame.jpg",
-                    "last_frame_image":  "https://cdn.example.com/last-frame.jpg",
-                    "resolution":        "1080p",
-                    "duration":          5,
-                    "aspect_ratio":      "adaptive",
+                payload := map[string]any{}
+                if err := json.Unmarshal([]byte(`{
+              "model": "minimax-h3-lite-i2v",
+              "prompt": "Animate the subject with a slow camera push-in, natural motion, and soft cinematic lighting.",
+              "duration": 5,
+              "resolution": "768p",
+              "aspect_ratio": "adaptive"
+            }`), &payload); err != nil {
+                    panic(err)
                 }
                 body, err := json.Marshal(payload)
                 if err != nil {
@@ -262,22 +239,24 @@ paths:
             }
         - lang: Rust
           label: Rust
-          source: |-
+          source: >-
             use reqwest::Client;
+
             use serde_json::json;
+
             use std::env;
 
+
             #[tokio::main]
+
             async fn main() -> Result<(), Box<dyn std::error::Error>> {
                 let payload = json!({
-                    "model": "minimax-h3-lite-i2v",
-                    "prompt": "The camera slowly dollies forward as lantern light flickers across the cobblestone alley and light rain begins to fall.",
-                    "first_frame_image": "https://cdn.example.com/first-frame.jpg",
-                    "last_frame_image": "https://cdn.example.com/last-frame.jpg",
-                    "resolution": "1080p",
-                    "duration": 5,
-                    "aspect_ratio": "adaptive"
-                });
+              "model": "minimax-h3-lite-i2v",
+              "prompt": "Animate the subject with a slow camera push-in, natural motion, and soft cinematic lighting.",
+              "duration": 5,
+              "resolution": "768p",
+              "aspect_ratio": "adaptive"
+            });
                 let response = Client::new()
                     .post("https://api.apipod.ai/v1/videos/generations")
                     .bearer_auth(env::var("APIPOD_API_KEY")?)
@@ -291,27 +270,30 @@ paths:
             }
         - lang: JavaScript
           label: JavaScript
-          source: |-
-            const response = await fetch("https://api.apipod.ai/v1/videos/generations", {
+          source: >-
+            const response = await
+            fetch("https://api.apipod.ai/v1/videos/generations", {
               method: "POST",
               headers: {
                 Authorization: `Bearer ${process.env.APIPOD_API_KEY}`,
                 "Content-Type": "application/json",
               },
-              body: JSON.stringify({
-                model: "minimax-h3-lite-i2v",
-                prompt: "The camera slowly dollies forward as lantern light flickers across the cobblestone alley and light rain begins to fall.",
-                first_frame_image: "https://cdn.example.com/first-frame.jpg",
-                last_frame_image: "https://cdn.example.com/last-frame.jpg",
-                resolution: "1080p",
-                duration: 5,
-                aspect_ratio: "adaptive",
-              }),
+              body: JSON.stringify(
+              {
+                "model": "minimax-h3-lite-i2v",
+                "prompt": "Animate the subject with a slow camera push-in, natural motion, and soft cinematic lighting.",
+                "duration": 5,
+                "resolution": "768p",
+                "aspect_ratio": "adaptive"
+              }
+              ),
             });
+
 
             if (!response.ok) {
               throw new Error(`APIPod request failed: ${response.status} ${await response.text()}`);
             }
+
 
             console.log(await response.json());
 components:

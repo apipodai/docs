@@ -1,190 +1,12 @@
 {
-  "info": {
-    "title": "GPT Image 2.5 Flare",
-    "version": "1.0.0",
-    "x-apipod-metadata": {
-      "modelId": "gpt-image-2.5-flare",
-      "provider": "openai",
-      "modelType": "image"
-    }
-  },
-  "paths": {
-    "/v1/images/generations": {
-      "post": {
-        "summary": "image API",
-        "responses": {
-          "200": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/SubmitResponse"
-                }
-              }
-            },
-            "description": "Success"
-          }
-        },
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/Input"
-              }
-            }
-          },
-          "required": true
-        },
-        "x-apipod-mode": "async",
-        "x-apipod-async": {
-          "polling": {
-            "interval": 3000,
-            "maxAttempts": 900,
-            "outputField": "data.result",
-            "statusField": "data.status",
-            "failedValues": [
-              "failed",
-              "error"
-            ],
-            "completedValues": [
-              "completed"
-            ]
-          },
-          "statusPath": "/v1/images/status/{task_id}",
-          "taskIdField": "data.task_id"
-        }
-      }
-    },
-    "/v1/images/status/{task_id}": {
-      "get": {
-        "summary": "GPT Image 2.5 Flare Task Status",
-        "responses": {
-          "200": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/TaskStatusResponse"
-                }
-              }
-            },
-            "description": "Task status"
-          }
-        },
-        "parameters": [
-          {
-            "in": "path",
-            "name": "task_id",
-            "schema": {
-              "type": "string"
-            },
-            "required": true
-          }
-        ],
-        "x-apipod-mode": "async-status"
-      }
-    }
-  },
-  "openapi": "3.0.4",
   "components": {
     "schemas": {
       "Input": {
-        "type": "object",
-        "title": "GPT Image 2.5 Flare",
-        "required": [
-          "model",
-          "prompt"
-        ],
+        "description": "",
         "properties": {
-          "model": {
-            "type": "string",
-            "title": "Model ID",
-            "description": "模型标识符",
-            "x-apipod-ui": {
-              "value": "{modelId}",
-              "component": "hidden"
-            }
-          },
-          "prompt": {
-            "type": "string",
-            "title": "Prompt",
-            "default": "Capture an Instagram Story photo of a cosplay of Albedo; squatting on the ground facing the camera, making exaggerated rebellious hand gestures with both hands, rolling eyes, with an arrogant and disdainful expression",
-            "maxLength": 32000,
-            "description": "Used to describe the generated images.",
-            "x-apipod-ui": {
-              "component": "textarea"
-            }
-          },
-          "quality": {
-            "enum": [
-              "auto",
-              "low",
-              "medium",
-              "high",
-              "xhigh",
-              "max"
-            ],
-            "type": "string",
-            "title": "Quality",
-            "default": "auto",
-            "description": "Output quality tier. xhigh and max are GPT Image 2.5-only tiers. Must be at least medium when background is transparent.",
-            "x-apipod-ui": {
-              "component": "button-group"
-            },
-            "x-apipod-logic": [
-              {
-                "eq": "transparent",
-                "when": "background",
-                "action": "disableOption",
-                "targetOption": "auto"
-              },
-              {
-                "eq": "transparent",
-                "when": "background",
-                "action": "disableOption",
-                "targetOption": "low"
-              }
-            ]
-          },
-          "background": {
-            "enum": [
-              "auto",
-              "opaque",
-              "transparent"
-            ],
-            "type": "string",
-            "title": "Background",
-            "default": "auto",
-            "description": "Background mode of the generated image. transparent renders an alpha-channel PNG and requires quality to be medium or high.",
-            "x-apipod-ui": {
-              "component": "button-group"
-            }
-          },
-          "image_urls": {
-            "type": "array",
-            "title": "Image Urls",
-            "x-apipod-ui": {
-              "maxCount": 16,
-              "component": "image-upload"
-            }
-          },
-          "resolution": {
-            "enum": [
-              "1K",
-              "2K",
-              "4K"
-            ],
-            "type": "string",
-            "title": "Resolution",
-            "default": "1K",
-            "description": "The resolution of the generated images.",
-            "x-apipod-ui": {
-              "labels": {
-                "2": ",",
-                "4": ",,,"
-              },
-              "component": "button-group"
-            }
-          },
           "aspect_ratio": {
+            "default": "auto",
+            "description": "This parameter defines the aspect ratio of the image.",
             "enum": [
               "auto",
               "1:1",
@@ -198,121 +20,464 @@
               "16:9",
               "21:9"
             ],
-            "type": "string",
+            "maxLength": null,
+            "minLength": null,
             "title": "Aspect Ratio",
-            "default": "auto",
-            "description": "This parameter defines the aspect ratio of the image.",
+            "type": "string",
             "x-apipod-ui": {
               "component": "button-group"
             }
+          },
+          "background": {
+            "default": "auto",
+            "description": "Background mode of the generated image. transparent renders an alpha-channel PNG/WebP, requires quality to be medium or higher, and is only available when image_urls are provided (use the -lite variant for transparent text-to-image).",
+            "enum": [
+              "auto",
+              "opaque",
+              "transparent"
+            ],
+            "maxLength": null,
+            "minLength": null,
+            "title": "Background",
+            "type": "string",
+            "x-apipod-ui": {
+              "component": "button-group"
+            }
+          },
+          "image_urls": {
+            "description": "",
+            "enum": [],
+            "title": "Image Urls",
+            "type": "array",
+            "x-apipod-ui": {
+              "component": "image-upload",
+              "maxCount": 16
+            }
+          },
+          "model": {
+            "description": "模型标识符",
+            "title": "Model ID",
+            "type": "string",
+            "x-apipod-ui": {
+              "component": "hidden",
+              "value": "{modelId}"
+            }
+          },
+          "prompt": {
+            "default": "",
+            "description": "Used to describe the generated images.",
+            "enum": [],
+            "maxLength": 32000,
+            "minLength": null,
+            "title": "Prompt",
+            "type": "string",
+            "x-apipod-ui": {
+              "component": "textarea"
+            }
+          },
+          "quality": {
+            "default": "auto",
+            "description": "Output quality tier. xhigh and max are GPT Image 2.5-only tiers. Must be at least medium when background is transparent.",
+            "enum": [
+              "auto",
+              "low",
+              "medium",
+              "high",
+              "xhigh",
+              "max"
+            ],
+            "maxLength": null,
+            "minLength": null,
+            "title": "Quality",
+            "type": "string",
+            "x-apipod-logic": [
+              {
+                "action": "disableOption",
+                "eq": "transparent",
+                "targetOption": "auto",
+                "when": "background"
+              },
+              {
+                "action": "disableOption",
+                "eq": "transparent",
+                "targetOption": "low",
+                "when": "background"
+              }
+            ],
+            "x-apipod-ui": {
+              "component": "button-group"
+            }
+          },
+          "resolution": {
+            "default": "1K",
+            "description": "The resolution of the generated images.",
+            "enum": [
+              "1K",
+              "2K",
+              "4K"
+            ],
+            "maxLength": null,
+            "minLength": null,
+            "title": "Resolution",
+            "type": "string",
+            "x-apipod-ui": {
+              "component": "button-group",
+              "labels": {
+                "2": ",",
+                "4": ",,,"
+              }
+            }
           }
         },
+        "required": [
+          "model",
+          "prompt"
+        ],
+        "title": "GPT Image 2.5 Flare",
+        "type": "object",
+        "x-apipod-examples": [
+          {
+            "id": "ex_bb46dab1",
+            "name": "Professional Character Sheet",
+            "output": {
+              "media": [
+                "https://s.apipod.ai/images/2026/10/08/6c71bab3-a14b-41bb-8881-891a1d304740.png"
+              ]
+            },
+            "values": {
+              "aspect_ratio": "16:9",
+              "background": "auto",
+              "image_urls": [],
+              "prompt": "Create a professional character sheet based on this character and background, similar to an official setting guide. Include front, side, and back views, expression variations, exploded outfit or equipment details, a color palette, and a short worldbuilding note. Keep the whole composition organized on a clean white background with a diagram-like layout and high-resolution concept art quality.",
+              "quality": "auto",
+              "resolution": "1K"
+            }
+          },
+          {
+            "id": "ex_efa670da",
+            "name": "Pastel Film Girl with Strawberry",
+            "output": {
+              "media": [
+                "https://s.apipod.ai/images/2026/10/08/8336632a-7b80-4524-a730-b57a0485e0b3.png"
+              ]
+            },
+            "values": {
+              "aspect_ratio": "9:16",
+              "background": "auto",
+              "image_urls": [],
+              "prompt": "9:16 vertical - Japanese Fuji film style portrait, single subject. Fujifilm analog aesthetic (Pro 400H / Superia feel), soft pastel tones, slight green-magenta shift, low contrast, gentle highlight roll-off, fine film grain, subtle halation, slight vignette. Bright natural daylight, diffused sunlight through window, soft shadows, airy atmosphere. Young female idol, natural minimal makeup, fresh glowing skin, realistic texture. Outfit: Japanese school uniform (sailor-style or blazer), neatly styled, youthful and clean. Hair: natural dark hair, straight or softly flowing, a few loose strands. Pose: front-facing, relaxed posture, one hand gently holding a strawberry near lips, mid-action as if about to take a bite. Expression: soft playful gaze, light smile, gentle eye contact with camera. Setting: minimal indoor near window, clean background, everyday atmosphere. Mood: fresh, youthful, sweet everyday moment, understated charm.",
+              "quality": "medium",
+              "resolution": "1K"
+            }
+          },
+          {
+            "id": "ex_b2adaaf7",
+            "name": "Replace her clothing",
+            "output": {
+              "media": [
+                "https://s.apipod.ai/images/2026/10/08/3f187c5b-67a8-4402-a0cb-57689cc1afb2.png"
+              ]
+            },
+            "values": {
+              "aspect_ratio": "auto",
+              "background": "auto",
+              "image_urls": [
+                "https://s.apipod.ai/images/1791441583679_vdggezMoDpj9DarckSm7y_150_johannes-vermeer.png"
+              ],
+              "prompt": "Replace her clothing with Gen-z fancy clothing.",
+              "quality": "low",
+              "resolution": "1K"
+            }
+          }
+        ],
         "x-apipod-order-properties": [
           "model",
           "prompt",
           "image_urls",
-          "background",
-          "quality",
           "aspect_ratio",
+          "quality",
+          "background",
           "resolution"
         ]
       },
       "Output": {
-        "type": "",
         "x-apipod-display": {
           "component": "image",
-          "previewMedia": [
-            "https://s.apipod.ai/images/2026/04/23/5957e13c-339d-4488-98c1-9ad66d7e35c7.png"
-          ]
+          "streaming": false
         }
       },
       "SubmitResponse": {
-        "type": "object",
-        "title": "Task Submit Response",
-        "required": [
-          "code",
-          "message",
-          "data"
-        ],
+        "description": "Standard response for task submission",
+        "example": {
+          "code": 200,
+          "data": {
+            "task_id": "ea481e2e-4900-4f68-bf6b-f32416ff10b3"
+          },
+          "message": "success"
+        },
         "properties": {
           "code": {
+            "description": "",
+            "example": 200,
             "type": "integer"
           },
           "data": {
-            "type": "object",
-            "title": "Task Submit Data",
+            "description": "Data content for task submission",
             "properties": {
               "task_id": {
-                "type": "string",
-                "description": "generatation task id"
+                "description": "generatation task id",
+                "example": "ea481e2e-4900-4f68-bf6b-f32416ff10b3",
+                "type": "string"
               }
             },
-            "description": "Data content for task submission"
+            "required": [
+              "task_id"
+            ],
+            "title": "Task Submit Data",
+            "type": "object"
           },
           "message": {
+            "description": "",
+            "example": "success",
             "type": "string"
           }
         },
-        "description": "Standard response for task submission"
-      },
-      "TaskStatusResponse": {
-        "type": "object",
-        "title": "Task Status Response",
         "required": [
           "code",
           "message",
           "data"
         ],
+        "title": "Task Submit Response",
+        "type": "object"
+      },
+      "TaskStatusResponse": {
+        "description": "Standard response for task status polling",
+        "example": {
+          "code": 200,
+          "data": {
+            "completed_at": 1764559663,
+            "result": [
+              "https://s.apipod.ai/images/2025/12/01/xxx.png"
+            ],
+            "status": "completed",
+            "task_id": "ea481e2e-4900-4f68-bf6b-f32416ff10b3"
+          },
+          "message": "success"
+        },
         "properties": {
           "code": {
+            "description": "",
+            "example": 200,
             "type": "integer"
           },
           "data": {
-            "type": "object",
-            "title": "Task Status Data",
+            "description": "Data content for task status",
             "properties": {
+              "completed_at": {
+                "description": "completed timestamp",
+                "example": 1764559663,
+                "type": "integer"
+              },
               "result": {
-                "type": "array",
+                "description": "generated image url list",
                 "items": {
-                  "type": "string",
-                  "description": "image url"
+                  "description": "image url",
+                  "example": "https://s.apipod.ai/images/2025/12/01/xxx.png",
+                  "type": "string"
                 },
-                "description": "generated image url list"
+                "type": "array"
               },
               "status": {
+                "description": "task status",
                 "enum": [
                   "pending",
                   "processing",
                   "completed",
                   "failed"
                 ],
-                "type": "string",
-                "description": "task status"
+                "example": "completed",
+                "type": "string"
               },
               "task_id": {
-                "type": "string",
-                "description": "generatation task id"
-              },
-              "completed_at": {
-                "type": "integer",
-                "description": "completed timestamp"
+                "description": "generatation task id",
+                "example": "ea481e2e-4900-4f68-bf6b-f32416ff10b3",
+                "type": "string"
               }
             },
-            "description": "Data content for task status"
+            "required": [
+              "task_id",
+              "status"
+            ],
+            "title": "Task Status Data",
+            "type": "object"
           },
           "message": {
+            "description": "",
+            "example": "success",
             "type": "string"
           }
         },
-        "description": "Standard response for task status polling"
+        "required": [
+          "code",
+          "message",
+          "data"
+        ],
+        "title": "Task Status Response",
+        "type": "object"
       }
     },
     "securitySchemes": {
       "apiKeyAuth": {
+        "description": "APIPod API Key",
         "in": "header",
         "name": "Authorization",
-        "type": "apiKey",
-        "description": "APIPod API Key"
+        "type": "apiKey"
+      }
+    }
+  },
+  "info": {
+    "description": "",
+    "title": "GPT Image 2.5 Flare",
+    "version": "1.0.0",
+    "x-apipod-metadata": {
+      "category": "",
+      "modelId": "gpt-image-2.5-flare",
+      "modelType": "image",
+      "provider": "openai"
+    }
+  },
+  "openapi": "3.0.4",
+  "paths": {
+    "/v1/images/generations": {
+      "post": {
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Input"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SubmitResponse"
+                }
+              }
+            },
+            "description": "Success"
+          }
+        },
+        "security": [
+          {
+            "apiKeyAuth": []
+          }
+        ],
+        "summary": "image API",
+        "x-apipod-async": {
+          "polling": {
+            "completedValues": [
+              "completed"
+            ],
+            "failedValues": [
+              "failed",
+              "error"
+            ],
+            "interval": 3000,
+            "maxAttempts": 900,
+            "outputField": "data.result",
+            "statusField": "data.status"
+          },
+          "statusMethod": "GET",
+          "statusPath": "/v1/images/status/{task_id}",
+          "statusResponseFields": [
+            {
+              "description": "generatation task id",
+              "example": "ea481e2e-4900-4f68-bf6b-f32416ff10b3",
+              "name": "task_id",
+              "required": true,
+              "type": "string"
+            },
+            {
+              "description": "task status",
+              "enumValues": [
+                "pending",
+                "processing",
+                "completed",
+                "failed"
+              ],
+              "example": "completed",
+              "name": "status",
+              "required": true,
+              "type": "string"
+            },
+            {
+              "description": "generated image url list",
+              "items": {
+                "description": "image url",
+                "example": "https://s.apipod.ai/images/2025/12/01/xxx.png",
+                "name": "url",
+                "type": "string"
+              },
+              "name": "result",
+              "type": "array"
+            },
+            {
+              "description": "completed timestamp",
+              "example": 1764559663,
+              "name": "completed_at",
+              "type": "integer"
+            }
+          ],
+          "submitResponseFields": [
+            {
+              "description": "generatation task id",
+              "example": "ea481e2e-4900-4f68-bf6b-f32416ff10b3",
+              "name": "task_id",
+              "required": true,
+              "type": "string"
+            }
+          ],
+          "taskIdField": "data.task_id"
+        },
+        "x-apipod-mode": "async"
+      }
+    },
+    "/v1/images/status/{task_id}": {
+      "get": {
+        "parameters": [
+          {
+            "in": "path",
+            "name": "task_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TaskStatusResponse"
+                }
+              }
+            },
+            "description": "Task status"
+          }
+        },
+        "security": [
+          {
+            "apiKeyAuth": []
+          }
+        ],
+        "summary": "GPT Image 2.5 Flare Task Status",
+        "x-apipod-mode": "async-status"
       }
     }
   }

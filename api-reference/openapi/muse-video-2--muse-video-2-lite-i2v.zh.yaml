@@ -2,9 +2,9 @@ openapi: 3.1.0
 info:
   title: Muse Video 2 Lite Image to Video API
   version: 1.0.0
-  description: Muse Video 2 标准版 5 折图生视频：支持 1 张首帧驱动或 2 张首尾帧插值过渡、12 档时长（5–60
-    秒）与 720p（$0.02/秒）/ 1080p（$0.03/秒），省略画幅时跟随首帧。在 APIPod 中，公开模型 ID 为
-    muse-video-2-lite-i2v，支持图生视频；接受文本与图片输入，并通过异步视频任务返回结果。
+  description: Muse Video 2 Lite 图生视频（muse-video-2-lite-i2v）支持 1 张首帧驱动或 2
+    张首尾帧插值过渡，提供 720p（$0.02/秒）与 1080p（$0.03/秒）、12 档时长（5–60 秒）输出，省略画幅时自动跟随首帧。在
+    APIPod 中，公开模型 ID 为 muse-video-2-lite-i2v，支持图生视频；接受文本、图片输入，并通过异步视频任务返回结果。
 servers:
   - url: https://api.apipod.ai
     description: 生产环境
@@ -12,9 +12,9 @@ paths:
   /v1/videos/generations:
     post:
       summary: 创建生成任务
-      description: Muse Video 2 标准版 5 折图生视频：支持 1 张首帧驱动或 2 张首尾帧插值过渡、12 档时长（5–60
-        秒）与 720p（$0.02/秒）/ 1080p（$0.03/秒），省略画幅时跟随首帧。在 APIPod 中，公开模型 ID 为
-        muse-video-2-lite-i2v，支持图生视频；接受文本与图片输入，并通过异步视频任务返回结果。
+      description: Muse Video 2 Lite 图生视频（muse-video-2-lite-i2v）支持 1 张首帧驱动或 2
+        张首尾帧插值过渡，提供 720p（$0.02/秒）与 1080p（$0.03/秒）、12 档时长（5–60 秒）输出，省略画幅时自动跟随首帧。在
+        APIPod 中，公开模型 ID 为 muse-video-2-lite-i2v，支持图生视频；接受文本、图片输入，并通过异步视频任务返回结果。
       operationId: create-muse-video-2-muse-video-2-lite-i2v
       tags:
         - Muse Video 2 Lite Image to Video
@@ -25,38 +25,27 @@ paths:
         content:
           application/json:
             schema:
+              description: Half-price Muse Video 2 Image-to-Video API supporting 1 first frame
+                or 2 first+last frames at 5-60s and 720p/1080p.
               properties:
                 model:
-                  const: muse-video-2-lite-i2v
                   description: APIPod 公开模型 ID。
                   title: Model ID
                   type: string
+                  const: muse-video-2-lite-i2v
                 prompt:
-                  description: 描述首帧起的镜头调度与动作变化。最大字符串长度：8000，最小字符串长度：1。
-                  maxLength: 8000
-                  minLength: 1
+                  description: 生成或编辑指令。 最大字符串长度：8000。 最小字符串长度：1。
                   title: Prompt
                   type: string
                 image_urls:
-                  description: 1 张首帧图或 2 张首尾帧图（公网 HTTP/HTTPS 链接）。
+                  description: 可公开访问的源图片或参考图 URL。
                   items:
-                    format: uri
                     type: string
-                  maxItems: 2
-                  minItems: 1
-                  title: Image URLs
+                  title: First & Last Frame Image
                   type: array
-                resolution:
-                  default: 720p
-                  description: 输出分辨率（720p $0.02/秒，1080p $0.03/秒）。
-                  enum:
-                    - 720p
-                    - 1080p
-                  title: Resolution
-                  type: string
                 duration:
                   default: 10
-                  description: 视频时长（秒），可选 5、6、7、8、9、10、15、20、30、40、50 或 60。
+                  description: 视频时长，单位为秒。
                   enum:
                     - 5
                     - 6
@@ -72,18 +61,22 @@ paths:
                     - 60
                   title: Duration
                   type: integer
+                resolution:
+                  default: 720p
+                  description: 输出分辨率档位。
+                  enum:
+                    - 720p
+                    - 1080p
+                  title: Resolution
+                  type: string
                 aspect_ratio:
-                  description: 可选输出画幅；省略时自动跟随首帧比例。
+                  default: ""
+                  description: 输出宽高比。
                   enum:
                     - 16:9
                     - 9:16
                     - 1:1
                   title: Aspect Ratio
-                  type: string
-                callback_url:
-                  description: 可选 Webhook 回调地址。
-                  format: uri
-                  title: Callback URL
                   type: string
               required:
                 - model
@@ -93,43 +86,43 @@ paths:
               type: object
             example:
               model: muse-video-2-lite-i2v
-              prompt: 从首帧缓慢推进镜头，微风轻轻拂动丝质窗帘。
+              prompt: Animate the subject with a slow camera push-in, natural motion, and soft
+                cinematic lighting.
               image_urls:
-                - https://example.com/start-frame.png
-              resolution: 720p
+                - https://cdn.example.com/reference-1.jpg
               duration: 10
+              resolution: 720p
+              aspect_ratio: 16:9
       responses:
         "200":
           description: 任务已受理
           content:
             application/json:
               schema:
-                description: 任务提交标准响应
                 example:
                   code: 200
                   data:
-                    task_id: video-task-abc123
+                    task_id: task-abc123
                   message: success
                 properties:
                   code:
-                    description: HTTP 状态码。
                     example: 200
                     type: integer
+                    description: HTTP 状态码。
                   data:
-                    description: 响应数据。
                     properties:
                       task_id:
                         description: 用于查询任务状态的 APIPod 任务 ID。
-                        example: video-task-abc123
+                        example: task-abc123
                         type: string
                     required:
                       - task_id
-                    title: Task Submit Data
                     type: object
+                    description: 响应数据。
                   message:
-                    description: 状态说明。
                     example: success
                     type: string
+                    description: 响应消息。
                 required:
                   - code
                   - message
@@ -150,10 +143,13 @@ paths:
               -H "Content-Type: application/json" \
               -d '{
               "model": "muse-video-2-lite-i2v",
-              "prompt": "从首帧缓慢推进镜头，微风轻轻拂动丝质窗帘。",
-              "image_urls": ["https://example.com/start-frame.png"],
+              "prompt": "Animate the subject with a slow camera push-in, natural motion, and soft cinematic lighting.",
+              "image_urls": [
+                "https://cdn.example.com/reference-1.jpg"
+              ],
+              "duration": 10,
               "resolution": "720p",
-              "duration": 10
+              "aspect_ratio": "16:9"
             }'
         - lang: Python
           label: Python
@@ -165,10 +161,13 @@ paths:
 
             payload = {
               "model": "muse-video-2-lite-i2v",
-              "prompt": "从首帧缓慢推进镜头，微风轻轻拂动丝质窗帘。",
-              "image_urls": ["https://example.com/start-frame.png"],
+              "prompt": "Animate the subject with a slow camera push-in, natural motion, and soft cinematic lighting.",
+              "image_urls": [
+                "https://cdn.example.com/reference-1.jpg"
+              ],
+              "duration": 10,
               "resolution": "720p",
-              "duration": 10
+              "aspect_ratio": "16:9"
             }
 
 
@@ -185,6 +184,88 @@ paths:
             response.raise_for_status()
 
             print(response.json())
+        - lang: Go
+          label: Go
+          source: >-
+            package main
+
+
+            import (
+                "bytes"
+                "encoding/json"
+                "fmt"
+                "net/http"
+                "os"
+            )
+
+
+            func main() {
+                payload := map[string]any{}
+                if err := json.Unmarshal([]byte(`{
+              "model": "muse-video-2-lite-i2v",
+              "prompt": "Animate the subject with a slow camera push-in, natural motion, and soft cinematic lighting.",
+              "image_urls": [
+                "https://cdn.example.com/reference-1.jpg"
+              ],
+              "duration": 10,
+              "resolution": "720p",
+              "aspect_ratio": "16:9"
+            }`), &payload); err != nil {
+                    panic(err)
+                }
+                body, err := json.Marshal(payload)
+                if err != nil {
+                    panic(err)
+                }
+
+                req, err := http.NewRequest(http.MethodPost, "https://api.apipod.ai/v1/videos/generations", bytes.NewReader(body))
+                if err != nil {
+                    panic(err)
+                }
+                req.Header.Set("Authorization", "Bearer "+os.Getenv("APIPOD_API_KEY"))
+                req.Header.Set("Content-Type", "application/json")
+
+                resp, err := http.DefaultClient.Do(req)
+                if err != nil {
+                    panic(err)
+                }
+                defer resp.Body.Close()
+                fmt.Println(resp.Status)
+            }
+        - lang: Rust
+          label: Rust
+          source: >-
+            use reqwest::Client;
+
+            use serde_json::json;
+
+            use std::env;
+
+
+            #[tokio::main]
+
+            async fn main() -> Result<(), Box<dyn std::error::Error>> {
+                let payload = json!({
+              "model": "muse-video-2-lite-i2v",
+              "prompt": "Animate the subject with a slow camera push-in, natural motion, and soft cinematic lighting.",
+              "image_urls": [
+                "https://cdn.example.com/reference-1.jpg"
+              ],
+              "duration": 10,
+              "resolution": "720p",
+              "aspect_ratio": "16:9"
+            });
+                let response = Client::new()
+                    .post("https://api.apipod.ai/v1/videos/generations")
+                    .bearer_auth(env::var("APIPOD_API_KEY")?)
+                    .json(&payload)
+                    .send()
+                    .await?
+                    .error_for_status()?;
+
+                println!("{}", response.text().await?);
+                Ok(())
+            }
         - lang: JavaScript
           label: JavaScript
           source: >-
@@ -195,13 +276,18 @@ paths:
                 Authorization: `Bearer ${process.env.APIPOD_API_KEY}`,
                 "Content-Type": "application/json",
               },
-              body: JSON.stringify({
-                model: "muse-video-2-lite-i2v",
-                prompt: "从首帧缓慢推进镜头，微风轻轻拂动丝质窗帘。",
-                image_urls: ["https://example.com/start-frame.png"],
-                resolution: "720p",
-                duration: 10,
-              }),
+              body: JSON.stringify(
+              {
+                "model": "muse-video-2-lite-i2v",
+                "prompt": "Animate the subject with a slow camera push-in, natural motion, and soft cinematic lighting.",
+                "image_urls": [
+                  "https://cdn.example.com/reference-1.jpg"
+                ],
+                "duration": 10,
+                "resolution": "720p",
+                "aspect_ratio": "16:9"
+              }
+              ),
             });
 
 
@@ -217,4 +303,4 @@ components:
       type: http
       scheme: bearer
       bearerFormat: APIPod API key
-      description: 在 Authorization 请求头中以 Bearer Token 传入 APIPod API Key。
+      description: 在 Authorization 请求头中使用 Bearer APIPod_API_KEY。

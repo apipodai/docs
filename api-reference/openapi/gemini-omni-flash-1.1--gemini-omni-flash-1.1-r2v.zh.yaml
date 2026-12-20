@@ -2,9 +2,9 @@ openapi: 3.1.0
 info:
   title: Gemini Omni Flash 1.1 Reference to Video API
   version: 1.0.0
-  description: Gemini Omni Flash 1.1 R2V 是 APIPod 面向 Gemini Omni Flash 1.1
-    提供的参考生视频模式，支持 1-7 张参考图引导主体与视觉一致性。在 APIPod 中，公开模型 ID 为
-    gemini-omni-flash-1.1-r2v。它支持 1-7 张参考图引导主体与视觉一致性，接受文本、图片输入，并通过异步视频任务返回结果。
+  description: Gemini Omni Flash 1.1 参考生视频支持传入 1-7
+    张参考图，保持人物与风格跨镜头一致，输出带原生同步音频，分辨率最高 4K。在 APIPod 中，公开模型 ID 为
+    gemini-omni-flash-1.1-r2v，支持参考生视频；接受文本、图片输入，并通过异步视频任务返回结果。
 servers:
   - url: https://api.apipod.ai
     description: 生产环境
@@ -12,10 +12,9 @@ paths:
   /v1/videos/generations:
     post:
       summary: 创建生成任务
-      description: Gemini Omni Flash 1.1 R2V 是 APIPod 面向 Gemini Omni Flash 1.1
-        提供的参考生视频模式，支持 1-7 张参考图引导主体与视觉一致性。在 APIPod 中，公开模型 ID 为
-        gemini-omni-flash-1.1-r2v。它支持 1-7
-        张参考图引导主体与视觉一致性，接受文本、图片输入，并通过异步视频任务返回结果。
+      description: Gemini Omni Flash 1.1 参考生视频支持传入 1-7
+        张参考图，保持人物与风格跨镜头一致，输出带原生同步音频，分辨率最高 4K。在 APIPod 中，公开模型 ID 为
+        gemini-omni-flash-1.1-r2v，支持参考生视频；接受文本、图片输入，并通过异步视频任务返回结果。
       operationId: create-gemini-omni-flash-1.1-gemini-omni-flash-1.1-r2v
       tags:
         - Gemini Omni Flash 1.1 Reference to Video
@@ -26,56 +25,59 @@ paths:
         content:
           application/json:
             schema:
-              type: object
-              title: Gemini Omni Flash 1.1 Reference to Video
+              description: ""
               properties:
                 model:
-                  type: string
-                  title: Model ID
                   description: APIPod 公开模型 ID。
+                  title: Model ID
+                  type: string
                   const: gemini-omni-flash-1.1-r2v
                 prompt:
-                  type: string
+                  description: 生成或编辑指令。 最大字符串长度：20000。 最小字符串长度：null。
+                  enum: []
                   title: Prompt
-                  description: 生成或编辑指令。 最大字符串长度：20000。
+                  type: string
                 image_urls:
-                  type: array
+                  description: 可公开访问的源图片或参考图 URL。 最大字符串长度：null。 最小字符串长度：null。
+                  enum: []
                   title: Reference images
-                  description: 可公开访问的源图片或参考图 URL。
+                  type: array
                   items:
                     type: string
                 duration:
-                  type: integer
-                  title: Duration
-                  description: 视频时长，单位为秒。
+                  default: 10
+                  description: 视频时长，单位为秒。 最小值：null。 最大值：null。
                   enum:
                     - 4
                     - 6
                     - 8
                     - 10
-                  default: 10
+                  title: Duration
+                  type: integer
                 aspect_ratio:
-                  type: string
-                  title: Aspect Ratio
+                  default: 16:9
+                  description: 输出宽高比。 最大字符串长度：null。 最小字符串长度：null。
                   enum:
                     - 16:9
                     - 9:16
-                  default: 16:9
-                  description: 输出宽高比。
-                resolution:
+                  title: Aspect Ratio
                   type: string
-                  title: Resolution
+                resolution:
+                  default: 720p
+                  description: 输出分辨率档位。 最大字符串长度：null。 最小字符串长度：null。
                   enum:
                     - 360p
                     - 720p
                     - 1080p
                     - 4k
-                  default: 720p
-                  description: 输出分辨率档位。
+                  title: Resolution
+                  type: string
               required:
                 - model
                 - prompt
                 - image_urls
+              title: Gemini Omni Flash 1.1 Reference to Video
+              type: object
             example:
               model: gemini-omni-flash-1.1-r2v
               prompt: A cinematic tracking shot through a rain-soaked neon street, realistic
@@ -91,28 +93,38 @@ paths:
           content:
             application/json:
               schema:
-                type: object
-                title: Task Submit Response
                 description: Standard response for task submission
+                example:
+                  code: 200
+                  data:
+                    task_id: video-task-abc123
+                  message: success
                 properties:
                   code:
-                    type: integer
                     description: HTTP 状态码。
+                    example: 200
+                    type: integer
                   data:
-                    type: object
-                    title: Task Submit Data
                     description: 响应数据。
                     properties:
                       task_id:
-                        type: string
                         description: 用于查询任务状态的 APIPod 任务 ID。
+                        example: video-task-abc123
+                        type: string
+                    required:
+                      - task_id
+                    title: Task Submit Data
+                    type: object
                   message:
-                    type: string
                     description: 响应消息。
+                    example: success
+                    type: string
                 required:
                   - code
                   - message
                   - data
+                title: Task Submit Response
+                type: object
               example:
                 code: 200
                 message: success

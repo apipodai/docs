@@ -2,11 +2,10 @@ openapi: 3.1.0
 info:
   title: Gemini Omni Flash 1.1 Lite Text to Video API
   version: 1.0.0
-  description: Gemini Omni Flash 1.1 Lite is the budget tier of Gemini Omni Flash
-    1.1, producing a fixed 10-second clip with synchronized audio from a prompt
-    alone. In APIPod, the public model ID is gemini-omni-flash-1.1-lite-t2v. It
-    supports text-to-video, accepts text inputs, and returns results through
-    asynchronous video tasks.
+  description: Gemini Omni Flash 1.1 Lite turns a prompt into a 10-second 720P or
+    1080P video with synchronized audio, in 16:9 or 9:16. In APIPod, the public
+    model ID is gemini-omni-flash-1.1-lite-t2v. It supports text-to-video,
+    accepts text inputs, and returns results through asynchronous video tasks.
 servers:
   - url: https://api.apipod.ai
     description: Production
@@ -14,11 +13,11 @@ paths:
   /v1/videos/generations:
     post:
       summary: Create Generation Task
-      description: Gemini Omni Flash 1.1 Lite is the budget tier of Gemini Omni Flash
-        1.1, producing a fixed 10-second clip with synchronized audio from a
-        prompt alone. In APIPod, the public model ID is
-        gemini-omni-flash-1.1-lite-t2v. It supports text-to-video, accepts text
-        inputs, and returns results through asynchronous video tasks.
+      description: Gemini Omni Flash 1.1 Lite turns a prompt into a 10-second 720P or
+        1080P video with synchronized audio, in 16:9 or 9:16. In APIPod, the
+        public model ID is gemini-omni-flash-1.1-lite-t2v. It supports
+        text-to-video, accepts text inputs, and returns results through
+        asynchronous video tasks.
       operationId: create-gemini-omni-flash-1.1-lite-gemini-omni-flash-1.1-lite-t2v
       tags:
         - Gemini Omni Flash 1.1 Lite Text to Video
@@ -29,80 +28,92 @@ paths:
         content:
           application/json:
             schema:
-              type: object
-              title: Gemini Omni Flash 1.1 Lite Text to Video
+              description: ""
               properties:
                 model:
-                  type: string
-                  title: Model ID
                   description: Public APIPod model ID.
+                  title: Model ID
+                  type: string
                   const: gemini-omni-flash-1.1-lite-t2v
                 prompt:
-                  type: string
-                  title: Prompt
-                  description: Required. Text description of the video, up to 30000 characters.
+                  description: ""
                   maxLength: 30000
                   minLength: 1
-                duration:
-                  type: integer
-                  title: Duration
-                  description: Video duration in seconds. Gemini Omni Flash 1.1 Lite always
-                    generates 10 second videos.
-                  enum:
-                    - 10
-                  default: 10
-                resolution:
+                  title: Prompt
                   type: string
-                  title: Resolution
-                  description: Output resolution.
-                  enum:
-                    - 720p
-                    - 1080p
-                  default: 720p
                 aspect_ratio:
-                  type: string
-                  title: Aspect Ratio
-                  description: Aspect ratio of the generated video.
+                  default: 16:9
+                  description: ""
                   enum:
                     - 16:9
                     - 9:16
-                  default: 16:9
+                  title: Aspect Ratio
+                  type: string
+                duration:
+                  default: 10
+                  description: ""
+                  enum:
+                    - 10
+                  title: Duration
+                  type: integer
+                resolution:
+                  default: 720p
+                  description: ""
+                  enum:
+                    - 720p
+                    - 1080p
+                  title: Resolution
+                  type: string
               required:
                 - model
                 - prompt
+              title: Gemini Omni Flash 1.1 Lite T2V
+              type: object
             example:
               model: gemini-omni-flash-1.1-lite-t2v
               prompt: A cinematic tracking shot through a rain-soaked neon street, realistic
                 motion, synchronized ambient sound.
+              aspect_ratio: 16:9
               duration: 10
               resolution: 720p
-              aspect_ratio: 16:9
       responses:
         "200":
           description: Task accepted
           content:
             application/json:
               schema:
-                type: object
-                title: Task Submit Response
                 description: Standard response for task submission
+                example:
+                  code: 200
+                  data:
+                    task_id: video-task-abc123
+                  message: success
                 properties:
                   code:
+                    description: ""
+                    example: 200
                     type: integer
                   data:
-                    type: object
-                    title: Task Submit Data
                     description: Data content for task submission
                     properties:
                       task_id:
-                        type: string
                         description: generatation task id
+                        example: video-task-abc123
+                        type: string
+                    required:
+                      - task_id
+                    title: Task Submit Data
+                    type: object
                   message:
+                    description: ""
+                    example: success
                     type: string
                 required:
                   - code
                   - message
                   - data
+                title: Task Submit Response
+                type: object
               example:
                 code: 200
                 message: success
@@ -118,9 +129,9 @@ paths:
               -d '{
               "model": "gemini-omni-flash-1.1-lite-t2v",
               "prompt": "A cinematic tracking shot through a rain-soaked neon street, realistic motion, synchronized ambient sound.",
+              "aspect_ratio": "16:9",
               "duration": 10,
-              "resolution": "720p",
-              "aspect_ratio": "16:9"
+              "resolution": "720p"
             }'
         - lang: Python
           label: Python
@@ -133,9 +144,9 @@ paths:
             payload = {
               "model": "gemini-omni-flash-1.1-lite-t2v",
               "prompt": "A cinematic tracking shot through a rain-soaked neon street, realistic motion, synchronized ambient sound.",
+              "aspect_ratio": "16:9",
               "duration": 10,
-              "resolution": "720p",
-              "aspect_ratio": "16:9"
+              "resolution": "720p"
             }
 
 
@@ -172,9 +183,9 @@ paths:
                 if err := json.Unmarshal([]byte(`{
               "model": "gemini-omni-flash-1.1-lite-t2v",
               "prompt": "A cinematic tracking shot through a rain-soaked neon street, realistic motion, synchronized ambient sound.",
+              "aspect_ratio": "16:9",
               "duration": 10,
-              "resolution": "720p",
-              "aspect_ratio": "16:9"
+              "resolution": "720p"
             }`), &payload); err != nil {
                     panic(err)
                 }
@@ -213,9 +224,9 @@ paths:
                 let payload = json!({
               "model": "gemini-omni-flash-1.1-lite-t2v",
               "prompt": "A cinematic tracking shot through a rain-soaked neon street, realistic motion, synchronized ambient sound.",
+              "aspect_ratio": "16:9",
               "duration": 10,
-              "resolution": "720p",
-              "aspect_ratio": "16:9"
+              "resolution": "720p"
             });
                 let response = Client::new()
                     .post("https://api.apipod.ai/v1/videos/generations")
@@ -242,9 +253,9 @@ paths:
               {
                 "model": "gemini-omni-flash-1.1-lite-t2v",
                 "prompt": "A cinematic tracking shot through a rain-soaked neon street, realistic motion, synchronized ambient sound.",
+                "aspect_ratio": "16:9",
                 "duration": 10,
-                "resolution": "720p",
-                "aspect_ratio": "16:9"
+                "resolution": "720p"
               }
               ),
             });

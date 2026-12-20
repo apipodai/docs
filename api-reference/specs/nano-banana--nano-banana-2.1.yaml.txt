@@ -1,31 +1,11 @@
 {
-  "openapi": "3.0.4",
-  "info": {
-    "title": "Nano Banana 2.1",
-    "version": "1.0.0",
-    "x-apipod-metadata": {
-      "modelId": "nano-banana-2.1",
-      "modelType": "image",
-      "provider": "google"
-    }
-  },
   "components": {
-    "securitySchemes": {
-      "apiKeyAuth": {
-        "type": "apiKey",
-        "in": "header",
-        "name": "Authorization",
-        "description": "APIPod API Key"
-      }
-    },
     "schemas": {
       "Input": {
-        "type": "object",
-        "title": "Nano Banana 2.1",
+        "description": "",
         "properties": {
           "aspect_ratio": {
-            "type": "string",
-            "title": "Aspect Ratio",
+            "default": "1:1",
             "description": "the generated image's width and height aspect ratio.",
             "enum": [
               "1:1",
@@ -43,7 +23,10 @@
               "16:9",
               "21:9"
             ],
-            "default": "1:1",
+            "maxLength": null,
+            "minLength": null,
+            "title": "Aspect Ratio",
+            "type": "string",
             "x-apipod-ui": {
               "component": "button-group",
               "labels": {
@@ -67,50 +50,114 @@
             }
           },
           "image_urls": {
-            "type": "array",
+            "description": "",
+            "enum": [],
             "title": "Input Images",
+            "type": "array",
             "x-apipod-ui": {
               "component": "image-upload",
               "maxCount": 14
             }
           },
           "model": {
-            "type": "string",
-            "title": "Model ID",
             "description": "模型标识符",
+            "title": "Model ID",
+            "type": "string",
             "x-apipod-ui": {
               "component": "hidden",
               "value": "{modelId}"
             }
           },
           "prompt": {
-            "type": "string",
-            "title": "Prompt",
-            "description": "Describe the content of the image to be generated.",
             "default": "",
+            "description": "Describe the content of the image to be generated.",
+            "enum": [],
             "maxLength": 3993,
+            "minLength": null,
+            "title": "Prompt",
+            "type": "string",
             "x-apipod-ui": {
               "component": "textarea"
             }
           },
           "quality": {
-            "type": "string",
-            "title": "Quality",
+            "default": "1K",
             "description": "Output image resolution.",
             "enum": [
               "1K",
               "2K",
               "4K"
             ],
-            "default": "1K",
+            "maxLength": null,
+            "minLength": null,
+            "title": "Quality",
+            "type": "string",
             "x-apipod-ui": {
-              "component": "button-group"
+              "component": "button-group",
+              "labels": {
+                "1": "[object Object]",
+                "2": "[object Object]",
+                "4": "[object Object]",
+                "1k": "[object Object]"
+              }
             }
           }
         },
         "required": [
           "model",
           "prompt"
+        ],
+        "title": "Nano Banana 2.1",
+        "type": "object",
+        "x-apipod-examples": [
+          {
+            "id": "ex_7d02b34f",
+            "name": "Morning Mist on The Storr",
+            "output": {
+              "media": [
+                "https://s.apipod.ai/images/2026/10/08/c6f144c3-28aa-435e-a395-93ad4eea3ad5.jpg"
+              ]
+            },
+            "values": {
+              "aspect_ratio": "1:1",
+              "image_urls": [],
+              "prompt": "A cinematic landscape portrait still, captured with a 50mm f/1.8 prime lens, depicting an adult Scottish crofter in a tweed cap and waxed jacket scratching the woolly forelock of a majestic red-haired Highland cow in a misty mountain pasture in the Isle of Skye. Deep green peat bogs and craggy basalt pinnacles of the Storr rise dramatically in the soft overcast morning daylight.",
+              "quality": "1K"
+            }
+          },
+          {
+            "id": "ex_f5974264",
+            "name": "韩系偶像私房卧室写真",
+            "output": {
+              "media": [
+                "https://s.apipod.ai/images/2026/10/08/b624ce25-d385-4316-8287-161798c27004.jpg"
+              ]
+            },
+            "values": {
+              "aspect_ratio": "9:16",
+              "image_urls": [],
+              "prompt": "9:16 vertical candid portrait of a young Korean woman glancing back over her shoulder in a dimly lit bedroom. She wears a loose off-shoulder cream knit sweater with a thin strap camisole underneath. Hair pulled up in a messy bun with loose strands framing her face. Warm amber ambient lighting from a single bedside lamp, slightly cluttered room background with a wall clock, vanity shelf, and scattered items creating a lived-in feel. Soft focus on the background, sharp focus on the face and shoulder. Natural skin texture with subtle warm glow, slightly parted lips, gentle eye contact with the camera. Vintage film grain, muted warm tones, lowered contrast, slight vignette. Intimate candid photography mood, Korean idol photobook aesthetic, no watermark, no text.",
+              "quality": "1K"
+            }
+          },
+          {
+            "id": "ex_ba300e9b",
+            "name": "driving the car",
+            "output": {
+              "media": [
+                "https://s.apipod.ai/images/2026/10/08/699bbde5-e3bd-40dd-9b4e-32db3e8633c8.jpg"
+              ]
+            },
+            "values": {
+              "aspect_ratio": "5:4",
+              "image_urls": [
+                "https://s.apipod.ai/images/1791443229331_nano-banana-edit-input.png",
+                "https://s.apipod.ai/images/1791443275322_nano-banana-edit-input-2.png"
+              ],
+              "prompt": "make a photo of the man driving the car down the california coastline",
+              "quality": "1K"
+            }
+          }
         ],
         "x-apipod-order-properties": [
           "model",
@@ -121,31 +168,44 @@
         ]
       },
       "Output": {
-        "type": "",
         "x-apipod-display": {
-          "component": "image"
+          "component": "image",
+          "streaming": false
         }
       },
       "SubmitResponse": {
-        "type": "object",
-        "title": "Task Submit Response",
         "description": "Standard response for task submission",
+        "example": {
+          "code": 200,
+          "data": {
+            "task_id": "ea481e2e-4900-4f68-bf6b-f32416ff10b3"
+          },
+          "message": "success"
+        },
         "properties": {
           "code": {
+            "description": "",
+            "example": 200,
             "type": "integer"
           },
           "data": {
-            "type": "object",
-            "title": "Task Submit Data",
             "description": "Data content for task submission",
             "properties": {
               "task_id": {
-                "type": "string",
-                "description": "generatation task id"
+                "description": "generatation task id",
+                "example": "ea481e2e-4900-4f68-bf6b-f32416ff10b3",
+                "type": "string"
               }
-            }
+            },
+            "required": [
+              "task_id"
+            ],
+            "title": "Task Submit Data",
+            "type": "object"
           },
           "message": {
+            "description": "",
+            "example": "success",
             "type": "string"
           }
         },
@@ -153,50 +213,74 @@
           "code",
           "message",
           "data"
-        ]
+        ],
+        "title": "Task Submit Response",
+        "type": "object"
       },
       "TaskStatusResponse": {
-        "type": "object",
-        "title": "Task Status Response",
         "description": "Standard response for task status polling",
+        "example": {
+          "code": 200,
+          "data": {
+            "completed_at": 1764559663,
+            "result": [
+              "https://s.apipod.ai/images/2025/12/01/xxx.png"
+            ],
+            "status": "completed",
+            "task_id": "ea481e2e-4900-4f68-bf6b-f32416ff10b3"
+          },
+          "message": "success"
+        },
         "properties": {
           "code": {
+            "description": "",
+            "example": 200,
             "type": "integer"
           },
           "data": {
-            "type": "object",
-            "title": "Task Status Data",
             "description": "Data content for task status",
             "properties": {
               "completed_at": {
-                "type": "integer",
-                "description": "completed timestamp"
+                "description": "completed timestamp",
+                "example": 1764559663,
+                "type": "integer"
               },
               "result": {
-                "type": "array",
                 "description": "generated image url list",
                 "items": {
-                  "type": "string",
-                  "description": "image url"
-                }
+                  "description": "image url",
+                  "example": "https://s.apipod.ai/images/2025/12/01/xxx.png",
+                  "type": "string"
+                },
+                "type": "array"
               },
               "status": {
-                "type": "string",
                 "description": "task status",
                 "enum": [
                   "pending",
                   "processing",
                   "completed",
                   "failed"
-                ]
+                ],
+                "example": "completed",
+                "type": "string"
               },
               "task_id": {
-                "type": "string",
-                "description": "generatation task id"
+                "description": "generatation task id",
+                "example": "ea481e2e-4900-4f68-bf6b-f32416ff10b3",
+                "type": "string"
               }
-            }
+            },
+            "required": [
+              "task_id",
+              "status"
+            ],
+            "title": "Task Status Data",
+            "type": "object"
           },
           "message": {
+            "description": "",
+            "example": "success",
             "type": "string"
           }
         },
@@ -204,63 +288,138 @@
           "code",
           "message",
           "data"
-        ]
+        ],
+        "title": "Task Status Response",
+        "type": "object"
+      }
+    },
+    "securitySchemes": {
+      "apiKeyAuth": {
+        "description": "APIPod API Key",
+        "in": "header",
+        "name": "Authorization",
+        "type": "apiKey"
       }
     }
   },
+  "info": {
+    "description": "",
+    "title": "Nano Banana 2.1",
+    "version": "1.0.0",
+    "x-apipod-metadata": {
+      "category": "",
+      "modelId": "nano-banana-2.1",
+      "modelType": "image",
+      "provider": "google"
+    }
+  },
+  "openapi": "3.0.4",
   "paths": {
     "/v1/images/generations": {
       "post": {
-        "summary": "image API",
         "requestBody": {
-          "required": true,
           "content": {
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/Input"
               }
             }
-          }
+          },
+          "required": true
         },
         "responses": {
           "200": {
-            "description": "Success",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/SubmitResponse"
                 }
               }
-            }
+            },
+            "description": "Success"
           }
         },
-        "x-apipod-mode": "async",
+        "security": [
+          {
+            "apiKeyAuth": []
+          }
+        ],
+        "summary": "image API",
         "x-apipod-async": {
-          "taskIdField": "data.task_id",
-          "statusPath": "/v1/images/status/{task_id}",
           "polling": {
-            "interval": 2000,
-            "maxAttempts": 300,
-            "statusField": "data.status",
-            "outputField": "data.result",
             "completedValues": [
               "completed"
             ],
             "failedValues": [
               "failed",
               "error"
-            ]
-          }
-        }
+            ],
+            "interval": 2000,
+            "maxAttempts": 300,
+            "outputField": "data.result",
+            "statusField": "data.status"
+          },
+          "statusMethod": "GET",
+          "statusPath": "/v1/images/status/{task_id}",
+          "statusResponseFields": [
+            {
+              "description": "generatation task id",
+              "example": "ea481e2e-4900-4f68-bf6b-f32416ff10b3",
+              "name": "task_id",
+              "required": true,
+              "type": "string"
+            },
+            {
+              "description": "task status",
+              "enumValues": [
+                "pending",
+                "processing",
+                "completed",
+                "failed"
+              ],
+              "example": "completed",
+              "name": "status",
+              "required": true,
+              "type": "string"
+            },
+            {
+              "description": "generated image url list",
+              "items": {
+                "description": "image url",
+                "example": "https://s.apipod.ai/images/2025/12/01/xxx.png",
+                "name": "url",
+                "type": "string"
+              },
+              "name": "result",
+              "type": "array"
+            },
+            {
+              "description": "completed timestamp",
+              "example": 1764559663,
+              "name": "completed_at",
+              "type": "integer"
+            }
+          ],
+          "submitResponseFields": [
+            {
+              "description": "generatation task id",
+              "example": "ea481e2e-4900-4f68-bf6b-f32416ff10b3",
+              "name": "task_id",
+              "required": true,
+              "type": "string"
+            }
+          ],
+          "taskIdField": "data.task_id"
+        },
+        "x-apipod-mode": "async"
       }
     },
     "/v1/images/status/{task_id}": {
       "get": {
-        "summary": "Nano Banana 2.1 Task Status",
         "parameters": [
           {
-            "name": "task_id",
             "in": "path",
+            "name": "task_id",
             "required": true,
             "schema": {
               "type": "string"
@@ -269,16 +428,22 @@
         ],
         "responses": {
           "200": {
-            "description": "Task status",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/TaskStatusResponse"
                 }
               }
-            }
+            },
+            "description": "Task status"
           }
         },
+        "security": [
+          {
+            "apiKeyAuth": []
+          }
+        ],
+        "summary": "Nano Banana 2.1 Task Status",
         "x-apipod-mode": "async-status"
       }
     }

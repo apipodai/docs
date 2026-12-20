@@ -2,11 +2,12 @@ openapi: 3.1.0
 info:
   title: Gemini Omni Flash 1.1 Reference to Video API
   version: 1.0.0
-  description: Gemini Omni Flash 1.1 R2V is APIPod's reference-to-video mode for
-    Gemini Omni Flash 1.1, using 1-7 reference images to keep subject and visual
-    consistency. In APIPod, the public model ID is gemini-omni-flash-1.1-r2v. It
-    uses 1-7 reference images to guide subject and visual consistency, and
-    returns results through asynchronous video tasks.
+  description: Gemini Omni Flash 1.1 reference-to-video accepts 1-7 reference
+    images to keep characters and styles consistent across shots, with
+    synchronized native audio and up to 4K resolution. In APIPod, the public
+    model ID is gemini-omni-flash-1.1-r2v. It supports reference-to-video,
+    accepts text and image inputs, and returns results through asynchronous
+    video tasks.
 servers:
   - url: https://api.apipod.ai
     description: Production
@@ -14,12 +15,12 @@ paths:
   /v1/videos/generations:
     post:
       summary: Create Generation Task
-      description: Gemini Omni Flash 1.1 R2V is APIPod's reference-to-video mode for
-        Gemini Omni Flash 1.1, using 1-7 reference images to keep subject and
-        visual consistency. In APIPod, the public model ID is
-        gemini-omni-flash-1.1-r2v. It uses 1-7 reference images to guide subject
-        and visual consistency, and returns results through asynchronous video
-        tasks.
+      description: Gemini Omni Flash 1.1 reference-to-video accepts 1-7 reference
+        images to keep characters and styles consistent across shots, with
+        synchronized native audio and up to 4K resolution. In APIPod, the public
+        model ID is gemini-omni-flash-1.1-r2v. It supports reference-to-video,
+        accepts text and image inputs, and returns results through asynchronous
+        video tasks.
       operationId: create-gemini-omni-flash-1.1-gemini-omni-flash-1.1-r2v
       tags:
         - Gemini Omni Flash 1.1 Reference to Video
@@ -30,54 +31,69 @@ paths:
         content:
           application/json:
             schema:
-              type: object
-              title: Gemini Omni Flash 1.1 Reference to Video
+              description: ""
               properties:
                 model:
-                  type: string
-                  title: Model ID
                   description: Public APIPod model ID.
+                  title: Model ID
+                  type: string
                   const: gemini-omni-flash-1.1-r2v
                 prompt:
-                  type: string
-                  title: Prompt
+                  description: ""
+                  enum: []
                   maxLength: 20000
+                  minLength: null
+                  title: Prompt
+                  type: string
                 image_urls:
-                  type: array
-                  title: Reference images
                   description: Reference image URLs (1-7).
+                  enum: []
+                  maxLength: null
+                  minLength: null
+                  title: Reference images
+                  type: array
                   items:
                     type: string
                 duration:
-                  type: integer
-                  title: Duration
+                  default: 10
                   description: Output video duration in seconds (4, 6, 8 or 10).
                   enum:
                     - 4
                     - 6
                     - 8
                     - 10
-                  default: 10
+                  maximum: null
+                  minimum: null
+                  title: Duration
+                  type: integer
                 aspect_ratio:
-                  type: string
-                  title: Aspect Ratio
+                  default: 16:9
+                  description: ""
                   enum:
                     - 16:9
                     - 9:16
-                  default: 16:9
-                resolution:
+                  maxLength: null
+                  minLength: null
+                  title: Aspect Ratio
                   type: string
-                  title: Resolution
+                resolution:
+                  default: 720p
+                  description: ""
                   enum:
                     - 360p
                     - 720p
                     - 1080p
                     - 4k
-                  default: 720p
+                  maxLength: null
+                  minLength: null
+                  title: Resolution
+                  type: string
               required:
                 - model
                 - prompt
                 - image_urls
+              title: Gemini Omni Flash 1.1 Reference to Video
+              type: object
             example:
               model: gemini-omni-flash-1.1-r2v
               prompt: A cinematic tracking shot through a rain-soaked neon street, realistic
@@ -93,26 +109,38 @@ paths:
           content:
             application/json:
               schema:
-                type: object
-                title: Task Submit Response
                 description: Standard response for task submission
+                example:
+                  code: 200
+                  data:
+                    task_id: video-task-abc123
+                  message: success
                 properties:
                   code:
+                    description: ""
+                    example: 200
                     type: integer
                   data:
-                    type: object
-                    title: Task Submit Data
                     description: Data content for task submission
                     properties:
                       task_id:
-                        type: string
                         description: generatation task id
+                        example: video-task-abc123
+                        type: string
+                    required:
+                      - task_id
+                    title: Task Submit Data
+                    type: object
                   message:
+                    description: ""
+                    example: success
                     type: string
                 required:
                   - code
                   - message
                   - data
+                title: Task Submit Response
+                type: object
               example:
                 code: 200
                 message: success

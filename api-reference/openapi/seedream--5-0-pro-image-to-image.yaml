@@ -4,10 +4,10 @@ info:
   version: 1.0.0
   description: Seedream 5.0 Pro Edit is the reference-guided editing mode of
     Seedream 5.0 Pro, supporting multi-image composition and interactive edits
-    driven by hand-drawn marks or <bbox>/<point> coordinates in the prompt. In
-    APIPod, the public model ID is seedream-5.0-pro-edit. It accepts text and
-    1-10 reference images, outputs a single 1K or 2K image, and returns results
-    through asynchronous image tasks.
+    driven by hand-drawn marks or coordinates in the prompt. In APIPod, the
+    public model ID is seedream-5.0-pro-edit. It supports image generation and
+    editing, accepts text and image inputs, and returns results through
+    asynchronous image tasks.
 servers:
   - url: https://api.apipod.ai
     description: Production
@@ -17,10 +17,10 @@ paths:
       summary: Create Generation Task
       description: Seedream 5.0 Pro Edit is the reference-guided editing mode of
         Seedream 5.0 Pro, supporting multi-image composition and interactive
-        edits driven by hand-drawn marks or <bbox>/<point> coordinates in the
-        prompt. In APIPod, the public model ID is seedream-5.0-pro-edit. It
-        accepts text and 1-10 reference images, outputs a single 1K or 2K image,
-        and returns results through asynchronous image tasks.
+        edits driven by hand-drawn marks or coordinates in the prompt. In
+        APIPod, the public model ID is seedream-5.0-pro-edit. It supports image
+        generation and editing, accepts text and image inputs, and returns
+        results through asynchronous image tasks.
       operationId: create-seedream-5-0-pro-image-to-image
       tags:
         - Seedream 5.0 Pro Image to Image
@@ -31,39 +31,40 @@ paths:
         content:
           application/json:
             schema:
-              type: object
-              title: Seedream 5.0 Pro Edit
+              description: ""
               properties:
                 model:
-                  type: string
-                  title: Model ID
                   description: Public APIPod model ID.
+                  title: Model ID
+                  type: string
                   const: seedream-5.0-pro-edit
                 prompt:
-                  type: string
-                  title: Prompt
                   description: Describe the content of the image to be edit.
+                  enum: []
                   maxLength: 2000
+                  minLength: 1
+                  title: Prompt
+                  type: string
                 image_urls:
-                  type: array
+                  description: 1-10 reference images (public URL).
+                  enum: []
                   title: Image Urls
-                  minItems: 1
-                  maxItems: 10
-                  description: 1-10 reference images (public URL or data URI).
+                  type: array
                   items:
                     type: string
                 quality:
-                  type: string
-                  title: Quality
-                  description: "Output resolution tier: 1K, 1.5K or 2K (1.5K is priced as 1K)."
+                  default: 2K
+                  description: Output resolution tier.
                   enum:
                     - 1K
                     - 1.5K
                     - 2K
-                  default: 2K
-                aspect_ratio:
+                  maxLength: null
+                  minLength: null
+                  title: Quality
                   type: string
-                  title: Aspect Ratio
+                aspect_ratio:
+                  default: 1:1
                   description: The generated image's width and height aspect ratio.
                   enum:
                     - 1:1
@@ -74,20 +75,26 @@ paths:
                     - 16:9
                     - 9:16
                     - 21:9
-                  default: 1:1
-                background:
+                  maxLength: null
+                  minLength: null
+                  title: Aspect Ratio
                   type: string
-                  title: Background
-                  description: "Set transparent to keep the alpha channel: requires exactly 1
-                    reference image with transparency; output is PNG."
+                output_format:
+                  default: png
+                  description: ""
                   enum:
-                    - opaque
-                    - transparent
-                  default: opaque
+                    - png
+                    - jpeg
+                  maxLength: null
+                  minLength: null
+                  title: Output format
+                  type: string
               required:
                 - model
                 - prompt
                 - image_urls
+              title: Seedream 5.0 Pro Edit
+              type: object
             example:
               model: seedream-5.0-pro-edit
               prompt: Animate the subject with a slow camera push-in, natural motion, and soft
@@ -102,26 +109,38 @@ paths:
           content:
             application/json:
               schema:
-                type: object
-                title: Task Submit Response
                 description: Standard response for task submission
+                example:
+                  code: 200
+                  data:
+                    task_id: ea481e2e-4900-4f68-bf6b-f32416ff10b3
+                  message: success
                 properties:
                   code:
+                    description: ""
+                    example: 200
                     type: integer
                   data:
-                    type: object
-                    title: Task Submit Data
                     description: Data content for task submission
                     properties:
                       task_id:
-                        type: string
                         description: generatation task id
+                        example: ea481e2e-4900-4f68-bf6b-f32416ff10b3
+                        type: string
+                    required:
+                      - task_id
+                    title: Task Submit Data
+                    type: object
                   message:
+                    description: ""
+                    example: success
                     type: string
                 required:
                   - code
                   - message
                   - data
+                title: Task Submit Response
+                type: object
               example:
                 code: 200
                 message: success

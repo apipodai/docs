@@ -2,8 +2,8 @@ openapi: 3.1.0
 info:
   title: Seedance 2.5 Image to Video API
   version: 1.0.0
-  description: Seedance 2.5 图生视频是官方满血折扣路由，将首帧图（可选尾帧图）动画化为视频。Seedance
-    系列强调提示词遵循、连贯运动、多镜头叙事和音画同步。该系列为满血版：媒体 URL 会先经素材服务送审再提交任务，因此直接使用公网 URL 也可以。在
+  description: Seedance 2.5
+    首尾帧生视频模型，**满血版**，有素材库，不崩脸，**百分之百过真人**，**长期稳定**。首尾帧图片至少要传一个，价格约为官方 9 折左右。在
     APIPod 中，公开模型 ID 为 seedance-2.5-i2v，支持图生视频；接受文本、图片输入，并通过异步视频任务返回结果。
 servers:
   - url: https://api.apipod.ai
@@ -12,9 +12,9 @@ paths:
   /v1/videos/generations:
     post:
       summary: 创建生成任务
-      description: Seedance 2.5 图生视频是官方满血折扣路由，将首帧图（可选尾帧图）动画化为视频。Seedance
-        系列强调提示词遵循、连贯运动、多镜头叙事和音画同步。该系列为满血版：媒体 URL 会先经素材服务送审再提交任务，因此直接使用公网 URL
-        也可以。在 APIPod 中，公开模型 ID 为
+      description: Seedance 2.5
+        首尾帧生视频模型，**满血版**，有素材库，不崩脸，**百分之百过真人**，**长期稳定**。首尾帧图片至少要传一个，价格约为官方 9
+        折左右。在 APIPod 中，公开模型 ID 为
         seedance-2.5-i2v，支持图生视频；接受文本、图片输入，并通过异步视频任务返回结果。
       operationId: create-seedance-2-5-image-to-video
       tags:
@@ -26,85 +26,69 @@ paths:
         content:
           application/json:
             schema:
-              type: object
-              title: Seedance 2.5 Image to Video
+              description: ""
               properties:
                 model:
-                  type: string
-                  title: Model ID
                   description: APIPod 公开模型 ID。
+                  title: Model ID
+                  type: string
                   const: seedance-2.5-i2v
                 prompt:
-                  type: string
+                  description: 生成或编辑指令。 最大字符串长度：30000。 最小字符串长度：1。
                   title: Prompt
-                  description: 生成或编辑指令。 最大字符串长度：30000。
+                  type: string
                 image_urls:
-                  type: array
+                  description: 可公开访问的源图片或参考图 URL。
                   title: Image Urls
-                  description: 可公开访问的源图片或参考图 URL。 最少项目数：1。 最多项目数：2。
+                  type: array
                   items:
                     type: string
                 duration:
-                  type: integer
-                  title: Duration
-                  description: 视频时长，单位为秒。 最小值：4。 最大值：30。
-                  enum:
-                    - 4
-                    - 5
-                    - 6
-                    - 7
-                    - 8
-                    - 9
-                    - 10
-                    - 11
-                    - 12
-                    - 13
-                    - 14
-                    - 15
-                    - 16
-                    - 17
-                    - 18
-                    - 19
-                    - 20
-                    - 21
-                    - 22
-                    - 23
-                    - 24
-                    - 25
-                    - 26
-                    - 27
-                    - 28
-                    - 29
-                    - 30
                   default: 4
-                resolution:
+                  description: 视频时长，单位为秒。 最小值：4。 最大值：30。
+                  title: Duration
+                  type: integer
+                aspect_ratio:
+                  default: adaptive
+                  description: 输出宽高比。
+                  enum:
+                    - adaptive
+                  title: Aspect Ratio
                   type: string
-                  title: Resolution
+                output_format:
+                  default: mp4
+                  description: 输出图片格式。
+                  enum:
+                    - mp4
+                    - mov
+                  title: Output Format
+                  type: string
+                resolution:
+                  default: 720p
                   description: 输出分辨率档位。
                   enum:
                     - 480p
                     - 720p
                     - 1080p
                     - 4k
-                  default: 720p
-                output_format:
+                  title: Resolution
                   type: string
-                  title: Output Format
-                  description: 输出容器格式：mp4（默认）或 mov。
-                  enum:
-                    - mp4
-                    - mov
-                  default: mp4
-                  x-apipod-ui:
-                    component: button-group
                 generate_audio:
-                  type: boolean
-                  title: Generate Audio
-                  description: 为视频生成同步音频。
                   default: true
+                  description: 为视频生成同步音频。
+                  title: Generate Audio
+                  type: boolean
+                web_search:
+                  default: false
+                  description: 在通道支持时允许检索实时信息。
+                  title: Web Search
+                  type: boolean
               required:
                 - model
                 - prompt
+                - image_urls
+              title: Seedance 2.5 首尾帧
+              type: object
             example:
               model: seedance-2.5-i2v
               prompt: Animate the subject with a slow camera push-in, natural motion, and soft
@@ -112,6 +96,7 @@ paths:
               image_urls:
                 - https://cdn.example.com/reference-1.jpg
               duration: 4
+              aspect_ratio: adaptive
               resolution: 720p
               generate_audio: true
       responses:
@@ -120,28 +105,38 @@ paths:
           content:
             application/json:
               schema:
-                type: object
-                title: Task Submit Response
                 description: Standard response for task submission
+                example:
+                  code: 200
+                  data:
+                    task_id: video-task-abc123
+                  message: success
                 properties:
                   code:
-                    type: integer
                     description: HTTP 状态码。
+                    example: 200
+                    type: integer
                   data:
-                    type: object
-                    title: Task Submit Data
                     description: 响应数据。
                     properties:
                       task_id:
-                        type: string
                         description: 用于查询任务状态的 APIPod 任务 ID。
+                        example: video-task-abc123
+                        type: string
+                    required:
+                      - task_id
+                    title: Task Submit Data
+                    type: object
                   message:
-                    type: string
                     description: 响应消息。
+                    example: success
+                    type: string
                 required:
                   - code
                   - message
                   - data
+                title: Task Submit Response
+                type: object
               example:
                 code: 200
                 message: success
@@ -161,6 +156,7 @@ paths:
                 "https://cdn.example.com/reference-1.jpg"
               ],
               "duration": 4,
+              "aspect_ratio": "adaptive",
               "resolution": "720p",
               "generate_audio": true
             }'
@@ -179,6 +175,7 @@ paths:
                 "https://cdn.example.com/reference-1.jpg"
               ],
               "duration": 4,
+              "aspect_ratio": "adaptive",
               "resolution": "720p",
               "generate_audio": True
             }
@@ -221,6 +218,7 @@ paths:
                 "https://cdn.example.com/reference-1.jpg"
               ],
               "duration": 4,
+              "aspect_ratio": "adaptive",
               "resolution": "720p",
               "generate_audio": true
             }`), &payload); err != nil {
@@ -265,6 +263,7 @@ paths:
                 "https://cdn.example.com/reference-1.jpg"
               ],
               "duration": 4,
+              "aspect_ratio": "adaptive",
               "resolution": "720p",
               "generate_audio": true
             });
@@ -297,6 +296,7 @@ paths:
                   "https://cdn.example.com/reference-1.jpg"
                 ],
                 "duration": 4,
+                "aspect_ratio": "adaptive",
                 "resolution": "720p",
                 "generate_audio": true
               }

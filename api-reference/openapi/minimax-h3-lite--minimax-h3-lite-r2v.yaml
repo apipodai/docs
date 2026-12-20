@@ -2,18 +2,12 @@ openapi: 3.1.0
 info:
   title: MiniMax H3 Lite Reference to Video API
   version: 1.0.0
-  description: >-
-    MiniMax H3 Lite Reference to Video is a post-trained high-speed, low-cost
-    multimodal video model combining up to 9 reference images, 3 reference
-    videos, and 3 reference audio clips (or first/last frames paired with
-    reference images; first/last frames cannot be mixed with video or audio
-    references). Generate 15s clips in under 40s at 480p, 768P, 1080p, or 2K
-    with extended 4-30s single-shot duration. Public model ID:
-    minimax-h3-lite-r2v. Standard 4-15s pricing: 480p $0.0116/s, 768P $0.0149/s,
-    1080p $0.0232/s, 2K $0.0248/s; 16-30s (480p/768P only) is 2x; reference
-    videos are billed by input duration x output resolution rate; first 5
-    reference images are free and images 6-9 are $0.0189 each (scaled by the
-    16-30s 2x multiplier when applicable); reference audio is free.
+  description: MiniMax H3 Reference to Video is a dedicated mode in MiniMax's
+    multimodal H3 video family that combines image, video, and audio references.
+    APIPod currently exposes a 768P or 2K, 4-to-15-second asynchronous contract
+    for this family. In APIPod, the public model ID is minimax-h3-lite-r2v. It
+    supports reference-to-video, accepts text, image, video and audio inputs,
+    and returns results through asynchronous video tasks.
 servers:
   - url: https://api.apipod.ai
     description: Production
@@ -21,13 +15,13 @@ paths:
   /v1/videos/generations:
     post:
       summary: Create Generation Task
-      description: >-
-        Multimodal reference-to-video entry point for MiniMax H3 Lite (public
-        model ID: minimax-h3-lite-r2v). Accepts up to 9 reference images, 3
-        reference videos, and 3 reference audio clips, or first/last frames
-        combined with reference_images (<= 9 images total; keyframes cannot be
-        mixed with video_urls or audio_urls). Supports 480p/768P (4-30s) and
-        1080p/2K (4-15s).
+      description: MiniMax H3 Reference to Video is a dedicated mode in MiniMax's
+        multimodal H3 video family that combines image, video, and audio
+        references. APIPod currently exposes a 768P or 2K, 4-to-15-second
+        asynchronous contract for this family. In APIPod, the public model ID is
+        minimax-h3-lite-r2v. It supports reference-to-video, accepts text,
+        image, video and audio inputs, and returns results through asynchronous
+        video tasks.
       operationId: create-minimax-h3-lite-minimax-h3-lite-r2v
       tags:
         - MiniMax H3 Lite Reference to Video
@@ -38,106 +32,62 @@ paths:
         content:
           application/json:
             schema:
-              type: object
-              title: MiniMax H3 Lite Reference to Video
+              description: Generate 4-30 second videos at 480p, 768P, 1080p, or 2K combining
+                up to 9 reference images (first 5 free), 3 reference videos, and
+                3 reference audios.
               properties:
                 model:
-                  type: string
-                  title: Model ID
                   description: Public APIPod model ID.
+                  title: Model ID
+                  type: string
                   const: minimax-h3-lite-r2v
                 prompt:
-                  type: string
-                  title: Prompt
-                  description: Generation instructions referencing the supplied media (required, 1-4,000 characters).
-                  minLength: 1
+                  description: Text description referencing input media (up to 4,000 characters).
                   maxLength: 4000
+                  title: Prompt
+                  type: string
                 image_urls:
-                  type: array
+                  description: Reference image URLs (up to 9 images).
+                  items:
+                    type: string
                   title: Reference Image URLs
-                  description: >-
-                    Subject/style reference image URLs (total images across all
-                    image fields <= 9). First 5 reference images are free;
-                    images 6-9 are $0.0189 each (scaled by the 16-30s 2x
-                    multiplier when applicable).
-                  maxItems: 9
-                  items:
-                    type: string
-                reference_images:
                   type: array
-                  title: Reference Images
-                  description: >-
-                    Explicit reference image URLs (total images across all image
-                    fields <= 9). Can be combined with first_frame_image /
-                    last_frame_image when no video_urls or audio_urls are
-                    present. First 5 free; images 6-9 billed at $0.0189 each
-                    (scaled by the 16-30s 2x multiplier when applicable).
-                  maxItems: 9
-                  items:
-                    type: string
-                first_frame_image:
-                  type: string
-                  title: First Frame Image
-                  description: >-
-                    Optional first frame image URL. Can be combined with
-                    last_frame_image and reference_images (<= 9 images total),
-                    but cannot be mixed with video_urls or audio_urls.
-                last_frame_image:
-                  type: string
-                  title: Last Frame Image
-                  description: >-
-                    Optional last frame image URL. Can be combined with
-                    first_frame_image and reference_images (<= 9 images total),
-                    but cannot be mixed with video_urls or audio_urls.
                 video_urls:
-                  type: array
-                  title: Reference Videos
-                  description: >-
-                    Reference video URLs (up to 3 clips). Cannot be mixed with
-                    first_frame_image / last_frame_image. Billed by input video
-                    duration x output resolution per-second rate (scaled by the
-                    16-30s 2x multiplier when applicable).
-                  maxItems: 3
+                  description: Reference video URLs (up to 3 clips; input video seconds are billed
+                    at the output resolution per-second rate).
                   items:
                     type: string
+                  title: Reference Video URLs
+                  type: array
                 audio_urls:
-                  type: array
-                  title: Reference Audio
-                  description: >-
-                    Reference audio URLs (up to 3 clips). Cannot be mixed with
-                    first_frame_image / last_frame_image. Free of charge.
-                  maxItems: 3
+                  description: Reference audio URLs (up to 3 clips).
                   items:
                     type: string
+                  title: Reference Audio URLs
+                  type: array
+                duration:
+                  default: 5
+                  description: Output video duration in seconds (4-30s for 480p/768P; 4-15s for
+                    1080p/2K). Durations over 15s (16-30s) apply a 2x
+                    multiplier.
+                  enum: []
+                  maximum: 30
+                  minimum: 4
+                  title: Duration (seconds)
+                  type: integer
                 resolution:
-                  type: string
-                  title: Resolution
-                  description: >-
-                    Output video resolution. 480p and 768P support 4-30s; 1080p
-                    and 2K support 4-15s. Standard 4-15s rates: 480p $0.0116/s,
-                    768P $0.0149/s, 1080p $0.0232/s, 2K $0.0248/s.
+                  default: 768P
+                  description: "Output resolution: 480p, 768P (default), 1080p, or 2K."
                   enum:
                     - 480p
                     - 768P
                     - 1080p
                     - 2K
-                  default: 768P
-                duration:
-                  type: integer
-                  title: Duration
-                  description: >-
-                    Video length in seconds (default 5). 480p and 768P support
-                    4-30s; 1080p and 2K support 4-15s. Clips of 16-30s are
-                    billed at 2x the base rate.
-                  minimum: 4
-                  maximum: 30
-                  default: 5
-                aspect_ratio:
+                  title: Resolution
                   type: string
-                  title: Aspect Ratio
-                  description: >-
-                    Output aspect ratio. Defaults to adaptive to follow
-                    reference/keyframe assets.
+                aspect_ratio:
+                  default: adaptive
+                  description: Output aspect ratio (default adaptive).
                   enum:
                     - adaptive
                     - 21:9
@@ -146,31 +96,31 @@ paths:
                     - 1:1
                     - 3:4
                     - 9:16
-                  default: adaptive
-                context_ir_enabled:
-                  type: boolean
-                  title: Context IR Enabled
-                  description: >-
-                    Enable multimodal context enhancement. Enabled by default;
-                    explicitly set to false to disable.
-                  default: true
-                callback_url:
+                  title: Aspect Ratio
                   type: string
-                  title: Callback URL
-                  description: Optional webhook URL to receive task completion notifications.
+                context_ir_enabled:
+                  default: true
+                  description: Optional context enhancement switch; inherits default behavior when
+                    omitted.
+                  title: Context IR Enhancement
+                  type: boolean
               required:
                 - model
                 - prompt
+              title: MiniMax H3 Lite Reference to Video
+              type: object
             example:
               model: minimax-h3-lite-r2v
-              prompt: Keep the protagonist from Image 1 and the jacket from Image 2 consistent while matching the camera rhythm of Video 1 through a bustling night market.
+              prompt: A cinematic tracking shot through a rain-soaked neon street, realistic
+                motion, synchronized ambient sound.
               image_urls:
-                - https://cdn.example.com/protagonist.jpg
-                - https://cdn.example.com/jacket.jpg
+                - https://cdn.example.com/reference-1.jpg
               video_urls:
-                - https://cdn.example.com/camera-ref.mp4
+                - https://cdn.example.com/reference.mp4
+              audio_urls:
+                - https://cdn.example.com/reference.mp3
+              duration: 5
               resolution: 768P
-              duration: 10
               aspect_ratio: adaptive
       responses:
         "200":
@@ -178,26 +128,38 @@ paths:
           content:
             application/json:
               schema:
-                type: object
-                title: Task Submit Response
                 description: Standard response for task submission
+                example:
+                  code: 200
+                  data:
+                    task_id: video-task-abc123
+                  message: success
                 properties:
                   code:
+                    description: ""
+                    example: 200
                     type: integer
                   data:
-                    type: object
-                    title: Task Submit Data
                     description: Data content for task submission
                     properties:
                       task_id:
-                        type: string
                         description: generation task id
+                        example: video-task-abc123
+                        type: string
+                    required:
+                      - task_id
+                    title: Task Submit Data
+                    type: object
                   message:
+                    description: ""
+                    example: success
                     type: string
                 required:
                   - code
                   - message
                   - data
+                title: Task Submit Response
+                type: object
               example:
                 code: 200
                 message: success
@@ -206,44 +168,51 @@ paths:
       x-codeSamples:
         - lang: Shell
           label: cURL
-          source: |-
+          source: >-
             curl https://api.apipod.ai/v1/videos/generations \
               -H "Authorization: Bearer $APIPOD_API_KEY" \
               -H "Content-Type: application/json" \
               -d '{
               "model": "minimax-h3-lite-r2v",
-              "prompt": "Keep the protagonist from Image 1 and the jacket from Image 2 consistent while matching the camera rhythm of Video 1 through a bustling night market.",
+              "prompt": "A cinematic tracking shot through a rain-soaked neon street, realistic motion, synchronized ambient sound.",
               "image_urls": [
-                "https://cdn.example.com/protagonist.jpg",
-                "https://cdn.example.com/jacket.jpg"
+                "https://cdn.example.com/reference-1.jpg"
               ],
               "video_urls": [
-                "https://cdn.example.com/camera-ref.mp4"
+                "https://cdn.example.com/reference.mp4"
               ],
+              "audio_urls": [
+                "https://cdn.example.com/reference.mp3"
+              ],
+              "duration": 5,
               "resolution": "768P",
-              "duration": 10,
               "aspect_ratio": "adaptive"
             }'
         - lang: Python
           label: Python
-          source: |-
+          source: >-
             import os
+
             import requests
 
+
             payload = {
-                "model": "minimax-h3-lite-r2v",
-                "prompt": "Keep the protagonist from Image 1 and the jacket from Image 2 consistent while matching the camera rhythm of Video 1 through a bustling night market.",
-                "image_urls": [
-                    "https://cdn.example.com/protagonist.jpg",
-                    "https://cdn.example.com/jacket.jpg",
-                ],
-                "video_urls": [
-                    "https://cdn.example.com/camera-ref.mp4",
-                ],
-                "resolution": "768P",
-                "duration": 10,
-                "aspect_ratio": "adaptive",
+              "model": "minimax-h3-lite-r2v",
+              "prompt": "A cinematic tracking shot through a rain-soaked neon street, realistic motion, synchronized ambient sound.",
+              "image_urls": [
+                "https://cdn.example.com/reference-1.jpg"
+              ],
+              "video_urls": [
+                "https://cdn.example.com/reference.mp4"
+              ],
+              "audio_urls": [
+                "https://cdn.example.com/reference.mp3"
+              ],
+              "duration": 5,
+              "resolution": "768P",
+              "aspect_ratio": "adaptive"
             }
+
 
             response = requests.post(
                 "https://api.apipod.ai/v1/videos/generations",
@@ -254,12 +223,15 @@ paths:
                 json=payload,
                 timeout=60,
             )
+
             response.raise_for_status()
+
             print(response.json())
         - lang: Go
           label: Go
-          source: |-
+          source: >-
             package main
+
 
             import (
                 "bytes"
@@ -269,20 +241,26 @@ paths:
                 "os"
             )
 
+
             func main() {
-                payload := map[string]any{
-                    "model":  "minimax-h3-lite-r2v",
-                    "prompt": "Keep the protagonist from Image 1 and the jacket from Image 2 consistent while matching the camera rhythm of Video 1 through a bustling night market.",
-                    "image_urls": []string{
-                        "https://cdn.example.com/protagonist.jpg",
-                        "https://cdn.example.com/jacket.jpg",
-                    },
-                    "video_urls": []string{
-                        "https://cdn.example.com/camera-ref.mp4",
-                    },
-                    "resolution":   "768P",
-                    "duration":     10,
-                    "aspect_ratio": "adaptive",
+                payload := map[string]any{}
+                if err := json.Unmarshal([]byte(`{
+              "model": "minimax-h3-lite-r2v",
+              "prompt": "A cinematic tracking shot through a rain-soaked neon street, realistic motion, synchronized ambient sound.",
+              "image_urls": [
+                "https://cdn.example.com/reference-1.jpg"
+              ],
+              "video_urls": [
+                "https://cdn.example.com/reference.mp4"
+              ],
+              "audio_urls": [
+                "https://cdn.example.com/reference.mp3"
+              ],
+              "duration": 5,
+              "resolution": "768P",
+              "aspect_ratio": "adaptive"
+            }`), &payload); err != nil {
+                    panic(err)
                 }
                 body, err := json.Marshal(payload)
                 if err != nil {
@@ -305,27 +283,33 @@ paths:
             }
         - lang: Rust
           label: Rust
-          source: |-
+          source: >-
             use reqwest::Client;
+
             use serde_json::json;
+
             use std::env;
 
+
             #[tokio::main]
+
             async fn main() -> Result<(), Box<dyn std::error::Error>> {
                 let payload = json!({
-                    "model": "minimax-h3-lite-r2v",
-                    "prompt": "Keep the protagonist from Image 1 and the jacket from Image 2 consistent while matching the camera rhythm of Video 1 through a bustling night market.",
-                    "image_urls": [
-                        "https://cdn.example.com/protagonist.jpg",
-                        "https://cdn.example.com/jacket.jpg"
-                    ],
-                    "video_urls": [
-                        "https://cdn.example.com/camera-ref.mp4"
-                    ],
-                    "resolution": "768P",
-                    "duration": 10,
-                    "aspect_ratio": "adaptive"
-                });
+              "model": "minimax-h3-lite-r2v",
+              "prompt": "A cinematic tracking shot through a rain-soaked neon street, realistic motion, synchronized ambient sound.",
+              "image_urls": [
+                "https://cdn.example.com/reference-1.jpg"
+              ],
+              "video_urls": [
+                "https://cdn.example.com/reference.mp4"
+              ],
+              "audio_urls": [
+                "https://cdn.example.com/reference.mp3"
+              ],
+              "duration": 5,
+              "resolution": "768P",
+              "aspect_ratio": "adaptive"
+            });
                 let response = Client::new()
                     .post("https://api.apipod.ai/v1/videos/generations")
                     .bearer_auth(env::var("APIPOD_API_KEY")?)
@@ -339,32 +323,39 @@ paths:
             }
         - lang: JavaScript
           label: JavaScript
-          source: |-
-            const response = await fetch("https://api.apipod.ai/v1/videos/generations", {
+          source: >-
+            const response = await
+            fetch("https://api.apipod.ai/v1/videos/generations", {
               method: "POST",
               headers: {
                 Authorization: `Bearer ${process.env.APIPOD_API_KEY}`,
                 "Content-Type": "application/json",
               },
-              body: JSON.stringify({
-                model: "minimax-h3-lite-r2v",
-                prompt: "Keep the protagonist from Image 1 and the jacket from Image 2 consistent while matching the camera rhythm of Video 1 through a bustling night market.",
-                image_urls: [
-                  "https://cdn.example.com/protagonist.jpg",
-                  "https://cdn.example.com/jacket.jpg",
+              body: JSON.stringify(
+              {
+                "model": "minimax-h3-lite-r2v",
+                "prompt": "A cinematic tracking shot through a rain-soaked neon street, realistic motion, synchronized ambient sound.",
+                "image_urls": [
+                  "https://cdn.example.com/reference-1.jpg"
                 ],
-                video_urls: [
-                  "https://cdn.example.com/camera-ref.mp4",
+                "video_urls": [
+                  "https://cdn.example.com/reference.mp4"
                 ],
-                resolution: "768P",
-                duration: 10,
-                aspect_ratio: "adaptive",
-              }),
+                "audio_urls": [
+                  "https://cdn.example.com/reference.mp3"
+                ],
+                "duration": 5,
+                "resolution": "768P",
+                "aspect_ratio": "adaptive"
+              }
+              ),
             });
+
 
             if (!response.ok) {
               throw new Error(`APIPod request failed: ${response.status} ${await response.text()}`);
             }
+
 
             console.log(await response.json());
 components:

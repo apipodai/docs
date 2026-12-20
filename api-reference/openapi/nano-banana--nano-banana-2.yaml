@@ -31,27 +31,29 @@ paths:
         content:
           application/json:
             schema:
-              type: object
-              title: Nano Banana 2
+              description: ""
               properties:
                 model:
-                  type: string
-                  title: Model ID
                   description: Public APIPod model ID.
+                  title: Model ID
+                  type: string
                   const: nano-banana-2
                 prompt:
-                  type: string
-                  title: Prompt
                   description: Describe the content of the image to be generated.
+                  enum: []
                   maxLength: 3993
+                  minLength: null
+                  title: Prompt
+                  type: string
                 image_urls:
-                  type: array
+                  description: ""
+                  enum: []
                   title: Input Images
+                  type: array
                   items:
                     type: string
                 aspect_ratio:
-                  type: string
-                  title: Aspect Ratio
+                  default: 1:1
                   description: the generated image's width and height aspect ratio.
                   enum:
                     - 1:1
@@ -68,20 +70,27 @@ paths:
                     - 9:16
                     - 16:9
                     - 21:9
-                  default: 1:1
-                quality:
+                  maxLength: null
+                  minLength: null
+                  title: Aspect Ratio
                   type: string
-                  title: Quality
+                quality:
+                  default: 1K
                   description: Output image resolution.
                   enum:
                     - 512px
                     - 1K
                     - 2K
                     - 4K
-                  default: 1K
+                  maxLength: null
+                  minLength: null
+                  title: Quality
+                  type: string
               required:
                 - model
                 - prompt
+              title: Nano Banana 2
+              type: object
             example:
               model: nano-banana-2
               prompt: A premium product photograph on a dark studio set, precise typography,
@@ -94,26 +103,38 @@ paths:
           content:
             application/json:
               schema:
-                type: object
-                title: Task Submit Response
                 description: Standard response for task submission
+                example:
+                  code: 200
+                  data:
+                    task_id: ea481e2e-4900-4f68-bf6b-f32416ff10b3
+                  message: success
                 properties:
                   code:
+                    description: ""
+                    example: 200
                     type: integer
                   data:
-                    type: object
-                    title: Task Submit Data
                     description: Data content for task submission
                     properties:
                       task_id:
-                        type: string
                         description: generatation task id
+                        example: ea481e2e-4900-4f68-bf6b-f32416ff10b3
+                        type: string
+                    required:
+                      - task_id
+                    title: Task Submit Data
+                    type: object
                   message:
+                    description: ""
+                    example: success
                     type: string
                 required:
                   - code
                   - message
                   - data
+                title: Task Submit Response
+                type: object
               example:
                 code: 200
                 message: success

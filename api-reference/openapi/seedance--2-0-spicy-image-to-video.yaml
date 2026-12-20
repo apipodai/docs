@@ -2,8 +2,8 @@ openapi: 3.1.0
 info:
   title: Seedance 2.0 Spicy Image to Video API
   version: 1.0.0
-  description: Seedance 2.0 Spicy Image to Video is a standard route that animates
-    a required first-frame image and can use an optional last frame where the
+  description: Seedance 2.0 Image to Video is a standard route that animates a
+    required first-frame image and can use an optional last frame where the
     public schema allows it. The Seedance family emphasizes prompt following,
     coherent motion, multi-shot storytelling, and synchronized audio. In APIPod,
     the public model ID is seedance-2.0-spicy-i2v. It supports image-to-video,
@@ -16,9 +16,9 @@ paths:
   /v1/videos/generations:
     post:
       summary: Create Generation Task
-      description: Seedance 2.0 Spicy Image to Video is a standard route that animates
-        a required first-frame image and can use an optional last frame where
-        the public schema allows it. The Seedance family emphasizes prompt
+      description: Seedance 2.0 Image to Video is a standard route that animates a
+        required first-frame image and can use an optional last frame where the
+        public schema allows it. The Seedance family emphasizes prompt
         following, coherent motion, multi-shot storytelling, and synchronized
         audio. In APIPod, the public model ID is seedance-2.0-spicy-i2v. It
         supports image-to-video, accepts text and image inputs, and returns
@@ -33,32 +33,37 @@ paths:
         content:
           application/json:
             schema:
-              type: object
-              title: Seedance 2.0 Spicy Image to Video
+              description: ""
               properties:
                 model:
-                  type: string
-                  title: Model ID
                   description: Public APIPod model ID.
+                  title: Model ID
+                  type: string
                   const: seedance-2.0-spicy-i2v
                 prompt:
-                  type: string
-                  title: Prompt
-                  maxLength: 30000
                   description: Generation or editing instructions, up to 30000 characters. It is
                     recommended to keep the prompt to no more than 500 Chinese
                     characters or 1,000 English words. Lengthy text will lead to
                     scattered information, and the model may ignore details and
                     only focus on key points, resulting in missing elements in
                     the generated video.
+                  enum: []
+                  maxLength: 30000
+                  minLength: 1
+                  title: Prompt
+                  type: string
                 image_urls:
-                  type: array
+                  description: ""
+                  enum: []
+                  maxLength: null
+                  minLength: null
                   title: Image Urls
+                  type: array
                   items:
                     type: string
                 duration:
-                  type: integer
-                  title: Duration
+                  default: 5
+                  description: ""
                   enum:
                     - 4
                     - 5
@@ -72,22 +77,24 @@ paths:
                     - 13
                     - 14
                     - 15
-                  default: 5
-                  minimum: 4
                   maximum: 15
+                  minimum: 4
+                  title: Duration
+                  type: integer
                 resolution:
-                  type: string
-                  title: Resolution
+                  default: 720p
                   description: Generate video resolution.
                   enum:
                     - 480p
                     - 720p
                     - 1080p
                     - 4k
-                  default: 720p
-                aspect_ratio:
+                  maxLength: null
+                  minLength: null
+                  title: Resolution
                   type: string
-                  title: Aspect Ratio
+                aspect_ratio:
+                  default: 16:9
                   description: >
                     Aspect ratio of the generated video,When the ratio is
                     configured as adaptive,automatically select the closest
@@ -101,36 +108,54 @@ paths:
                     - 9:16
                     - 16:9
                     - 21:9
-                  default: 16:9
+                  maxLength: null
+                  minLength: null
+                  title: Aspect Ratio
+                  type: string
                 web_search:
-                  type: boolean
-                  title: Web Search
+                  default: false
                   description: After enabling, the model will independently decide whether to
                     search Internet content (such as products, weather, etc.)
                     based on the user's prompt. This can improve the timeliness
                     of generated videos but will also introduce a certain degree
                     of latency.
-                  default: false
-                generate_audio:
+                  enum: []
+                  maxLength: null
+                  minLength: null
+                  title: Web Search
                   type: boolean
-                  title: Generate Audio
+                generate_audio:
+                  default: true
                   description: Controls whether the generated video contains audio synchronized
                     with the visuals.
-                  default: true
-                enable_safety_checker:
+                  enum: []
+                  maxLength: null
+                  minLength: null
+                  title: Generate Audio
                   type: boolean
-                  title: Safety Checker
-                  description: "Enable APIPod content moderation for request inputs (default:
-                    false for non-restricted API requests; also accepts alias
-                    safety_checker). Set to true to enable input moderation.
-                    Restricted regions always enforce moderation and return HTTP
-                    403 if set to false. Upstream provider safety checks are
-                    unaffected."
+                watermark:
                   default: false
+                  description: Whether the generated video contains a watermark.
+                  enum: []
+                  maxLength: null
+                  minLength: null
+                  title: Watermark
+                  type: boolean
+                enable_safety_checker:
+                  default: true
+                  description: Enable content moderation for request inputs. Automated filtering
+                    cannot guarantee everything is caught; please put your own
+                    safeguards in place if stricter control is needed. Disabling
+                    this option requires account authorization, and upstream
+                    safety checks cannot be disabled.
+                  title: Safety Checker
+                  type: boolean
               required:
                 - model
                 - prompt
                 - image_urls
+              title: Seedance 2.0 Spicy I2V API
+              type: object
             example:
               model: seedance-2.0-spicy-i2v
               prompt: Animate the subject with a slow camera push-in, natural motion, and soft
@@ -147,26 +172,38 @@ paths:
           content:
             application/json:
               schema:
-                type: object
-                title: Task Submit Response
                 description: Standard response for task submission
+                example:
+                  code: 200
+                  data:
+                    task_id: video-task-abc123
+                  message: success
                 properties:
                   code:
+                    description: ""
+                    example: 200
                     type: integer
                   data:
-                    type: object
-                    title: Task Submit Data
                     description: Data content for task submission
                     properties:
                       task_id:
-                        type: string
                         description: generatation task id
+                        example: video-task-abc123
+                        type: string
+                    required:
+                      - task_id
+                    title: Task Submit Data
+                    type: object
                   message:
+                    description: ""
+                    example: success
                     type: string
                 required:
                   - code
                   - message
                   - data
+                title: Task Submit Response
+                type: object
               example:
                 code: 200
                 message: success

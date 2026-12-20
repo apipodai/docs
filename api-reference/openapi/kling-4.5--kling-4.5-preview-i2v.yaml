@@ -2,264 +2,291 @@ openapi: 3.1.0
 info:
   title: Kling 4.5 Preview Image to Video API
   version: 1.0.0
-  description: Kling 4.5 Preview I2V is APIPod's first/last-frame image-to-video endpoint for Kuaishou
-    Kling 4.5 Preview, animating a required opening frame and optional closing frame into 3-45 second
-    coherent video with native stereo audio. In APIPod, the public model ID is kling-4.5-preview-i2v.
-    Render directly at 1080p ($0.220/s) or preview at 480p ($0.055/s) and promote within 14 days via kling-4.5-preview-draft.
+  description: Kling 4.5 Preview Image to Video animates a required opening frame
+    (image_urls[0]) and an optional closing frame (image_urls[1]) into a 3-45
+    second clip with synchronized multilingual stereo audio while inheriting the
+    first frame aspect ratio. Render directly at 1080p ($0.220/s) or iterate
+    with 480p drafts ($0.055/s) and promote via kling-4.5-preview-draft within
+    14 days. In APIPod, the public model ID is kling-4.5-preview-i2v. It
+    supports image-to-video, accepts text and image inputs, and returns results
+    through asynchronous video tasks.
 servers:
-- url: https://api.apipod.ai
-  description: Production
+  - url: https://api.apipod.ai
+    description: Production
 paths:
   /v1/videos/generations:
     post:
       summary: Create Generation Task
-      description: Kling 4.5 Preview I2V animates a required first frame (`image_urls[0]`) and an optional
-        last frame (`image_urls[1]`) into 3-45 second video with synchronized stereo audio while inheriting
-        the first frame's aspect ratio. In APIPod, the public model ID is kling-4.5-preview-i2v.
+      description: Kling 4.5 Preview Image to Video animates a required opening frame
+        (image_urls[0]) and an optional closing frame (image_urls[1]) into a
+        3-45 second clip with synchronized multilingual stereo audio while
+        inheriting the first frame aspect ratio. Render directly at 1080p
+        ($0.220/s) or iterate with 480p drafts ($0.055/s) and promote via
+        kling-4.5-preview-draft within 14 days. In APIPod, the public model ID
+        is kling-4.5-preview-i2v. It supports image-to-video, accepts text and
+        image inputs, and returns results through asynchronous video tasks.
       operationId: create-kling-4.5-kling-4.5-preview-i2v
       tags:
-      - Kling 4.5 Preview Image to Video
+        - Kling 4.5 Preview Image to Video
       security:
-      - bearerAuth: []
+        - bearerAuth: []
       requestBody:
         required: true
         content:
           application/json:
             schema:
-              type: object
-              title: Kling 4.5 Preview Image to Video
+              description: ""
               properties:
                 model:
-                  type: string
-                  title: Model ID
                   description: Public APIPod model ID.
+                  title: Model ID
+                  type: string
                   const: kling-4.5-preview-i2v
                 prompt:
-                  type: string
-                  title: Prompt
-                  description: Required. Describe motion, camera movement, dialogue, score, and sound
-                    effects (weighted limit up to 52,000 English or 22,000 non-English characters).
-                  minLength: 1
+                  description: Required. Describe motion, camera movement, dialogue, score, and
+                    sound effects (up to 52,000 English or 22,000 non-English
+                    characters).
+                  enum: []
                   maxLength: 52000
+                  minLength: 1
+                  title: Prompt
+                  type: string
                 image_urls:
-                  type: array
-                  title: First / Last Frame
-                  description: Required. `image_urls[0]` is the required first frame; `image_urls[1]`
-                    is an optional last frame. Output aspect ratio follows the first frame (`aspect_ratio`
-                    is not accepted).
-                  minItems: 1
-                  maxItems: 2
+                  description: Required. image_urls[0] is the required first frame; image_urls[1]
+                    is an optional last frame. Output aspect ratio follows the
+                    first frame.
                   items:
                     type: string
+                  title: First / Last Frame
+                  type: array
                 duration:
-                  type: integer
-                  title: Duration
-                  description: Output video duration in integer seconds (3-45). Defaults to 5.
-                  minimum: 3
-                  maximum: 45
                   default: 5
+                  description: Output video duration in integer seconds (3-45, default 5).
+                  enum: []
+                  maximum: 45
+                  minimum: 3
+                  title: Duration
+                  type: integer
                 resolution:
-                  type: string
-                  title: Resolution
-                  description: Choose `480p` for a low-cost draft ($0.055/s, promotable to 1080p within
-                    14 days via `kling-4.5-preview-draft`) or `1080p` for a direct final render ($0.220/s,
-                    default).
-                  enum:
-                  - 480p
-                  - 1080p
                   default: 1080p
-                callback_url:
+                  description: Choose 480p for a low-cost draft ($0.055/s, promotable to 1080p
+                    within 14 days via kling-4.5-preview-draft) or 1080p for a
+                    direct final render ($0.220/s, default).
+                  enum:
+                    - 480p
+                    - 1080p
+                  title: Resolution
                   type: string
-                  title: Callback URL
-                  description: HTTPS URL that receives the task's terminal state.
-                  default: ''
               required:
-              - model
-              - prompt
-              - image_urls
-            examples:
-              first_and_last_frame:
-                summary: First and last frame 1080p render
-                value:
-                  model: kling-4.5-preview-i2v
-                  prompt: Smooth dolly push-in as the paper lantern rises into the night sky and settles
-                    into the wide river reflection of the closing frame, with gentle wind and distant
-                    festival chimes.
-                  image_urls:
-                  - https://cdn.example.com/opening-frame.jpg
-                  - https://cdn.example.com/closing-frame.jpg
-                  duration: 10
-                  resolution: 1080p
-              first_frame_draft_480p:
-                summary: First-frame 480p draft preview
-                value:
-                  model: kling-4.5-preview-i2v
-                  prompt: Smooth dolly push-in as the paper lantern rises into the night sky with gentle
-                    wind and distant festival chimes.
-                  image_urls:
-                  - https://cdn.example.com/opening-frame.jpg
-                  duration: 10
-                  resolution: 480p
+                - model
+                - prompt
+                - image_urls
+              title: Kling 4.5 Preview Image to Video API
+              type: object
+            example:
+              model: kling-4.5-preview-i2v
+              prompt: Animate the subject with a slow camera push-in, natural motion, and soft
+                cinematic lighting.
+              image_urls:
+                - https://cdn.example.com/reference-1.jpg
+              duration: 5
+              resolution: 1080p
       responses:
-        '200':
+        "200":
           description: Task accepted
           content:
             application/json:
               schema:
-                type: object
-                title: Task Submit Response
-                description: Standard response for task submission
+                example:
+                  code: 200
+                  data:
+                    task_id: task-abc123
+                  message: success
                 properties:
                   code:
+                    example: 200
                     type: integer
                   data:
-                    type: object
-                    title: Task Submit Data
-                    description: Data content for task submission
                     properties:
                       task_id:
+                        description: Task ID
+                        example: task-abc123
                         type: string
-                        description: Task ID used to query the task status (and pass as draft_task_id
-                          to kling-4.5-preview-draft for 480p drafts).
+                    required:
+                      - task_id
+                    type: object
                   message:
+                    example: success
                     type: string
                 required:
-                - code
-                - message
-                - data
+                  - code
+                  - message
+                  - data
+                title: Task Submit Response
+                type: object
               example:
                 code: 200
                 message: success
                 data:
-                  task_id: 7c4e2222-4444-5555-9999-666677778888
+                  task_id: vid_task_01JEXAMPLE
       x-codeSamples:
-      - lang: Shell
-        label: cURL
-        source: |-
-          curl https://api.apipod.ai/v1/videos/generations \
-            -H "Authorization: Bearer $APIPOD_API_KEY" \
-            -H "Content-Type: application/json" \
-            -d '{
-            "model": "kling-4.5-preview-i2v",
-            "prompt": "Smooth dolly push-in as the paper lantern rises into the night sky with gentle wind and distant festival chimes.",
-            "image_urls": [
-              "https://cdn.example.com/opening-frame.jpg"
-            ],
-            "duration": 10,
-            "resolution": "480p"
-          }'
-      - lang: Python
-        label: Python
-        source: |-
-          import os
-          import requests
-
-          payload = {
+        - lang: Shell
+          label: cURL
+          source: >-
+            curl https://api.apipod.ai/v1/videos/generations \
+              -H "Authorization: Bearer $APIPOD_API_KEY" \
+              -H "Content-Type: application/json" \
+              -d '{
               "model": "kling-4.5-preview-i2v",
-              "prompt": "Smooth dolly push-in as the paper lantern rises into the night sky with gentle wind and distant festival chimes.",
-              "image_urls": ["https://cdn.example.com/opening-frame.jpg"],
-              "duration": 10,
-              "resolution": "480p",
-          }
+              "prompt": "Animate the subject with a slow camera push-in, natural motion, and soft cinematic lighting.",
+              "image_urls": [
+                "https://cdn.example.com/reference-1.jpg"
+              ],
+              "duration": 5,
+              "resolution": "1080p"
+            }'
+        - lang: Python
+          label: Python
+          source: >-
+            import os
 
-          response = requests.post(
-              "https://api.apipod.ai/v1/videos/generations",
-              headers={
-                  "Authorization": f"Bearer {os.environ['APIPOD_API_KEY']}",
-                  "Content-Type": "application/json",
+            import requests
+
+
+            payload = {
+              "model": "kling-4.5-preview-i2v",
+              "prompt": "Animate the subject with a slow camera push-in, natural motion, and soft cinematic lighting.",
+              "image_urls": [
+                "https://cdn.example.com/reference-1.jpg"
+              ],
+              "duration": 5,
+              "resolution": "1080p"
+            }
+
+
+            response = requests.post(
+                "https://api.apipod.ai/v1/videos/generations",
+                headers={
+                    "Authorization": f"Bearer {os.environ['APIPOD_API_KEY']}",
+                    "Content-Type": "application/json",
+                },
+                json=payload,
+                timeout=60,
+            )
+
+            response.raise_for_status()
+
+            print(response.json())
+        - lang: Go
+          label: Go
+          source: >-
+            package main
+
+
+            import (
+                "bytes"
+                "encoding/json"
+                "fmt"
+                "net/http"
+                "os"
+            )
+
+
+            func main() {
+                payload := map[string]any{}
+                if err := json.Unmarshal([]byte(`{
+              "model": "kling-4.5-preview-i2v",
+              "prompt": "Animate the subject with a slow camera push-in, natural motion, and soft cinematic lighting.",
+              "image_urls": [
+                "https://cdn.example.com/reference-1.jpg"
+              ],
+              "duration": 5,
+              "resolution": "1080p"
+            }`), &payload); err != nil {
+                    panic(err)
+                }
+                body, err := json.Marshal(payload)
+                if err != nil {
+                    panic(err)
+                }
+
+                req, err := http.NewRequest(http.MethodPost, "https://api.apipod.ai/v1/videos/generations", bytes.NewReader(body))
+                if err != nil {
+                    panic(err)
+                }
+                req.Header.Set("Authorization", "Bearer "+os.Getenv("APIPOD_API_KEY"))
+                req.Header.Set("Content-Type", "application/json")
+
+                resp, err := http.DefaultClient.Do(req)
+                if err != nil {
+                    panic(err)
+                }
+                defer resp.Body.Close()
+                fmt.Println(resp.Status)
+            }
+        - lang: Rust
+          label: Rust
+          source: >-
+            use reqwest::Client;
+
+            use serde_json::json;
+
+            use std::env;
+
+
+            #[tokio::main]
+
+            async fn main() -> Result<(), Box<dyn std::error::Error>> {
+                let payload = json!({
+              "model": "kling-4.5-preview-i2v",
+              "prompt": "Animate the subject with a slow camera push-in, natural motion, and soft cinematic lighting.",
+              "image_urls": [
+                "https://cdn.example.com/reference-1.jpg"
+              ],
+              "duration": 5,
+              "resolution": "1080p"
+            });
+                let response = Client::new()
+                    .post("https://api.apipod.ai/v1/videos/generations")
+                    .bearer_auth(env::var("APIPOD_API_KEY")?)
+                    .json(&payload)
+                    .send()
+                    .await?
+                    .error_for_status()?;
+
+                println!("{}", response.text().await?);
+                Ok(())
+            }
+        - lang: JavaScript
+          label: JavaScript
+          source: >-
+            const response = await
+            fetch("https://api.apipod.ai/v1/videos/generations", {
+              method: "POST",
+              headers: {
+                Authorization: `Bearer ${process.env.APIPOD_API_KEY}`,
+                "Content-Type": "application/json",
               },
-              json=payload,
-              timeout=60,
-          )
-          response.raise_for_status()
-          print(response.json())
-      - lang: Go
-        label: Go
-        source: |-
-          package main
-
-          import (
-              "bytes"
-              "fmt"
-              "io"
-              "net/http"
-              "os"
-          )
-
-          func main() {
-              body := []byte(`{
-            "model": "kling-4.5-preview-i2v",
-            "prompt": "Smooth dolly push-in as the paper lantern rises into the night sky with gentle wind and distant festival chimes.",
-            "image_urls": ["https://cdn.example.com/opening-frame.jpg"],
-            "duration": 10,
-            "resolution": "480p"
-          }`)
-
-              req, err := http.NewRequest(http.MethodPost, "https://api.apipod.ai/v1/videos/generations", bytes.NewReader(body))
-              if err != nil {
-                  panic(err)
-              }
-              req.Header.Set("Authorization", "Bearer "+os.Getenv("APIPOD_API_KEY"))
-              req.Header.Set("Content-Type", "application/json")
-
-              resp, err := http.DefaultClient.Do(req)
-              if err != nil {
-                  panic(err)
-              }
-              defer resp.Body.Close()
-              out, _ := io.ReadAll(resp.Body)
-              fmt.Println(resp.Status, string(out))
-          }
-      - lang: Rust
-        label: Rust
-        source: |-
-          use reqwest::Client;
-          use serde_json::json;
-          use std::env;
-
-          #[tokio::main]
-          async fn main() -> Result<(), Box<dyn std::error::Error>> {
-              let payload = json!({
+              body: JSON.stringify(
+              {
                 "model": "kling-4.5-preview-i2v",
-                "prompt": "Smooth dolly push-in as the paper lantern rises into the night sky with gentle wind and distant festival chimes.",
-                "image_urls": ["https://cdn.example.com/opening-frame.jpg"],
-                "duration": 10,
-                "resolution": "480p"
-              });
-              let response = Client::new()
-                  .post("https://api.apipod.ai/v1/videos/generations")
-                  .bearer_auth(env::var("APIPOD_API_KEY")?)
-                  .json(&payload)
-                  .send()
-                  .await?
-                  .error_for_status()?;
+                "prompt": "Animate the subject with a slow camera push-in, natural motion, and soft cinematic lighting.",
+                "image_urls": [
+                  "https://cdn.example.com/reference-1.jpg"
+                ],
+                "duration": 5,
+                "resolution": "1080p"
+              }
+              ),
+            });
 
-              println!("{}", response.text().await?);
-              Ok(())
-          }
-      - lang: JavaScript
-        label: JavaScript
-        source: |-
-          const response = await fetch("https://api.apipod.ai/v1/videos/generations", {
-            method: "POST",
-            headers: {
-              Authorization: `Bearer ${process.env.APIPOD_API_KEY}`,
-              "Content-Type": "application/json",
-            },
-            body: JSON.stringify({
-              model: "kling-4.5-preview-i2v",
-              prompt: "Smooth dolly push-in as the paper lantern rises into the night sky with gentle wind and distant festival chimes.",
-              image_urls: ["https://cdn.example.com/opening-frame.jpg"],
-              duration: 10,
-              resolution: "480p",
-            }),
-          });
 
-          if (!response.ok) {
-            throw new Error(`APIPod request failed: ${response.status} ${await response.text()}`);
-          }
+            if (!response.ok) {
+              throw new Error(`APIPod request failed: ${response.status} ${await response.text()}`);
+            }
 
-          console.log(await response.json());
+
+            console.log(await response.json());
 components:
   securitySchemes:
     bearerAuth:

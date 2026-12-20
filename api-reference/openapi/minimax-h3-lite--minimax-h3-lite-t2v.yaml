@@ -2,13 +2,12 @@ openapi: 3.1.0
 info:
   title: MiniMax H3 Lite Text to Video API
   version: 1.0.0
-  description: >-
-    MiniMax H3 Lite Text to Video is a post-trained high-speed, low-cost edition
-    of MiniMax H3 for prompt-driven batch video generation: generate 15-second
-    clips in under 40 seconds across 480p, 768P, 1080p, and 2K with extended
-    4-30s single-shot duration. Public model ID: minimax-h3-lite-t2v. Standard
-    4-15s pricing: 480p $0.0116/s, 768P $0.0149/s, 1080p $0.0232/s, 2K
-    $0.0248/s; 16-30s (480p/768P only) is 2x.
+  description: MiniMax H3 Text to Video is a dedicated mode in MiniMax's
+    multimodal H3 video family that uses prompts without reference media. APIPod
+    currently exposes a 768P or 2K, 4-to-15-second asynchronous contract for
+    this family. In APIPod, the public model ID is minimax-h3-lite-t2v. It
+    supports text-to-video, accepts text inputs, and returns results through
+    asynchronous video tasks.
 servers:
   - url: https://api.apipod.ai
     description: Production
@@ -16,11 +15,12 @@ paths:
   /v1/videos/generations:
     post:
       summary: Create Generation Task
-      description: >-
-        Dedicated text-to-video entry point for MiniMax H3 Lite (public model
-        ID: minimax-h3-lite-t2v). Supports 480p/768P (4-30s) and 1080p/2K
-        (4-15s), explicit aspect ratios (adaptive is not permitted for pure
-        text-to-video), and context_ir_enabled (default true).
+      description: MiniMax H3 Text to Video is a dedicated mode in MiniMax's
+        multimodal H3 video family that uses prompts without reference media.
+        APIPod currently exposes a 768P or 2K, 4-to-15-second asynchronous
+        contract for this family. In APIPod, the public model ID is
+        minimax-h3-lite-t2v. It supports text-to-video, accepts text inputs, and
+        returns results through asynchronous video tasks.
       operationId: create-minimax-h3-lite-minimax-h3-lite-t2v
       tags:
         - MiniMax H3 Lite Text to Video
@@ -31,49 +31,43 @@ paths:
         content:
           application/json:
             schema:
-              type: object
-              title: MiniMax H3 Lite Text to Video
+              description: Generate 4-30 second videos at 480p, 768P, 1080p, or 2K from text
+                prompts with high-speed post-trained MiniMax H3 and optional
+                Fast Mode.
               properties:
                 model:
-                  type: string
-                  title: Model ID
                   description: Public APIPod model ID.
+                  title: Model ID
+                  type: string
                   const: minimax-h3-lite-t2v
                 prompt:
-                  type: string
-                  title: Prompt
-                  description: Text prompt for video generation (required, 1-4,000 characters).
-                  minLength: 1
+                  description: Text description of the video scene and motion (up to 4,000
+                    characters).
                   maxLength: 4000
-                resolution:
+                  title: Prompt
                   type: string
-                  title: Resolution
-                  description: >-
-                    Output video resolution. 480p and 768P support 4-30s; 1080p
-                    and 2K support 4-15s. Standard 4-15s rates: 480p $0.0116/s,
-                    768P $0.0149/s, 1080p $0.0232/s, 2K $0.0248/s.
+                duration:
+                  default: 5
+                  description: Output video duration in seconds (4-30s for 480p/768P; 4-15s for
+                    1080p/2K). Durations over 15s (16-30s) apply a 2x
+                    multiplier.
+                  maximum: 30
+                  minimum: 4
+                  title: Duration (seconds)
+                  type: integer
+                resolution:
+                  default: 768P
+                  description: "Output resolution: 480p, 768P (default), 1080p, or 2K."
                   enum:
                     - 480p
                     - 768P
                     - 1080p
                     - 2K
-                  default: 768P
-                duration:
-                  type: integer
-                  title: Duration
-                  description: >-
-                    Video length in seconds (default 5). 480p and 768P support
-                    4-30s; 1080p and 2K support 4-15s. Clips of 16-30s are
-                    billed at 2x the base rate.
-                  minimum: 4
-                  maximum: 30
-                  default: 5
-                aspect_ratio:
+                  title: Resolution
                   type: string
-                  title: Aspect Ratio
-                  description: >-
-                    Output aspect ratio. Pure text-to-video requires an explicit
-                    ratio and cannot use adaptive.
+                aspect_ratio:
+                  default: 16:9
+                  description: Output aspect ratio (default 16:9).
                   enum:
                     - 21:9
                     - 16:9
@@ -81,26 +75,25 @@ paths:
                     - 1:1
                     - 3:4
                     - 9:16
-                  default: 16:9
-                context_ir_enabled:
-                  type: boolean
-                  title: Context IR Enabled
-                  description: >-
-                    Enable multimodal context enhancement. Enabled by default;
-                    explicitly set to false to disable.
-                  default: true
-                callback_url:
+                  title: Aspect Ratio
                   type: string
-                  title: Callback URL
-                  description: Optional webhook URL to receive task completion notifications.
+                context_ir_enabled:
+                  default: true
+                  description: Optional context enhancement switch; inherits default behavior when
+                    omitted.
+                  title: Context IR Enhancement
+                  type: boolean
               required:
                 - model
                 - prompt
+              title: MiniMax H3 Lite Text to Video
+              type: object
             example:
               model: minimax-h3-lite-t2v
-              prompt: A sleek bullet train glides along an elevated coastal viaduct at dusk, warm city lights reflecting off calm water, wide cinematic shot.
+              prompt: A cinematic tracking shot through a rain-soaked neon street, realistic
+                motion, synchronized ambient sound.
+              duration: 5
               resolution: 768P
-              duration: 15
               aspect_ratio: 16:9
       responses:
         "200":
@@ -108,26 +101,38 @@ paths:
           content:
             application/json:
               schema:
-                type: object
-                title: Task Submit Response
                 description: Standard response for task submission
+                example:
+                  code: 200
+                  data:
+                    task_id: video-task-abc123
+                  message: success
                 properties:
                   code:
+                    description: ""
+                    example: 200
                     type: integer
                   data:
-                    type: object
-                    title: Task Submit Data
                     description: Data content for task submission
                     properties:
                       task_id:
-                        type: string
                         description: generation task id
+                        example: video-task-abc123
+                        type: string
+                    required:
+                      - task_id
+                    title: Task Submit Data
+                    type: object
                   message:
+                    description: ""
+                    example: success
                     type: string
                 required:
                   - code
                   - message
                   - data
+                title: Task Submit Response
+                type: object
               example:
                 code: 200
                 message: success
@@ -136,30 +141,33 @@ paths:
       x-codeSamples:
         - lang: Shell
           label: cURL
-          source: |-
+          source: >-
             curl https://api.apipod.ai/v1/videos/generations \
               -H "Authorization: Bearer $APIPOD_API_KEY" \
               -H "Content-Type: application/json" \
               -d '{
               "model": "minimax-h3-lite-t2v",
-              "prompt": "A sleek bullet train glides along an elevated coastal viaduct at dusk, warm city lights reflecting off calm water, wide cinematic shot.",
+              "prompt": "A cinematic tracking shot through a rain-soaked neon street, realistic motion, synchronized ambient sound.",
+              "duration": 5,
               "resolution": "768P",
-              "duration": 15,
               "aspect_ratio": "16:9"
             }'
         - lang: Python
           label: Python
-          source: |-
+          source: >-
             import os
+
             import requests
 
+
             payload = {
-                "model": "minimax-h3-lite-t2v",
-                "prompt": "A sleek bullet train glides along an elevated coastal viaduct at dusk, warm city lights reflecting off calm water, wide cinematic shot.",
-                "resolution": "768P",
-                "duration": 15,
-                "aspect_ratio": "16:9",
+              "model": "minimax-h3-lite-t2v",
+              "prompt": "A cinematic tracking shot through a rain-soaked neon street, realistic motion, synchronized ambient sound.",
+              "duration": 5,
+              "resolution": "768P",
+              "aspect_ratio": "16:9"
             }
+
 
             response = requests.post(
                 "https://api.apipod.ai/v1/videos/generations",
@@ -170,12 +178,15 @@ paths:
                 json=payload,
                 timeout=60,
             )
+
             response.raise_for_status()
+
             print(response.json())
         - lang: Go
           label: Go
-          source: |-
+          source: >-
             package main
+
 
             import (
                 "bytes"
@@ -185,13 +196,17 @@ paths:
                 "os"
             )
 
+
             func main() {
-                payload := map[string]any{
-                    "model":        "minimax-h3-lite-t2v",
-                    "prompt":       "A sleek bullet train glides along an elevated coastal viaduct at dusk, warm city lights reflecting off calm water, wide cinematic shot.",
-                    "resolution":   "768P",
-                    "duration":     15,
-                    "aspect_ratio": "16:9",
+                payload := map[string]any{}
+                if err := json.Unmarshal([]byte(`{
+              "model": "minimax-h3-lite-t2v",
+              "prompt": "A cinematic tracking shot through a rain-soaked neon street, realistic motion, synchronized ambient sound.",
+              "duration": 5,
+              "resolution": "768P",
+              "aspect_ratio": "16:9"
+            }`), &payload); err != nil {
+                    panic(err)
                 }
                 body, err := json.Marshal(payload)
                 if err != nil {
@@ -214,20 +229,24 @@ paths:
             }
         - lang: Rust
           label: Rust
-          source: |-
+          source: >-
             use reqwest::Client;
+
             use serde_json::json;
+
             use std::env;
 
+
             #[tokio::main]
+
             async fn main() -> Result<(), Box<dyn std::error::Error>> {
                 let payload = json!({
-                    "model": "minimax-h3-lite-t2v",
-                    "prompt": "A sleek bullet train glides along an elevated coastal viaduct at dusk, warm city lights reflecting off calm water, wide cinematic shot.",
-                    "resolution": "768P",
-                    "duration": 15,
-                    "aspect_ratio": "16:9"
-                });
+              "model": "minimax-h3-lite-t2v",
+              "prompt": "A cinematic tracking shot through a rain-soaked neon street, realistic motion, synchronized ambient sound.",
+              "duration": 5,
+              "resolution": "768P",
+              "aspect_ratio": "16:9"
+            });
                 let response = Client::new()
                     .post("https://api.apipod.ai/v1/videos/generations")
                     .bearer_auth(env::var("APIPOD_API_KEY")?)
@@ -241,25 +260,30 @@ paths:
             }
         - lang: JavaScript
           label: JavaScript
-          source: |-
-            const response = await fetch("https://api.apipod.ai/v1/videos/generations", {
+          source: >-
+            const response = await
+            fetch("https://api.apipod.ai/v1/videos/generations", {
               method: "POST",
               headers: {
                 Authorization: `Bearer ${process.env.APIPOD_API_KEY}`,
                 "Content-Type": "application/json",
               },
-              body: JSON.stringify({
-                model: "minimax-h3-lite-t2v",
-                prompt: "A sleek bullet train glides along an elevated coastal viaduct at dusk, warm city lights reflecting off calm water, wide cinematic shot.",
-                resolution: "768P",
-                duration: 15,
-                aspect_ratio: "16:9",
-              }),
+              body: JSON.stringify(
+              {
+                "model": "minimax-h3-lite-t2v",
+                "prompt": "A cinematic tracking shot through a rain-soaked neon street, realistic motion, synchronized ambient sound.",
+                "duration": 5,
+                "resolution": "768P",
+                "aspect_ratio": "16:9"
+              }
+              ),
             });
+
 
             if (!response.ok) {
               throw new Error(`APIPod request failed: ${response.status} ${await response.text()}`);
             }
+
 
             console.log(await response.json());
 components:

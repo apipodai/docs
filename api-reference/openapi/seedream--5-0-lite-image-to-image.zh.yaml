@@ -4,7 +4,8 @@ info:
   version: 1.0.0
   description: Seedream 5.0 Lite Edit 是 APIPod 在 Seedream 5
     系列中开放的效率型图片编辑路由，用于参考图引导和保持主体一致性的图像修改。在 APIPod 中，公开模型 ID 为
-    seedream-5.0-lite-edit，支持图片生成与编辑；接受文本、图片输入，并通过异步图片任务返回结果。
+    seedream-5.0-lite-edit，支持图片生成与编辑；接受文本、图片输入，并通过异步图片任务返回结果。当前 APIPod
+    模型目录将其标记为离线。
 servers:
   - url: https://api.apipod.ai
     description: 生产环境
@@ -14,7 +15,8 @@ paths:
       summary: 创建生成任务
       description: Seedream 5.0 Lite Edit 是 APIPod 在 Seedream 5
         系列中开放的效率型图片编辑路由，用于参考图引导和保持主体一致性的图像修改。在 APIPod 中，公开模型 ID 为
-        seedream-5.0-lite-edit，支持图片生成与编辑；接受文本、图片输入，并通过异步图片任务返回结果。
+        seedream-5.0-lite-edit，支持图片生成与编辑；接受文本、图片输入，并通过异步图片任务返回结果。当前 APIPod
+        模型目录将其标记为离线。
       operationId: create-seedream-5-0-lite-image-to-image
       tags:
         - Seedream 5.0 Lite Image to Image
@@ -25,36 +27,36 @@ paths:
         content:
           application/json:
             schema:
-              type: object
-              title: Seedream 5.0 Lite Edit
+              description: ""
               properties:
                 model:
-                  type: string
-                  title: Model ID
                   description: APIPod 公开模型 ID。
+                  title: Model ID
+                  type: string
                   const: seedream-5.0-lite-edit
                 prompt:
-                  type: string
+                  description: 描述需要编辑的图片内容与修改指令。 最大字符串长度：2000。 最小字符串长度：null。
+                  enum: []
                   title: Prompt
-                  description: 生成或编辑指令。 最大字符串长度：2000。
+                  type: string
                 image_urls:
-                  type: array
+                  description: 可公开访问的源图片或参考图 URL。
+                  enum: []
                   title: Image Urls
+                  type: array
                   items:
                     type: string
-                  description: 可公开访问的源图片或参考图 URL。
                 quality:
-                  type: string
-                  title: Quality
-                  description: 输出质量或图片分辨率档位。
+                  default: 2K
+                  description: 输出质量或图片分辨率档位。 最大字符串长度：null。 最小字符串长度：null。
                   enum:
                     - 2K
                     - 3K
-                  default: 2K
-                aspect_ratio:
+                  title: Quality
                   type: string
-                  title: Aspect Ratio
-                  description: 输出宽高比。
+                aspect_ratio:
+                  default: 1:1
+                  description: 输出宽高比。 最大字符串长度：null。 最小字符串长度：null。
                   enum:
                     - 1:1
                     - 2:3
@@ -64,11 +66,14 @@ paths:
                     - 16:9
                     - 9:16
                     - 21:9
-                  default: 1:1
+                  title: Aspect Ratio
+                  type: string
               required:
                 - model
                 - prompt
                 - image_urls
+              title: Seedream 5.0 Lite Edit
+              type: object
             example:
               model: seedream-5.0-lite-edit
               prompt: Animate the subject with a slow camera push-in, natural motion, and soft
@@ -83,28 +88,38 @@ paths:
           content:
             application/json:
               schema:
-                type: object
-                title: Task Submit Response
                 description: Standard response for task submission
+                example:
+                  code: 200
+                  data:
+                    task_id: ea481e2e-4900-4f68-bf6b-f32416ff10b3
+                  message: success
                 properties:
                   code:
-                    type: integer
                     description: HTTP 状态码。
+                    example: 200
+                    type: integer
                   data:
-                    type: object
-                    title: Task Submit Data
                     description: 响应数据。
                     properties:
                       task_id:
-                        type: string
                         description: 用于查询任务状态的 APIPod 任务 ID。
+                        example: ea481e2e-4900-4f68-bf6b-f32416ff10b3
+                        type: string
+                    required:
+                      - task_id
+                    title: Task Submit Data
+                    type: object
                   message:
-                    type: string
                     description: 响应消息。
+                    example: success
+                    type: string
                 required:
                   - code
                   - message
                   - data
+                title: Task Submit Response
+                type: object
               example:
                 code: 200
                 message: success

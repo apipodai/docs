@@ -2,9 +2,9 @@ openapi: 3.1.0
 info:
   title: Seedance 2.5 Flash Video Extend API
   version: 1.0.0
-  description: Seedance 2.5 Flash 视频延长将全模态参考子任务固定为视频延长：传入源视频并描述向前或向后延续；输出 4-30
-    秒，画幅自动跟随源视频（不可设置，传入忽略）。子任务参数限制在提交时同步校验，不再异步报错。在 APIPod 中，公开模型 ID 为
-    seedance-2.5-flash-extend，并通过异步视频任务返回结果。
+  description: Seedance 2.5 Flash 视频延长把上游全模态参考子任务固定为视频延长：传入源视频并描述延续方向（向前或向后），输出
+    4-30 秒、480P 或 720P，画幅 adaptive。在 APIPod 中，公开模型 ID 为
+    seedance-2.5-flash-extend，支持视频到视频；接受文本、图片、音频、视频输入，并通过异步视频任务返回结果。
 servers:
   - url: https://api.apipod.ai
     description: 生产环境
@@ -12,10 +12,10 @@ paths:
   /v1/videos/generations:
     post:
       summary: 创建生成任务
-      description: Seedance 2.5 Flash 视频延长将全模态参考子任务固定为视频延长：传入源视频并描述向前或向后延续；输出 4-30
-        秒，画幅自动跟随源视频（不可设置，传入忽略）。子任务参数限制在提交时同步校验，不再异步报错。在 APIPod 中，公开模型 ID 为
-        seedance-2.5-flash-extend，并通过异步视频任务返回结果。
-      operationId: create-seedance-2-5-video-extend
+      description: Seedance 2.5 Flash 视频延长把上游全模态参考子任务固定为视频延长：传入源视频并描述延续方向（向前或向后），输出
+        4-30 秒、480P 或 720P，画幅 adaptive。在 APIPod 中，公开模型 ID 为
+        seedance-2.5-flash-extend，支持视频到视频；接受文本、图片、音频、视频输入，并通过异步视频任务返回结果。
+      operationId: create-seedance-2-5-flash-video-extend
       tags:
         - Seedance 2.5 Flash Video Extend
       security:
@@ -25,86 +25,71 @@ paths:
         content:
           application/json:
             schema:
-              type: object
-              title: Seedance 2.5 Flash Video Extend
+              description: ""
               properties:
                 model:
-                  type: string
-                  title: Model ID
                   description: APIPod 公开模型 ID。
+                  title: Model ID
+                  type: string
                   const: seedance-2.5-flash-extend
                 prompt:
-                  type: string
+                  description: 生成或编辑指令。 最大字符串长度：30000。 最小字符串长度：1。
+                  enum: []
                   title: Prompt
-                  description: 生成或编辑指令。 最大字符串长度：30000。
+                  type: string
                 image_urls:
-                  type: array
+                  description: 可公开访问的源图片或参考图 URL。
+                  enum: []
                   title: Image Urls
-                  description: 可公开访问的源图片或参考图 URL。 最多项目数：10。
+                  type: array
                   items:
                     type: string
                 video_urls:
-                  type: array
-                  title: Video Urls
-                  description: 可公开访问的参考视频 URL。 最少项目数：1。 最多项目数：5。
+                  description: 可公开访问的参考视频 URL。
+                  enum: []
                   items:
                     type: string
-                audio_urls:
+                  title: Video Urls
                   type: array
+                audio_urls:
+                  description: 可公开访问的参考音频 URL。
+                  enum: []
                   title: Audio Urls
-                  description: 可公开访问的参考音频 URL。 最多项目数：5。
+                  type: array
                   items:
                     type: string
                 duration:
-                  type: integer
-                  title: Duration
-                  description: 视频时长，单位为秒。 最小值：4。 最大值：30。
-                  enum:
-                    - 4
-                    - 5
-                    - 6
-                    - 7
-                    - 8
-                    - 9
-                    - 10
-                    - 11
-                    - 12
-                    - 13
-                    - 14
-                    - 15
-                    - 16
-                    - 17
-                    - 18
-                    - 19
-                    - 20
-                    - 21
-                    - 22
-                    - 23
-                    - 24
-                    - 25
-                    - 26
-                    - 27
-                    - 28
-                    - 29
-                    - 30
                   default: 4
+                  description: 视频时长，单位为秒。 最小值：4。 最大值：30。
+                  enum: []
+                  title: Duration
+                  type: integer
                 resolution:
-                  type: string
-                  title: Resolution
+                  default: 720p
                   description: 输出分辨率档位。
                   enum:
                     - 480p
                     - 720p
-                  default: 720p
+                  title: Resolution
+                  type: string
                 generate_audio:
-                  type: boolean
-                  title: Generate Audio
-                  description: 为视频生成同步音频。
                   default: true
+                  description: 为视频生成同步音频。
+                  enum: []
+                  title: Generate Audio
+                  type: boolean
+                web_search:
+                  default: false
+                  description: 在通道支持时允许检索实时信息。
+                  enum: []
+                  title: Web Search
+                  type: boolean
               required:
                 - model
                 - prompt
                 - video_urls
+              title: Seedance 2.5 Flash Video Extend API
+              type: object
             example:
               model: seedance-2.5-flash-extend
               prompt: A cinematic tracking shot through a rain-soaked neon street, realistic
@@ -120,33 +105,38 @@ paths:
           content:
             application/json:
               schema:
-                type: object
-                title: Task Submit Response
                 description: Standard response for task submission
+                example:
+                  code: 200
+                  data:
+                    task_id: video-task-abc123
+                  message: success
                 properties:
                   code:
-                    type: integer
                     description: HTTP 状态码。
+                    example: 200
+                    type: integer
                   data:
-                    type: object
-                    title: Task Submit Data
                     description: 响应数据。
                     properties:
                       task_id:
-                        type: string
                         description: 用于查询任务状态的 APIPod 任务 ID。
+                        example: video-task-abc123
+                        type: string
+                    required:
+                      - task_id
+                    title: Task Submit Data
+                    type: object
                   message:
-                    type: string
                     description: 响应消息。
+                    example: success
+                    type: string
                 required:
                   - code
                   - message
                   - data
-                example:
-                  code: 200
-                  message: success
-                  data:
-                    task_id: vid_task_01JEXAMPLE
+                title: Task Submit Response
+                type: object
               example:
                 code: 200
                 message: success

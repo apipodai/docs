@@ -2,12 +2,14 @@ openapi: 3.1.0
 info:
   title: Nano Banana 2 Lite API
   version: 1.0.0
-  description: Nano Banana 2 Lite is the ultra-fast, low-cost tier of Google's
-    Nano Banana 2 image generation family. In APIPod, the public model ID is
-    nano-banana-2-lite. It generates and edits images at 1K resolution only,
-    supports the ten standard aspect ratios (banner ratios 1:4, 4:1, 1:8, 8:1
-    are exclusive to nano-banana-2), accepts text and up to 14 image inputs, and
-    returns results through asynchronous image tasks.
+  description: Nano Banana 2 Lite (Gemini 3.1 Flash Lite Image) is the ultra-fast,
+    low-cost tier of Google's Nano Banana 2 image generation family. It
+    generates and edits images at 1K resolution with the lowest latency in the
+    family, making it ideal for high-concurrency real-time scenarios such as
+    stickers, recoloring and background changes. In APIPod, the public model ID
+    is nano-banana-2-lite. It supports text-to-image and image generation and
+    editing, accepts text and image inputs, and returns results through
+    asynchronous image tasks.
 servers:
   - url: https://api.apipod.ai
     description: Production
@@ -15,12 +17,14 @@ paths:
   /v1/images/generations:
     post:
       summary: Create Generation Task
-      description: Nano Banana 2 Lite is the ultra-fast, low-cost tier of Google's
-        Nano Banana 2 image generation family. In APIPod, the public model ID is
-        nano-banana-2-lite. It generates and edits images at 1K resolution only,
-        supports the ten standard aspect ratios (banner ratios 1:4, 4:1, 1:8,
-        8:1 are exclusive to nano-banana-2), accepts text and up to 14 image
-        inputs, and returns results through asynchronous image tasks.
+      description: Nano Banana 2 Lite (Gemini 3.1 Flash Lite Image) is the ultra-fast,
+        low-cost tier of Google's Nano Banana 2 image generation family. It
+        generates and edits images at 1K resolution with the lowest latency in
+        the family, making it ideal for high-concurrency real-time scenarios
+        such as stickers, recoloring and background changes. In APIPod, the
+        public model ID is nano-banana-2-lite. It supports text-to-image and
+        image generation and editing, accepts text and image inputs, and returns
+        results through asynchronous image tasks.
       operationId: create-nano-banana-nano-banana-2-lite
       tags:
         - Nano Banana 2 Lite
@@ -31,27 +35,29 @@ paths:
         content:
           application/json:
             schema:
-              type: object
-              title: Nano Banana 2 Lite
+              description: ""
               properties:
                 model:
-                  type: string
-                  title: Model ID
                   description: Public APIPod model ID.
+                  title: Model ID
+                  type: string
                   const: nano-banana-2-lite
                 prompt:
-                  type: string
-                  title: Prompt
                   description: Describe the content of the image to be generated.
+                  enum: []
                   maxLength: 3993
+                  minLength: null
+                  title: Prompt
+                  type: string
                 image_urls:
-                  type: array
+                  description: ""
+                  enum: []
                   title: Input Images
+                  type: array
                   items:
                     type: string
                 aspect_ratio:
-                  type: string
-                  title: Aspect Ratio
+                  default: 1:1
                   description: the generated image's width and height aspect ratio.
                   enum:
                     - 1:1
@@ -64,17 +70,24 @@ paths:
                     - 9:16
                     - 16:9
                     - 21:9
-                  default: 1:1
-                quality:
+                  maxLength: null
+                  minLength: null
+                  title: Aspect Ratio
                   type: string
-                  title: Quality
+                quality:
+                  default: 1K
                   description: Output image resolution.
                   enum:
                     - 1K
-                  default: 1K
+                  maxLength: null
+                  minLength: null
+                  title: Quality
+                  type: string
               required:
                 - model
                 - prompt
+              title: Nano Banana 2 Lite
+              type: object
             example:
               model: nano-banana-2-lite
               prompt: A premium product photograph on a dark studio set, precise typography,
@@ -87,26 +100,38 @@ paths:
           content:
             application/json:
               schema:
-                type: object
-                title: Task Submit Response
                 description: Standard response for task submission
+                example:
+                  code: 200
+                  data:
+                    task_id: ea481e2e-4900-4f68-bf6b-f32416ff10b3
+                  message: success
                 properties:
                   code:
+                    description: ""
+                    example: 200
                     type: integer
                   data:
-                    type: object
-                    title: Task Submit Data
                     description: Data content for task submission
                     properties:
                       task_id:
-                        type: string
                         description: generatation task id
+                        example: ea481e2e-4900-4f68-bf6b-f32416ff10b3
+                        type: string
+                    required:
+                      - task_id
+                    title: Task Submit Data
+                    type: object
                   message:
+                    description: ""
+                    example: success
                     type: string
                 required:
                   - code
                   - message
                   - data
+                title: Task Submit Response
+                type: object
               example:
                 code: 200
                 message: success

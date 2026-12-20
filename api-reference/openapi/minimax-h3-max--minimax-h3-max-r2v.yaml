@@ -2,7 +2,12 @@ openapi: 3.1.0
 info:
   title: MiniMax H3 Max Reference to Video API
   version: 1.0.0
-  description: Multimodal Reference to Video combining up to 12 reference images, videos, and audio clips at 480P, 768P, or 1080P. In APIPod, the public model ID is minimax-h3-max-r2v.
+  description: MiniMax H3 Reference to Video is a dedicated mode in MiniMax's
+    multimodal H3 video family that combines image, video, and audio references.
+    APIPod currently exposes a 768P or 2K, 4-to-15-second asynchronous contract
+    for this family. In APIPod, the public model ID is minimax-h3-max-r2v. It
+    supports reference-to-video, accepts text, image, video and audio inputs,
+    and returns results through asynchronous video tasks.
 servers:
   - url: https://api.apipod.ai
     description: Production
@@ -10,7 +15,13 @@ paths:
   /v1/videos/generations:
     post:
       summary: Create Generation Task
-      description: Combine up to 12 total reference images, videos, and audio clips cited as Image 1, Video 1, Audio 1 in prompt. Public model ID is minimax-h3-max-r2v.
+      description: MiniMax H3 Reference to Video is a dedicated mode in MiniMax's
+        multimodal H3 video family that combines image, video, and audio
+        references. APIPod currently exposes a 768P or 2K, 4-to-15-second
+        asynchronous contract for this family. In APIPod, the public model ID is
+        minimax-h3-max-r2v. It supports reference-to-video, accepts text, image,
+        video and audio inputs, and returns results through asynchronous video
+        tasks.
       operationId: create-minimax-h3-max-minimax-h3-max-r2v
       tags:
         - MiniMax H3 Max Reference to Video
@@ -21,64 +32,91 @@ paths:
         content:
           application/json:
             schema:
-              type: object
-              title: MiniMax H3 Max Reference to Video
+              description: ""
               properties:
                 model:
-                  type: string
-                  title: Model ID
-                  description: Public APIPod model ID.
                   const: minimax-h3-max-r2v
-                prompt:
+                  description: Public APIPod model ID.
+                  title: Model ID
                   type: string
-                  title: Prompt
-                  description: Refer to assets by modality and 1-based order (Image 1, Image 2, Video 1, Audio 1).
-                  minLength: 1
+                prompt:
+                  description: Text prompt referencing assets as Image 1, Image 2, Video 1, Audio
+                    1, etc.
                   maxLength: 7000
+                  minLength: 1
+                  title: Prompt
+                  type: string
                 image_urls:
-                  type: array
-                  title: Reference Images
-                  description: Subject/style reference image URLs. Combined images, videos, and audios must be <= 12.
+                  description: Subject/style reference image URLs. Combined images, videos, and
+                    audios must not exceed 12 files.
                   items:
                     type: string
                   maxItems: 12
-                video_urls:
+                  title: Reference Images
                   type: array
-                  title: Reference Videos
+                video_urls:
                   description: Motion/reference video URLs (2-15s each, combined <= 15s).
                   items:
                     type: string
                   maxItems: 12
-                audio_urls:
+                  title: Reference Videos
                   type: array
-                  title: Reference Audios
-                  description: Reference audio URLs (2-15s each, combined <= 15s). Mutually exclusive with target_audio_url.
+                audio_urls:
+                  description: Reference audio URLs (2-15s each, combined <= 15s). Cannot be
+                    combined with target_audio_url.
                   items:
                     type: string
                   maxItems: 12
+                  title: Reference Audios
+                  type: array
                 target_audio_url:
+                  description: Optional audio clip (>=2s, max 15 MB) pinned as output soundtrack.
+                    Cannot be combined with reference audio_urls.
+                  title: Target Audio (Optional)
                   type: string
-                  title: Target Audio URL
-                  description: Optional audio clip (>=2s, max 15 MB) pinned as the output soundtrack. Cannot be combined with audio_urls.
+                prompt_expansion_mode:
+                  default: balanced
+                  description: disabled skips prompt expansion; balanced rewrites in ~1s; quality
+                    spends up to ~30s on a richer prompt.
+                  enum:
+                    - disabled
+                    - balanced
+                    - quality
+                  title: Prompt Expansion
+                  type: string
                 duration:
-                  type: integer
-                  title: Duration
-                  description: Video length in seconds (1-15). Use at least 2s when target_audio_url is provided.
-                  minimum: 1
-                  maximum: 15
                   default: 5
+                  description: Video duration in seconds (1-15). Use at least 2s when
+                    target_audio_url is provided.
+                  enum:
+                    - 1
+                    - 2
+                    - 3
+                    - 4
+                    - 5
+                    - 6
+                    - 7
+                    - 8
+                    - 9
+                    - 10
+                    - 11
+                    - 12
+                    - 13
+                    - 14
+                    - 15
+                  title: Duration
+                  type: integer
                 resolution:
-                  type: string
-                  title: Resolution
+                  default: 768P
                   description: Native 480P/768P generation resolution or 1080P latent refinement.
                   enum:
                     - 480P
                     - 768P
                     - 1080P
-                  default: 768P
-                aspect_ratio:
+                  title: Resolution
                   type: string
-                  title: Aspect Ratio
+                aspect_ratio:
+                  default: adaptive
                   description: Output aspect ratio. Default adaptive follows reference assets.
                   enum:
                     - adaptive
@@ -88,60 +126,68 @@ paths:
                     - 1:1
                     - 3:4
                     - 9:16
-                  default: adaptive
-                prompt_expansion_mode:
+                  title: Aspect Ratio
                   type: string
-                  title: Prompt Expansion Mode
-                  description: disabled skips prompt expansion; balanced rewrites in ~1s; quality spends up to ~30s on a richer prompt.
-                  enum:
-                    - disabled
-                    - balanced
-                    - quality
-                  default: balanced
                 seed:
-                  type: integer
+                  description: Random seed. A random seed is selected when omitted.
                   title: Seed
-                  description: Optional random seed.
-                callback_url:
-                  type: string
-                  title: Callback URL
-                  description: Optional webhook URL to receive task completion notifications.
+                  type: integer
               required:
                 - model
                 - prompt
+              title: MiniMax H3 Max Reference to Video
+              type: object
             example:
               model: minimax-h3-max-r2v
-              prompt: Image 1 is the female protagonist. Image 2 is her small dog. Keep both consistent as they walk through a sunlit garden.
+              prompt: A cinematic tracking shot through a rain-soaked neon street, realistic
+                motion, synchronized ambient sound.
               image_urls:
-                - https://cdn.example.com/protagonist.jpg
-                - https://cdn.example.com/dog.jpg
+                - https://cdn.example.com/reference-1.jpg
+              video_urls:
+                - https://cdn.example.com/reference.mp4
+              audio_urls:
+                - https://cdn.example.com/reference.mp3
               duration: 5
               resolution: 768P
               aspect_ratio: adaptive
-              prompt_expansion_mode: balanced
       responses:
         "200":
           description: Task accepted
           content:
             application/json:
               schema:
-                type: object
-                title: Task Submit Response
+                description: Standard response for task submission
+                example:
+                  code: 200
+                  data:
+                    task_id: video-task-abc123
+                  message: success
                 properties:
                   code:
+                    description: ""
+                    example: 200
                     type: integer
                   data:
-                    type: object
+                    description: Data content for task submission
                     properties:
                       task_id:
-                        type: string
                         description: generation task id
+                        example: video-task-abc123
+                        type: string
+                    required:
+                      - task_id
+                    title: Task Submit Data
+                    type: object
                   message:
+                    description: ""
+                    example: success
                     type: string
                 required:
                   - code
                   - message
                   - data
+                title: Task Submit Response
+                type: object
               example:
                 code: 200
                 message: success
@@ -150,70 +196,200 @@ paths:
       x-codeSamples:
         - lang: Shell
           label: cURL
-          source: |-
+          source: >-
             curl https://api.apipod.ai/v1/videos/generations \
               -H "Authorization: Bearer $APIPOD_API_KEY" \
               -H "Content-Type: application/json" \
               -d '{
               "model": "minimax-h3-max-r2v",
-              "prompt": "Image 1 is the female protagonist. Image 2 is her small dog. Keep both consistent as they walk through a sunlit garden.",
+              "prompt": "A cinematic tracking shot through a rain-soaked neon street, realistic motion, synchronized ambient sound.",
               "image_urls": [
-                "https://cdn.example.com/protagonist.jpg",
-                "https://cdn.example.com/dog.jpg"
+                "https://cdn.example.com/reference-1.jpg"
+              ],
+              "video_urls": [
+                "https://cdn.example.com/reference.mp4"
+              ],
+              "audio_urls": [
+                "https://cdn.example.com/reference.mp3"
               ],
               "duration": 5,
               "resolution": "768P",
-              "aspect_ratio": "adaptive",
-              "prompt_expansion_mode": "balanced"
+              "aspect_ratio": "adaptive"
             }'
         - lang: Python
           label: Python
-          source: |-
-            import os, requests
+          source: >-
+            import os
 
-            res = requests.post(
+            import requests
+
+
+            payload = {
+              "model": "minimax-h3-max-r2v",
+              "prompt": "A cinematic tracking shot through a rain-soaked neon street, realistic motion, synchronized ambient sound.",
+              "image_urls": [
+                "https://cdn.example.com/reference-1.jpg"
+              ],
+              "video_urls": [
+                "https://cdn.example.com/reference.mp4"
+              ],
+              "audio_urls": [
+                "https://cdn.example.com/reference.mp3"
+              ],
+              "duration": 5,
+              "resolution": "768P",
+              "aspect_ratio": "adaptive"
+            }
+
+
+            response = requests.post(
                 "https://api.apipod.ai/v1/videos/generations",
-                headers={"Authorization": f"Bearer {os.environ['APIPOD_API_KEY']}"},
-                json={
-                    "model": "minimax-h3-max-r2v",
-                    "prompt": "Image 1 is the female protagonist. Image 2 is her small dog. Keep both consistent as they walk through a sunlit garden.",
-                    "image_urls": [
-                        "https://cdn.example.com/protagonist.jpg",
-                        "https://cdn.example.com/dog.jpg",
-                    ],
-                    "duration": 5,
-                    "resolution": "768P",
-                    "aspect_ratio": "adaptive",
-                    "prompt_expansion_mode": "balanced",
+                headers={
+                    "Authorization": f"Bearer {os.environ['APIPOD_API_KEY']}",
+                    "Content-Type": "application/json",
                 },
+                json=payload,
+                timeout=60,
             )
-            print(res.json())
+
+            response.raise_for_status()
+
+            print(response.json())
+        - lang: Go
+          label: Go
+          source: >-
+            package main
+
+
+            import (
+                "bytes"
+                "encoding/json"
+                "fmt"
+                "net/http"
+                "os"
+            )
+
+
+            func main() {
+                payload := map[string]any{}
+                if err := json.Unmarshal([]byte(`{
+              "model": "minimax-h3-max-r2v",
+              "prompt": "A cinematic tracking shot through a rain-soaked neon street, realistic motion, synchronized ambient sound.",
+              "image_urls": [
+                "https://cdn.example.com/reference-1.jpg"
+              ],
+              "video_urls": [
+                "https://cdn.example.com/reference.mp4"
+              ],
+              "audio_urls": [
+                "https://cdn.example.com/reference.mp3"
+              ],
+              "duration": 5,
+              "resolution": "768P",
+              "aspect_ratio": "adaptive"
+            }`), &payload); err != nil {
+                    panic(err)
+                }
+                body, err := json.Marshal(payload)
+                if err != nil {
+                    panic(err)
+                }
+
+                req, err := http.NewRequest(http.MethodPost, "https://api.apipod.ai/v1/videos/generations", bytes.NewReader(body))
+                if err != nil {
+                    panic(err)
+                }
+                req.Header.Set("Authorization", "Bearer "+os.Getenv("APIPOD_API_KEY"))
+                req.Header.Set("Content-Type", "application/json")
+
+                resp, err := http.DefaultClient.Do(req)
+                if err != nil {
+                    panic(err)
+                }
+                defer resp.Body.Close()
+                fmt.Println(resp.Status)
+            }
+        - lang: Rust
+          label: Rust
+          source: >-
+            use reqwest::Client;
+
+            use serde_json::json;
+
+            use std::env;
+
+
+            #[tokio::main]
+
+            async fn main() -> Result<(), Box<dyn std::error::Error>> {
+                let payload = json!({
+              "model": "minimax-h3-max-r2v",
+              "prompt": "A cinematic tracking shot through a rain-soaked neon street, realistic motion, synchronized ambient sound.",
+              "image_urls": [
+                "https://cdn.example.com/reference-1.jpg"
+              ],
+              "video_urls": [
+                "https://cdn.example.com/reference.mp4"
+              ],
+              "audio_urls": [
+                "https://cdn.example.com/reference.mp3"
+              ],
+              "duration": 5,
+              "resolution": "768P",
+              "aspect_ratio": "adaptive"
+            });
+                let response = Client::new()
+                    .post("https://api.apipod.ai/v1/videos/generations")
+                    .bearer_auth(env::var("APIPOD_API_KEY")?)
+                    .json(&payload)
+                    .send()
+                    .await?
+                    .error_for_status()?;
+
+                println!("{}", response.text().await?);
+                Ok(())
+            }
         - lang: JavaScript
           label: JavaScript
-          source: |-
-            const res = await fetch("https://api.apipod.ai/v1/videos/generations", {
+          source: >-
+            const response = await
+            fetch("https://api.apipod.ai/v1/videos/generations", {
               method: "POST",
               headers: {
                 Authorization: `Bearer ${process.env.APIPOD_API_KEY}`,
                 "Content-Type": "application/json",
               },
-              body: JSON.stringify({
-                model: "minimax-h3-max-r2v",
-                prompt: "Image 1 is the female protagonist. Image 2 is her small dog. Keep both consistent as they walk through a sunlit garden.",
-                image_urls: [
-                  "https://cdn.example.com/protagonist.jpg",
-                  "https://cdn.example.com/dog.jpg",
+              body: JSON.stringify(
+              {
+                "model": "minimax-h3-max-r2v",
+                "prompt": "A cinematic tracking shot through a rain-soaked neon street, realistic motion, synchronized ambient sound.",
+                "image_urls": [
+                  "https://cdn.example.com/reference-1.jpg"
                 ],
-                duration: 5,
-                resolution: "768P",
-                aspect_ratio: "adaptive",
-                prompt_expansion_mode: "balanced",
-              }),
+                "video_urls": [
+                  "https://cdn.example.com/reference.mp4"
+                ],
+                "audio_urls": [
+                  "https://cdn.example.com/reference.mp3"
+                ],
+                "duration": 5,
+                "resolution": "768P",
+                "aspect_ratio": "adaptive"
+              }
+              ),
             });
-            console.log(await res.json());
+
+
+            if (!response.ok) {
+              throw new Error(`APIPod request failed: ${response.status} ${await response.text()}`);
+            }
+
+
+            console.log(await response.json());
 components:
   securitySchemes:
     bearerAuth:
       type: http
       scheme: bearer
-      description: APIPod API Key (`sk-...`)
+      bearerFormat: APIPod API key
+      description: Use your APIPod API key as a Bearer token in the Authorization header.

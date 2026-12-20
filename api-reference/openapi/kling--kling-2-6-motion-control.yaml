@@ -31,38 +31,44 @@ paths:
         content:
           application/json:
             schema:
-              type: object
-              title: Kling 2.6 Motion Control
+              description: ""
               properties:
                 model:
-                  type: string
-                  title: Model ID
                   description: Public APIPod model ID.
+                  title: Model ID
+                  type: string
                   const: kling-2.6-motion-control
                 prompt:
-                  type: string
-                  title: Prompt
                   description: "A text description of the desired output. "
+                  enum: []
                   maxLength: 2500
-                image_url:
+                  minLength: null
+                  title: Prompt
                   type: string
-                  title: Reference image
+                image_url:
+                  default: ""
                   description: Reference image. The characters, backgrounds, and other elements in
                     the generated video are based on the reference image.
                     Supports .jpg/.jpeg/.png, max 10MB, size needs to be greater
                     than 300px, aspect ratio 2:5 to 5:2.
-                  default: ""
-                video_url:
+                  enum: []
+                  maxLength: null
+                  minLength: null
+                  title: Reference image
                   type: string
-                  title: Reference video
+                video_url:
+                  default: ""
                   description: Reference video. The character actions in the generated video are
                     consistent with the reference video. Supports .mp4/.mov, max
                     100MB, 3-30 seconds duration depending on
                     character_orientation.
-                  default: ""
-                character_orientation:
+                  enum: []
+                  maxLength: null
+                  minLength: null
+                  title: Reference video
                   type: string
-                  title: Character Orientation
+                character_orientation:
+                  default: image
                   description: "Generate the orientation of the characters in the video. 'image':
                     same orientation as the person in the picture (max 10s
                     video). 'video': consistent with the orientation of the
@@ -70,25 +76,33 @@ paths:
                   enum:
                     - image
                     - video
-                  default: image
-                keep_original_sound:
-                  type: boolean
-                  title: Keep Original Sound
-                  description: Whether to keep the original audio of the video.
-                  default: true
-                quality:
+                  maxLength: null
+                  minLength: null
+                  title: Character Orientation
                   type: string
-                  title: Video Quallity
+                keep_original_sound:
+                  default: true
+                  description: Whether to keep the original audio of the video.
+                  enum: []
+                  title: Keep Original Sound
+                  type: boolean
+                quality:
+                  default: std
                   description: Quality of generating videos.
                   enum:
                     - std
                     - pro
-                  default: std
+                  maxLength: null
+                  minLength: null
+                  title: Video Quallity
+                  type: string
               required:
                 - model
                 - prompt
                 - image_url
                 - video_url
+              title: Kling 2.6 Motion Control
+              type: object
             example:
               model: kling-2.6-motion-control
               prompt: A cinematic tracking shot through a rain-soaked neon street, realistic
@@ -102,26 +116,38 @@ paths:
           content:
             application/json:
               schema:
-                type: object
-                title: Task Submit Response
                 description: Standard response for task submission
+                example:
+                  code: 200
+                  data:
+                    task_id: video-task-abc123
+                  message: success
                 properties:
                   code:
+                    description: ""
+                    example: 200
                     type: integer
                   data:
-                    type: object
-                    title: Task Submit Data
                     description: Data content for task submission
                     properties:
                       task_id:
-                        type: string
                         description: generatation task id
+                        example: video-task-abc123
+                        type: string
+                    required:
+                      - task_id
+                    title: Task Submit Data
+                    type: object
                   message:
+                    description: ""
+                    example: success
                     type: string
                 required:
                   - code
                   - message
                   - data
+                title: Task Submit Response
+                type: object
               example:
                 code: 200
                 message: success

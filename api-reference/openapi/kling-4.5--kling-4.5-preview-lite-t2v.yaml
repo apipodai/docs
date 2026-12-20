@@ -2,11 +2,12 @@ openapi: 3.1.0
 info:
   title: Kling 4.5 Preview Lite Text to Video API
   version: 1.0.0
-  description: Special-offer Kling 4.5 preview Text-to-Video API generating 4-45
-    second silent clips at 480p ($0.04/s) or 1080p ($0.12/s) across 6 aspect
-    ratios. In APIPod, the public model ID is kling-4.5-preview-lite-t2v. It
-    supports text-to-video, accepts text inputs, and returns results through
-    asynchronous video tasks.
+  description: Kling 4.5 Preview Lite Text to Video generates 4 to 45 second
+    silent cinematic clips from prompts up to 16,000 characters at 480p
+    ($0.04/s) or 1080p ($0.12/s), supporting six aspect ratios (16:9, 9:16, 4:3,
+    3:4, 1:1, 21:9) and optional negative_prompt. In APIPod, the public model ID
+    is kling-4.5-preview-lite-t2v. It supports text-to-video, accepts text
+    inputs, and returns results through asynchronous video tasks.
 servers:
   - url: https://api.apipod.ai
     description: Production
@@ -14,11 +15,13 @@ paths:
   /v1/videos/generations:
     post:
       summary: Create Generation Task
-      description: Special-offer Kling 4.5 preview Text-to-Video API generating 4-45
-        second silent clips at 480p ($0.04/s) or 1080p ($0.12/s) across 6 aspect
-        ratios. In APIPod, the public model ID is kling-4.5-preview-lite-t2v. It
-        supports text-to-video, accepts text inputs, and returns results through
-        asynchronous video tasks.
+      description: Kling 4.5 Preview Lite Text to Video generates 4 to 45 second
+        silent cinematic clips from prompts up to 16,000 characters at 480p
+        ($0.04/s) or 1080p ($0.12/s), supporting six aspect ratios (16:9, 9:16,
+        4:3, 3:4, 1:1, 21:9) and optional negative_prompt. In APIPod, the public
+        model ID is kling-4.5-preview-lite-t2v. It supports text-to-video,
+        accepts text inputs, and returns results through asynchronous video
+        tasks.
       operationId: create-kling-4.5-kling-4.5-preview-lite-t2v
       tags:
         - Kling 4.5 Preview Lite Text to Video
@@ -63,14 +66,6 @@ paths:
                   minimum: 4
                   title: Duration
                   type: integer
-                resolution:
-                  default: 480p
-                  description: "Output resolution: 480p or 1080p."
-                  enum:
-                    - 480p
-                    - 1080p
-                  title: Resolution
-                  type: string
                 aspect_ratio:
                   default: 16:9
                   description: Output aspect ratio (default 16:9).
@@ -84,6 +79,14 @@ paths:
                   maxLength: 2500
                   title: Aspect Ratio
                   type: string
+                resolution:
+                  default: 480p
+                  description: "Output resolution: 480p or 1080p."
+                  enum:
+                    - 480p
+                    - 1080p
+                  title: Resolution
+                  type: string
               required:
                 - model
                 - prompt
@@ -94,8 +97,8 @@ paths:
               prompt: A cinematic tracking shot through a rain-soaked neon street, realistic
                 motion, synchronized ambient sound.
               duration: 5
-              resolution: 480p
               aspect_ratio: 16:9
+              resolution: 480p
       responses:
         "200":
           description: Task accepted
@@ -150,8 +153,8 @@ paths:
               "model": "kling-4.5-preview-lite-t2v",
               "prompt": "A cinematic tracking shot through a rain-soaked neon street, realistic motion, synchronized ambient sound.",
               "duration": 5,
-              "resolution": "480p",
-              "aspect_ratio": "16:9"
+              "aspect_ratio": "16:9",
+              "resolution": "480p"
             }'
         - lang: Python
           label: Python
@@ -165,8 +168,8 @@ paths:
               "model": "kling-4.5-preview-lite-t2v",
               "prompt": "A cinematic tracking shot through a rain-soaked neon street, realistic motion, synchronized ambient sound.",
               "duration": 5,
-              "resolution": "480p",
-              "aspect_ratio": "16:9"
+              "aspect_ratio": "16:9",
+              "resolution": "480p"
             }
 
 
@@ -204,8 +207,8 @@ paths:
               "model": "kling-4.5-preview-lite-t2v",
               "prompt": "A cinematic tracking shot through a rain-soaked neon street, realistic motion, synchronized ambient sound.",
               "duration": 5,
-              "resolution": "480p",
-              "aspect_ratio": "16:9"
+              "aspect_ratio": "16:9",
+              "resolution": "480p"
             }`), &payload); err != nil {
                     panic(err)
                 }
@@ -245,8 +248,8 @@ paths:
               "model": "kling-4.5-preview-lite-t2v",
               "prompt": "A cinematic tracking shot through a rain-soaked neon street, realistic motion, synchronized ambient sound.",
               "duration": 5,
-              "resolution": "480p",
-              "aspect_ratio": "16:9"
+              "aspect_ratio": "16:9",
+              "resolution": "480p"
             });
                 let response = Client::new()
                     .post("https://api.apipod.ai/v1/videos/generations")
@@ -274,8 +277,8 @@ paths:
                 "model": "kling-4.5-preview-lite-t2v",
                 "prompt": "A cinematic tracking shot through a rain-soaked neon street, realistic motion, synchronized ambient sound.",
                 "duration": 5,
-                "resolution": "480p",
-                "aspect_ratio": "16:9"
+                "aspect_ratio": "16:9",
+                "resolution": "480p"
               }
               ),
             });

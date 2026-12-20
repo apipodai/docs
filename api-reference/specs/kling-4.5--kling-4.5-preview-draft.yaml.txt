@@ -1,0 +1,240 @@
+{
+  "components": {
+    "schemas": {
+      "Input": {
+        "description": "",
+        "properties": {
+          "draft_task_id": {
+            "default": "",
+            "description": "Required. Pass the platform task_id of a completed 480p draft created on kling-4.5-preview-t2v or kling-4.5-preview-i2v within the last 14 days to render the 1080p final video ($0.220/s). Prompt, frames, duration, and aspect ratio are inherited automatically from the source draft and must be omitted.",
+            "enum": [],
+            "minLength": 1,
+            "title": "Draft Task ID",
+            "type": "string",
+            "x-apipod-ui": {
+              "component": "text"
+            }
+          },
+          "model": {
+            "description": "模型标识符",
+            "title": "Model ID",
+            "type": "string",
+            "x-apipod-ui": {
+              "component": "hidden",
+              "value": "{modelId}"
+            }
+          },
+          "resolution": {
+            "default": "1080p",
+            "description": "Final video output resolution is fixed at 1080p ($0.220/s, billed by the source 480p draft duration).",
+            "enum": [
+              "1080p"
+            ],
+            "title": "Resolution",
+            "type": "string",
+            "x-apipod-ui": {
+              "component": "button-group"
+            }
+          }
+        },
+        "required": [
+          "model",
+          "draft_task_id"
+        ],
+        "title": "Kling 4.5 Preview Draft to Video API",
+        "type": "object",
+        "x-apipod-order-properties": [
+          "model",
+          "draft_task_id",
+          "resolution"
+        ]
+      },
+      "Output": {
+        "x-apipod-display": {
+          "component": "video",
+          "streaming": false
+        }
+      },
+      "SubmitResponse": {
+        "example": {
+          "code": 200,
+          "data": {
+            "task_id": "task-abc123"
+          },
+          "message": "success"
+        },
+        "properties": {
+          "code": {
+            "example": 200,
+            "type": "integer"
+          },
+          "data": {
+            "properties": {
+              "task_id": {
+                "description": "Task ID",
+                "example": "task-abc123",
+                "type": "string"
+              }
+            },
+            "required": [
+              "task_id"
+            ],
+            "type": "object"
+          },
+          "message": {
+            "example": "success",
+            "type": "string"
+          }
+        },
+        "required": [
+          "code",
+          "message",
+          "data"
+        ],
+        "title": "Task Submit Response",
+        "type": "object"
+      },
+      "TaskStatusResponse": {
+        "properties": {
+          "code": {
+            "example": 200,
+            "type": "integer"
+          },
+          "data": {
+            "properties": {
+              "result": {
+                "type": "object"
+              },
+              "status": {
+                "example": "completed",
+                "type": "string"
+              },
+              "task_id": {
+                "example": "task-abc123",
+                "type": "string"
+              }
+            },
+            "type": "object"
+          },
+          "message": {
+            "example": "success",
+            "type": "string"
+          }
+        },
+        "required": [
+          "code",
+          "message",
+          "data"
+        ],
+        "title": "Task Status Response",
+        "type": "object"
+      }
+    },
+    "securitySchemes": {
+      "apiKeyAuth": {
+        "description": "APIPod API Key",
+        "in": "header",
+        "name": "Authorization",
+        "type": "apiKey"
+      }
+    }
+  },
+  "info": {
+    "description": "",
+    "title": "Kling 4.5 Preview Draft to Video API",
+    "version": "1.0.0",
+    "x-apipod-metadata": {
+      "category": "",
+      "modelId": "kling-4.5-preview-draft",
+      "modelType": "video",
+      "provider": "kling"
+    }
+  },
+  "openapi": "3.0.4",
+  "paths": {
+    "/v1/videos/generations": {
+      "post": {
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Input"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SubmitResponse"
+                }
+              }
+            },
+            "description": "Success"
+          }
+        },
+        "security": [
+          {
+            "apiKeyAuth": []
+          }
+        ],
+        "summary": "video API",
+        "x-apipod-async": {
+          "polling": {
+            "completedValues": [
+              "completed"
+            ],
+            "failedValues": [
+              "failed",
+              "error"
+            ],
+            "interval": 3000,
+            "maxAttempts": 600,
+            "outputField": "data.result",
+            "statusField": "data.status"
+          },
+          "statusMethod": "GET",
+          "statusPath": "/v1/videos/status/{task_id}",
+          "taskIdField": "data.task_id"
+        },
+        "x-apipod-mode": "async"
+      }
+    },
+    "/v1/videos/status/{task_id}": {
+      "get": {
+        "parameters": [
+          {
+            "in": "path",
+            "name": "task_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TaskStatusResponse"
+                }
+              }
+            },
+            "description": "Task status"
+          }
+        },
+        "security": [
+          {
+            "apiKeyAuth": []
+          }
+        ],
+        "summary": "Kling 4.5 Preview Draft to Video API Task Status",
+        "x-apipod-mode": "async-status"
+      }
+    }
+  }
+}

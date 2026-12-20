@@ -2,7 +2,11 @@ openapi: 3.1.0
 info:
   title: HeyGen Avatar 6 Turbo Image to Video API
   version: 1.0.0
-  description: "Lower-cost HeyGen Avatar 6 Turbo tier: generate a 1080p or 2K audio-driven lip-sync avatar video from 1 portrait photo and 1 speech audio track, with optional motion prompts and expressiveness control. In APIPod, the public model ID is heygen-avatar-6-turbo-i2v."
+  description: "Lower-cost HeyGen Avatar 6 Turbo image-to-video tier: animate 1
+    portrait photo with 1 speech audio track at 1080p or 2K with context-aware
+    gestures and optional motion prompts. In APIPod, the public model ID is
+    heygen-avatar-6-turbo-i2v. It supports image-to-video, accepts image, audio
+    and text inputs, and returns results through asynchronous video tasks."
 servers:
   - url: https://api.apipod.ai
     description: Production
@@ -10,7 +14,12 @@ paths:
   /v1/videos/generations:
     post:
       summary: Create Generation Task
-      description: Animate 1 portrait photo with 1 speech audio URL at 1080p or 2K. Framing follows the photo and duration follows the audio. Optional prompt and motion_expressiveness guide gestures and expressions. Public model ID is heygen-avatar-6-turbo-i2v.
+      description: "Lower-cost HeyGen Avatar 6 Turbo image-to-video tier: animate 1
+        portrait photo with 1 speech audio track at 1080p or 2K with
+        context-aware gestures and optional motion prompts. In APIPod, the
+        public model ID is heygen-avatar-6-turbo-i2v. It supports
+        image-to-video, accepts image, audio and text inputs, and returns
+        results through asynchronous video tasks."
       operationId: create-heygen-avatar-heygen-avatar-6-turbo-i2v
       tags:
         - HeyGen Avatar 6 Turbo Image to Video
@@ -21,68 +30,69 @@ paths:
         content:
           application/json:
             schema:
-              type: object
-              title: HeyGen Avatar 6 Turbo Image to Video
+              description: Supply 1 portrait photo and 1 speech audio URL. Output is 1080p or
+                2K with aspect ratio following the photo and duration following
+                the audio.
               properties:
                 model:
-                  type: string
-                  title: Model ID
-                  description: Public APIPod model ID.
                   const: heygen-avatar-6-turbo-i2v
+                  description: Public APIPod model ID.
+                  title: Model ID
+                  type: string
                 image_urls:
-                  type: array
+                  description: Required. Exactly 1 public HTTPS portrait photo URL. Output framing
+                    follows this image.
+                  items:
+                    type: string
+                  maxItems: 1
+                  minItems: 1
                   title: Portrait Photo
-                  description: Required. Exactly 1 public HTTPS portrait photo URL. Output framing follows this image.
-                  items:
-                    type: string
-                    description: Public HTTPS portrait photo URL.
-                  minItems: 1
-                  maxItems: 1
-                audio_urls:
                   type: array
-                  title: Speech Audio
-                  description: Required. Exactly 1 public HTTPS speech audio URL (MP3/WAV/M4A). Output duration follows this audio track.
+                audio_urls:
+                  description: Required. Exactly 1 public HTTPS speech audio URL (MP3/WAV/M4A).
+                    Output duration follows this audio track.
                   items:
                     type: string
-                    description: Public HTTPS speech audio URL.
-                  minItems: 1
                   maxItems: 1
+                  minItems: 1
+                  title: Speech Audio
+                  type: array
                 prompt:
+                  description: Optional direction describing posture, hand gestures, and facial
+                    expressions.
+                  title: Motion Prompt (Optional)
                   type: string
-                  title: Motion Prompt
-                  description: Optional direction describing posture, hand gestures, and facial expressions.
                 motion_expressiveness:
-                  type: string
-                  title: Motion Expressiveness
-                  description: Amount of motion. Use less for fewer, smaller gestures and calmer expressions. prompt takes precedence where they overlap.
+                  default: default
+                  description: Amount of motion. Use less for smaller gestures and calmer
+                    expressions; prompt takes precedence where they overlap.
                   enum:
                     - default
                     - less
-                  default: default
-                resolution:
+                  title: Motion Expressiveness
                   type: string
-                  title: Resolution
-                  description: Output resolution (1080p or 2k).
+                resolution:
+                  default: 1080p
+                  description: Output video resolution (1080p or 2K).
                   enum:
                     - 1080p
                     - 2k
-                  default: 1080p
-                callback_url:
+                  title: Resolution
                   type: string
-                  title: Callback URL
-                  description: Optional webhook URL to receive task completion notifications.
               required:
                 - model
                 - image_urls
                 - audio_urls
+              title: HeyGen Avatar 6 Turbo Image to Video
+              type: object
             example:
               model: heygen-avatar-6-turbo-i2v
               image_urls:
-                - https://cdn.example.com/portrait.png
+                - https://cdn.example.com/reference-1.jpg
               audio_urls:
-                - https://cdn.example.com/speech.mp3
-              prompt: Face the camera and use small, natural hand gestures while speaking.
-              motion_expressiveness: default
+                - https://cdn.example.com/reference.mp3
+              prompt: Animate the subject with a slow camera push-in, natural motion, and soft
+                cinematic lighting.
               resolution: 1080p
       responses:
         "200":
@@ -90,23 +100,38 @@ paths:
           content:
             application/json:
               schema:
-                type: object
-                title: Task Submit Response
+                description: Standard response for task submission
+                example:
+                  code: 200
+                  data:
+                    task_id: video-task-abc123
+                  message: success
                 properties:
                   code:
+                    description: ""
+                    example: 200
                     type: integer
                   data:
-                    type: object
+                    description: Data content for task submission
                     properties:
                       task_id:
-                        type: string
                         description: generation task id
+                        example: video-task-abc123
+                        type: string
+                    required:
+                      - task_id
+                    title: Task Submit Data
+                    type: object
                   message:
+                    description: ""
+                    example: success
                     type: string
                 required:
                   - code
                   - message
                   - data
+                title: Task Submit Response
+                type: object
               example:
                 code: 200
                 message: success
@@ -115,58 +140,175 @@ paths:
       x-codeSamples:
         - lang: Shell
           label: cURL
-          source: |-
+          source: >-
             curl https://api.apipod.ai/v1/videos/generations \
               -H "Authorization: Bearer $APIPOD_API_KEY" \
               -H "Content-Type: application/json" \
               -d '{
               "model": "heygen-avatar-6-turbo-i2v",
-              "image_urls": ["https://cdn.example.com/portrait.png"],
-              "audio_urls": ["https://cdn.example.com/speech.mp3"],
-              "prompt": "Face the camera and use small, natural hand gestures while speaking.",
-              "motion_expressiveness": "default",
+              "image_urls": [
+                "https://cdn.example.com/reference-1.jpg"
+              ],
+              "audio_urls": [
+                "https://cdn.example.com/reference.mp3"
+              ],
+              "prompt": "Animate the subject with a slow camera push-in, natural motion, and soft cinematic lighting.",
               "resolution": "1080p"
             }'
         - lang: Python
           label: Python
-          source: |-
-            import os, requests
+          source: >-
+            import os
 
-            res = requests.post(
+            import requests
+
+
+            payload = {
+              "model": "heygen-avatar-6-turbo-i2v",
+              "image_urls": [
+                "https://cdn.example.com/reference-1.jpg"
+              ],
+              "audio_urls": [
+                "https://cdn.example.com/reference.mp3"
+              ],
+              "prompt": "Animate the subject with a slow camera push-in, natural motion, and soft cinematic lighting.",
+              "resolution": "1080p"
+            }
+
+
+            response = requests.post(
                 "https://api.apipod.ai/v1/videos/generations",
-                headers={"Authorization": f"Bearer {os.environ['APIPOD_API_KEY']}"},
-                json={
-                    "model": "heygen-avatar-6-turbo-i2v",
-                    "image_urls": ["https://cdn.example.com/portrait.png"],
-                    "audio_urls": ["https://cdn.example.com/speech.mp3"],
-                    "prompt": "Face the camera and use small, natural hand gestures while speaking.",
-                    "motion_expressiveness": "default",
-                    "resolution": "1080p",
+                headers={
+                    "Authorization": f"Bearer {os.environ['APIPOD_API_KEY']}",
+                    "Content-Type": "application/json",
                 },
+                json=payload,
+                timeout=60,
             )
-            print(res.json())
+
+            response.raise_for_status()
+
+            print(response.json())
+        - lang: Go
+          label: Go
+          source: >-
+            package main
+
+
+            import (
+                "bytes"
+                "encoding/json"
+                "fmt"
+                "net/http"
+                "os"
+            )
+
+
+            func main() {
+                payload := map[string]any{}
+                if err := json.Unmarshal([]byte(`{
+              "model": "heygen-avatar-6-turbo-i2v",
+              "image_urls": [
+                "https://cdn.example.com/reference-1.jpg"
+              ],
+              "audio_urls": [
+                "https://cdn.example.com/reference.mp3"
+              ],
+              "prompt": "Animate the subject with a slow camera push-in, natural motion, and soft cinematic lighting.",
+              "resolution": "1080p"
+            }`), &payload); err != nil {
+                    panic(err)
+                }
+                body, err := json.Marshal(payload)
+                if err != nil {
+                    panic(err)
+                }
+
+                req, err := http.NewRequest(http.MethodPost, "https://api.apipod.ai/v1/videos/generations", bytes.NewReader(body))
+                if err != nil {
+                    panic(err)
+                }
+                req.Header.Set("Authorization", "Bearer "+os.Getenv("APIPOD_API_KEY"))
+                req.Header.Set("Content-Type", "application/json")
+
+                resp, err := http.DefaultClient.Do(req)
+                if err != nil {
+                    panic(err)
+                }
+                defer resp.Body.Close()
+                fmt.Println(resp.Status)
+            }
+        - lang: Rust
+          label: Rust
+          source: >-
+            use reqwest::Client;
+
+            use serde_json::json;
+
+            use std::env;
+
+
+            #[tokio::main]
+
+            async fn main() -> Result<(), Box<dyn std::error::Error>> {
+                let payload = json!({
+              "model": "heygen-avatar-6-turbo-i2v",
+              "image_urls": [
+                "https://cdn.example.com/reference-1.jpg"
+              ],
+              "audio_urls": [
+                "https://cdn.example.com/reference.mp3"
+              ],
+              "prompt": "Animate the subject with a slow camera push-in, natural motion, and soft cinematic lighting.",
+              "resolution": "1080p"
+            });
+                let response = Client::new()
+                    .post("https://api.apipod.ai/v1/videos/generations")
+                    .bearer_auth(env::var("APIPOD_API_KEY")?)
+                    .json(&payload)
+                    .send()
+                    .await?
+                    .error_for_status()?;
+
+                println!("{}", response.text().await?);
+                Ok(())
+            }
         - lang: JavaScript
           label: JavaScript
-          source: |-
-            const res = await fetch("https://api.apipod.ai/v1/videos/generations", {
+          source: >-
+            const response = await
+            fetch("https://api.apipod.ai/v1/videos/generations", {
               method: "POST",
               headers: {
                 Authorization: `Bearer ${process.env.APIPOD_API_KEY}`,
                 "Content-Type": "application/json",
               },
-              body: JSON.stringify({
-                model: "heygen-avatar-6-turbo-i2v",
-                image_urls: ["https://cdn.example.com/portrait.png"],
-                audio_urls: ["https://cdn.example.com/speech.mp3"],
-                prompt: "Face the camera and use small, natural hand gestures while speaking.",
-                motion_expressiveness: "default",
-                resolution: "1080p",
-              }),
+              body: JSON.stringify(
+              {
+                "model": "heygen-avatar-6-turbo-i2v",
+                "image_urls": [
+                  "https://cdn.example.com/reference-1.jpg"
+                ],
+                "audio_urls": [
+                  "https://cdn.example.com/reference.mp3"
+                ],
+                "prompt": "Animate the subject with a slow camera push-in, natural motion, and soft cinematic lighting.",
+                "resolution": "1080p"
+              }
+              ),
             });
-            console.log(await res.json());
+
+
+            if (!response.ok) {
+              throw new Error(`APIPod request failed: ${response.status} ${await response.text()}`);
+            }
+
+
+            console.log(await response.json());
 components:
   securitySchemes:
     bearerAuth:
       type: http
       scheme: bearer
-      description: APIPod API Key (`sk-...`)
+      bearerFormat: APIPod API key
+      description: Use your APIPod API key as a Bearer token in the Authorization header.

@@ -30,50 +30,63 @@ paths:
         content:
           application/json:
             schema:
-              type: object
-              title: Grok Imagine 1.5 Video Preview
+              description: ""
               properties:
                 model:
-                  type: string
-                  title: Model ID
                   description: Public APIPod model ID.
+                  title: Model ID
+                  type: string
                   const: grok-imagine-1.5-preview
                 prompt:
-                  type: string
-                  title: Prompt
+                  description: ""
+                  enum: []
                   maxLength: 4000
+                  minLength: null
+                  title: Prompt
+                  type: string
                 image_url:
-                  type: string
-                  title: Image Url
                   default: ""
-                duration:
-                  type: integer
-                  title: Duration
-                  description: Output video length.
-                  default: 10
-                  minimum: 1
-                  maximum: 15
-                resolution:
+                  description: ""
+                  enum: []
+                  maxLength: null
+                  minLength: null
+                  title: Image Url
                   type: string
-                  title: Resolution
+                duration:
+                  default: 10
+                  description: Output video length.
+                  enum: []
+                  maximum: 15
+                  minimum: 1
+                  title: Duration
+                  type: integer
+                resolution:
+                  default: 720p
                   description: Output resolution. Currently only 720p is supported.
                   enum:
                     - 480p
                     - 720p
-                  default: 720p
-                aspect_ratio:
+                  maxLength: null
+                  minLength: null
+                  title: Resolution
                   type: string
-                  title: Aspect Ratio
+                aspect_ratio:
+                  default: 16:9
                   description: Output video width height aspect ratio
                   enum:
                     - 1:1
                     - 16:9
                     - 9:16
-                  default: 16:9
+                  maxLength: null
+                  minLength: null
+                  title: Aspect Ratio
+                  type: string
               required:
                 - model
                 - prompt
                 - image_url
+              title: Grok Imagine 1.5 Video Preview
+              type: object
             example:
               model: grok-imagine-1.5-preview
               prompt: A cinematic tracking shot through a rain-soaked neon street, realistic
@@ -88,26 +101,38 @@ paths:
           content:
             application/json:
               schema:
-                type: object
-                title: Task Submit Response
                 description: Standard response for task submission
+                example:
+                  code: 200
+                  data:
+                    task_id: video-task-abc123
+                  message: success
                 properties:
                   code:
+                    description: ""
+                    example: 200
                     type: integer
                   data:
-                    type: object
-                    title: Task Submit Data
                     description: Data content for task submission
                     properties:
                       task_id:
-                        type: string
                         description: generatation task id
+                        example: video-task-abc123
+                        type: string
+                    required:
+                      - task_id
+                    title: Task Submit Data
+                    type: object
                   message:
+                    description: ""
+                    example: success
                     type: string
                 required:
                   - code
                   - message
                   - data
+                title: Task Submit Response
+                type: object
               example:
                 code: 200
                 message: success

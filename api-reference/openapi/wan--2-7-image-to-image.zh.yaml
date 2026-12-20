@@ -23,51 +23,55 @@ paths:
         content:
           application/json:
             schema:
-              type: object
-              title: WAN 2.7 Image Edit
+              description: ""
               properties:
                 model:
-                  type: string
-                  title: Model ID
                   description: APIPod 公开模型 ID。
+                  title: Model ID
+                  type: string
                   const: wan2.7-image-edit
                 prompt:
-                  type: string
-                  title: Prompt
                   description: 生成或编辑指令。 最大字符串长度：5000。 最小字符串长度：1。
+                  enum: []
+                  title: Prompt
+                  type: string
                 image_urls:
-                  type: array
+                  description: 可公开访问的源图片或参考图 URL。 最大字符串长度：null。 最小字符串长度：null。
+                  enum: []
                   title: Image Urls
-                  description: 可公开访问的源图片或参考图 URL。
+                  type: array
                   items:
                     type: string
                 size:
-                  type: string
-                  title: Size
-                  description: 输出尺寸或分辨率简写。
+                  default: 1K
+                  description: 输出尺寸或分辨率简写。 最大字符串长度：null。 最小字符串长度：null。
                   enum:
                     - 1K
                     - 2K
-                  default: 1K
+                  title: Size
+                  type: string
                 watermark:
-                  type: boolean
-                  title: Watermark
-                  description: 添加上游水印。
                   default: false
+                  description: 添加上游水印。
+                  enum: []
+                  title: Watermark
+                  type: boolean
                 n:
-                  type: integer
-                  title: Number of  images
+                  default: 1
+                  description: 生成图片数量。 最小值：1。 最大值：4。
                   enum:
                     - 1
                     - 2
                     - 3
                     - 4
-                  default: 1
-                  description: 生成图片数量。 最小值：1。 最大值：4。
+                  title: Number of  images
+                  type: integer
               required:
                 - model
                 - prompt
                 - image_urls
+              title: WAN 2.7 Image Edit
+              type: object
             example:
               model: wan2.7-image-edit
               prompt: Animate the subject with a slow camera push-in, natural motion, and soft
@@ -82,28 +86,38 @@ paths:
           content:
             application/json:
               schema:
-                type: object
-                title: Task Submit Response
                 description: Standard response for task submission
+                example:
+                  code: 200
+                  data:
+                    task_id: ea481e2e-4900-4f68-bf6b-f32416ff10b3
+                  message: success
                 properties:
                   code:
-                    type: integer
                     description: HTTP 状态码。
+                    example: 200
+                    type: integer
                   data:
-                    type: object
-                    title: Task Submit Data
                     description: 响应数据。
                     properties:
                       task_id:
-                        type: string
                         description: 用于查询任务状态的 APIPod 任务 ID。
+                        example: ea481e2e-4900-4f68-bf6b-f32416ff10b3
+                        type: string
+                    required:
+                      - task_id
+                    title: Task Submit Data
+                    type: object
                   message:
-                    type: string
                     description: 响应消息。
+                    example: success
+                    type: string
                 required:
                   - code
                   - message
                   - data
+                title: Task Submit Response
+                type: object
               example:
                 code: 200
                 message: success

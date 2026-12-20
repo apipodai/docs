@@ -2,10 +2,11 @@ openapi: 3.1.0
 info:
   title: Kling 4.5 Preview Lite Image to Video API
   version: 1.0.0
-  description: Special-offer Kling 4.5 preview Image-to-Video API animating 1-2
-    frame images (first frame and optional last frame) into 4-45 second silent
-    clips at 480p ($0.04/s) or 1080p ($0.12/s). In APIPod, the public model ID
-    is kling-4.5-preview-lite-i2v. It supports image-to-video, accepts text and
+  description: Kling 4.5 Preview Lite Image to Video animates 1 or 2 frame images
+    (required first frame plus optional last frame in image_urls, preserving
+    identical URLs for seamless loops) into 4 to 45 second silent clips at 480p
+    ($0.04/s) or 1080p ($0.12/s). In APIPod, the public model ID is
+    kling-4.5-preview-lite-i2v. It supports image-to-video, accepts text and
     image inputs, and returns results through asynchronous video tasks.
 servers:
   - url: https://api.apipod.ai
@@ -14,12 +15,12 @@ paths:
   /v1/videos/generations:
     post:
       summary: Create Generation Task
-      description: Special-offer Kling 4.5 preview Image-to-Video API animating 1-2
-        frame images (first frame and optional last frame) into 4-45 second
-        silent clips at 480p ($0.04/s) or 1080p ($0.12/s). In APIPod, the public
-        model ID is kling-4.5-preview-lite-i2v. It supports image-to-video,
-        accepts text and image inputs, and returns results through asynchronous
-        video tasks.
+      description: Kling 4.5 Preview Lite Image to Video animates 1 or 2 frame images
+        (required first frame plus optional last frame in image_urls, preserving
+        identical URLs for seamless loops) into 4 to 45 second silent clips at
+        480p ($0.04/s) or 1080p ($0.12/s). In APIPod, the public model ID is
+        kling-4.5-preview-lite-i2v. It supports image-to-video, accepts text and
+        image inputs, and returns results through asynchronous video tasks.
       operationId: create-kling-4.5-kling-4.5-preview-lite-i2v
       tags:
         - Kling 4.5 Preview Lite Image to Video
@@ -42,7 +43,6 @@ paths:
                 prompt:
                   description: Required. Text description of the motion and scene transition
                     (1-16,000 characters).
-                  enum: []
                   maxLength: 16000
                   minLength: 1
                   title: Prompt
@@ -51,7 +51,6 @@ paths:
                   default: ""
                   description: Optional elements or visual artifacts to exclude (up to 2,500
                     characters).
-                  enum: []
                   maxLength: 2500
                   title: Negative Prompt
                   type: string
@@ -59,28 +58,18 @@ paths:
                   description: "Required. 1-2 public image URLs: image_urls[0] is the opening
                     first frame, and optional image_urls[1] is the ending last
                     frame (identical URLs create a seamless loop)."
-                  enum: []
-                  items:
-                    type: string
                   title: First / Last Frame
                   type: array
+                  items:
+                    type: string
                 duration:
                   default: 5
                   description: Output video duration in seconds (integer 4-45, default 5). Billed
                     linearly per second.
-                  enum: []
                   maximum: 45
                   minimum: 4
                   title: Duration
                   type: integer
-                resolution:
-                  default: 480p
-                  description: "Output resolution: 480p or 1080p."
-                  enum:
-                    - 480p
-                    - 1080p
-                  title: Resolution
-                  type: string
                 aspect_ratio:
                   default: ""
                   description: Optional output aspect ratio. Omit to follow the first-frame image
@@ -95,6 +84,14 @@ paths:
                   maxLength: 2500
                   title: Aspect Ratio
                   type: string
+                resolution:
+                  default: 480p
+                  description: "Output resolution: 480p or 1080p."
+                  enum:
+                    - 480p
+                    - 1080p
+                  title: Resolution
+                  type: string
               required:
                 - model
                 - prompt
@@ -108,8 +105,8 @@ paths:
               image_urls:
                 - https://cdn.example.com/reference-1.jpg
               duration: 5
-              resolution: 480p
               aspect_ratio: 16:9
+              resolution: 480p
       responses:
         "200":
           description: Task accepted
@@ -167,8 +164,8 @@ paths:
                 "https://cdn.example.com/reference-1.jpg"
               ],
               "duration": 5,
-              "resolution": "480p",
-              "aspect_ratio": "16:9"
+              "aspect_ratio": "16:9",
+              "resolution": "480p"
             }'
         - lang: Python
           label: Python
@@ -185,8 +182,8 @@ paths:
                 "https://cdn.example.com/reference-1.jpg"
               ],
               "duration": 5,
-              "resolution": "480p",
-              "aspect_ratio": "16:9"
+              "aspect_ratio": "16:9",
+              "resolution": "480p"
             }
 
 
@@ -227,8 +224,8 @@ paths:
                 "https://cdn.example.com/reference-1.jpg"
               ],
               "duration": 5,
-              "resolution": "480p",
-              "aspect_ratio": "16:9"
+              "aspect_ratio": "16:9",
+              "resolution": "480p"
             }`), &payload); err != nil {
                     panic(err)
                 }
@@ -271,8 +268,8 @@ paths:
                 "https://cdn.example.com/reference-1.jpg"
               ],
               "duration": 5,
-              "resolution": "480p",
-              "aspect_ratio": "16:9"
+              "aspect_ratio": "16:9",
+              "resolution": "480p"
             });
                 let response = Client::new()
                     .post("https://api.apipod.ai/v1/videos/generations")
@@ -303,8 +300,8 @@ paths:
                   "https://cdn.example.com/reference-1.jpg"
                 ],
                 "duration": 5,
-                "resolution": "480p",
-                "aspect_ratio": "16:9"
+                "aspect_ratio": "16:9",
+                "resolution": "480p"
               }
               ),
             });

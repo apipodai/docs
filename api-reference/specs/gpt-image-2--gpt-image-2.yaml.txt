@@ -1,31 +1,11 @@
 {
-  "openapi": "3.0.4",
-  "info": {
-    "title": "GPT Image 2 ",
-    "version": "1.0.0",
-    "x-apipod-metadata": {
-      "modelId": "gpt-image-2",
-      "modelType": "image",
-      "provider": "openai"
-    }
-  },
   "components": {
-    "securitySchemes": {
-      "apiKeyAuth": {
-        "type": "apiKey",
-        "in": "header",
-        "name": "Authorization",
-        "description": "APIPod API Key"
-      }
-    },
     "schemas": {
       "Input": {
-        "type": "object",
-        "title": "GPT Image 2 ",
+        "description": "",
         "properties": {
           "aspect_ratio": {
-            "type": "string",
-            "title": "Aspect Ratio",
+            "default": "auto",
             "description": "This parameter defines the aspect ratio of the image.",
             "enum": [
               "auto",
@@ -40,7 +20,10 @@
               "16:9",
               "21:9"
             ],
-            "default": "auto",
+            "maxLength": null,
+            "minLength": null,
+            "title": "Aspect Ratio",
+            "type": "string",
             "x-apipod-ui": {
               "component": "button-group",
               "labels": {
@@ -68,46 +51,54 @@
             }
           },
           "background": {
-            "type": "string",
-            "title": "Background",
+            "default": "auto",
             "description": "Background mode of the generated image. transparent renders an alpha-channel PNG and requires quality to be medium or high.",
             "enum": [
               "auto",
               "opaque",
               "transparent"
             ],
-            "default": "auto"
+            "maxLength": null,
+            "minLength": null,
+            "title": "Background",
+            "type": "string",
+            "x-apipod-ui": {
+              "component": "button-group"
+            }
           },
           "image_urls": {
-            "type": "array",
+            "description": "",
+            "enum": [],
             "title": "Image Urls",
+            "type": "array",
             "x-apipod-ui": {
               "component": "image-upload",
               "maxCount": 16
             }
           },
           "model": {
-            "type": "string",
-            "title": "Model ID",
             "description": "模型标识符",
+            "title": "Model ID",
+            "type": "string",
             "x-apipod-ui": {
               "component": "hidden",
               "value": "{modelId}"
             }
           },
           "prompt": {
-            "type": "string",
-            "title": "Prompt",
-            "description": "Used to describe the generated images.",
             "default": "Capture an Instagram Story photo of a cosplay of Albedo; squatting on the ground facing the camera, making exaggerated rebellious hand gestures with both hands, rolling eyes, with an arrogant and disdainful expression",
+            "description": "Used to describe the generated images.",
+            "enum": [],
             "maxLength": 32000,
+            "minLength": null,
+            "title": "Prompt",
+            "type": "string",
             "x-apipod-ui": {
               "component": "textarea"
             }
           },
           "quality": {
-            "type": "string",
-            "title": "Quality",
+            "default": "auto",
             "description": "Output quality tier. Must be medium or high when background is transparent.",
             "enum": [
               "auto",
@@ -115,7 +106,24 @@
               "medium",
               "high"
             ],
-            "default": "auto",
+            "maxLength": null,
+            "minLength": null,
+            "title": "Quality",
+            "type": "string",
+            "x-apipod-logic": [
+              {
+                "action": "disableOption",
+                "eq": "transparent",
+                "targetOption": "auto",
+                "when": "background"
+              },
+              {
+                "action": "disableOption",
+                "eq": "transparent",
+                "targetOption": "low",
+                "when": "background"
+              }
+            ],
             "x-apipod-ui": {
               "component": "button-group",
               "labels": {
@@ -140,15 +148,17 @@
             }
           },
           "resolution": {
-            "type": "string",
-            "title": "Resolution",
+            "default": "1K",
             "description": "The resolution of the generated images.",
             "enum": [
               "1K",
               "2K",
               "4K"
             ],
-            "default": "1K",
+            "maxLength": null,
+            "minLength": null,
+            "title": "Resolution",
+            "type": "string",
             "x-apipod-ui": {
               "component": "button-group",
               "labels": {
@@ -162,44 +172,60 @@
           "model",
           "prompt"
         ],
+        "title": "GPT Image 2 ",
+        "type": "object",
         "x-apipod-order-properties": [
           "model",
           "prompt",
           "image_urls",
+          "background",
           "quality",
           "aspect_ratio",
           "resolution"
         ]
       },
       "Output": {
-        "type": "",
         "x-apipod-display": {
           "component": "image",
           "previewMedia": [
             "https://s.apipod.ai/images/2026/04/23/5957e13c-339d-4488-98c1-9ad66d7e35c7.png"
-          ]
+          ],
+          "streaming": false
         }
       },
       "SubmitResponse": {
-        "type": "object",
-        "title": "Task Submit Response",
         "description": "Standard response for task submission",
+        "example": {
+          "code": 200,
+          "data": {
+            "task_id": "ea481e2e-4900-4f68-bf6b-f32416ff10b3"
+          },
+          "message": "success"
+        },
         "properties": {
           "code": {
+            "description": "",
+            "example": 200,
             "type": "integer"
           },
           "data": {
-            "type": "object",
-            "title": "Task Submit Data",
             "description": "Data content for task submission",
             "properties": {
               "task_id": {
-                "type": "string",
-                "description": "generatation task id"
+                "description": "generatation task id",
+                "example": "ea481e2e-4900-4f68-bf6b-f32416ff10b3",
+                "type": "string"
               }
-            }
+            },
+            "required": [
+              "task_id"
+            ],
+            "title": "Task Submit Data",
+            "type": "object"
           },
           "message": {
+            "description": "",
+            "example": "success",
             "type": "string"
           }
         },
@@ -207,50 +233,74 @@
           "code",
           "message",
           "data"
-        ]
+        ],
+        "title": "Task Submit Response",
+        "type": "object"
       },
       "TaskStatusResponse": {
-        "type": "object",
-        "title": "Task Status Response",
         "description": "Standard response for task status polling",
+        "example": {
+          "code": 200,
+          "data": {
+            "completed_at": 1764559663,
+            "result": [
+              "https://s.apipod.ai/images/2025/12/01/xxx.png"
+            ],
+            "status": "completed",
+            "task_id": "ea481e2e-4900-4f68-bf6b-f32416ff10b3"
+          },
+          "message": "success"
+        },
         "properties": {
           "code": {
+            "description": "",
+            "example": 200,
             "type": "integer"
           },
           "data": {
-            "type": "object",
-            "title": "Task Status Data",
             "description": "Data content for task status",
             "properties": {
               "completed_at": {
-                "type": "integer",
-                "description": "completed timestamp"
+                "description": "completed timestamp",
+                "example": 1764559663,
+                "type": "integer"
               },
               "result": {
-                "type": "array",
                 "description": "generated image url list",
                 "items": {
-                  "type": "string",
-                  "description": "image url"
-                }
+                  "description": "image url",
+                  "example": "https://s.apipod.ai/images/2025/12/01/xxx.png",
+                  "type": "string"
+                },
+                "type": "array"
               },
               "status": {
-                "type": "string",
                 "description": "task status",
                 "enum": [
                   "pending",
                   "processing",
                   "completed",
                   "failed"
-                ]
+                ],
+                "example": "completed",
+                "type": "string"
               },
               "task_id": {
-                "type": "string",
-                "description": "generatation task id"
+                "description": "generatation task id",
+                "example": "ea481e2e-4900-4f68-bf6b-f32416ff10b3",
+                "type": "string"
               }
-            }
+            },
+            "required": [
+              "task_id",
+              "status"
+            ],
+            "title": "Task Status Data",
+            "type": "object"
           },
           "message": {
+            "description": "",
+            "example": "success",
             "type": "string"
           }
         },
@@ -258,63 +308,138 @@
           "code",
           "message",
           "data"
-        ]
+        ],
+        "title": "Task Status Response",
+        "type": "object"
+      }
+    },
+    "securitySchemes": {
+      "apiKeyAuth": {
+        "description": "APIPod API Key",
+        "in": "header",
+        "name": "Authorization",
+        "type": "apiKey"
       }
     }
   },
+  "info": {
+    "description": "",
+    "title": "GPT Image 2 ",
+    "version": "1.0.0",
+    "x-apipod-metadata": {
+      "category": "",
+      "modelId": "gpt-image-2",
+      "modelType": "image",
+      "provider": "openai"
+    }
+  },
+  "openapi": "3.0.4",
   "paths": {
     "/v1/images/generations": {
       "post": {
-        "summary": "image API",
         "requestBody": {
-          "required": true,
           "content": {
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/Input"
               }
             }
-          }
+          },
+          "required": true
         },
         "responses": {
           "200": {
-            "description": "Success",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/SubmitResponse"
                 }
               }
-            }
+            },
+            "description": "Success"
           }
         },
-        "x-apipod-mode": "async",
+        "security": [
+          {
+            "apiKeyAuth": []
+          }
+        ],
+        "summary": "image API",
         "x-apipod-async": {
-          "taskIdField": "data.task_id",
-          "statusPath": "/v1/images/status/{task_id}",
           "polling": {
-            "interval": 3000,
-            "maxAttempts": 900,
-            "statusField": "data.status",
-            "outputField": "data.result",
             "completedValues": [
               "completed"
             ],
             "failedValues": [
               "failed",
               "error"
-            ]
-          }
-        }
+            ],
+            "interval": 3000,
+            "maxAttempts": 900,
+            "outputField": "data.result",
+            "statusField": "data.status"
+          },
+          "statusMethod": "GET",
+          "statusPath": "/v1/images/status/{task_id}",
+          "statusResponseFields": [
+            {
+              "description": "generatation task id",
+              "example": "ea481e2e-4900-4f68-bf6b-f32416ff10b3",
+              "name": "task_id",
+              "required": true,
+              "type": "string"
+            },
+            {
+              "description": "task status",
+              "enumValues": [
+                "pending",
+                "processing",
+                "completed",
+                "failed"
+              ],
+              "example": "completed",
+              "name": "status",
+              "required": true,
+              "type": "string"
+            },
+            {
+              "description": "generated image url list",
+              "items": {
+                "description": "image url",
+                "example": "https://s.apipod.ai/images/2025/12/01/xxx.png",
+                "name": "url",
+                "type": "string"
+              },
+              "name": "result",
+              "type": "array"
+            },
+            {
+              "description": "completed timestamp",
+              "example": 1764559663,
+              "name": "completed_at",
+              "type": "integer"
+            }
+          ],
+          "submitResponseFields": [
+            {
+              "description": "generatation task id",
+              "example": "ea481e2e-4900-4f68-bf6b-f32416ff10b3",
+              "name": "task_id",
+              "required": true,
+              "type": "string"
+            }
+          ],
+          "taskIdField": "data.task_id"
+        },
+        "x-apipod-mode": "async"
       }
     },
     "/v1/images/status/{task_id}": {
       "get": {
-        "summary": "GPT Image 2  Task Status",
         "parameters": [
           {
-            "name": "task_id",
             "in": "path",
+            "name": "task_id",
             "required": true,
             "schema": {
               "type": "string"
@@ -323,16 +448,22 @@
         ],
         "responses": {
           "200": {
-            "description": "Task status",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/TaskStatusResponse"
                 }
               }
-            }
+            },
+            "description": "Task status"
           }
         },
+        "security": [
+          {
+            "apiKeyAuth": []
+          }
+        ],
+        "summary": "GPT Image 2  Task Status",
         "x-apipod-mode": "async-status"
       }
     }

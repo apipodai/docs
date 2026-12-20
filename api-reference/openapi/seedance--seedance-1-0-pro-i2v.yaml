@@ -33,26 +33,30 @@ paths:
         content:
           application/json:
             schema:
-              type: object
-              title: Seedance 1.0 Pro Image to Video
+              description: ""
               properties:
                 model:
-                  type: string
-                  title: Model ID
                   description: Public APIPod model ID.
+                  title: Model ID
+                  type: string
                   const: seedance-1.0-pro-i2v
                 prompt:
-                  type: string
-                  title: Prompt
+                  description: ""
+                  enum: []
                   maxLength: 2000
+                  minLength: null
+                  title: Prompt
+                  type: string
                 image_urls:
-                  type: array
+                  description: ""
+                  enum: []
                   title: Image Urls
+                  type: array
                   items:
                     type: string
                 duration:
-                  type: integer
-                  title: Duration
+                  default: 5
+                  description: ""
                   enum:
                     - 4
                     - 5
@@ -63,10 +67,13 @@ paths:
                     - 10
                     - 11
                     - 12
-                  default: 5
+                  maximum: null
+                  minimum: null
+                  title: Duration
+                  type: integer
                 aspect_ratio:
-                  type: string
-                  title: Aspect Ratio
+                  default: adaptive
+                  description: ""
                   enum:
                     - adaptive
                     - 16:9
@@ -75,23 +82,33 @@ paths:
                     - 3:4
                     - 9:16
                     - 1:1
-                  default: adaptive
-                resolution:
+                  maxLength: null
+                  minLength: null
+                  title: Aspect Ratio
                   type: string
-                  title: Resolution
+                resolution:
+                  default: 1080p
+                  description: ""
                   enum:
                     - 480p
                     - 720p
                     - 1080p
-                  default: 1080p
+                  maxLength: null
+                  minLength: null
+                  title: Resolution
+                  type: string
                 camera_fixed:
-                  type: boolean
-                  title: Camera Fixed
                   default: false
+                  description: ""
+                  enum: []
+                  title: Camera Fixed
+                  type: boolean
               required:
                 - model
                 - prompt
                 - image_urls
+              title: Seedance 1.0 Pro Image to Video
+              type: object
             example:
               model: seedance-1.0-pro-i2v
               prompt: Animate the subject with a slow camera push-in, natural motion, and soft
@@ -107,26 +124,38 @@ paths:
           content:
             application/json:
               schema:
-                type: object
-                title: Task Submit Response
                 description: Standard response for task submission
+                example:
+                  code: 200
+                  data:
+                    task_id: video-task-abc123
+                  message: success
                 properties:
                   code:
+                    description: ""
+                    example: 200
                     type: integer
                   data:
-                    type: object
-                    title: Task Submit Data
                     description: Data content for task submission
                     properties:
                       task_id:
-                        type: string
                         description: generatation task id
+                        example: video-task-abc123
+                        type: string
+                    required:
+                      - task_id
+                    title: Task Submit Data
+                    type: object
                   message:
+                    description: ""
+                    example: success
                     type: string
                 required:
                   - code
                   - message
                   - data
+                title: Task Submit Response
+                type: object
               example:
                 code: 200
                 message: success

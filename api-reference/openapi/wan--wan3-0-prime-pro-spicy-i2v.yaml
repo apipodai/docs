@@ -1,12 +1,12 @@
 openapi: 3.1.0
 info:
-  title: WAN 3.0 Prime Pro Spicy Image to Video API
+  title: Wan 3.0 Prime Pro Spicy I2V API
   version: 1.0.0
-  description: Wan 3.0 Prime Pro Spicy Image to Video is a dedicated task mode in
-    Alibaba's Wan video family that animates a first-frame image and supports
-    last-frame control where exposed. In APIPod, the public model ID is
-    wan3.0-prime-pro-spicy-i2v. It supports image-to-video, accepts text and
-    image inputs, and returns results through asynchronous video tasks.
+  description: Wan 3.0 Image to Video is a dedicated task mode in Alibaba's Wan
+    video family that animates a first-frame image and supports last-frame
+    control where exposed. In APIPod, the public model ID is
+    wan3.0-prime-pro-spicy-i2v. It supports image-to-video, accepts image
+    inputs, and returns results through asynchronous video tasks.
 servers:
   - url: https://api.apipod.ai
     description: Production
@@ -14,15 +14,14 @@ paths:
   /v1/videos/generations:
     post:
       summary: Create Generation Task
-      description: Wan 3.0 Prime Pro Spicy Image to Video is a dedicated task mode in
-        Alibaba's Wan video family that animates a first-frame image and
-        supports last-frame control where exposed. In APIPod, the public model
-        ID is wan3.0-prime-pro-spicy-i2v. It supports image-to-video, accepts
-        text and image inputs, and returns results through asynchronous video
-        tasks.
+      description: Wan 3.0 Image to Video is a dedicated task mode in Alibaba's Wan
+        video family that animates a first-frame image and supports last-frame
+        control where exposed. In APIPod, the public model ID is
+        wan3.0-prime-pro-spicy-i2v. It supports image-to-video, accepts image
+        inputs, and returns results through asynchronous video tasks.
       operationId: create-wan-wan3-0-prime-pro-spicy-i2v
       tags:
-        - WAN 3.0 Prime Pro Spicy Image to Video
+        - Wan 3.0 Prime Pro Spicy I2V
       security:
         - bearerAuth: []
       requestBody:
@@ -30,40 +29,45 @@ paths:
         content:
           application/json:
             schema:
-              type: object
-              title: WAN 3.0 Prime Pro Spicy 图生视频
+              description: ""
               properties:
                 model:
-                  type: string
-                  title: Model ID
                   description: Public APIPod model ID.
+                  title: Model ID
+                  type: string
                   const: wan3.0-prime-pro-spicy-i2v
                 prompt:
-                  type: string
-                  title: Prompt
-                  minLength: 0
+                  description: ""
+                  enum: []
                   maxLength: 20000
+                  minLength: 0
+                  title: Prompt
+                  type: string
                 image_urls:
+                  description: ""
+                  title: First & Last Frame Image
                   type: array
-                  title: Image Urls
-                  description: "First frame image URL, plus an optional last frame image URL: pass
-                    1 URL for first-frame image-to-video, or 2 URLs for
-                    first-and-last-frame image-to-video."
-                  minItems: 1
-                  maxItems: 2
                   items:
                     type: string
+                duration:
+                  default: 5
+                  description: ""
+                  maximum: 30
+                  minimum: 2
+                  title: Duration
+                  type: integer
                 resolution:
-                  type: string
-                  title: Resolution
+                  default: 1080P
+                  description: Output resolution tier (case-insensitive).
                   enum:
                     - 1080P
                     - 2K
                     - 4K
-                  default: 1080P
-                aspect_ratio:
+                  title: Resolution
                   type: string
-                  title: Aspect Ratio
+                aspect_ratio:
+                  default: adaptive
+                  description: ""
                   enum:
                     - adaptive
                     - 16:9
@@ -71,48 +75,51 @@ paths:
                     - 1:1
                     - 3:4
                     - 9:16
-                  default: adaptive
-                duration:
-                  type: integer
-                  title: Duration
-                  default: 5
-                  minimum: 2
-                  maximum: 30
-                generate_audio:
-                  type: boolean
-                  title: Generate Audio
-                  default: true
+                  title: Aspect Ratio
+                  type: string
                 prompt_extend:
-                  type: boolean
+                  default: true
+                  description: Whether the upstream rewrites (expands) the prompt before
+                    generation. Defaults to true; set false to stay close to the
+                    literal prompt.
+                  enum: []
                   title: Prompt Extend
-                  description: "Whether the upstream rewrites (expands) the prompt before
-                    generation. Omit to use the upstream default (true); set
-                    false to keep generation close to the literal prompt."
+                  type: boolean
+                generate_audio:
+                  default: true
+                  description: ""
+                  enum: []
+                  title: Generate Audio
+                  type: boolean
                 watermark:
-                  type: boolean
+                  default: false
+                  description: ""
+                  enum: []
                   title: Watermark
-                  default: false
-                enable_safety_checker:
                   type: boolean
+                enable_safety_checker:
+                  default: true
+                  description: Enable content moderation for request inputs. Automated filtering
+                    cannot guarantee everything is caught; please put your own
+                    safeguards in place if stricter control is needed. Disabling
+                    this option requires account authorization, and upstream
+                    safety checks cannot be disabled.
                   title: Safety Checker
-                  description: "Enable APIPod content moderation for request inputs (default:
-                    false for non-restricted API requests; also accepts alias
-                    safety_checker). Set to true to enable input moderation.
-                    Restricted regions always enforce moderation and return HTTP
-                    403 if set to false. Upstream provider safety checks are
-                    unaffected."
-                  default: false
+                  type: boolean
               required:
                 - model
+                - image_urls
+              title: Wan 3.0 Prime Pro Spicy I2V API
+              type: object
             example:
               model: wan3.0-prime-pro-spicy-i2v
               prompt: Animate the subject with a slow camera push-in, natural motion, and soft
                 cinematic lighting.
               image_urls:
-                - https://example.com/first-frame.png
+                - https://cdn.example.com/reference-1.jpg
+              duration: 5
               resolution: 1080P
               aspect_ratio: adaptive
-              duration: 5
               generate_audio: true
       responses:
         "200":
@@ -120,26 +127,38 @@ paths:
           content:
             application/json:
               schema:
-                type: object
-                title: Task Submit Response
                 description: Standard response for task submission
+                example:
+                  code: 200
+                  data:
+                    task_id: video-task-abc123
+                  message: success
                 properties:
                   code:
+                    description: ""
+                    example: 200
                     type: integer
                   data:
-                    type: object
-                    title: Task Submit Data
                     description: Data content for task submission
                     properties:
                       task_id:
-                        type: string
                         description: generatation task id
+                        example: video-task-abc123
+                        type: string
+                    required:
+                      - task_id
+                    title: Task Submit Data
+                    type: object
                   message:
+                    description: ""
+                    example: success
                     type: string
                 required:
                   - code
                   - message
                   - data
+                title: Task Submit Response
+                type: object
               example:
                 code: 200
                 message: success
@@ -155,10 +174,12 @@ paths:
               -d '{
               "model": "wan3.0-prime-pro-spicy-i2v",
               "prompt": "Animate the subject with a slow camera push-in, natural motion, and soft cinematic lighting.",
-              "image_urls": ["https://example.com/first-frame.png"],
+              "image_urls": [
+                "https://cdn.example.com/reference-1.jpg"
+              ],
+              "duration": 5,
               "resolution": "1080P",
               "aspect_ratio": "adaptive",
-              "duration": 5,
               "generate_audio": true
             }'
         - lang: Python
@@ -172,10 +193,12 @@ paths:
             payload = {
               "model": "wan3.0-prime-pro-spicy-i2v",
               "prompt": "Animate the subject with a slow camera push-in, natural motion, and soft cinematic lighting.",
-              "image_urls": ["https://example.com/first-frame.png"],
+              "image_urls": [
+                "https://cdn.example.com/reference-1.jpg"
+              ],
+              "duration": 5,
               "resolution": "1080P",
               "aspect_ratio": "adaptive",
-              "duration": 5,
               "generate_audio": True
             }
 
@@ -213,10 +236,12 @@ paths:
                 if err := json.Unmarshal([]byte(`{
               "model": "wan3.0-prime-pro-spicy-i2v",
               "prompt": "Animate the subject with a slow camera push-in, natural motion, and soft cinematic lighting.",
-              "image_urls": ["https://example.com/first-frame.png"],
+              "image_urls": [
+                "https://cdn.example.com/reference-1.jpg"
+              ],
+              "duration": 5,
               "resolution": "1080P",
               "aspect_ratio": "adaptive",
-              "duration": 5,
               "generate_audio": true
             }`), &payload); err != nil {
                     panic(err)
@@ -256,10 +281,12 @@ paths:
                 let payload = json!({
               "model": "wan3.0-prime-pro-spicy-i2v",
               "prompt": "Animate the subject with a slow camera push-in, natural motion, and soft cinematic lighting.",
-              "image_urls": ["https://example.com/first-frame.png"],
+              "image_urls": [
+                "https://cdn.example.com/reference-1.jpg"
+              ],
+              "duration": 5,
               "resolution": "1080P",
               "aspect_ratio": "adaptive",
-              "duration": 5,
               "generate_audio": true
             });
                 let response = Client::new()
@@ -287,10 +314,12 @@ paths:
               {
                 "model": "wan3.0-prime-pro-spicy-i2v",
                 "prompt": "Animate the subject with a slow camera push-in, natural motion, and soft cinematic lighting.",
-                "image_urls": ["https://example.com/first-frame.png"],
+                "image_urls": [
+                  "https://cdn.example.com/reference-1.jpg"
+                ],
+                "duration": 5,
                 "resolution": "1080P",
                 "aspect_ratio": "adaptive",
-                "duration": 5,
                 "generate_audio": true
               }
               ),

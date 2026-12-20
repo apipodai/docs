@@ -2,7 +2,12 @@ openapi: 3.1.0
 info:
   title: MAGI-2 Lite Reference to Video API
   version: 1.0.0
-  description: Budget-friendly Sand AI MAGI-2 Reference to Video route accepting 1-20 multimodal references (up to 10 JPG/PNG images, 5 videos, and 5 audios) to generate 4-30 second 1080p native audio-video clips. In APIPod, the public model ID is magi-2-lite-r2v.
+  description: Budget-friendly Sand AI MAGI-2 Reference to Video route supporting
+    up to 20 multimodal references (up to 10 JPG/PNG images, 5 videos, and 5
+    audios; cite as @Image1, @Video1, @Audio1) for 4-30 second 1080p clips
+    (~700s average generation time). In APIPod, the public model ID is
+    magi-2-lite-r2v. It supports reference-to-video, accepts text, image, video
+    and audio inputs, and returns results through asynchronous video tasks.
 servers:
   - url: https://api.apipod.ai
     description: Production
@@ -10,7 +15,13 @@ paths:
   /v1/videos/generations:
     post:
       summary: Create Generation Task
-      description: Budget-friendly Sand AI MAGI-2 Reference to Video route accepting up to 20 multimodal references and generating 4-30 second 1080p native audio-video clips.
+      description: Budget-friendly Sand AI MAGI-2 Reference to Video route supporting
+        up to 20 multimodal references (up to 10 JPG/PNG images, 5 videos, and 5
+        audios; cite as @Image1, @Video1, @Audio1) for 4-30 second 1080p clips
+        (~700s average generation time). In APIPod, the public model ID is
+        magi-2-lite-r2v. It supports reference-to-video, accepts text, image,
+        video and audio inputs, and returns results through asynchronous video
+        tasks.
       operationId: create-magi-2-lite-magi-2-lite-r2v
       tags:
         - MAGI-2 Lite Reference to Video
@@ -21,61 +32,63 @@ paths:
         content:
           application/json:
             schema:
-              type: object
-              title: MAGI-2 Lite Reference to Video
+              description: "At least one reference image, video, or audio is required (up to
+                20 references total: <=10 JPG/PNG images, <=5 videos, <=5
+                audios)."
               properties:
                 model:
-                  type: string
-                  title: Model ID
-                  description: Public APIPod model ID.
                   const: magi-2-lite-r2v
+                  description: Public APIPod model ID.
+                  title: Model ID
+                  type: string
                 prompt:
-                  type: string
-                  title: Prompt
-                  description: Required, up to 8000 characters. Reference assets in order as @Image1, @Video1, @Audio1.
-                  minLength: 1
+                  description: Required. Text description up to 8000 characters. Reference assets
+                    in order as @Image1, @Video1, @Audio1.
                   maxLength: 8000
-                image_urls:
-                  type: array
-                  title: Reference Images
-                  description: Optional. 0-10 public HTTPS JPG/PNG image URLs (short side >=300 px, long side <=6000 px, aspect ratio 0.4-2.5). Combined references must be 1-20.
-                  items:
-                    type: string
-                    description: Public HTTPS JPG/PNG image URL.
-                  maxItems: 10
-                video_urls:
-                  type: array
-                  title: Reference Videos
-                  description: Optional. 0-5 public HTTPS video URLs.
-                  items:
-                    type: string
-                    description: Public HTTPS video URL.
-                  maxItems: 5
-                audio_urls:
-                  type: array
-                  title: Reference Audios
-                  description: Optional. 0-5 public HTTPS audio URLs.
-                  items:
-                    type: string
-                    description: Public HTTPS audio URL.
-                  maxItems: 5
-                duration:
-                  type: integer
-                  title: Duration
-                  description: Output video duration in seconds (4-30, default 5).
-                  minimum: 4
-                  maximum: 30
-                  default: 5
-                resolution:
+                  minLength: 1
+                  title: Prompt
                   type: string
-                  title: Resolution
+                image_urls:
+                  description: Up to 10 public JPG/PNG reference image URLs (short side >=300 px,
+                    long side <=6000 px, aspect ratio 0.4-2.5). Referenced in
+                    prompt as @Image1, @Image2, ...
+                  items:
+                    type: string
+                  maxItems: 10
+                  title: Reference Images
+                  type: array
+                video_urls:
+                  description: Up to 5 public reference video URLs. Referenced in prompt as
+                    @Video1, @Video2, ...
+                  items:
+                    type: string
+                  maxItems: 5
+                  title: Reference Videos
+                  type: array
+                audio_urls:
+                  description: Up to 5 public reference audio URLs. Referenced in prompt as
+                    @Audio1, @Audio2, ...
+                  items:
+                    type: string
+                  maxItems: 5
+                  title: Reference Audios
+                  type: array
+                duration:
+                  default: 5
+                  description: Output video duration in seconds (4-30, default 5).
+                  maximum: 30
+                  minimum: 4
+                  title: Duration
+                  type: integer
+                resolution:
+                  default: 1080p
                   description: Fixed 1080p output resolution.
                   enum:
                     - 1080p
-                  default: 1080p
-                aspect_ratio:
+                  title: Resolution
                   type: string
-                  title: Aspect Ratio
+                aspect_ratio:
+                  default: 16:9
                   description: Output aspect ratio.
                   enum:
                     - 21:9
@@ -84,50 +97,64 @@ paths:
                     - 1:1
                     - 3:4
                     - 9:16
-                  default: 16:9
-                callback_url:
+                  title: Aspect Ratio
                   type: string
-                  title: Callback URL
-                  description: Optional webhook URL to receive task completion notifications.
               required:
                 - model
                 - prompt
+              title: MAGI-2 Lite Reference to Video
+              type: object
             example:
               model: magi-2-lite-r2v
-              prompt: The character from @Image1 walks through the floral valley in @Image2 following @Video1 and synced to @Audio1.
+              prompt: A cinematic tracking shot through a rain-soaked neon street, realistic
+                motion, synchronized ambient sound.
               image_urls:
-                - https://cdn.example.com/character.png
-                - https://cdn.example.com/valley.png
+                - https://cdn.example.com/reference-1.jpg
               video_urls:
-                - https://cdn.example.com/camera-ref.mp4
+                - https://cdn.example.com/reference.mp4
               audio_urls:
-                - https://cdn.example.com/score.mp3
-              duration: 15
+                - https://cdn.example.com/reference.mp3
+              duration: 5
               resolution: 1080p
-              aspect_ratio: "16:9"
+              aspect_ratio: 16:9
       responses:
         "200":
           description: Task accepted
           content:
             application/json:
               schema:
-                type: object
-                title: Task Submit Response
+                description: Standard response for task submission
+                example:
+                  code: 200
+                  data:
+                    task_id: video-task-abc123
+                  message: success
                 properties:
                   code:
+                    description: ""
+                    example: 200
                     type: integer
                   data:
-                    type: object
+                    description: Data content for task submission
                     properties:
                       task_id:
-                        type: string
                         description: generation task id
+                        example: video-task-abc123
+                        type: string
+                    required:
+                      - task_id
+                    title: Task Submit Data
+                    type: object
                   message:
+                    description: ""
+                    example: success
                     type: string
                 required:
                   - code
                   - message
                   - data
+                title: Task Submit Response
+                type: object
               example:
                 code: 200
                 message: success
@@ -142,14 +169,17 @@ paths:
               -H "Content-Type: application/json" \
               -d '{
               "model": "magi-2-lite-r2v",
-              "prompt": "The character from @Image1 walks through the floral valley in @Image2 following @Video1 and synced to @Audio1.",
+              "prompt": "A cinematic tracking shot through a rain-soaked neon street, realistic motion, synchronized ambient sound.",
               "image_urls": [
-                "https://cdn.example.com/character.png",
-                "https://cdn.example.com/valley.png"
+                "https://cdn.example.com/reference-1.jpg"
               ],
-              "video_urls": ["https://cdn.example.com/camera-ref.mp4"],
-              "audio_urls": ["https://cdn.example.com/score.mp3"],
-              "duration": 15,
+              "video_urls": [
+                "https://cdn.example.com/reference.mp4"
+              ],
+              "audio_urls": [
+                "https://cdn.example.com/reference.mp3"
+              ],
+              "duration": 5,
               "resolution": "1080p",
               "aspect_ratio": "16:9"
             }'
@@ -157,7 +187,27 @@ paths:
           label: Python
           source: >-
             import os
+
             import requests
+
+
+            payload = {
+              "model": "magi-2-lite-r2v",
+              "prompt": "A cinematic tracking shot through a rain-soaked neon street, realistic motion, synchronized ambient sound.",
+              "image_urls": [
+                "https://cdn.example.com/reference-1.jpg"
+              ],
+              "video_urls": [
+                "https://cdn.example.com/reference.mp4"
+              ],
+              "audio_urls": [
+                "https://cdn.example.com/reference.mp3"
+              ],
+              "duration": 5,
+              "resolution": "1080p",
+              "aspect_ratio": "16:9"
+            }
+
 
             response = requests.post(
                 "https://api.apipod.ai/v1/videos/generations",
@@ -165,46 +215,142 @@ paths:
                     "Authorization": f"Bearer {os.environ['APIPOD_API_KEY']}",
                     "Content-Type": "application/json",
                 },
-                json={
-                    "model": "magi-2-lite-r2v",
-                    "prompt": "The character from @Image1 walks through the floral valley in @Image2.",
-                    "image_urls": [
-                        "https://cdn.example.com/character.png",
-                        "https://cdn.example.com/valley.png",
-                    ],
-                    "duration": 15,
-                    "resolution": "1080p",
-                    "aspect_ratio": "16:9",
-                },
+                json=payload,
                 timeout=60,
             )
+
             response.raise_for_status()
+
             print(response.json())
-        - lang: JavaScript
-          label: Node.js
+        - lang: Go
+          label: Go
           source: >-
-            const response = await fetch("https://api.apipod.ai/v1/videos/generations", {
+            package main
+
+
+            import (
+                "bytes"
+                "encoding/json"
+                "fmt"
+                "net/http"
+                "os"
+            )
+
+
+            func main() {
+                payload := map[string]any{}
+                if err := json.Unmarshal([]byte(`{
+              "model": "magi-2-lite-r2v",
+              "prompt": "A cinematic tracking shot through a rain-soaked neon street, realistic motion, synchronized ambient sound.",
+              "image_urls": [
+                "https://cdn.example.com/reference-1.jpg"
+              ],
+              "video_urls": [
+                "https://cdn.example.com/reference.mp4"
+              ],
+              "audio_urls": [
+                "https://cdn.example.com/reference.mp3"
+              ],
+              "duration": 5,
+              "resolution": "1080p",
+              "aspect_ratio": "16:9"
+            }`), &payload); err != nil {
+                    panic(err)
+                }
+                body, err := json.Marshal(payload)
+                if err != nil {
+                    panic(err)
+                }
+
+                req, err := http.NewRequest(http.MethodPost, "https://api.apipod.ai/v1/videos/generations", bytes.NewReader(body))
+                if err != nil {
+                    panic(err)
+                }
+                req.Header.Set("Authorization", "Bearer "+os.Getenv("APIPOD_API_KEY"))
+                req.Header.Set("Content-Type", "application/json")
+
+                resp, err := http.DefaultClient.Do(req)
+                if err != nil {
+                    panic(err)
+                }
+                defer resp.Body.Close()
+                fmt.Println(resp.Status)
+            }
+        - lang: Rust
+          label: Rust
+          source: >-
+            use reqwest::Client;
+
+            use serde_json::json;
+
+            use std::env;
+
+
+            #[tokio::main]
+
+            async fn main() -> Result<(), Box<dyn std::error::Error>> {
+                let payload = json!({
+              "model": "magi-2-lite-r2v",
+              "prompt": "A cinematic tracking shot through a rain-soaked neon street, realistic motion, synchronized ambient sound.",
+              "image_urls": [
+                "https://cdn.example.com/reference-1.jpg"
+              ],
+              "video_urls": [
+                "https://cdn.example.com/reference.mp4"
+              ],
+              "audio_urls": [
+                "https://cdn.example.com/reference.mp3"
+              ],
+              "duration": 5,
+              "resolution": "1080p",
+              "aspect_ratio": "16:9"
+            });
+                let response = Client::new()
+                    .post("https://api.apipod.ai/v1/videos/generations")
+                    .bearer_auth(env::var("APIPOD_API_KEY")?)
+                    .json(&payload)
+                    .send()
+                    .await?
+                    .error_for_status()?;
+
+                println!("{}", response.text().await?);
+                Ok(())
+            }
+        - lang: JavaScript
+          label: JavaScript
+          source: >-
+            const response = await
+            fetch("https://api.apipod.ai/v1/videos/generations", {
               method: "POST",
               headers: {
                 Authorization: `Bearer ${process.env.APIPOD_API_KEY}`,
                 "Content-Type": "application/json",
               },
-              body: JSON.stringify({
-                model: "magi-2-lite-r2v",
-                prompt: "The character from @Image1 walks through the floral valley in @Image2.",
-                image_urls: [
-                  "https://cdn.example.com/character.png",
-                  "https://cdn.example.com/valley.png",
+              body: JSON.stringify(
+              {
+                "model": "magi-2-lite-r2v",
+                "prompt": "A cinematic tracking shot through a rain-soaked neon street, realistic motion, synchronized ambient sound.",
+                "image_urls": [
+                  "https://cdn.example.com/reference-1.jpg"
                 ],
-                duration: 15,
-                resolution: "1080p",
-                aspect_ratio: "16:9",
-              }),
+                "video_urls": [
+                  "https://cdn.example.com/reference.mp4"
+                ],
+                "audio_urls": [
+                  "https://cdn.example.com/reference.mp3"
+                ],
+                "duration": 5,
+                "resolution": "1080p",
+                "aspect_ratio": "16:9"
+              }
+              ),
             });
+
 
             if (!response.ok) {
               throw new Error(`APIPod request failed: ${response.status} ${await response.text()}`);
             }
+
 
             console.log(await response.json());
 components:

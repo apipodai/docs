@@ -6,9 +6,9 @@ info:
     uses reference images, video, or audio to guide subjects, motion, visual
     style, and sound. The Seedance family emphasizes prompt following, coherent
     motion, multi-shot storytelling, and synchronized audio. In APIPod, the
-    public model ID is seedance-2.0-fast-r2v. It supports text-to-video,
-    image-to-video and video-to-video, accepts text, image, audio and video
-    inputs, and returns results through asynchronous video tasks.
+    public model ID is seedance-2.0-fast-r2v. It supports reference-to-video,
+    accepts text, image, audio and video inputs, and returns results through
+    asynchronous video tasks.
 servers:
   - url: https://api.apipod.ai
     description: Production
@@ -21,9 +21,8 @@ paths:
         style, and sound. The Seedance family emphasizes prompt following,
         coherent motion, multi-shot storytelling, and synchronized audio. In
         APIPod, the public model ID is seedance-2.0-fast-r2v. It supports
-        text-to-video, image-to-video and video-to-video, accepts text, image,
-        audio and video inputs, and returns results through asynchronous video
-        tasks.
+        reference-to-video, accepts text, image, audio and video inputs, and
+        returns results through asynchronous video tasks.
       operationId: create-seedance-2-0-fast-reference-to-video
       tags:
         - Seedance 2.0 Fast Reference to Video
@@ -34,27 +33,50 @@ paths:
         content:
           application/json:
             schema:
-              type: object
-              title: Seedance 2.0 Fast Reference to Video
+              description: ""
               properties:
                 model:
-                  type: string
-                  title: Model ID
                   description: Public APIPod model ID.
+                  title: Model ID
+                  type: string
                   const: seedance-2.0-fast-r2v
                 prompt:
-                  type: string
-                  title: Prompt
                   description: Generation or editing instructions, up to 30000 characters. It is
                     recommended to keep the prompt to no more than 500 Chinese
                     characters or 1,000 English words. Lengthy text will lead to
                     scattered information, and the model may ignore details and
                     only focus on key points, resulting in missing elements in
                     the generated video.
+                  enum: []
                   maxLength: 30000
+                  minLength: null
+                  title: Prompt
+                  type: string
+                image_urls:
+                  description: ""
+                  enum: []
+                  title: Image Urls
+                  type: array
+                  items:
+                    type: string
+                video_urls:
+                  description: ""
+                  enum: []
+                  title: Video Urls
+                  type: array
+                  items:
+                    type: string
+                audio_urls:
+                  description: Please note that audio files cannot be uploaded alone; at least one
+                    reference video or image must be included.
+                  enum: []
+                  title: Audio Urls
+                  type: array
+                  items:
+                    type: string
                 duration:
-                  type: integer
-                  title: Duration
+                  default: 5
+                  description: ""
                   enum:
                     - 4
                     - 5
@@ -68,45 +90,23 @@ paths:
                     - 13
                     - 14
                     - 15
-                  default: 5
-                  minimum: 4
                   maximum: 15
-                audio_urls:
-                  type: array
-                  title: Audio Urls
-                  description: Please note that audio files cannot be uploaded alone; at least one
-                    reference video or image must be included.
-                  items:
-                    type: string
-                image_urls:
-                  type: array
-                  title: Image Urls
-                  items:
-                    type: string
+                  minimum: 4
+                  title: Duration
+                  type: integer
                 resolution:
-                  type: string
-                  title: Resolution
+                  default: 720p
+                  description: ""
                   enum:
                     - 480p
                     - 720p
-                  default: 720p
-                video_urls:
-                  type: array
-                  title: Video Urls
-                  items:
-                    type: string
-                web_search:
-                  type: boolean
-                  title: Web Search
-                  description: After enabling, the model will independently decide whether to
-                    search Internet content (such as products, weather, etc.)
-                    based on the user's prompt. This can improve the timeliness
-                    of generated videos but will also introduce a certain degree
-                    of latency.
-                  default: false
-                aspect_ratio:
+                  maxLength: null
+                  minLength: null
+                  title: Resolution
                   type: string
-                  title: Aspect Ratio
+                aspect_ratio:
+                  default: adaptive
+                  description: ""
                   enum:
                     - adaptive
                     - 1:1
@@ -115,28 +115,44 @@ paths:
                     - 9:16
                     - 16:9
                     - 21:9
-                  default: adaptive
+                  maxLength: null
+                  minLength: null
+                  title: Aspect Ratio
+                  type: string
                 generate_audio:
-                  type: boolean
-                  title: Generate Audio
+                  default: true
                   description: Controls whether the generated video contains audio synchronized
                     with the visuals.
-                  default: true
+                  enum: []
+                  title: Generate Audio
+                  type: boolean
+                web_search:
+                  default: false
+                  description: After enabling, the model will independently decide whether to
+                    search Internet content (such as products, weather, etc.)
+                    based on the user's prompt. This can improve the timeliness
+                    of generated videos but will also introduce a certain degree
+                    of latency.
+                  enum: []
+                  title: Web Search
+                  type: boolean
               required:
                 - model
                 - prompt
+              title: Seedance 2.0 Fast Reference to Video
+              type: object
             example:
               model: seedance-2.0-fast-r2v
               prompt: A cinematic tracking shot through a rain-soaked neon street, realistic
                 motion, synchronized ambient sound.
-              duration: 5
-              audio_urls:
-                - https://cdn.example.com/reference.mp3
               image_urls:
                 - https://cdn.example.com/reference-1.jpg
-              resolution: 720p
               video_urls:
                 - https://cdn.example.com/reference.mp4
+              audio_urls:
+                - https://cdn.example.com/reference.mp3
+              duration: 5
+              resolution: 720p
               aspect_ratio: adaptive
               generate_audio: true
       responses:
@@ -145,26 +161,38 @@ paths:
           content:
             application/json:
               schema:
-                type: object
-                title: Task Submit Response
                 description: Standard response for task submission
+                example:
+                  code: 200
+                  data:
+                    task_id: video-task-abc123
+                  message: success
                 properties:
                   code:
+                    description: ""
+                    example: 200
                     type: integer
                   data:
-                    type: object
-                    title: Task Submit Data
                     description: Data content for task submission
                     properties:
                       task_id:
-                        type: string
                         description: generatation task id
+                        example: video-task-abc123
+                        type: string
+                    required:
+                      - task_id
+                    title: Task Submit Data
+                    type: object
                   message:
+                    description: ""
+                    example: success
                     type: string
                 required:
                   - code
                   - message
                   - data
+                title: Task Submit Response
+                type: object
               example:
                 code: 200
                 message: success
@@ -180,17 +208,17 @@ paths:
               -d '{
               "model": "seedance-2.0-fast-r2v",
               "prompt": "A cinematic tracking shot through a rain-soaked neon street, realistic motion, synchronized ambient sound.",
-              "duration": 5,
-              "audio_urls": [
-                "https://cdn.example.com/reference.mp3"
-              ],
               "image_urls": [
                 "https://cdn.example.com/reference-1.jpg"
               ],
-              "resolution": "720p",
               "video_urls": [
                 "https://cdn.example.com/reference.mp4"
               ],
+              "audio_urls": [
+                "https://cdn.example.com/reference.mp3"
+              ],
+              "duration": 5,
+              "resolution": "720p",
               "aspect_ratio": "adaptive",
               "generate_audio": true
             }'
@@ -205,17 +233,17 @@ paths:
             payload = {
               "model": "seedance-2.0-fast-r2v",
               "prompt": "A cinematic tracking shot through a rain-soaked neon street, realistic motion, synchronized ambient sound.",
-              "duration": 5,
-              "audio_urls": [
-                "https://cdn.example.com/reference.mp3"
-              ],
               "image_urls": [
                 "https://cdn.example.com/reference-1.jpg"
               ],
-              "resolution": "720p",
               "video_urls": [
                 "https://cdn.example.com/reference.mp4"
               ],
+              "audio_urls": [
+                "https://cdn.example.com/reference.mp3"
+              ],
+              "duration": 5,
+              "resolution": "720p",
               "aspect_ratio": "adaptive",
               "generate_audio": True
             }
@@ -254,17 +282,17 @@ paths:
                 if err := json.Unmarshal([]byte(`{
               "model": "seedance-2.0-fast-r2v",
               "prompt": "A cinematic tracking shot through a rain-soaked neon street, realistic motion, synchronized ambient sound.",
-              "duration": 5,
-              "audio_urls": [
-                "https://cdn.example.com/reference.mp3"
-              ],
               "image_urls": [
                 "https://cdn.example.com/reference-1.jpg"
               ],
-              "resolution": "720p",
               "video_urls": [
                 "https://cdn.example.com/reference.mp4"
               ],
+              "audio_urls": [
+                "https://cdn.example.com/reference.mp3"
+              ],
+              "duration": 5,
+              "resolution": "720p",
               "aspect_ratio": "adaptive",
               "generate_audio": true
             }`), &payload); err != nil {
@@ -305,17 +333,17 @@ paths:
                 let payload = json!({
               "model": "seedance-2.0-fast-r2v",
               "prompt": "A cinematic tracking shot through a rain-soaked neon street, realistic motion, synchronized ambient sound.",
-              "duration": 5,
-              "audio_urls": [
-                "https://cdn.example.com/reference.mp3"
-              ],
               "image_urls": [
                 "https://cdn.example.com/reference-1.jpg"
               ],
-              "resolution": "720p",
               "video_urls": [
                 "https://cdn.example.com/reference.mp4"
               ],
+              "audio_urls": [
+                "https://cdn.example.com/reference.mp3"
+              ],
+              "duration": 5,
+              "resolution": "720p",
               "aspect_ratio": "adaptive",
               "generate_audio": true
             });
@@ -344,17 +372,17 @@ paths:
               {
                 "model": "seedance-2.0-fast-r2v",
                 "prompt": "A cinematic tracking shot through a rain-soaked neon street, realistic motion, synchronized ambient sound.",
-                "duration": 5,
-                "audio_urls": [
-                  "https://cdn.example.com/reference.mp3"
-                ],
                 "image_urls": [
                   "https://cdn.example.com/reference-1.jpg"
                 ],
-                "resolution": "720p",
                 "video_urls": [
                   "https://cdn.example.com/reference.mp4"
                 ],
+                "audio_urls": [
+                  "https://cdn.example.com/reference.mp3"
+                ],
+                "duration": 5,
+                "resolution": "720p",
                 "aspect_ratio": "adaptive",
                 "generate_audio": true
               }

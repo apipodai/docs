@@ -32,42 +32,43 @@ paths:
         content:
           application/json:
             schema:
-              type: object
-              title: Gemini Omni Flash 1.2 Lite Video Edit
+              description: ""
               properties:
                 model:
-                  type: string
-                  title: Model ID
                   description: Public APIPod model ID.
+                  title: Model ID
+                  type: string
                   const: gemini-omni-flash-1.2-lite-edit
                 prompt:
-                  type: string
-                  title: Prompt
                   description: Required. Text description of the video, up to 50000 characters.
-                  minLength: 1
                   maxLength: 50000
+                  minLength: 1
+                  title: Prompt
+                  type: string
                 video_urls:
-                  type: array
-                  title: Source Video
                   description: Exactly one source video to edit (up to 15 seconds, 64MB, mp4 / mov
                     / webm). The output keeps the source duration; billing
                     counts the source seconds as both input and output.
+                  title: Source Video
+                  type: array
                   items:
                     type: string
                 resolution:
-                  type: string
-                  title: Resolution
+                  default: 360p
                   description: Output resolution.
                   enum:
                     - 360p
                     - 720p
                     - 1080p
                     - 4k
-                  default: 360p
+                  title: Resolution
+                  type: string
               required:
                 - model
                 - prompt
                 - video_urls
+              title: Gemini Omni Flash 1.2 Lite Video Edit
+              type: object
             example:
               model: gemini-omni-flash-1.2-lite-edit
               prompt: A cinematic tracking shot through a rain-soaked neon street, realistic
@@ -81,26 +82,38 @@ paths:
           content:
             application/json:
               schema:
-                type: object
-                title: Task Submit Response
                 description: Standard response for task submission
+                example:
+                  code: 200
+                  data:
+                    task_id: video-task-abc123
+                  message: success
                 properties:
                   code:
+                    description: ""
+                    example: 200
                     type: integer
                   data:
-                    type: object
-                    title: Task Submit Data
                     description: Data content for task submission
                     properties:
                       task_id:
-                        type: string
                         description: generatation task id
+                        example: video-task-abc123
+                        type: string
+                    required:
+                      - task_id
+                    title: Task Submit Data
+                    type: object
                   message:
+                    description: ""
+                    example: success
                     type: string
                 required:
                   - code
                   - message
                   - data
+                title: Task Submit Response
+                type: object
               example:
                 code: 200
                 message: success

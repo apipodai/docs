@@ -25,44 +25,47 @@ paths:
         content:
           application/json:
             schema:
-              type: object
-              title: Gemini Omni Flash 1.2 Lite Text to Video
+              description: ""
               properties:
                 model:
-                  type: string
-                  title: Model ID
                   description: APIPod 公开模型 ID。
+                  title: Model ID
+                  type: string
                   const: gemini-omni-flash-1.2-lite-t2v
                 prompt:
-                  type: string
-                  title: Prompt
                   description: 生成或编辑指令。 最大字符串长度：50000。 最小字符串长度：1。
-                duration:
-                  type: integer
-                  title: Duration
-                  description: 视频时长，单位为秒。 最小值：3。 最大值：15。
-                  default: 3
-                aspect_ratio:
+                  enum: []
+                  title: Prompt
                   type: string
-                  title: Aspect Ratio
+                duration:
+                  default: 3
+                  description: 视频时长，单位为秒。 最小值：3。 最大值：15。
+                  enum: []
+                  title: Duration
+                  type: integer
+                aspect_ratio:
+                  default: 16:9
                   description: 输出宽高比。
                   enum:
                     - 16:9
                     - 9:16
-                  default: 16:9
-                resolution:
+                  title: Aspect Ratio
                   type: string
-                  title: Resolution
+                resolution:
+                  default: 360p
                   description: 输出分辨率。
                   enum:
                     - 360p
                     - 720p
                     - 1080p
                     - 4k
-                  default: 360p
+                  title: Resolution
+                  type: string
               required:
                 - model
                 - prompt
+              title: Gemini Omni Flash 1.2 Lite Text to Video
+              type: object
             example:
               model: gemini-omni-flash-1.2-lite-t2v
               prompt: A cinematic tracking shot through a rain-soaked neon street, realistic
@@ -76,28 +79,38 @@ paths:
           content:
             application/json:
               schema:
-                type: object
-                title: Task Submit Response
                 description: Standard response for task submission
+                example:
+                  code: 200
+                  data:
+                    task_id: video-task-abc123
+                  message: success
                 properties:
                   code:
-                    type: integer
                     description: HTTP 状态码。
+                    example: 200
+                    type: integer
                   data:
-                    type: object
-                    title: Task Submit Data
                     description: 响应数据。
                     properties:
                       task_id:
-                        type: string
                         description: 用于查询任务状态的 APIPod 任务 ID。
+                        example: video-task-abc123
+                        type: string
+                    required:
+                      - task_id
+                    title: Task Submit Data
+                    type: object
                   message:
-                    type: string
                     description: 响应消息。
+                    example: success
+                    type: string
                 required:
                   - code
                   - message
                   - data
+                title: Task Submit Response
+                type: object
               example:
                 code: 200
                 message: success

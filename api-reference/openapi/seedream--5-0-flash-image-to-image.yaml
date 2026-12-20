@@ -3,10 +3,10 @@ info:
   title: Seedream 5.0 Flash Image to Image API
   version: 1.0.0
   description: Seedream 5.0 Flash Edit is the faster reference-guided editing mode
-    of the Seedream 5 family. In APIPod, the public model ID is
-    seedream-5.0-flash-edit. It accepts text and 1-10 reference images, supports
-    interactive edits and transparent-background editing of a single PNG input,
-    and returns one image through asynchronous image tasks.
+    of the Seedream 5 family, supporting multi-image composition, interactive
+    edits, and transparent-background editing. In APIPod, the public model ID is
+    seedream-5.0-flash-edit. It supports image generation and editing, accepts
+    text and image inputs, and returns results through asynchronous image tasks.
 servers:
   - url: https://api.apipod.ai
     description: Production
@@ -15,11 +15,11 @@ paths:
     post:
       summary: Create Generation Task
       description: Seedream 5.0 Flash Edit is the faster reference-guided editing mode
-        of the Seedream 5 family. In APIPod, the public model ID is
-        seedream-5.0-flash-edit. It accepts text and 1-10 reference images,
-        supports interactive edits and transparent-background editing of a
-        single PNG input, and returns one image through asynchronous image
-        tasks.
+        of the Seedream 5 family, supporting multi-image composition,
+        interactive edits, and transparent-background editing. In APIPod, the
+        public model ID is seedream-5.0-flash-edit. It supports image generation
+        and editing, accepts text and image inputs, and returns results through
+        asynchronous image tasks.
       operationId: create-seedream-5-0-flash-image-to-image
       tags:
         - Seedream 5.0 Flash Image to Image
@@ -30,39 +30,29 @@ paths:
         content:
           application/json:
             schema:
-              type: object
-              title: Seedream 5.0 Flash Edit
+              description: ""
               properties:
                 model:
-                  type: string
-                  title: Model ID
                   description: Public APIPod model ID.
+                  title: Model ID
+                  type: string
                   const: seedream-5.0-flash-edit
                 prompt:
-                  type: string
-                  title: Prompt
                   description: Describe the content of the image to be edit.
+                  enum: []
                   maxLength: 2000
+                  minLength: 1
+                  title: Prompt
+                  type: string
                 image_urls:
-                  type: array
+                  description: 1-10 reference images (public URL).
+                  enum: []
                   title: Image Urls
-                  minItems: 1
-                  maxItems: 10
-                  description: 1-10 reference images (public URL or data URI).
+                  type: array
                   items:
                     type: string
-                quality:
-                  type: string
-                  title: Quality
-                  description: "Output resolution tier: 1K, 1.5K or 2K (1.5K is priced as 1K)."
-                  enum:
-                    - 1K
-                    - 1.5K
-                    - 2K
-                  default: 2K
                 aspect_ratio:
-                  type: string
-                  title: Aspect Ratio
+                  default: 1:1
                   description: The generated image's width and height aspect ratio.
                   enum:
                     - 1:1
@@ -73,54 +63,83 @@ paths:
                     - 16:9
                     - 9:16
                     - 21:9
-                  default: 1:1
-                background:
+                  maxLength: null
+                  minLength: null
+                  title: Aspect Ratio
                   type: string
-                  title: Background
-                  description: "Set transparent to keep the alpha channel: requires exactly 1
-                    reference image with transparency; output is PNG."
+                quality:
+                  default: 2K
+                  description: Output resolution tier.
                   enum:
-                    - opaque
-                    - transparent
-                  default: opaque
+                    - 1K
+                    - 1.5K
+                    - 2K
+                  maxLength: null
+                  minLength: null
+                  title: Quality
+                  type: string
+                output_format:
+                  default: png
+                  description: ""
+                  enum:
+                    - png
+                    - jpeg
+                  maxLength: null
+                  minLength: null
+                  title: Output format
+                  type: string
               required:
                 - model
                 - prompt
                 - image_urls
+              title: Seedream 5.0 Flash Edit
+              type: object
             example:
               model: seedream-5.0-flash-edit
               prompt: Animate the subject with a slow camera push-in, natural motion, and soft
                 cinematic lighting.
               image_urls:
                 - https://cdn.example.com/reference-1.jpg
-              quality: 2K
               aspect_ratio: 1:1
+              quality: 2K
       responses:
         "200":
           description: Task accepted
           content:
             application/json:
               schema:
-                type: object
-                title: Task Submit Response
                 description: Standard response for task submission
+                example:
+                  code: 200
+                  data:
+                    task_id: ea481e2e-4900-4f68-bf6b-f32416ff10b3
+                  message: success
                 properties:
                   code:
+                    description: ""
+                    example: 200
                     type: integer
                   data:
-                    type: object
-                    title: Task Submit Data
                     description: Data content for task submission
                     properties:
                       task_id:
-                        type: string
                         description: generatation task id
+                        example: ea481e2e-4900-4f68-bf6b-f32416ff10b3
+                        type: string
+                    required:
+                      - task_id
+                    title: Task Submit Data
+                    type: object
                   message:
+                    description: ""
+                    example: success
                     type: string
                 required:
                   - code
                   - message
                   - data
+                title: Task Submit Response
+                type: object
               example:
                 code: 200
                 message: success
@@ -139,8 +158,8 @@ paths:
               "image_urls": [
                 "https://cdn.example.com/reference-1.jpg"
               ],
-              "quality": "2K",
-              "aspect_ratio": "1:1"
+              "aspect_ratio": "1:1",
+              "quality": "2K"
             }'
         - lang: Python
           label: Python
@@ -156,8 +175,8 @@ paths:
               "image_urls": [
                 "https://cdn.example.com/reference-1.jpg"
               ],
-              "quality": "2K",
-              "aspect_ratio": "1:1"
+              "aspect_ratio": "1:1",
+              "quality": "2K"
             }
 
 
@@ -197,8 +216,8 @@ paths:
               "image_urls": [
                 "https://cdn.example.com/reference-1.jpg"
               ],
-              "quality": "2K",
-              "aspect_ratio": "1:1"
+              "aspect_ratio": "1:1",
+              "quality": "2K"
             }`), &payload); err != nil {
                     panic(err)
                 }
@@ -240,8 +259,8 @@ paths:
               "image_urls": [
                 "https://cdn.example.com/reference-1.jpg"
               ],
-              "quality": "2K",
-              "aspect_ratio": "1:1"
+              "aspect_ratio": "1:1",
+              "quality": "2K"
             });
                 let response = Client::new()
                     .post("https://api.apipod.ai/v1/images/generations")
@@ -271,8 +290,8 @@ paths:
                 "image_urls": [
                   "https://cdn.example.com/reference-1.jpg"
                 ],
-                "quality": "2K",
-                "aspect_ratio": "1:1"
+                "aspect_ratio": "1:1",
+                "quality": "2K"
               }
               ),
             });

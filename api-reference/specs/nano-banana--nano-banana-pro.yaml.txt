@@ -1,34 +1,11 @@
 {
-  "openapi": "3.0.4",
-  "info": {
-    "title": "Gemini 3 Pro Image (Nano Banana Pro)",
-    "version": "1.0.0",
-    "description": "Google 最强的图片生成模型",
-    "x-apipod-metadata": {
-      "modelId": "nano-banana-pro",
-      "modelType": "image",
-      "provider": "google",
-      "category": "文生图、图生图"
-    }
-  },
   "components": {
-    "securitySchemes": {
-      "apiKeyAuth": {
-        "type": "apiKey",
-        "in": "header",
-        "name": "Authorization",
-        "description": "APIPod API Key"
-      }
-    },
     "schemas": {
       "Input": {
-        "type": "object",
-        "title": "Gemini 3 Pro Image (Nano Banana Pro)",
         "description": "Google 最强的图片生成模型",
         "properties": {
           "aspect_ratio": {
-            "type": "string",
-            "title": "Aspect ratio",
+            "default": "1:1",
             "description": "the generated image's width and height aspect ratio.",
             "enum": [
               "1:1",
@@ -42,57 +19,69 @@
               "16:9",
               "21:9"
             ],
-            "default": "1:1",
+            "maxLength": null,
+            "minLength": null,
+            "title": "Aspect ratio",
+            "type": "string",
             "x-apipod-ui": {
               "component": "button-group"
             }
           },
           "callback_url": {
-            "type": "string",
-            "title": "Callback URL",
-            "description": "Callback Notifications URL.",
             "default": "",
+            "description": "Callback Notifications URL.",
+            "enum": [],
+            "maxLength": null,
+            "minLength": null,
+            "title": "Callback URL",
+            "type": "string",
             "x-apipod-ui": {
               "component": "hidden"
             }
           },
           "image_urls": {
-            "type": "array",
-            "title": "Input Images",
             "default": "",
+            "description": "",
+            "enum": [],
+            "title": "Input Images",
+            "type": "array",
             "x-apipod-ui": {
               "component": "image-upload"
             }
           },
           "model": {
-            "type": "string",
-            "title": "Model ID",
             "description": "模型标识符",
+            "title": "Model ID",
+            "type": "string",
             "x-apipod-ui": {
               "component": "hidden",
               "value": "{modelId}"
             }
           },
           "prompt": {
-            "type": "string",
-            "title": "Prompt",
-            "description": "Describe the content of the image to be generated.",
             "default": "A humanoid figure with a vintage television set for a head, featuring a green-tinted screen displaying a `Hello APIPod.ai` writing in ASCII font. The figure is wearing a yellow raincoat, and there are various wires and components attached to the television. The background is cloudy and indistinct, suggesting an outdoor setting",
+            "description": "Describe the content of the image to be generated.",
+            "enum": [],
             "maxLength": 4000,
+            "minLength": null,
+            "title": "Prompt",
+            "type": "string",
             "x-apipod-ui": {
               "component": "textarea"
             }
           },
           "quality": {
-            "type": "string",
-            "title": "Quality",
+            "default": "1K",
             "description": "Output image resolution.",
             "enum": [
               "1K",
               "2K",
               "4K"
             ],
-            "default": "1K",
+            "maxLength": null,
+            "minLength": null,
+            "title": "Quality",
+            "type": "string",
             "x-apipod-ui": {
               "component": "button-group"
             }
@@ -102,6 +91,8 @@
           "model",
           "prompt"
         ],
+        "title": "Gemini 3 Pro Image (Nano Banana Pro)",
+        "type": "object",
         "x-apipod-order-properties": [
           "model",
           "prompt",
@@ -112,34 +103,47 @@
         ]
       },
       "Output": {
-        "type": "",
         "x-apipod-display": {
           "component": "image",
           "previewMedia": [
             "https://s.apipod.ai/images/2025/12/06/0e2cb92b-2313-4dd1-928c-22582cd38084.png"
-          ]
+          ],
+          "streaming": false
         }
       },
       "SubmitResponse": {
-        "type": "object",
-        "title": "Task Submit Response",
         "description": "Standard response for task submission",
+        "example": {
+          "code": 200,
+          "data": {
+            "task_id": "ea481e2e-4900-4f68-bf6b-f32416ff10b3"
+          },
+          "message": "success"
+        },
         "properties": {
           "code": {
+            "description": "",
+            "example": 200,
             "type": "integer"
           },
           "data": {
-            "type": "object",
-            "title": "Task Submit Data",
             "description": "Data content for task submission",
             "properties": {
               "task_id": {
-                "type": "string",
-                "description": "任务唯一标识"
+                "description": "任务唯一标识",
+                "example": "ea481e2e-4900-4f68-bf6b-f32416ff10b3",
+                "type": "string"
               }
-            }
+            },
+            "required": [
+              "task_id"
+            ],
+            "title": "Task Submit Data",
+            "type": "object"
           },
           "message": {
+            "description": "",
+            "example": "success",
             "type": "string"
           }
         },
@@ -147,50 +151,74 @@
           "code",
           "message",
           "data"
-        ]
+        ],
+        "title": "Task Submit Response",
+        "type": "object"
       },
       "TaskStatusResponse": {
-        "type": "object",
-        "title": "Task Status Response",
         "description": "Standard response for task status polling",
+        "example": {
+          "code": 200,
+          "data": {
+            "completed_at": 1764559663,
+            "result": [
+              "https://s.apipod.ai/images/2025/12/01/xxx.png"
+            ],
+            "status": "completed",
+            "task_id": "ea481e2e-4900-4f68-bf6b-f32416ff10b3"
+          },
+          "message": "success"
+        },
         "properties": {
           "code": {
+            "description": "",
+            "example": 200,
             "type": "integer"
           },
           "data": {
-            "type": "object",
-            "title": "Task Status Data",
             "description": "Data content for task status",
             "properties": {
               "completed_at": {
-                "type": "integer",
-                "description": "完成时间戳"
+                "description": "完成时间戳",
+                "example": 1764559663,
+                "type": "integer"
               },
               "result": {
-                "type": "array",
                 "description": "生成的图片 URL 列表",
                 "items": {
-                  "type": "string",
-                  "description": "图片 URL"
-                }
+                  "description": "图片 URL",
+                  "example": "https://s.apipod.ai/images/2025/12/01/xxx.png",
+                  "type": "string"
+                },
+                "type": "array"
               },
               "status": {
-                "type": "string",
                 "description": "任务状态",
                 "enum": [
                   "pending",
                   "processing",
                   "completed",
                   "failed"
-                ]
+                ],
+                "example": "completed",
+                "type": "string"
               },
               "task_id": {
-                "type": "string",
-                "description": "任务唯一标识"
+                "description": "任务唯一标识",
+                "example": "ea481e2e-4900-4f68-bf6b-f32416ff10b3",
+                "type": "string"
               }
-            }
+            },
+            "required": [
+              "task_id",
+              "status"
+            ],
+            "title": "Task Status Data",
+            "type": "object"
           },
           "message": {
+            "description": "",
+            "example": "success",
             "type": "string"
           }
         },
@@ -198,45 +226,65 @@
           "code",
           "message",
           "data"
-        ]
+        ],
+        "title": "Task Status Response",
+        "type": "object"
+      }
+    },
+    "securitySchemes": {
+      "apiKeyAuth": {
+        "description": "APIPod API Key",
+        "in": "header",
+        "name": "Authorization",
+        "type": "apiKey"
       }
     }
   },
+  "info": {
+    "description": "Google 最强的图片生成模型",
+    "title": "Gemini 3 Pro Image (Nano Banana Pro)",
+    "version": "1.0.0",
+    "x-apipod-metadata": {
+      "category": "文生图、图生图",
+      "modelId": "nano-banana-pro",
+      "modelType": "image",
+      "provider": "google"
+    }
+  },
+  "openapi": "3.0.4",
   "paths": {
     "/v1/images/generations": {
       "post": {
-        "summary": "image API",
         "requestBody": {
-          "required": true,
           "content": {
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/Input"
               }
             }
-          }
+          },
+          "required": true
         },
         "responses": {
           "200": {
-            "description": "Success",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/SubmitResponse"
                 }
               }
-            }
+            },
+            "description": "Success"
           }
         },
-        "x-apipod-mode": "async",
+        "security": [
+          {
+            "apiKeyAuth": []
+          }
+        ],
+        "summary": "image API",
         "x-apipod-async": {
-          "taskIdField": "data.task_id",
-          "statusPath": "/v1/images/status/{task_id}",
           "polling": {
-            "interval": 3000,
-            "maxAttempts": 400,
-            "statusField": "data.status",
-            "outputField": "data.result",
             "completedValues": [
               "completed",
               "succeeded"
@@ -244,18 +292,73 @@
             "failedValues": [
               "failed",
               "error"
-            ]
-          }
-        }
+            ],
+            "interval": 3000,
+            "maxAttempts": 400,
+            "outputField": "data.result",
+            "statusField": "data.status"
+          },
+          "statusMethod": "GET",
+          "statusPath": "/v1/images/status/{task_id}",
+          "statusResponseFields": [
+            {
+              "description": "任务唯一标识",
+              "example": "ea481e2e-4900-4f68-bf6b-f32416ff10b3",
+              "name": "task_id",
+              "required": true,
+              "type": "string"
+            },
+            {
+              "description": "任务状态",
+              "enumValues": [
+                "pending",
+                "processing",
+                "completed",
+                "failed"
+              ],
+              "example": "completed",
+              "name": "status",
+              "required": true,
+              "type": "string"
+            },
+            {
+              "description": "生成的图片 URL 列表",
+              "items": {
+                "description": "图片 URL",
+                "example": "https://s.apipod.ai/images/2025/12/01/xxx.png",
+                "name": "url",
+                "type": "string"
+              },
+              "name": "result",
+              "type": "array"
+            },
+            {
+              "description": "完成时间戳",
+              "example": 1764559663,
+              "name": "completed_at",
+              "type": "integer"
+            }
+          ],
+          "submitResponseFields": [
+            {
+              "description": "任务唯一标识",
+              "example": "ea481e2e-4900-4f68-bf6b-f32416ff10b3",
+              "name": "task_id",
+              "required": true,
+              "type": "string"
+            }
+          ],
+          "taskIdField": "data.task_id"
+        },
+        "x-apipod-mode": "async"
       }
     },
     "/v1/images/status/{task_id}": {
       "get": {
-        "summary": "Gemini 3 Pro Image (Nano Banana Pro) Task Status",
         "parameters": [
           {
-            "name": "task_id",
             "in": "path",
+            "name": "task_id",
             "required": true,
             "schema": {
               "type": "string"
@@ -264,16 +367,22 @@
         ],
         "responses": {
           "200": {
-            "description": "Task status",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/TaskStatusResponse"
                 }
               }
-            }
+            },
+            "description": "Task status"
           }
         },
+        "security": [
+          {
+            "apiKeyAuth": []
+          }
+        ],
+        "summary": "Gemini 3 Pro Image (Nano Banana Pro) Task Status",
         "x-apipod-mode": "async-status"
       }
     }

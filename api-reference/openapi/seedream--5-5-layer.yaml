@@ -29,54 +29,55 @@ paths:
         content:
           application/json:
             schema:
-              type: object
-              title: Seedream 5.5 Layer
+              description: ""
               properties:
                 model:
-                  type: string
-                  title: Model ID
                   description: Public APIPod model ID.
+                  title: Model ID
+                  type: string
                   const: seedream-5.5-layer
                 image_url:
-                  type: string
-                  title: Image Url
                   description: Publicly accessible URL of the image to decompose into a base image
                     and up to max_images transparent PNG layers.
-                prompt:
+                  title: Image Url
                   type: string
-                  title: Prompt
+                prompt:
                   description: Describe the layers to extract; use <bbox>x1 y1 x2 y2</bbox>
                     (0-1000 normalized) to target text or subjects.
-                  minLength: 0
                   maxLength: 2000
+                  minLength: 0
+                  title: Prompt
+                  type: string
                 max_images:
-                  type: integer
-                  title: Max Images
+                  default: 30
                   description: Upper bound of decomposed layers (2-100, default 30). Billing
                     counts max_images regardless of the actual layer count.
-                  default: 30
-                  minimum: 2
                   maximum: 100
+                  minimum: 2
+                  title: Max Images
+                  type: integer
                 resolution:
-                  type: string
-                  title: Resolution
+                  default: 1K
                   description: Output resolution tier, layers are always transparent PNG.
                   enum:
                     - 1K
                     - 1.5K
                     - 2K
-                    - 3K
-                  default: 1K
-                output_format:
+                  title: Resolution
                   type: string
-                  title: Output format
+                output_format:
+                  default: png
+                  description: ""
                   enum:
                     - png
                     - jpeg
-                  default: png
+                  title: Output format
+                  type: string
               required:
                 - model
                 - image_url
+              title: Seedream 5.5 Layer
+              type: object
             example:
               model: seedream-5.5-layer
               image_url: https://cdn.example.com/reference.jpg
@@ -89,26 +90,38 @@ paths:
           content:
             application/json:
               schema:
-                type: object
-                title: Task Submit Response
                 description: Standard response for task submission
+                example:
+                  code: 200
+                  data:
+                    task_id: ea481e2e-4900-4f68-bf6b-f32416ff10b3
+                  message: success
                 properties:
                   code:
+                    description: ""
+                    example: 200
                     type: integer
                   data:
-                    type: object
-                    title: Task Submit Data
                     description: Data content for task submission
                     properties:
                       task_id:
-                        type: string
                         description: generatation task id
+                        example: ea481e2e-4900-4f68-bf6b-f32416ff10b3
+                        type: string
+                    required:
+                      - task_id
+                    title: Task Submit Data
+                    type: object
                   message:
+                    description: ""
+                    example: success
                     type: string
                 required:
                   - code
                   - message
                   - data
+                title: Task Submit Response
+                type: object
               example:
                 code: 200
                 message: success

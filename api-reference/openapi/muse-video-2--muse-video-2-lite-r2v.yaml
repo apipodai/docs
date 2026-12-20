@@ -2,13 +2,12 @@ openapi: 3.1.0
 info:
   title: Muse Video 2 Lite Reference to Video API
   version: 1.0.0
-  description: Half-price Muse Video 2 Reference-to-Video fusing up to 20
-    images, 5 videos, and 5 audios (<=30 total; requires at least 1 image or
-    video) into 5-60s clips at 720p ($0.02/s) or 1080p ($0.03/s) with no
-    reference-video surcharge. In APIPod, the public model ID is
-    muse-video-2-lite-r2v. It supports reference-to-video, accepts text, image,
-    video, and audio inputs, and returns results through asynchronous video
-    tasks.
+  description: Muse Video 2 Lite Reference to Video combines up to 20 reference
+    images, 5 reference videos, and 5 reference audios into 5-60s clips at 720p
+    ($0.02/s) or 1080p ($0.03/s), billed strictly on output seconds. In APIPod,
+    the public model ID is muse-video-2-lite-r2v. It supports
+    reference-to-video, accepts text, image, video and audio inputs, and returns
+    results through asynchronous video tasks.
 servers:
   - url: https://api.apipod.ai
     description: Production
@@ -16,13 +15,12 @@ paths:
   /v1/videos/generations:
     post:
       summary: Create Generation Task
-      description: Half-price Muse Video 2 Reference-to-Video fusing up to 20
-        images, 5 videos, and 5 audios (<=30 total; requires at least 1 image or
-        video) into 5-60s clips at 720p ($0.02/s) or 1080p ($0.03/s) with no
-        reference-video surcharge. In APIPod, the public model ID is
-        muse-video-2-lite-r2v. It supports reference-to-video, accepts text,
-        image, video, and audio inputs, and returns results through asynchronous
-        video tasks.
+      description: Muse Video 2 Lite Reference to Video combines up to 20 reference
+        images, 5 reference videos, and 5 reference audios into 5-60s clips at
+        720p ($0.02/s) or 1080p ($0.03/s), billed strictly on output seconds. In
+        APIPod, the public model ID is muse-video-2-lite-r2v. It supports
+        reference-to-video, accepts text, image, video and audio inputs, and
+        returns results through asynchronous video tasks.
       operationId: create-muse-video-2-muse-video-2-lite-r2v
       tags:
         - Muse Video 2 Lite Reference to Video
@@ -33,15 +31,17 @@ paths:
         content:
           application/json:
             schema:
+              description: Half-price Muse Video 2 Reference-to-Video API fusing up to 20
+                images, 5 videos, and 5 audios into 5-60s clips at 720p/1080p.
               properties:
                 model:
-                  const: muse-video-2-lite-r2v
                   description: Public APIPod model ID.
                   title: Model ID
                   type: string
+                  const: muse-video-2-lite-r2v
                 prompt:
-                  description: Required. Prompt referencing your uploaded
-                    images, videos, and audio assets (up to 8000 characters).
+                  description: Prompt referencing your uploaded images, videos, and audio assets.
+                  enum: []
                   maxLength: 8000
                   minLength: 1
                   title: Prompt
@@ -49,42 +49,26 @@ paths:
                 image_urls:
                   description: Up to 20 public HTTP(S) reference image URLs.
                   items:
-                    format: uri
                     type: string
-                  maxItems: 20
-                  title: Image URLs
+                  title: Reference Images
                   type: array
                 video_urls:
-                  description: Up to 5 public HTTP(S) reference video URLs (no
-                    extra input-video surcharge).
+                  description: Up to 5 public HTTP(S) reference video URLs (no extra input-video
+                    surcharge).
                   items:
-                    format: uri
                     type: string
-                  maxItems: 5
-                  title: Video URLs
+                  title: Reference Videos
                   type: array
                 audio_urls:
-                  description: Up to 5 public HTTP(S) reference audio URLs
-                    (requires at least 1 image or video).
+                  description: Up to 5 public HTTP(S) reference audio URLs (requires at least 1
+                    image or video).
                   items:
-                    format: uri
                     type: string
-                  maxItems: 5
-                  title: Audio URLs
+                  title: Reference Audios
                   type: array
-                resolution:
-                  default: 720p
-                  description: Output video resolution ($0.02/s at 720p, $0.03/s
-                    at 1080p).
-                  enum:
-                    - 720p
-                    - 1080p
-                  title: Resolution
-                  type: string
                 duration:
                   default: 10
-                  description: Output video duration in seconds (5, 6, 7, 8, 9,
-                    10, 15, 20, 30, 40, 50, or 60).
+                  description: Duration in seconds (5, 6, 7, 8, 9, 10, 15, 20, 30, 40, 50, or 60).
                   enum:
                     - 5
                     - 6
@@ -100,6 +84,14 @@ paths:
                     - 60
                   title: Duration
                   type: integer
+                resolution:
+                  default: 720p
+                  description: Output video resolution.
+                  enum:
+                    - 720p
+                    - 1080p
+                  title: Resolution
+                  type: string
                 aspect_ratio:
                   default: 16:9
                   description: Output aspect ratio.
@@ -109,11 +101,6 @@ paths:
                     - 1:1
                   title: Aspect Ratio
                   type: string
-                callback_url:
-                  description: Optional webhook callback URL.
-                  format: uri
-                  title: Callback URL
-                  type: string
               required:
                 - model
                 - prompt
@@ -121,14 +108,16 @@ paths:
               type: object
             example:
               model: muse-video-2-lite-r2v
-              prompt: Preserve the lead character from image 1 and camera motion
-                from video 1 through a neon rain-slicked alley.
+              prompt: A cinematic tracking shot through a rain-soaked neon street, realistic
+                motion, synchronized ambient sound.
               image_urls:
-                - https://example.com/character.png
+                - https://cdn.example.com/reference-1.jpg
               video_urls:
-                - https://example.com/camera-motion.mp4
-              resolution: 720p
+                - https://cdn.example.com/reference.mp4
+              audio_urls:
+                - https://cdn.example.com/reference.mp3
               duration: 10
+              resolution: 720p
               aspect_ratio: 16:9
       responses:
         "200":
@@ -136,30 +125,25 @@ paths:
           content:
             application/json:
               schema:
-                description: Standard response for task submission
                 example:
                   code: 200
                   data:
-                    task_id: video-task-abc123
+                    task_id: task-abc123
                   message: success
                 properties:
                   code:
-                    description: ""
                     example: 200
                     type: integer
                   data:
-                    description: Data content for task submission
                     properties:
                       task_id:
-                        description: generation task id
-                        example: video-task-abc123
+                        description: Task ID
+                        example: task-abc123
                         type: string
                     required:
                       - task_id
-                    title: Task Submit Data
                     type: object
                   message:
-                    description: ""
                     example: success
                     type: string
                 required:
@@ -182,11 +166,18 @@ paths:
               -H "Content-Type: application/json" \
               -d '{
               "model": "muse-video-2-lite-r2v",
-              "prompt": "Preserve the lead character from image 1 and camera motion from video 1 through a neon rain-slicked alley.",
-              "image_urls": ["https://example.com/character.png"],
-              "video_urls": ["https://example.com/camera-motion.mp4"],
-              "resolution": "720p",
+              "prompt": "A cinematic tracking shot through a rain-soaked neon street, realistic motion, synchronized ambient sound.",
+              "image_urls": [
+                "https://cdn.example.com/reference-1.jpg"
+              ],
+              "video_urls": [
+                "https://cdn.example.com/reference.mp4"
+              ],
+              "audio_urls": [
+                "https://cdn.example.com/reference.mp3"
+              ],
               "duration": 10,
+              "resolution": "720p",
               "aspect_ratio": "16:9"
             }'
         - lang: Python
@@ -199,11 +190,18 @@ paths:
 
             payload = {
               "model": "muse-video-2-lite-r2v",
-              "prompt": "Preserve the lead character from image 1 and camera motion from video 1 through a neon rain-slicked alley.",
-              "image_urls": ["https://example.com/character.png"],
-              "video_urls": ["https://example.com/camera-motion.mp4"],
-              "resolution": "720p",
+              "prompt": "A cinematic tracking shot through a rain-soaked neon street, realistic motion, synchronized ambient sound.",
+              "image_urls": [
+                "https://cdn.example.com/reference-1.jpg"
+              ],
+              "video_urls": [
+                "https://cdn.example.com/reference.mp4"
+              ],
+              "audio_urls": [
+                "https://cdn.example.com/reference.mp3"
+              ],
               "duration": 10,
+              "resolution": "720p",
               "aspect_ratio": "16:9"
             }
 
@@ -221,6 +219,100 @@ paths:
             response.raise_for_status()
 
             print(response.json())
+        - lang: Go
+          label: Go
+          source: >-
+            package main
+
+
+            import (
+                "bytes"
+                "encoding/json"
+                "fmt"
+                "net/http"
+                "os"
+            )
+
+
+            func main() {
+                payload := map[string]any{}
+                if err := json.Unmarshal([]byte(`{
+              "model": "muse-video-2-lite-r2v",
+              "prompt": "A cinematic tracking shot through a rain-soaked neon street, realistic motion, synchronized ambient sound.",
+              "image_urls": [
+                "https://cdn.example.com/reference-1.jpg"
+              ],
+              "video_urls": [
+                "https://cdn.example.com/reference.mp4"
+              ],
+              "audio_urls": [
+                "https://cdn.example.com/reference.mp3"
+              ],
+              "duration": 10,
+              "resolution": "720p",
+              "aspect_ratio": "16:9"
+            }`), &payload); err != nil {
+                    panic(err)
+                }
+                body, err := json.Marshal(payload)
+                if err != nil {
+                    panic(err)
+                }
+
+                req, err := http.NewRequest(http.MethodPost, "https://api.apipod.ai/v1/videos/generations", bytes.NewReader(body))
+                if err != nil {
+                    panic(err)
+                }
+                req.Header.Set("Authorization", "Bearer "+os.Getenv("APIPOD_API_KEY"))
+                req.Header.Set("Content-Type", "application/json")
+
+                resp, err := http.DefaultClient.Do(req)
+                if err != nil {
+                    panic(err)
+                }
+                defer resp.Body.Close()
+                fmt.Println(resp.Status)
+            }
+        - lang: Rust
+          label: Rust
+          source: >-
+            use reqwest::Client;
+
+            use serde_json::json;
+
+            use std::env;
+
+
+            #[tokio::main]
+
+            async fn main() -> Result<(), Box<dyn std::error::Error>> {
+                let payload = json!({
+              "model": "muse-video-2-lite-r2v",
+              "prompt": "A cinematic tracking shot through a rain-soaked neon street, realistic motion, synchronized ambient sound.",
+              "image_urls": [
+                "https://cdn.example.com/reference-1.jpg"
+              ],
+              "video_urls": [
+                "https://cdn.example.com/reference.mp4"
+              ],
+              "audio_urls": [
+                "https://cdn.example.com/reference.mp3"
+              ],
+              "duration": 10,
+              "resolution": "720p",
+              "aspect_ratio": "16:9"
+            });
+                let response = Client::new()
+                    .post("https://api.apipod.ai/v1/videos/generations")
+                    .bearer_auth(env::var("APIPOD_API_KEY")?)
+                    .json(&payload)
+                    .send()
+                    .await?
+                    .error_for_status()?;
+
+                println!("{}", response.text().await?);
+                Ok(())
+            }
         - lang: JavaScript
           label: JavaScript
           source: >-
@@ -231,15 +323,24 @@ paths:
                 Authorization: `Bearer ${process.env.APIPOD_API_KEY}`,
                 "Content-Type": "application/json",
               },
-              body: JSON.stringify({
-                model: "muse-video-2-lite-r2v",
-                prompt: "Preserve the lead character from image 1 and camera motion from video 1 through a neon rain-slicked alley.",
-                image_urls: ["https://example.com/character.png"],
-                video_urls: ["https://example.com/camera-motion.mp4"],
-                resolution: "720p",
-                duration: 10,
-                aspect_ratio: "16:9",
-              }),
+              body: JSON.stringify(
+              {
+                "model": "muse-video-2-lite-r2v",
+                "prompt": "A cinematic tracking shot through a rain-soaked neon street, realistic motion, synchronized ambient sound.",
+                "image_urls": [
+                  "https://cdn.example.com/reference-1.jpg"
+                ],
+                "video_urls": [
+                  "https://cdn.example.com/reference.mp4"
+                ],
+                "audio_urls": [
+                  "https://cdn.example.com/reference.mp3"
+                ],
+                "duration": 10,
+                "resolution": "720p",
+                "aspect_ratio": "16:9"
+              }
+              ),
             });
 
 

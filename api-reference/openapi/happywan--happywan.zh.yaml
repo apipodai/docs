@@ -39,20 +39,20 @@ paths:
                   type: string
                 first_frame_image:
                   default: false
-                  description: 显式指定的首帧图片 URL（与参考素材互斥）。
+                  description: 显式指定的首帧图片（与参考素材互斥）。
                   enum: []
                   title: First Frame Image
                   type: string
                 last_frame_image:
                   default: ""
-                  description: 显式指定的尾帧图片 URL（可单独使用以触发仅尾帧图生视频）。
+                  description: 显式指定的尾帧图片（可单独传入实现仅尾帧图生视频）。
                   enum: []
                   title: Last Frame Image
                   type: string
                 reference_task_type:
                   default: auto
-                  description: 任务模式：auto（文生/图生或自动推断）、reference（参考生视频）、edit（视频编辑，须传视频 + adaptive 画幅
-                    + duration=-1）、extend（视频延长，须传视频 + adaptive 画幅）。
+                  description: 任务模式：auto（文生/图生视频或自动识别）、reference（参考生视频）、edit（视频编辑，须提供视频、adaptive
+                    画幅且 duration 为 -1）、extend（视频延长，须提供视频和 adaptive 画幅）。
                   enum:
                     - auto
                     - reference
@@ -124,7 +124,7 @@ paths:
                   type: boolean
                 return_last_frame:
                   default: false
-                  description: 随成片一同返回无水印尾帧图片（JPEG 格式）。
+                  description: 在返回视频的同时返回尾帧图片（JPEG 格式，无水印）。
                   enum: []
                   title: Return Last Frame
                   type: boolean

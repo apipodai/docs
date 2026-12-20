@@ -29,55 +29,51 @@ paths:
         content:
           application/json:
             schema:
-              type: object
-              title: VEO 3.1 Fast
               description: Google Veo 3.1 Fast
               properties:
                 model:
-                  type: string
-                  title: Model ID
                   description: Public APIPod model ID.
+                  title: Model ID
+                  type: string
                   const: veo3-1-fast
                 prompt:
-                  type: string
-                  title: Prompt
                   description: Describe the content of the video to be generated.
                   maxLength: 4000
+                  minLength: 1
+                  title: Prompt
+                  type: string
                 image_urls:
-                  type: array
-                  title: Reference frame
                   description: The referenced start frame or end frame image.
+                  title: Reference frame
+                  type: array
                   items:
                     type: string
-                aspect_ratio:
+                resolution:
+                  default: 720p
+                  description: ""
+                  enum:
+                    - 720p
+                    - 1080p
+                  title: Resolution
                   type: string
-                  title: Aspect ratio
+                aspect_ratio:
+                  default: 16:9
                   description: the generated video width and height aspect ratio.
                   enum:
                     - 16:9
                     - 9:16
-                  default: 16:9
-                resolution:
+                  title: Aspect ratio
                   type: string
-                  title: Resolution
-                  description: Output resolution. Available values are 720p and 1080p;
-                    4k output requires a dedicated -4k model variant.
-                  enum:
-                    - 720p
-                    - 1080p
-                  default: 720p
-                callback_url:
-                  type: string
-                  title: Callback URL
-                  description: Callback Notifications URL.
-                  default: ""
               required:
                 - model
                 - prompt
+              title: VEO 3.1 Fast
+              type: object
             example:
               model: veo3-1-fast
               prompt: A cinematic tracking shot through a rain-soaked neon street, realistic
                 motion, synchronized ambient sound.
+              resolution: 720p
               aspect_ratio: 16:9
       responses:
         "200":
@@ -85,26 +81,38 @@ paths:
           content:
             application/json:
               schema:
-                type: object
-                title: Task Submit Response
                 description: Standard response for task submission
+                example:
+                  code: 200
+                  data:
+                    task_id: video-task-abc123
+                  message: success
                 properties:
                   code:
+                    description: ""
+                    example: 200
                     type: integer
                   data:
-                    type: object
-                    title: Task Submit Data
                     description: Data content for task submission
                     properties:
                       task_id:
-                        type: string
                         description: 任务唯一标识
+                        example: video-task-abc123
+                        type: string
+                    required:
+                      - task_id
+                    title: Task Submit Data
+                    type: object
                   message:
+                    description: ""
+                    example: success
                     type: string
                 required:
                   - code
                   - message
                   - data
+                title: Task Submit Response
+                type: object
               example:
                 code: 200
                 message: success
@@ -120,6 +128,7 @@ paths:
               -d '{
               "model": "veo3-1-fast",
               "prompt": "A cinematic tracking shot through a rain-soaked neon street, realistic motion, synchronized ambient sound.",
+              "resolution": "720p",
               "aspect_ratio": "16:9"
             }'
         - lang: Python
@@ -133,6 +142,7 @@ paths:
             payload = {
               "model": "veo3-1-fast",
               "prompt": "A cinematic tracking shot through a rain-soaked neon street, realistic motion, synchronized ambient sound.",
+              "resolution": "720p",
               "aspect_ratio": "16:9"
             }
 
@@ -170,6 +180,7 @@ paths:
                 if err := json.Unmarshal([]byte(`{
               "model": "veo3-1-fast",
               "prompt": "A cinematic tracking shot through a rain-soaked neon street, realistic motion, synchronized ambient sound.",
+              "resolution": "720p",
               "aspect_ratio": "16:9"
             }`), &payload); err != nil {
                     panic(err)
@@ -209,6 +220,7 @@ paths:
                 let payload = json!({
               "model": "veo3-1-fast",
               "prompt": "A cinematic tracking shot through a rain-soaked neon street, realistic motion, synchronized ambient sound.",
+              "resolution": "720p",
               "aspect_ratio": "16:9"
             });
                 let response = Client::new()
@@ -236,6 +248,7 @@ paths:
               {
                 "model": "veo3-1-fast",
                 "prompt": "A cinematic tracking shot through a rain-soaked neon street, realistic motion, synchronized ambient sound.",
+                "resolution": "720p",
                 "aspect_ratio": "16:9"
               }
               ),

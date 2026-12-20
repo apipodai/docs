@@ -29,39 +29,49 @@ paths:
         content:
           application/json:
             schema:
-              type: object
-              title: Seedream 5.5 Edit
+              description: ""
               properties:
                 model:
-                  type: string
-                  title: Model ID
                   description: Public APIPod model ID.
+                  title: Model ID
+                  type: string
                   const: seedream-5.5-edit
                 prompt:
-                  type: string
-                  title: Prompt
                   description: Describe the content of the image to be edit.
-                  minLength: 1
+                  enum: []
                   maxLength: 2000
+                  minLength: 1
+                  title: Prompt
+                  type: string
                 image_urls:
-                  type: array
-                  title: Image Urls
                   description: 1-10 reference images (public URL).
+                  enum: []
+                  title: Image Urls
+                  type: array
                   items:
                     type: string
-                resolution:
+                background:
+                  default: auto
+                  description: auto (default), transparent, or opaque. transparent returns an
+                    image with an alpha channel and needs png.
+                  enum:
+                    - auto
+                    - transparent
+                    - opaque
+                  title: Background
                   type: string
-                  title: Resolution
+                resolution:
+                  default: 1K
                   description: Output resolution tier.
                   enum:
                     - 1K
                     - 1.5K
                     - 2K
                     - 3K
-                  default: 1K
-                aspect_ratio:
+                  title: Resolution
                   type: string
-                  title: Aspect Ratio
+                aspect_ratio:
+                  default: 1:1
                   description: Optional output aspect ratio; omit to keep the first reference
                     image ratio. One of 15 supported values.
                   enum:
@@ -80,28 +90,22 @@ paths:
                     - 4:1
                     - 1:8
                     - 8:1
-                  default: 1:1
-                output_format:
+                  title: Aspect Ratio
                   type: string
-                  title: Output format
+                output_format:
+                  default: png
+                  description: ""
                   enum:
                     - png
                     - jpeg
-                  default: png
-                background:
+                  title: Output format
                   type: string
-                  title: Background
-                  description: auto (default), transparent, or opaque. transparent returns an
-                    image with an alpha channel and needs png.
-                  enum:
-                    - auto
-                    - transparent
-                    - opaque
-                  default: auto
               required:
                 - model
                 - prompt
                 - image_urls
+              title: Seedream 5.5 Edit
+              type: object
             example:
               model: seedream-5.5-edit
               prompt: Animate the subject with a slow camera push-in, natural motion, and soft
@@ -116,26 +120,38 @@ paths:
           content:
             application/json:
               schema:
-                type: object
-                title: Task Submit Response
                 description: Standard response for task submission
+                example:
+                  code: 200
+                  data:
+                    task_id: ea481e2e-4900-4f68-bf6b-f32416ff10b3
+                  message: success
                 properties:
                   code:
+                    description: ""
+                    example: 200
                     type: integer
                   data:
-                    type: object
-                    title: Task Submit Data
                     description: Data content for task submission
                     properties:
                       task_id:
-                        type: string
                         description: generatation task id
+                        example: ea481e2e-4900-4f68-bf6b-f32416ff10b3
+                        type: string
+                    required:
+                      - task_id
+                    title: Task Submit Data
+                    type: object
                   message:
+                    description: ""
+                    example: success
                     type: string
                 required:
                   - code
                   - message
                   - data
+                title: Task Submit Response
+                type: object
               example:
                 code: 200
                 message: success

@@ -35,59 +35,94 @@ paths:
         content:
           application/json:
             schema:
-              type: object
-              title: Qwen Image 3.0
+              description: ""
               properties:
-                aspect_ratio:
+                model:
+                  description: Public APIPod model ID.
+                  title: Model ID
                   type: string
-                  title: Aspect Ratio
-                  description: Output aspect ratio, used together with resolution. Any ratio from
-                    1:8 to 8:1 is accepted.
+                  const: qwen-image-3.0
+                prompt:
+                  description: The positive prompt for the generation.
+                  enum: []
+                  maxLength: 5000
+                  title: Prompt
+                  type: string
+                image_urls:
+                  description: ""
+                  enum: []
+                  title: Image Urls
+                  type: array
+                  items:
+                    type: string
+                resolution:
+                  default: 1K
+                  description: Output image resolution parameters.
                   enum:
-                    - auto
+                    - 1K
+                    - 2K
+                  maxLength: 5000
+                  title: Resolution
+                  type: string
+                aspect_ratio:
+                  default: 16:9
+                  description: The output image's aspect ratio.
+                  enum:
                     - 1:1
-                    - 1:2
-                    - 2:1
-                    - 1:3
-                    - 3:1
                     - 1:4
-                    - 4:1
                     - 1:8
-                    - 8:1
                     - 2:3
                     - 3:2
                     - 3:4
+                    - 4:1
                     - 4:3
                     - 4:5
                     - 5:4
+                    - 8:1
                     - 9:16
                     - 16:9
-                    - 9:21
                     - 21:9
-                enable_thinking:
-                  type: boolean
-                  title: Enable Thinking
-                  description: Enable reasoning before rendering to improve output quality at the cost
-                    of latency. Takes effect only when prompt_extend is enabled; the
-                    upstream default is on.
-                image_urls:
-                  type: array
-                  title: Reference Images
-                  description: Optional. Omit for text-to-image; pass 1 to 3 images to switch the
-                    same model into instruction-based editing. Each input image is billed at
-                    $0.003 on top of the per-image output price.
-                  items:
-                    type: string
-                    title: Image URL
-                model:
+                  title: Aspect Ratio
                   type: string
-                  title: Model ID
-                  description: Public APIPod model ID.
-                  const: qwen-image-3.0
+                prompt_extend:
+                  default: true
+                  description: Enable intelligent prompt rewriting. The default value is true
+                    (recommended to enable). When enabled, the model will
+                    optimize positive prompts in the manner specified by
+                    prompt_extend_mode, which delivers significant improvements
+                    for simply described prompts.
+                  enum: []
+                  title: Prompt Extend
+                  type: boolean
+                prompt_extend_mode:
+                  default: direct
+                  description: Prompt rewriting modes when prompt_extend is enabled. direct
+                    (default) is available for both text-to-image and image
+                    editing; agent provides more refined rewriting and only
+                    supports text-to-image.
+                  enum:
+                    - direct
+                    - agent
+                  title: Prompt Extend Mode
+                  type: string
+                enable_thinking:
+                  default: true
+                  description: when enabled, the model will enhance reasoning capabilities to
+                    improve image generation quality, but it will increase
+                    generation time.
+                  enum: []
+                  title: Enable Thinking
+                  type: boolean
+                watermark:
+                  default: false
+                  description: Whether to add a watermark, which will be placed in the bottom
+                    right corner of the image.
+                  enum: []
+                  title: Watermark
+                  type: boolean
                 n:
-                  type: integer
-                  title: Number of images
-                  description: Number of images to generate per request. Each returned image is billed separately.
+                  default: 1
+                  description: ""
                   enum:
                     - 1
                     - 2
@@ -95,95 +130,60 @@ paths:
                     - 4
                     - 5
                     - 6
-                  default: 1
-                  minimum: 1
                   maximum: 6
-                prompt:
-                  type: string
-                  title: Prompt
-                  description: What to generate, or how to edit the reference images when
-                    image_urls is present. Prompts up to about 4.5k tokens are
-                    accepted.
-                  maxLength: 32000
-                prompt_extend:
-                  type: boolean
-                  title: Prompt Extend
-                  description: Expand short prompts before rendering (adds 3 to 5 seconds).
-                    Disable for precise, already-detailed prompts.
-                  default: true
-                prompt_extend_mode:
-                  type: string
-                  title: Prompt Extend Mode
-                  description: Prompt rewriting strategy when prompt_extend is enabled. direct (the
-                    default) supports both text-to-image and editing; agent rewrites in
-                    more detail and is supported for text-to-image only.
-                  enum:
-                    - direct
-                    - agent
-                resolution:
-                  type: string
-                  title: Resolution
-                  description: Recommended output tier. Combined with aspect_ratio the API derives
-                    the exact pixel size. Requests without size are billed at
-                    the 2K tier.
-                  enum:
-                    - 1K
-                    - 2K
-                  default: 2K
-                seed:
+                  minimum: 1
+                  title: Number of images
                   type: integer
-                  title: Seed
-                  description: Random seed from 0 to 2147483647. Reuse a seed for more stable
-                    results.
-                  minimum: 0
-                  maximum: 2147483647
-                size:
-                  type: string
-                  title: Size
-                  description: Exact pixel override, WIDTHxHEIGHT. Total pixels must stay between
-                    512*512 and 2048*2048 at 1:8 to 8:1. Takes precedence over
-                    resolution and aspect_ratio; omit to let the model choose.
-                watermark:
-                  type: boolean
-                  title: Watermark
-                  description: Add an AI-generated watermark in the bottom right corner.
-                  default: false
               required:
                 - model
                 - prompt
+              title: Qwen Image 3.0 API
+              type: object
             example:
-              aspect_ratio: 16:9
               model: qwen-image-3.0
-              n: 1
               prompt: A premium product photograph on a dark studio set, precise typography,
                 soft rim lighting, highly detailed.
-              resolution: 2K
+              resolution: 1K
+              aspect_ratio: 16:9
+              n: 1
       responses:
         "200":
           description: Task accepted
           content:
             application/json:
               schema:
-                type: object
-                title: Task Submit Response
                 description: Standard response for task submission
+                example:
+                  code: 200
+                  data:
+                    task_id: ea481e2e-4900-4f68-bf6b-f32416ff10b3
+                  message: success
                 properties:
                   code:
+                    description: ""
+                    example: 200
                     type: integer
                   data:
-                    type: object
-                    title: Task Submit Data
                     description: Data content for task submission
                     properties:
                       task_id:
+                        description: generatation task id
+                        example: ea481e2e-4900-4f68-bf6b-f32416ff10b3
                         type: string
-                        description: generation task id
+                    required:
+                      - task_id
+                    title: Task Submit Data
+                    type: object
                   message:
+                    description: ""
+                    example: success
                     type: string
                 required:
                   - code
                   - message
                   - data
+                title: Task Submit Response
+                type: object
               example:
                 code: 200
                 message: success
@@ -197,12 +197,11 @@ paths:
               -H "Authorization: Bearer $APIPOD_API_KEY" \
               -H "Content-Type: application/json" \
               -d '{
-              "aspect_ratio": "16:9",
               "model": "qwen-image-3.0",
-              "n": 1,
               "prompt": "A premium product photograph on a dark studio set, precise typography, soft rim lighting, highly detailed.",
-              "resolution": "2K"
-              
+              "resolution": "1K",
+              "aspect_ratio": "16:9",
+              "n": 1
             }'
         - lang: Python
           label: Python
@@ -213,12 +212,11 @@ paths:
 
 
             payload = {
-              "aspect_ratio": "16:9",
               "model": "qwen-image-3.0",
-              "n": 1,
               "prompt": "A premium product photograph on a dark studio set, precise typography, soft rim lighting, highly detailed.",
-              "resolution": "2K"
-              
+              "resolution": "1K",
+              "aspect_ratio": "16:9",
+              "n": 1
             }
 
 
@@ -253,12 +251,11 @@ paths:
             func main() {
                 payload := map[string]any{}
                 if err := json.Unmarshal([]byte(`{
-              "aspect_ratio": "16:9",
               "model": "qwen-image-3.0",
-              "n": 1,
               "prompt": "A premium product photograph on a dark studio set, precise typography, soft rim lighting, highly detailed.",
-              "resolution": "2K"
-              
+              "resolution": "1K",
+              "aspect_ratio": "16:9",
+              "n": 1
             }`), &payload); err != nil {
                     panic(err)
                 }
@@ -295,12 +292,11 @@ paths:
 
             async fn main() -> Result<(), Box<dyn std::error::Error>> {
                 let payload = json!({
-              "aspect_ratio": "16:9",
               "model": "qwen-image-3.0",
-              "n": 1,
               "prompt": "A premium product photograph on a dark studio set, precise typography, soft rim lighting, highly detailed.",
-              "resolution": "2K"
-              
+              "resolution": "1K",
+              "aspect_ratio": "16:9",
+              "n": 1
             });
                 let response = Client::new()
                     .post("https://api.apipod.ai/v1/images/generations")
@@ -325,12 +321,11 @@ paths:
               },
               body: JSON.stringify(
               {
-                "aspect_ratio": "16:9",
                 "model": "qwen-image-3.0",
-                "n": 1,
                 "prompt": "A premium product photograph on a dark studio set, precise typography, soft rim lighting, highly detailed.",
-                "resolution": "2K"
-                
+                "resolution": "1K",
+                "aspect_ratio": "16:9",
+                "n": 1
               }
               ),
             });

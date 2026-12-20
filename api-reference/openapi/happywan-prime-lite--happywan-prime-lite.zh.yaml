@@ -2,10 +2,9 @@ openapi: 3.1.0
 info:
   title: HappyWan Prime Lite API
   version: 1.0.0
-  description: >-
-    HappyWan Prime Lite 是 HappyWan Prime 的按次一口价 All-in-One 特价版，固定 $1.50 / 条，
-    不随 4–45 秒时长或参考视频长度加价。单一入口（公开模型 ID：happywan-prime-lite）固定输出 720p，
-    覆盖文生视频、首尾帧图生视频及最多 50 图 / 10 视频 / 10 音频的多模态参考生视频。
+  description: HappyWan Prime Lite 是 HappyWan Prime 的按次一口价 All-in-One 特价版，固定 720p
+    输出与 $1.50 / 条定价，支持 4–45 秒时长、首尾帧及最多 50 图 / 10 视频 / 10 音频参考。在 APIPod 中，公开模型 ID
+    为 happywan-prime-lite。
 servers:
   - url: https://api.apipod.ai
     description: 生产环境
@@ -13,11 +12,9 @@ paths:
   /v1/videos/generations:
     post:
       summary: 创建生成任务
-      description: >-
-        HappyWan Prime Lite 全能（All-in-One）统一入口（公开模型 ID：happywan-prime-lite），固定输出
-        720p，支持 4–45 秒时长、文生视频、首尾帧图生视频及最多 50 图 / 10 视频 / 10 音频多模态参考。
-        首尾帧（first_frame_image / last_frame_image）与参考图（image_urls）互斥，且 last_frame_image
-        必须与 first_frame_image 搭配使用。按次固定收费 $1.50 / 条。
+      description: HappyWan Prime Lite 是 HappyWan Prime 的按次一口价 All-in-One 特价版，固定 720p
+        输出与 $1.50 / 条定价，支持 4–45 秒时长、首尾帧及最多 50 图 / 10 视频 / 10 音频参考。在 APIPod
+        中，公开模型 ID 为 happywan-prime-lite。
       operationId: create-happywan-prime-lite-happywan-prime-lite
       tags:
         - HappyWan Prime Lite
@@ -33,35 +30,29 @@ paths:
               properties:
                 model:
                   type: string
-                  title: 模型 ID
+                  title: Model ID
                   description: APIPod 公开模型 ID。
                   const: happywan-prime-lite
                 prompt:
                   type: string
-                  title: 提示词
-                  description: >-
-                    视频场景与运镜描述（必填，1–25,000 字符）。使用 image_urls 作为参考图时建议在提示词中按顺序以
-                    @图1…@图N 引用；使用首尾帧（first_frame_image / last_frame_image）时不要写 @图N。
-                  minLength: 1
-                  maxLength: 25000
+                  title: Prompt
+                  description: 生成或编辑指令。 最大字符串长度：25000。 最小字符串长度：1。
                 resolution:
                   type: string
-                  title: 分辨率
-                  description: 固定输出 720p 分辨率（按次一口价 $1.50 / 条）。
+                  title: Resolution
+                  description: 输出分辨率档位。
                   enum:
                     - 720p
                   default: 720p
                 duration:
                   type: integer
-                  title: 视频时长
-                  description: 输出视频时长，单位为秒（支持 4–45 秒，默认 5；不限时长固定 $1.50 / 条）。
-                  minimum: 4
-                  maximum: 45
+                  title: Duration
+                  description: 视频时长，单位为秒。 最小值：4。 最大值：45。
                   default: 5
                 aspect_ratio:
                   type: string
-                  title: 画幅比例
-                  description: 输出画幅比例（默认 16:9）。
+                  title: Aspect Ratio
+                  description: 输出宽高比。
                   enum:
                     - 16:9
                     - 9:16
@@ -72,52 +63,45 @@ paths:
                   default: 16:9
                 first_frame_image:
                   type: string
-                  title: 首帧图片 URL
-                  description: >-
-                    可选，显式指定首帧公网图片 URL。与 image_urls（参考图）互斥；使用首尾帧时提示词中不要写 @图N。
+                  title: First Frame Image
+                  description: Optional explicit first frame public image URL. Mutually exclusive
+                    with image_urls (reference images). Do not cite @图N in
+                    prompt when using first/last frames.
                 last_frame_image:
                   type: string
-                  title: 尾帧图片 URL
-                  description: >-
-                    可选，显式指定尾帧公网图片 URL。必须配合 first_frame_image 使用，且不可与 image_urls 混用。
+                  title: Last Frame Image
+                  description: 可选的显式尾帧公网图片 URL，须与 first_frame_image 搭配使用，不能与 image_urls 同时传入。
                 image_urls:
                   type: array
-                  title: 参考图片列表
-                  description: >-
-                    可选，参考图片公网 URL 列表（最多 50 张，与首尾帧字段互斥）。链接须公网可直接访问且返回 image/*
-                    Content-Type。
-                  maxItems: 50
+                  title: Reference Images
+                  description: 可公开访问的源图片或参考图 URL。 最多项目数：50。
                   items:
                     type: string
                 video_urls:
                   type: array
-                  title: 参考视频列表
-                  description: >-
-                    可选，参考视频公网 URL 列表（最多 10 段，包含在 $1.50 一口价内）。链接须公网可直接访问且返回 video/*
-                    Content-Type。
-                  maxItems: 10
+                  title: Reference Videos
+                  description: 可公开访问的参考视频 URL。 最多项目数：10。
                   items:
                     type: string
                 audio_urls:
                   type: array
-                  title: 参考音频列表
-                  description: >-
-                    可选，参考音频公网 URL 列表（最多 10 段）。链接须公网可直接访问且返回 audio/* Content-Type。
-                  maxItems: 10
+                  title: Reference Audios
+                  description: 可公开访问的参考音频 URL。 最多项目数：10。
                   items:
                     type: string
                 callback_url:
                   type: string
-                  title: 回调 URL
-                  description: 可选，任务完成后的 Webhook 回调通知地址。
+                  title: Callback URL
+                  description: 接收任务完成通知的 HTTPS 地址。
               required:
                 - model
                 - prompt
             example:
               model: happywan-prime-lite
-              prompt: 细雨中，一台流线型机甲探测车滑行穿过霓虹峡谷，动态航拍跟拍镜头，发光雨滴在慢动作中飞溅。
+              prompt: A cinematic tracking shot through a rain-soaked neon street, realistic
+                motion, synchronized ambient sound.
               resolution: 720p
-              duration: 15
+              duration: 5
               aspect_ratio: 16:9
       responses:
         "200":
@@ -126,21 +110,23 @@ paths:
             application/json:
               schema:
                 type: object
-                title: 任务提交响应
-                description: 视频生成任务提交的标准响应结构
+                title: Task Submit Response
+                description: Standard response for task submission
                 properties:
                   code:
                     type: integer
+                    description: HTTP 状态码。
                   data:
                     type: object
-                    title: 任务提交数据
-                    description: 任务提交返回的数据主体
+                    title: Task Submit Data
+                    description: 响应数据。
                     properties:
                       task_id:
                         type: string
-                        description: 生成任务 ID
+                        description: 用于查询任务状态的 APIPod 任务 ID。
                   message:
                     type: string
+                    description: 响应消息。
                 required:
                   - code
                   - message
@@ -153,30 +139,33 @@ paths:
       x-codeSamples:
         - lang: Shell
           label: cURL
-          source: |-
+          source: >-
             curl https://api.apipod.ai/v1/videos/generations \
               -H "Authorization: Bearer $APIPOD_API_KEY" \
               -H "Content-Type: application/json" \
               -d '{
               "model": "happywan-prime-lite",
-              "prompt": "细雨中，一台流线型机甲探测车滑行穿过霓虹峡谷，动态航拍跟拍镜头，发光雨滴在慢动作中飞溅。",
+              "prompt": "A cinematic tracking shot through a rain-soaked neon street, realistic motion, synchronized ambient sound.",
               "resolution": "720p",
-              "duration": 15,
+              "duration": 5,
               "aspect_ratio": "16:9"
             }'
         - lang: Python
           label: Python
-          source: |-
+          source: >-
             import os
+
             import requests
 
+
             payload = {
-                "model": "happywan-prime-lite",
-                "prompt": "细雨中，一台流线型机甲探测车滑行穿过霓虹峡谷，动态航拍跟拍镜头，发光雨滴在慢动作中飞溅。",
-                "resolution": "720p",
-                "duration": 15,
-                "aspect_ratio": "16:9",
+              "model": "happywan-prime-lite",
+              "prompt": "A cinematic tracking shot through a rain-soaked neon street, realistic motion, synchronized ambient sound.",
+              "resolution": "720p",
+              "duration": 5,
+              "aspect_ratio": "16:9"
             }
+
 
             response = requests.post(
                 "https://api.apipod.ai/v1/videos/generations",
@@ -187,12 +176,15 @@ paths:
                 json=payload,
                 timeout=60,
             )
+
             response.raise_for_status()
+
             print(response.json())
         - lang: Go
           label: Go
-          source: |-
+          source: >-
             package main
+
 
             import (
                 "bytes"
@@ -202,13 +194,17 @@ paths:
                 "os"
             )
 
+
             func main() {
-                payload := map[string]any{
-                    "model":        "happywan-prime-lite",
-                    "prompt":       "细雨中，一台流线型机甲探测车滑行穿过霓虹峡谷，动态航拍跟拍镜头，发光雨滴在慢动作中飞溅。",
-                    "resolution":   "720p",
-                    "duration":     15,
-                    "aspect_ratio": "16:9",
+                payload := map[string]any{}
+                if err := json.Unmarshal([]byte(`{
+              "model": "happywan-prime-lite",
+              "prompt": "A cinematic tracking shot through a rain-soaked neon street, realistic motion, synchronized ambient sound.",
+              "resolution": "720p",
+              "duration": 5,
+              "aspect_ratio": "16:9"
+            }`), &payload); err != nil {
+                    panic(err)
                 }
                 body, err := json.Marshal(payload)
                 if err != nil {
@@ -231,20 +227,24 @@ paths:
             }
         - lang: Rust
           label: Rust
-          source: |-
+          source: >-
             use reqwest::Client;
+
             use serde_json::json;
+
             use std::env;
 
+
             #[tokio::main]
+
             async fn main() -> Result<(), Box<dyn std::error::Error>> {
                 let payload = json!({
-                    "model": "happywan-prime-lite",
-                    "prompt": "细雨中，一台流线型机甲探测车滑行穿过霓虹峡谷，动态航拍跟拍镜头，发光雨滴在慢动作中飞溅。",
-                    "resolution": "720p",
-                    "duration": 15,
-                    "aspect_ratio": "16:9"
-                });
+              "model": "happywan-prime-lite",
+              "prompt": "A cinematic tracking shot through a rain-soaked neon street, realistic motion, synchronized ambient sound.",
+              "resolution": "720p",
+              "duration": 5,
+              "aspect_ratio": "16:9"
+            });
                 let response = Client::new()
                     .post("https://api.apipod.ai/v1/videos/generations")
                     .bearer_auth(env::var("APIPOD_API_KEY")?)
@@ -258,25 +258,30 @@ paths:
             }
         - lang: JavaScript
           label: JavaScript
-          source: |-
-            const response = await fetch("https://api.apipod.ai/v1/videos/generations", {
+          source: >-
+            const response = await
+            fetch("https://api.apipod.ai/v1/videos/generations", {
               method: "POST",
               headers: {
                 Authorization: `Bearer ${process.env.APIPOD_API_KEY}`,
                 "Content-Type": "application/json",
               },
-              body: JSON.stringify({
-                model: "happywan-prime-lite",
-                prompt: "细雨中，一台流线型机甲探测车滑行穿过霓虹峡谷，动态航拍跟拍镜头，发光雨滴在慢动作中飞溅。",
-                resolution: "720p",
-                duration: 15,
-                aspect_ratio: "16:9",
-              }),
+              body: JSON.stringify(
+              {
+                "model": "happywan-prime-lite",
+                "prompt": "A cinematic tracking shot through a rain-soaked neon street, realistic motion, synchronized ambient sound.",
+                "resolution": "720p",
+                "duration": 5,
+                "aspect_ratio": "16:9"
+              }
+              ),
             });
 
+
             if (!response.ok) {
-              throw new Error(`APIPod 请求失败: ${response.status} ${await response.text()}`);
+              throw new Error(`APIPod request failed: ${response.status} ${await response.text()}`);
             }
+
 
             console.log(await response.json());
 components:
@@ -284,5 +289,5 @@ components:
     bearerAuth:
       type: http
       scheme: bearer
-      bearerFormat: APIPod API Key
-      description: 在 Authorization 请求头中使用 Bearer 方式传入 APIPod API Key。
+      bearerFormat: APIPod API key
+      description: 在 Authorization 请求头中使用 Bearer APIPod_API_KEY。

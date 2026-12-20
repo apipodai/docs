@@ -29,38 +29,41 @@ paths:
         content:
           application/json:
             schema:
-              type: object
-              title: MiniMax H3 文生视频
+              description: ""
               properties:
                 model:
-                  type: string
-                  title: Model ID
                   description: Public APIPod model ID.
+                  title: Model ID
+                  type: string
                   const: minimax-h3-t2v
                 prompt:
-                  type: string
-                  title: Prompt
-                  minLength: 1
+                  description: ""
+                  enum: []
                   maxLength: 7000
-                resolution:
+                  minLength: 1
+                  title: Prompt
                   type: string
-                  title: Resolution
+                resolution:
+                  default: 2K
                   description: "Video resolution. Available values: 768P and 2K."
                   enum:
                     - 768P
                     - 2K
-                  default: 2K
+                  maxLength: null
+                  minLength: null
+                  title: Resolution
+                  type: string
                 duration:
-                  type: integer
-                  title: Duration
+                  default: 4
                   description: "Duration of the generated video in seconds. Available values:
                     4-15."
-                  default: 4
-                  minimum: 4
+                  enum: []
                   maximum: 15
+                  minimum: 4
+                  title: Duration
+                  type: integer
                 aspect_ratio:
-                  type: string
-                  title: Aspect Ratio
+                  default: 16:9
                   description: Aspect ratio of the generated video.
                   enum:
                     - 1:1
@@ -69,13 +72,18 @@ paths:
                     - 9:16
                     - 16:9
                     - 21:9
-                  default: 16:9
+                  maxLength: null
+                  minLength: null
+                  title: Aspect Ratio
+                  type: string
               required:
                 - model
                 - prompt
                 - resolution
                 - duration
                 - aspect_ratio
+              title: MiniMax H3 文生视频
+              type: object
             example:
               model: minimax-h3-t2v
               prompt: A cinematic tracking shot through a rain-soaked neon street, realistic
@@ -89,26 +97,38 @@ paths:
           content:
             application/json:
               schema:
-                type: object
-                title: Task Submit Response
                 description: Standard response for task submission
+                example:
+                  code: 200
+                  data:
+                    task_id: video-task-abc123
+                  message: success
                 properties:
                   code:
+                    description: ""
+                    example: 200
                     type: integer
                   data:
-                    type: object
-                    title: Task Submit Data
                     description: Data content for task submission
                     properties:
                       task_id:
-                        type: string
                         description: generatation task id
+                        example: video-task-abc123
+                        type: string
+                    required:
+                      - task_id
+                    title: Task Submit Data
+                    type: object
                   message:
+                    description: ""
+                    example: success
                     type: string
                 required:
                   - code
                   - message
                   - data
+                title: Task Submit Response
+                type: object
               example:
                 code: 200
                 message: success

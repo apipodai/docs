@@ -29,49 +29,64 @@ paths:
         content:
           application/json:
             schema:
-              type: object
-              title: Gemini omni image to video
+              description: ""
               properties:
                 model:
-                  type: string
-                  title: Model ID
                   description: Public APIPod model ID.
+                  title: Model ID
+                  type: string
                   const: gemini-omni-i2v
                 prompt:
-                  type: string
-                  title: Prompt
+                  description: ""
+                  enum: []
                   maxLength: 4000
+                  minLength: null
+                  title: Prompt
+                  type: string
                 image_urls:
-                  type: array
-                  title: Image Urls
                   description: First and last frame urls, first frame image is must be provided.
+                  enum: []
+                  maxLength: null
+                  minLength: null
+                  title: Image Urls
+                  type: array
                   items:
                     type: string
                 duration:
-                  type: integer
-                  title: Duration
+                  default: 10
                   description: Output video duration,current only support 10s.
                   enum:
                     - 10
-                  default: 10
+                  maximum: null
+                  minimum: null
+                  title: Duration
+                  type: integer
                 resolution:
-                  type: string
-                  title: Resolution
+                  default: 720p
+                  description: ""
                   enum:
                     - 720p
                     - 1080p
-                  default: 720p
-                aspect_ratio:
+                  maxLength: null
+                  minLength: null
+                  title: Resolution
                   type: string
-                  title: Aspect Ratio
+                aspect_ratio:
+                  default: 16:9
+                  description: ""
                   enum:
                     - 16:9
                     - 9:16
-                  default: 16:9
+                  maxLength: null
+                  minLength: null
+                  title: Aspect Ratio
+                  type: string
               required:
                 - model
                 - prompt
                 - image_urls
+              title: Gemini omni image to video
+              type: object
             example:
               model: gemini-omni-i2v
               prompt: Animate the subject with a slow camera push-in, natural motion, and soft
@@ -87,26 +102,38 @@ paths:
           content:
             application/json:
               schema:
-                type: object
-                title: Task Submit Response
                 description: Standard response for task submission
+                example:
+                  code: 200
+                  data:
+                    task_id: video-task-abc123
+                  message: success
                 properties:
                   code:
+                    description: ""
+                    example: 200
                     type: integer
                   data:
-                    type: object
-                    title: Task Submit Data
                     description: Data content for task submission
                     properties:
                       task_id:
-                        type: string
                         description: generatation task id
+                        example: video-task-abc123
+                        type: string
+                    required:
+                      - task_id
+                    title: Task Submit Data
+                    type: object
                   message:
+                    description: ""
+                    example: success
                     type: string
                 required:
                   - code
                   - message
                   - data
+                title: Task Submit Response
+                type: object
               example:
                 code: 200
                 message: success

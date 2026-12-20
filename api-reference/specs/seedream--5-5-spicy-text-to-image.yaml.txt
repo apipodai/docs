@@ -1,31 +1,11 @@
 {
-  "openapi": "3.0.4",
-  "info": {
-    "title": "Seedream 5.5 Spicy API",
-    "version": "1.0.0",
-    "x-apipod-metadata": {
-      "modelId": "seedream-5.5-spicy",
-      "modelType": "image",
-      "provider": "bytedance"
-    }
-  },
   "components": {
-    "securitySchemes": {
-      "apiKeyAuth": {
-        "type": "apiKey",
-        "in": "header",
-        "name": "Authorization",
-        "description": "APIPod API Key"
-      }
-    },
     "schemas": {
       "Input": {
-        "type": "object",
-        "title": "Seedream 5.5 Spicy API",
+        "description": "",
         "properties": {
           "aspect_ratio": {
-            "type": "string",
-            "title": "Aspect Ratio",
+            "default": "1:1",
             "description": "Output aspect ratio, one of 15 supported values.",
             "enum": [
               "1:1",
@@ -44,60 +24,73 @@
               "1:8",
               "8:1"
             ],
-            "default": "1:1",
+            "title": "Aspect Ratio",
+            "type": "string",
             "x-apipod-ui": {
               "component": "select"
             }
           },
           "background": {
-            "type": "string",
-            "title": "Background",
+            "default": "auto",
             "description": "auto (default), transparent, or opaque. transparent returns an image with an alpha channel and needs png.",
             "enum": [
               "auto",
               "transparent",
               "opaque"
             ],
-            "default": "auto",
+            "title": "Background",
+            "type": "string",
             "x-apipod-ui": {
               "component": "button-group"
             }
           },
+          "enable_safety_checker": {
+            "default": true,
+            "description": "Enable content moderation for request inputs. Automated filtering cannot guarantee everything is caught; please put your own safeguards in place if stricter control is needed. Disabling this option requires account authorization, and upstream safety checks cannot be disabled.",
+            "title": "Safety Checker",
+            "type": "boolean",
+            "x-apipod-ui": {
+              "component": "switch",
+              "order": 999,
+              "requiresPermission": "allow_disable_safety_checker"
+            }
+          },
           "model": {
-            "type": "string",
-            "title": "Model ID",
             "description": "模型标识符",
+            "title": "Model ID",
+            "type": "string",
             "x-apipod-ui": {
               "component": "hidden",
               "value": "{modelId}"
             }
           },
           "output_format": {
-            "type": "string",
-            "title": "Output format",
+            "default": "png",
+            "description": "",
             "enum": [
               "png",
               "jpeg"
             ],
-            "default": "png",
+            "title": "Output format",
+            "type": "string",
             "x-apipod-ui": {
               "component": "button-group"
             }
           },
           "prompt": {
-            "type": "string",
-            "title": "Prompt",
-            "description": "Describe the content of the image to be generated.",
             "default": "",
-            "minLength": 1,
+            "description": "Describe the content of the image to be generated.",
+            "enum": [],
             "maxLength": 2000,
+            "minLength": 1,
+            "title": "Prompt",
+            "type": "string",
             "x-apipod-ui": {
               "component": "textarea"
             }
           },
           "resolution": {
-            "type": "string",
-            "title": "Resolution",
+            "default": "1K",
             "description": "Output resolution tier.",
             "enum": [
               "1K",
@@ -105,21 +98,35 @@
               "2K",
               "3K"
             ],
-            "default": "1K",
+            "title": "Resolution",
+            "type": "string",
             "x-apipod-ui": {
               "component": "button-group"
             }
-          },
-          "enable_safety_checker": {
-            "type": "boolean",
-            "title": "Safety Checker",
-            "description": "Enable APIPod content moderation for request inputs (default: false for non-restricted API requests; also accepts alias safety_checker). Set to true to enable input moderation. Restricted regions always enforce moderation and return HTTP 403 if set to false. Upstream provider safety checks are unaffected.",
-            "default": false
           }
         },
         "required": [
           "model",
           "prompt"
+        ],
+        "title": "Seedream 5.5 Spicy API",
+        "type": "object",
+        "x-apipod-examples": [
+          {
+            "id": "ex_f28bac8b",
+            "name": "Poster for a summer music festival",
+            "output": {
+              "media": [
+                "https://s.apipod.ai/images/2026/11/11/3d6490ee-c256-41c8-85c5-4d584603949c.png"
+              ]
+            },
+            "values": {
+              "aspect_ratio": "16:9",
+              "output_format": "png",
+              "prompt": "A summer music festival poster: bold headline text \"APIPod.ai 2026\", a stylized orange sun over palm trees, a guitar silhouette, small line-up text at the bottom, flat graphic design, vibrant colors",
+              "resolution": "1K"
+            }
+          }
         ],
         "x-apipod-order-properties": [
           "model",
@@ -127,52 +134,49 @@
           "background",
           "resolution",
           "aspect_ratio",
-          "output_format"
-        ],
-        "x-apipod-examples": [
-          {
-            "id": "ex_f28bac8b",
-            "name": "Poster for a summer music festival",
-            "values": {
-              "aspect_ratio": "16:9",
-              "output_format": "png",
-              "prompt": "A summer music festival poster: bold headline text \"APIPod.ai 2026\", a stylized orange sun over palm trees, a guitar silhouette, small line-up text at the bottom, flat graphic design, vibrant colors",
-              "resolution": "1K"
-            },
-            "output": {
-              "media": [
-                "https://s.apipod.ai/images/2026/11/11/3d6490ee-c256-41c8-85c5-4d584603949c.png"
-              ]
-            }
-          }
+          "output_format",
+          "enable_safety_checker"
         ]
       },
       "Output": {
-        "type": "",
         "x-apipod-display": {
-          "component": "image"
+          "component": "image",
+          "streaming": false
         }
       },
       "SubmitResponse": {
-        "type": "object",
-        "title": "Task Submit Response",
         "description": "Standard response for task submission",
+        "example": {
+          "code": 200,
+          "data": {
+            "task_id": "ea481e2e-4900-4f68-bf6b-f32416ff10b3"
+          },
+          "message": "success"
+        },
         "properties": {
           "code": {
+            "description": "",
+            "example": 200,
             "type": "integer"
           },
           "data": {
-            "type": "object",
-            "title": "Task Submit Data",
             "description": "Data content for task submission",
             "properties": {
               "task_id": {
-                "type": "string",
-                "description": "generatation task id"
+                "description": "generatation task id",
+                "example": "ea481e2e-4900-4f68-bf6b-f32416ff10b3",
+                "type": "string"
               }
-            }
+            },
+            "required": [
+              "task_id"
+            ],
+            "title": "Task Submit Data",
+            "type": "object"
           },
           "message": {
+            "description": "",
+            "example": "success",
             "type": "string"
           }
         },
@@ -180,50 +184,74 @@
           "code",
           "message",
           "data"
-        ]
+        ],
+        "title": "Task Submit Response",
+        "type": "object"
       },
       "TaskStatusResponse": {
-        "type": "object",
-        "title": "Task Status Response",
         "description": "Standard response for task status polling",
+        "example": {
+          "code": 200,
+          "data": {
+            "completed_at": 1764559663,
+            "result": [
+              "https://s.apipod.ai/images/2025/12/01/xxx.png"
+            ],
+            "status": "completed",
+            "task_id": "ea481e2e-4900-4f68-bf6b-f32416ff10b3"
+          },
+          "message": "success"
+        },
         "properties": {
           "code": {
+            "description": "",
+            "example": 200,
             "type": "integer"
           },
           "data": {
-            "type": "object",
-            "title": "Task Status Data",
             "description": "Data content for task status",
             "properties": {
               "completed_at": {
-                "type": "integer",
-                "description": "completed timestamp"
+                "description": "completed timestamp",
+                "example": 1764559663,
+                "type": "integer"
               },
               "result": {
-                "type": "array",
                 "description": "generated image url list",
                 "items": {
-                  "type": "string",
-                  "description": "image url"
-                }
+                  "description": "image url",
+                  "example": "https://s.apipod.ai/images/2025/12/01/xxx.png",
+                  "type": "string"
+                },
+                "type": "array"
               },
               "status": {
-                "type": "string",
                 "description": "task status",
                 "enum": [
                   "pending",
                   "processing",
                   "completed",
                   "failed"
-                ]
+                ],
+                "example": "completed",
+                "type": "string"
               },
               "task_id": {
-                "type": "string",
-                "description": "generatation task id"
+                "description": "generatation task id",
+                "example": "ea481e2e-4900-4f68-bf6b-f32416ff10b3",
+                "type": "string"
               }
-            }
+            },
+            "required": [
+              "task_id",
+              "status"
+            ],
+            "title": "Task Status Data",
+            "type": "object"
           },
           "message": {
+            "description": "",
+            "example": "success",
             "type": "string"
           }
         },
@@ -231,63 +259,138 @@
           "code",
           "message",
           "data"
-        ]
+        ],
+        "title": "Task Status Response",
+        "type": "object"
+      }
+    },
+    "securitySchemes": {
+      "apiKeyAuth": {
+        "description": "APIPod API Key",
+        "in": "header",
+        "name": "Authorization",
+        "type": "apiKey"
       }
     }
   },
+  "info": {
+    "description": "",
+    "title": "Seedream 5.5 Spicy API",
+    "version": "1.0.0",
+    "x-apipod-metadata": {
+      "category": "",
+      "modelId": "seedream-5.5-spicy",
+      "modelType": "image",
+      "provider": "bytedance"
+    }
+  },
+  "openapi": "3.0.4",
   "paths": {
     "/v1/images/generations": {
       "post": {
-        "summary": "image API",
         "requestBody": {
-          "required": true,
           "content": {
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/Input"
               }
             }
-          }
+          },
+          "required": true
         },
         "responses": {
           "200": {
-            "description": "Success",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/SubmitResponse"
                 }
               }
-            }
+            },
+            "description": "Success"
           }
         },
-        "x-apipod-mode": "async",
+        "security": [
+          {
+            "apiKeyAuth": []
+          }
+        ],
+        "summary": "image API",
         "x-apipod-async": {
-          "taskIdField": "data.task_id",
-          "statusPath": "/v1/images/status/{task_id}",
           "polling": {
-            "interval": 2000,
-            "maxAttempts": 300,
-            "statusField": "data.status",
-            "outputField": "data.result",
             "completedValues": [
               "completed"
             ],
             "failedValues": [
               "failed",
               "error"
-            ]
-          }
-        }
+            ],
+            "interval": 2000,
+            "maxAttempts": 300,
+            "outputField": "data.result",
+            "statusField": "data.status"
+          },
+          "statusMethod": "GET",
+          "statusPath": "/v1/images/status/{task_id}",
+          "statusResponseFields": [
+            {
+              "description": "generatation task id",
+              "example": "ea481e2e-4900-4f68-bf6b-f32416ff10b3",
+              "name": "task_id",
+              "required": true,
+              "type": "string"
+            },
+            {
+              "description": "task status",
+              "enumValues": [
+                "pending",
+                "processing",
+                "completed",
+                "failed"
+              ],
+              "example": "completed",
+              "name": "status",
+              "required": true,
+              "type": "string"
+            },
+            {
+              "description": "generated image url list",
+              "items": {
+                "description": "image url",
+                "example": "https://s.apipod.ai/images/2025/12/01/xxx.png",
+                "name": "url",
+                "type": "string"
+              },
+              "name": "result",
+              "type": "array"
+            },
+            {
+              "description": "completed timestamp",
+              "example": 1764559663,
+              "name": "completed_at",
+              "type": "integer"
+            }
+          ],
+          "submitResponseFields": [
+            {
+              "description": "generatation task id",
+              "example": "ea481e2e-4900-4f68-bf6b-f32416ff10b3",
+              "name": "task_id",
+              "required": true,
+              "type": "string"
+            }
+          ],
+          "taskIdField": "data.task_id"
+        },
+        "x-apipod-mode": "async"
       }
     },
     "/v1/images/status/{task_id}": {
       "get": {
-        "summary": "Seedream 5.5 Spicy API Task Status",
         "parameters": [
           {
-            "name": "task_id",
             "in": "path",
+            "name": "task_id",
             "required": true,
             "schema": {
               "type": "string"
@@ -296,16 +399,22 @@
         ],
         "responses": {
           "200": {
-            "description": "Task status",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/TaskStatusResponse"
                 }
               }
-            }
+            },
+            "description": "Task status"
           }
         },
+        "security": [
+          {
+            "apiKeyAuth": []
+          }
+        ],
+        "summary": "Seedream 5.5 Spicy API Task Status",
         "x-apipod-mode": "async-status"
       }
     }

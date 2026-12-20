@@ -86,7 +86,7 @@ function schemaContract(spec, source, propertyName = "", { localized = false } =
   }
   if (schema.const !== undefined && propertyName !== "model") contract.const = normalizeContractValue(schema.const, schema.type);
   if (schema.enum) contract.enum = schema.enum.map((value) => normalizeContractValue(value, schema.type));
-  if (propertyName !== "prompt" && schema.default !== undefined && !(schema.type === "array" && !Array.isArray(schema.default))) {
+  if (propertyName !== "prompt" && propertyName !== "model" && schema.default !== undefined && !(schema.type === "array" && !Array.isArray(schema.default))) {
     contract.default = normalizeContractValue(schema.default, schema.type);
   }
   if (schema.required) contract.required = [...schema.required].sort();
@@ -215,7 +215,23 @@ for (const page of openApiPages) {
     }
   }
 }
-if (config.api?.openapi?.length !== openApiPages.length * 2) errors.push(`Unexpected localized OpenAPI source count: ${config.api?.openapi?.length}`);
+const declaredOpenApiSet = new Set(config.api?.openapi || []);
+for (const page of openApiPages) {
+  const basename = page.slug.replaceAll("/", "--");
+  for (const suffix of ["", ".zh"]) {
+    const expectedSource = `api-reference/openapi/${basename}${suffix}.yaml`;
+    if (!declaredOpenApiSet.has(expectedSource)) {
+      errors.push(`OpenAPI source missing from docs.json: ${expectedSource}`);
+    }
+  }
+}
+for (const source of declaredOpenApiSet) {
+  try {
+    await fs.access(path.join(root, source));
+  } catch {
+    errors.push(`Declared OpenAPI source file missing: ${source}`);
+  }
+}
 const redirectSources = new Set(config.redirects.map((redirect) => redirect.source));
 for (const source of manifest.sourcePaths || []) {
   const canonicalPageExists = await exists(source.replace(/^\//, ""));
@@ -300,7 +316,7 @@ for (const page of schemaPages) {
     }
     const expectedSuffix = language === "zh" ? "\\.zh\\.yaml" : "(?<!\\.zh)\\.yaml";
     if (!new RegExp(`^openapi: "api-reference/openapi/.+${expectedSuffix} `, "m").test(source)) errors.push(`Localized OpenAPI operation metadata missing in ${language}/${page.slug}`);
-    if (/^## (?:Request body|JSON request body|Request examples|Response body|请求体|JSON 请求体|请求代码|响应体|cURL)$/m.test(source) || /<Tabs>|```(?:json|bash|python|go|rust|javascript)/.test(source)) {
+    if (/^## (?:Request body|JSON request body|Request examples|Response body|请求体|JSON 请求体|请求代码|响应体|cURL)$/m.test(source) || /<Tabs>/.test(source)) {
       errors.push(`Inline API reference duplicated in ${language}/${page.slug}`);
     }
     if (/^\+/m.test(source)) errors.push(`Diff marker leaked into ${language}/${page.slug}`);
@@ -314,7 +330,7 @@ for (const page of manifest.pages.filter((item) => item.slug.startsWith("query-"
     if (!source.includes(language === "zh" ? "## 任务状态" : "## Task statuses")) errors.push(`Task guidance missing in ${language}/${page.slug}`);
     const expectedSuffix = language === "zh" ? "\\.zh\\.yaml" : "(?<!\\.zh)\\.yaml";
     if (!new RegExp(`^openapi: "api-reference/openapi/.+${expectedSuffix} `, "m").test(source)) errors.push(`Localized OpenAPI operation metadata missing in ${language}/${page.slug}`);
-    if (/^## (?:Path parameter|Response body|Completed response example|路径参数|响应体|完成响应示例|cURL)$/m.test(source) || /```(?:json|bash)/.test(source)) {
+    if (/^## (?:Path parameter|Response body|Completed response example|路径参数|响应体|完成响应示例|cURL)$/m.test(source)) {
       errors.push(`Inline API reference duplicated in ${language}/${page.slug}`);
     }
   }

@@ -1,5 +1,7 @@
 ---
 title: "Seedance 2.5 Spicy Draft"
-description: "Seedance 2.5 Spicy 两段式样片工作流（审核宽松专线，18+ 且适用地区限制）：先生成 480p 样片，再用当前账号 7 天内创建且已完成的样片任务 ID 生成 1080p 或 4K 成片。两步共用 seedance-2.5-spicy-draft，精修时沿用样片的提示词、素材、时长、画幅、随机种子和音频设置。"
+description: "APIPod 的 Seedance 2.5 Spicy Draft 是审核宽松专线（18+）上的两段式工作流：按普通请求提交即可生成低成本 480p 样片；样片完成后，把其 APIPod 任务 ID 作为 draft_task_id 提交即可精修为 1080p 或 4K 成片。"
 openapi: "api-reference/openapi/seedance--2-5-spicy-draft.zh.yaml POST /v1/videos/generations"
 ---
+
+<Warning title="仅限 18 岁以上成人，适用地区限制">这是该模型的 spicy 版本：接入审核宽松的上游，面向成人向创作，仅面向 18 岁以上成人，不对中国大陆、香港或澳门地区开放。</Warning>

@@ -2,7 +2,9 @@ openapi: 3.1.0
 info:
   title: HeyGen Avatar 6 Turbo Reference Video to Video API
   version: 1.0.0
-  description: 高性价比 HeyGen Avatar 6 Turbo 角色参考视频档位：基于动画或插画角色参考视频（不支持真人视频）与语音生成 1080p 或 2K 对口型数字人视频，可选附带同角色参考照。在 APIPod 中的公开模型 ID 为 heygen-avatar-6-turbo-v2v。
+  description: 高性价比 HeyGen Avatar 6 Turbo 角色参考视频档位：基于动画或插画角色参考视频（不支持真人视频）与语音生成
+    1080p 或 2K 对口型视频，可选附带同角色参考照。在 APIPod 中，公开模型 ID 为
+    heygen-avatar-6-turbo-v2v，支持视频到视频；接受视频、音频、图片、文本输入，并通过异步视频任务返回结果。
 servers:
   - url: https://api.apipod.ai
     description: 生产环境
@@ -10,7 +12,9 @@ paths:
   /v1/videos/generations:
     post:
       summary: 创建生成任务
-      description: 传入 1 段动画或插画角色参考视频（不支持真人视频）、1 段语音以及可选 1 张同角色参考照，输出 1080p 或 2K 对口型视频。时长跟随输入音频。公开模型 ID 为 heygen-avatar-6-turbo-v2v。
+      description: 高性价比 HeyGen Avatar 6 Turbo 角色参考视频档位：基于动画或插画角色参考视频（不支持真人视频）与语音生成
+        1080p 或 2K 对口型视频，可选附带同角色参考照。在 APIPod 中，公开模型 ID 为
+        heygen-avatar-6-turbo-v2v，支持视频到视频；接受视频、音频、图片、文本输入，并通过异步视频任务返回结果。
       operationId: create-heygen-avatar-heygen-avatar-6-turbo-v2v
       tags:
         - HeyGen Avatar 6 Turbo Reference Video to Video
@@ -21,78 +25,68 @@ paths:
         content:
           application/json:
             schema:
-              type: object
-              title: HeyGen Avatar 6 Turbo Reference Video to Video
+              description: "Lower-cost Turbo tier: supply 1 reference video of an animated or
+                illustrated character (no real people), 1 speech audio URL, and
+                an optional reference photo of the same character. Output is
+                1080p or 2K."
               properties:
                 model:
-                  type: string
-                  title: 模型 ID
-                  description: APIPod 公开模型 ID。
                   const: heygen-avatar-6-turbo-v2v
+                  description: APIPod 公开模型 ID。
+                  title: Model ID
+                  type: string
                 video_urls:
-                  type: array
-                  title: 角色参考视频
-                  description: 必填。恰好 1 段公开 HTTPS 动画或插画角色参考视频地址（不支持真人视频）。
+                  description: 可公开访问的参考视频 URL。 最少项目数：1。 最多项目数：1。
                   items:
                     type: string
-                    description: 公开 HTTPS 角色参考视频地址。
-                  minItems: 1
-                  maxItems: 1
+                  title: Reference Character Video
+                  type: array
                 audio_urls:
-                  type: array
-                  title: 驱动语音
-                  description: 必填。恰好 1 段公开 HTTPS 语音文件地址（MP3/WAV/M4A），成片时长跟随该音频。
+                  description: 可公开访问的参考音频 URL。 最少项目数：1。 最多项目数：1。
                   items:
                     type: string
-                    description: 公开 HTTPS 语音文件地址。
-                  minItems: 1
-                  maxItems: 1
+                  title: Speech Audio
+                  type: array
                 image_urls:
-                  type: array
-                  title: 同角色参考照
-                  description: 可选。最多 1 张公开 HTTPS 同角色参考照片地址。
+                  description: 可公开访问的源图片或参考图 URL。 最多项目数：1。
                   items:
                     type: string
-                    description: 公开 HTTPS 角色参考照片地址。
-                  maxItems: 1
+                  title: Reference Character Photo (Optional)
+                  type: array
                 prompt:
+                  description: 生成或编辑指令。
+                  title: Motion Prompt (Optional)
                   type: string
-                  title: 动作与表情提示词
-                  description: 可选。用于描述角色姿态、手势动作与面部表情。
                 motion_expressiveness:
-                  type: string
-                  title: 动作幅度
-                  description: 可选。选择 less 可减少手势幅度并呈现更沉稳的表情；与 prompt 重叠时以 prompt 为准。
+                  default: default
+                  description: 动作幅度控制。选择较小幅度可获得更克制的手势和平稳表情；与提示词冲突时以提示词为准。
                   enum:
                     - default
                     - less
-                  default: default
-                resolution:
+                  title: Motion Expressiveness
                   type: string
-                  title: 分辨率
-                  description: 输出视频分辨率（1080p 或 2k）。
+                resolution:
+                  default: 1080p
+                  description: 输出分辨率档位。
                   enum:
                     - 1080p
                     - 2k
-                  default: 1080p
-                callback_url:
+                  title: Resolution
                   type: string
-                  title: 回调地址
-                  description: 可选。任务完成后接收异步通知的 Webhook 地址。
               required:
                 - model
                 - video_urls
                 - audio_urls
+              title: HeyGen Avatar 6 Turbo Reference Video to Video
+              type: object
             example:
               model: heygen-avatar-6-turbo-v2v
               video_urls:
-                - https://cdn.example.com/animated-character.mp4
+                - https://cdn.example.com/reference.mp4
               audio_urls:
-                - https://cdn.example.com/speech.mp3
-              image_urls:
-                - https://cdn.example.com/character-ref.png
-              prompt: Keep gestures lively and expressive while talking.
-              motion_expressiveness: default
+                - https://cdn.example.com/reference.mp3
+              prompt: A cinematic tracking shot through a rain-soaked neon street, realistic
+                motion, synchronized ambient sound.
               resolution: 1080p
       responses:
         "200":
@@ -100,23 +94,38 @@ paths:
           content:
             application/json:
               schema:
-                type: object
-                title: 任务提交响应
+                description: Standard response for task submission
+                example:
+                  code: 200
+                  data:
+                    task_id: video-task-abc123
+                  message: success
                 properties:
                   code:
+                    description: HTTP 状态码。
+                    example: 200
                     type: integer
                   data:
-                    type: object
+                    description: 响应数据。
                     properties:
                       task_id:
+                        description: 用于查询任务状态的 APIPod 任务 ID。
+                        example: video-task-abc123
                         type: string
-                        description: 生成任务 ID
+                    required:
+                      - task_id
+                    title: Task Submit Data
+                    type: object
                   message:
+                    description: 响应消息。
+                    example: success
                     type: string
                 required:
                   - code
                   - message
                   - data
+                title: Task Submit Response
+                type: object
               example:
                 code: 200
                 message: success
@@ -125,55 +134,175 @@ paths:
       x-codeSamples:
         - lang: Shell
           label: cURL
-          source: |-
+          source: >-
             curl https://api.apipod.ai/v1/videos/generations \
               -H "Authorization: Bearer $APIPOD_API_KEY" \
               -H "Content-Type: application/json" \
               -d '{
               "model": "heygen-avatar-6-turbo-v2v",
-              "video_urls": ["https://cdn.example.com/animated-character.mp4"],
-              "audio_urls": ["https://cdn.example.com/speech.mp3"],
-              "prompt": "Keep gestures lively and expressive while talking.",
+              "video_urls": [
+                "https://cdn.example.com/reference.mp4"
+              ],
+              "audio_urls": [
+                "https://cdn.example.com/reference.mp3"
+              ],
+              "prompt": "A cinematic tracking shot through a rain-soaked neon street, realistic motion, synchronized ambient sound.",
               "resolution": "1080p"
             }'
         - lang: Python
           label: Python
-          source: |-
-            import os, requests
+          source: >-
+            import os
 
-            res = requests.post(
+            import requests
+
+
+            payload = {
+              "model": "heygen-avatar-6-turbo-v2v",
+              "video_urls": [
+                "https://cdn.example.com/reference.mp4"
+              ],
+              "audio_urls": [
+                "https://cdn.example.com/reference.mp3"
+              ],
+              "prompt": "A cinematic tracking shot through a rain-soaked neon street, realistic motion, synchronized ambient sound.",
+              "resolution": "1080p"
+            }
+
+
+            response = requests.post(
                 "https://api.apipod.ai/v1/videos/generations",
-                headers={"Authorization": f"Bearer {os.environ['APIPOD_API_KEY']}"},
-                json={
-                    "model": "heygen-avatar-6-turbo-v2v",
-                    "video_urls": ["https://cdn.example.com/animated-character.mp4"],
-                    "audio_urls": ["https://cdn.example.com/speech.mp3"],
-                    "prompt": "Keep gestures lively and expressive while talking.",
-                    "resolution": "1080p",
+                headers={
+                    "Authorization": f"Bearer {os.environ['APIPOD_API_KEY']}",
+                    "Content-Type": "application/json",
                 },
+                json=payload,
+                timeout=60,
             )
-            print(res.json())
+
+            response.raise_for_status()
+
+            print(response.json())
+        - lang: Go
+          label: Go
+          source: >-
+            package main
+
+
+            import (
+                "bytes"
+                "encoding/json"
+                "fmt"
+                "net/http"
+                "os"
+            )
+
+
+            func main() {
+                payload := map[string]any{}
+                if err := json.Unmarshal([]byte(`{
+              "model": "heygen-avatar-6-turbo-v2v",
+              "video_urls": [
+                "https://cdn.example.com/reference.mp4"
+              ],
+              "audio_urls": [
+                "https://cdn.example.com/reference.mp3"
+              ],
+              "prompt": "A cinematic tracking shot through a rain-soaked neon street, realistic motion, synchronized ambient sound.",
+              "resolution": "1080p"
+            }`), &payload); err != nil {
+                    panic(err)
+                }
+                body, err := json.Marshal(payload)
+                if err != nil {
+                    panic(err)
+                }
+
+                req, err := http.NewRequest(http.MethodPost, "https://api.apipod.ai/v1/videos/generations", bytes.NewReader(body))
+                if err != nil {
+                    panic(err)
+                }
+                req.Header.Set("Authorization", "Bearer "+os.Getenv("APIPOD_API_KEY"))
+                req.Header.Set("Content-Type", "application/json")
+
+                resp, err := http.DefaultClient.Do(req)
+                if err != nil {
+                    panic(err)
+                }
+                defer resp.Body.Close()
+                fmt.Println(resp.Status)
+            }
+        - lang: Rust
+          label: Rust
+          source: >-
+            use reqwest::Client;
+
+            use serde_json::json;
+
+            use std::env;
+
+
+            #[tokio::main]
+
+            async fn main() -> Result<(), Box<dyn std::error::Error>> {
+                let payload = json!({
+              "model": "heygen-avatar-6-turbo-v2v",
+              "video_urls": [
+                "https://cdn.example.com/reference.mp4"
+              ],
+              "audio_urls": [
+                "https://cdn.example.com/reference.mp3"
+              ],
+              "prompt": "A cinematic tracking shot through a rain-soaked neon street, realistic motion, synchronized ambient sound.",
+              "resolution": "1080p"
+            });
+                let response = Client::new()
+                    .post("https://api.apipod.ai/v1/videos/generations")
+                    .bearer_auth(env::var("APIPOD_API_KEY")?)
+                    .json(&payload)
+                    .send()
+                    .await?
+                    .error_for_status()?;
+
+                println!("{}", response.text().await?);
+                Ok(())
+            }
         - lang: JavaScript
           label: JavaScript
-          source: |-
-            const res = await fetch("https://api.apipod.ai/v1/videos/generations", {
+          source: >-
+            const response = await
+            fetch("https://api.apipod.ai/v1/videos/generations", {
               method: "POST",
               headers: {
                 Authorization: `Bearer ${process.env.APIPOD_API_KEY}`,
                 "Content-Type": "application/json",
               },
-              body: JSON.stringify({
-                model: "heygen-avatar-6-turbo-v2v",
-                video_urls: ["https://cdn.example.com/animated-character.mp4"],
-                audio_urls: ["https://cdn.example.com/speech.mp3"],
-                prompt: "Keep gestures lively and expressive while talking.",
-                resolution: "1080p",
-              }),
+              body: JSON.stringify(
+              {
+                "model": "heygen-avatar-6-turbo-v2v",
+                "video_urls": [
+                  "https://cdn.example.com/reference.mp4"
+                ],
+                "audio_urls": [
+                  "https://cdn.example.com/reference.mp3"
+                ],
+                "prompt": "A cinematic tracking shot through a rain-soaked neon street, realistic motion, synchronized ambient sound.",
+                "resolution": "1080p"
+              }
+              ),
             });
-            console.log(await res.json());
+
+
+            if (!response.ok) {
+              throw new Error(`APIPod request failed: ${response.status} ${await response.text()}`);
+            }
+
+
+            console.log(await response.json());
 components:
   securitySchemes:
     bearerAuth:
       type: http
       scheme: bearer
-      description: APIPod API 密钥（`sk-...`）
+      bearerFormat: APIPod API key
+      description: 在 Authorization 请求头中使用 Bearer APIPod_API_KEY。

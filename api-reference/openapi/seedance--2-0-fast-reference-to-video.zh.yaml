@@ -4,7 +4,7 @@ info:
   version: 1.0.0
   description: Seedance 2.0 Fast 参考生视频是低延迟路由，使用参考图片、视频或音频引导主体、动作、视觉风格和声音。Seedance
     系列强调提示词遵循、连贯运动、多镜头叙事和音画同步。在 APIPod 中，公开模型 ID 为
-    seedance-2.0-fast-r2v，支持文生视频、图生视频、视频到视频；接受文本、图片、音频、视频输入，并通过异步视频任务返回结果。
+    seedance-2.0-fast-r2v，支持参考生视频；接受文本、图片、音频、视频输入，并通过异步视频任务返回结果。
 servers:
   - url: https://api.apipod.ai
     description: 生产环境
@@ -14,7 +14,7 @@ paths:
       summary: 创建生成任务
       description: Seedance 2.0 Fast 参考生视频是低延迟路由，使用参考图片、视频或音频引导主体、动作、视觉风格和声音。Seedance
         系列强调提示词遵循、连贯运动、多镜头叙事和音画同步。在 APIPod 中，公开模型 ID 为
-        seedance-2.0-fast-r2v，支持文生视频、图生视频、视频到视频；接受文本、图片、音频、视频输入，并通过异步视频任务返回结果。
+        seedance-2.0-fast-r2v，支持参考生视频；接受文本、图片、音频、视频输入，并通过异步视频任务返回结果。
       operationId: create-seedance-2-0-fast-reference-to-video
       tags:
         - Seedance 2.0 Fast Reference to Video
@@ -25,21 +25,42 @@ paths:
         content:
           application/json:
             schema:
-              type: object
-              title: Seedance 2.0 Fast Reference to Video
+              description: ""
               properties:
                 model:
-                  type: string
-                  title: Model ID
                   description: APIPod 公开模型 ID。
+                  title: Model ID
+                  type: string
                   const: seedance-2.0-fast-r2v
                 prompt:
-                  type: string
+                  description: 生成或编辑指令。 最大字符串长度：30000。 最小字符串长度：null。
+                  enum: []
                   title: Prompt
-                  description: 生成或编辑指令。 最大字符串长度：30000。
+                  type: string
+                image_urls:
+                  description: 可公开访问的源图片或参考图 URL。
+                  enum: []
+                  title: Image Urls
+                  type: array
+                  items:
+                    type: string
+                video_urls:
+                  description: 可公开访问的参考视频 URL。
+                  enum: []
+                  title: Video Urls
+                  type: array
+                  items:
+                    type: string
+                audio_urls:
+                  description: 可公开访问的参考音频 URL。
+                  enum: []
+                  title: Audio Urls
+                  type: array
+                  items:
+                    type: string
                 duration:
-                  type: integer
-                  title: Duration
+                  default: 5
+                  description: 视频时长，单位为秒。 最小值：4。 最大值：15。
                   enum:
                     - 4
                     - 5
@@ -53,42 +74,19 @@ paths:
                     - 13
                     - 14
                     - 15
-                  default: 5
-                  description: 视频时长，单位为秒。 最小值：4。 最大值：15。
-                audio_urls:
-                  type: array
-                  title: Audio Urls
-                  description: 可公开访问的参考音频 URL。
-                  items:
-                    type: string
-                image_urls:
-                  type: array
-                  title: Image Urls
-                  items:
-                    type: string
-                  description: 可公开访问的源图片或参考图 URL。
+                  title: Duration
+                  type: integer
                 resolution:
-                  type: string
-                  title: Resolution
+                  default: 720p
+                  description: 输出分辨率档位。 最大字符串长度：null。 最小字符串长度：null。
                   enum:
                     - 480p
                     - 720p
-                  default: 720p
-                  description: 输出分辨率档位。
-                video_urls:
-                  type: array
-                  title: Video Urls
-                  items:
-                    type: string
-                  description: 可公开访问的参考视频 URL。
-                web_search:
-                  type: boolean
-                  title: Web Search
-                  description: 在通道支持时允许检索实时信息。
-                  default: false
-                aspect_ratio:
+                  title: Resolution
                   type: string
-                  title: Aspect Ratio
+                aspect_ratio:
+                  default: adaptive
+                  description: 输出宽高比。 最大字符串长度：null。 最小字符串长度：null。
                   enum:
                     - adaptive
                     - 1:1
@@ -97,28 +95,37 @@ paths:
                     - 9:16
                     - 16:9
                     - 21:9
-                  default: adaptive
-                  description: 输出宽高比。
+                  title: Aspect Ratio
+                  type: string
                 generate_audio:
-                  type: boolean
-                  title: Generate Audio
-                  description: 为视频生成同步音频。
                   default: true
+                  description: 为视频生成同步音频。
+                  enum: []
+                  title: Generate Audio
+                  type: boolean
+                web_search:
+                  default: false
+                  description: 在通道支持时允许检索实时信息。
+                  enum: []
+                  title: Web Search
+                  type: boolean
               required:
                 - model
                 - prompt
+              title: Seedance 2.0 Fast Reference to Video
+              type: object
             example:
               model: seedance-2.0-fast-r2v
               prompt: A cinematic tracking shot through a rain-soaked neon street, realistic
                 motion, synchronized ambient sound.
-              duration: 5
-              audio_urls:
-                - https://cdn.example.com/reference.mp3
               image_urls:
                 - https://cdn.example.com/reference-1.jpg
-              resolution: 720p
               video_urls:
                 - https://cdn.example.com/reference.mp4
+              audio_urls:
+                - https://cdn.example.com/reference.mp3
+              duration: 5
+              resolution: 720p
               aspect_ratio: adaptive
               generate_audio: true
       responses:
@@ -127,28 +134,38 @@ paths:
           content:
             application/json:
               schema:
-                type: object
-                title: Task Submit Response
                 description: Standard response for task submission
+                example:
+                  code: 200
+                  data:
+                    task_id: video-task-abc123
+                  message: success
                 properties:
                   code:
-                    type: integer
                     description: HTTP 状态码。
+                    example: 200
+                    type: integer
                   data:
-                    type: object
-                    title: Task Submit Data
                     description: 响应数据。
                     properties:
                       task_id:
-                        type: string
                         description: 用于查询任务状态的 APIPod 任务 ID。
+                        example: video-task-abc123
+                        type: string
+                    required:
+                      - task_id
+                    title: Task Submit Data
+                    type: object
                   message:
-                    type: string
                     description: 响应消息。
+                    example: success
+                    type: string
                 required:
                   - code
                   - message
                   - data
+                title: Task Submit Response
+                type: object
               example:
                 code: 200
                 message: success
@@ -164,17 +181,17 @@ paths:
               -d '{
               "model": "seedance-2.0-fast-r2v",
               "prompt": "A cinematic tracking shot through a rain-soaked neon street, realistic motion, synchronized ambient sound.",
-              "duration": 5,
-              "audio_urls": [
-                "https://cdn.example.com/reference.mp3"
-              ],
               "image_urls": [
                 "https://cdn.example.com/reference-1.jpg"
               ],
-              "resolution": "720p",
               "video_urls": [
                 "https://cdn.example.com/reference.mp4"
               ],
+              "audio_urls": [
+                "https://cdn.example.com/reference.mp3"
+              ],
+              "duration": 5,
+              "resolution": "720p",
               "aspect_ratio": "adaptive",
               "generate_audio": true
             }'
@@ -189,17 +206,17 @@ paths:
             payload = {
               "model": "seedance-2.0-fast-r2v",
               "prompt": "A cinematic tracking shot through a rain-soaked neon street, realistic motion, synchronized ambient sound.",
-              "duration": 5,
-              "audio_urls": [
-                "https://cdn.example.com/reference.mp3"
-              ],
               "image_urls": [
                 "https://cdn.example.com/reference-1.jpg"
               ],
-              "resolution": "720p",
               "video_urls": [
                 "https://cdn.example.com/reference.mp4"
               ],
+              "audio_urls": [
+                "https://cdn.example.com/reference.mp3"
+              ],
+              "duration": 5,
+              "resolution": "720p",
               "aspect_ratio": "adaptive",
               "generate_audio": True
             }
@@ -238,17 +255,17 @@ paths:
                 if err := json.Unmarshal([]byte(`{
               "model": "seedance-2.0-fast-r2v",
               "prompt": "A cinematic tracking shot through a rain-soaked neon street, realistic motion, synchronized ambient sound.",
-              "duration": 5,
-              "audio_urls": [
-                "https://cdn.example.com/reference.mp3"
-              ],
               "image_urls": [
                 "https://cdn.example.com/reference-1.jpg"
               ],
-              "resolution": "720p",
               "video_urls": [
                 "https://cdn.example.com/reference.mp4"
               ],
+              "audio_urls": [
+                "https://cdn.example.com/reference.mp3"
+              ],
+              "duration": 5,
+              "resolution": "720p",
               "aspect_ratio": "adaptive",
               "generate_audio": true
             }`), &payload); err != nil {
@@ -289,17 +306,17 @@ paths:
                 let payload = json!({
               "model": "seedance-2.0-fast-r2v",
               "prompt": "A cinematic tracking shot through a rain-soaked neon street, realistic motion, synchronized ambient sound.",
-              "duration": 5,
-              "audio_urls": [
-                "https://cdn.example.com/reference.mp3"
-              ],
               "image_urls": [
                 "https://cdn.example.com/reference-1.jpg"
               ],
-              "resolution": "720p",
               "video_urls": [
                 "https://cdn.example.com/reference.mp4"
               ],
+              "audio_urls": [
+                "https://cdn.example.com/reference.mp3"
+              ],
+              "duration": 5,
+              "resolution": "720p",
               "aspect_ratio": "adaptive",
               "generate_audio": true
             });
@@ -328,17 +345,17 @@ paths:
               {
                 "model": "seedance-2.0-fast-r2v",
                 "prompt": "A cinematic tracking shot through a rain-soaked neon street, realistic motion, synchronized ambient sound.",
-                "duration": 5,
-                "audio_urls": [
-                  "https://cdn.example.com/reference.mp3"
-                ],
                 "image_urls": [
                   "https://cdn.example.com/reference-1.jpg"
                 ],
-                "resolution": "720p",
                 "video_urls": [
                   "https://cdn.example.com/reference.mp4"
                 ],
+                "audio_urls": [
+                  "https://cdn.example.com/reference.mp3"
+                ],
+                "duration": 5,
+                "resolution": "720p",
                 "aspect_ratio": "adaptive",
                 "generate_audio": true
               }

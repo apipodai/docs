@@ -25,44 +25,51 @@ paths:
         content:
           application/json:
             schema:
-              type: object
-              title: MiniMax H3 Image to Video
+              description: ""
               properties:
                 model:
-                  type: string
-                  title: Model ID
                   description: APIPod 公开模型 ID。
+                  title: Model ID
+                  type: string
                   const: minimax-h3-i2v
                 prompt:
-                  type: string
-                  title: Prompt
                   description: 生成或编辑指令。 最大字符串长度：7000。 最小字符串长度：1。
+                  enum: []
+                  title: Prompt
+                  type: string
                 first_frame_image:
-                  type: string
+                  default: ""
+                  description: 最大字符串长度：null。 最小字符串长度：null。
+                  enum: []
                   title: First Frame Image
-                  default: ""
+                  type: string
                 last_frame_image:
-                  type: string
-                  title: Last Frame Image
                   default: ""
-                duration:
-                  type: integer
-                  title: Duration
-                  description: 视频时长，单位为秒。 最小值：4。 最大值：15。
-                  default: 0
-                resolution:
+                  description: 最大字符串长度：null。 最小字符串长度：null。
+                  enum: []
+                  title: Last Frame Image
                   type: string
-                  title: Resolution
-                  description: 视频分辨率，可选 768P 或 2K。
+                duration:
+                  default: 0
+                  description: 视频时长，单位为秒。 最小值：4。 最大值：15。
+                  enum: []
+                  title: Duration
+                  type: integer
+                resolution:
+                  default: 2K
+                  description: 视频分辨率，可选 768P 或 2K。 最大字符串长度：null。 最小字符串长度：null。
                   enum:
                     - 768P
                     - 2K
-                  default: 2K
+                  title: Resolution
+                  type: string
               required:
                 - model
                 - prompt
                 - duration
                 - resolution
+              title: MiniMax H3 Image to Video
+              type: object
             example:
               model: minimax-h3-i2v
               prompt: Animate the subject with a slow camera push-in, natural motion, and soft
@@ -75,28 +82,38 @@ paths:
           content:
             application/json:
               schema:
-                type: object
-                title: Task Submit Response
                 description: Standard response for task submission
+                example:
+                  code: 200
+                  data:
+                    task_id: video-task-abc123
+                  message: success
                 properties:
                   code:
-                    type: integer
                     description: HTTP 状态码。
+                    example: 200
+                    type: integer
                   data:
-                    type: object
-                    title: Task Submit Data
                     description: 响应数据。
                     properties:
                       task_id:
-                        type: string
                         description: 用于查询任务状态的 APIPod 任务 ID。
+                        example: video-task-abc123
+                        type: string
+                    required:
+                      - task_id
+                    title: Task Submit Data
+                    type: object
                   message:
-                    type: string
                     description: 响应消息。
+                    example: success
+                    type: string
                 required:
                   - code
                   - message
                   - data
+                title: Task Submit Response
+                type: object
               example:
                 code: 200
                 message: success

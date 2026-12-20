@@ -56,9 +56,6 @@
           },
           "image_urls": {
             "description": "Up to 30 reference image URLs (combined images + videos + audios <= 40). Supports JPG, JPEG, PNG, WEBP; max 10MB per image; max 4096px per side.",
-            "items": {
-              "type": "string"
-            },
             "title": "Reference Images",
             "type": "array",
             "x-apipod-ui": {

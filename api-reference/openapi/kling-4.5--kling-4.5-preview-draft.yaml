@@ -2,211 +2,240 @@ openapi: 3.1.0
 info:
   title: Kling 4.5 Preview Draft to Video API
   version: 1.0.0
-  description: Kling 4.5 Preview Draft is APIPod's dedicated 480p-to-1080p draft promotion endpoint for
-    Kuaishou Kling 4.5 Preview. In APIPod, the public model ID is kling-4.5-preview-draft. Pass any completed
-    480p draft task_id created on kling-4.5-preview-t2v or kling-4.5-preview-i2v within 14 days to render
-    the matching 1080p final video ($0.220/s billed by the source draft duration).
+  description: Kling 4.5 Preview Draft to Video upgrades a completed 480p draft
+    task created on kling-4.5-preview-t2v or kling-4.5-preview-i2v within the
+    last 14 days into a full 1080p final video ($0.220/s) with identical
+    composition, motion, timing, and stereo audio. Billing strictly uses the
+    source 480p draft duration (3-45s). In APIPod, the public model ID is
+    kling-4.5-preview-draft. It supports video-to-video, accepts video inputs,
+    and returns results through asynchronous video tasks.
 servers:
-- url: https://api.apipod.ai
-  description: Production
+  - url: https://api.apipod.ai
+    description: Production
 paths:
   /v1/videos/generations:
     post:
-      summary: Create Draft Promotion Task
-      description: Promotes a completed 480p draft task created by the same user on `kling-4.5-preview-t2v`
-        or `kling-4.5-preview-i2v` within the last 14 days into a 1080p final video ($0.220/s). In APIPod,
-        the public model ID is kling-4.5-preview-draft. Prompt, frames, duration, and framing are inherited
-        automatically and must be omitted.
+      summary: Create Generation Task
+      description: Kling 4.5 Preview Draft to Video upgrades a completed 480p draft
+        task created on kling-4.5-preview-t2v or kling-4.5-preview-i2v within
+        the last 14 days into a full 1080p final video ($0.220/s) with identical
+        composition, motion, timing, and stereo audio. Billing strictly uses the
+        source 480p draft duration (3-45s). In APIPod, the public model ID is
+        kling-4.5-preview-draft. It supports video-to-video, accepts video
+        inputs, and returns results through asynchronous video tasks.
       operationId: create-kling-4.5-kling-4.5-preview-draft
       tags:
-      - Kling 4.5 Preview Draft to Video
+        - Kling 4.5 Preview Draft to Video
       security:
-      - bearerAuth: []
+        - bearerAuth: []
       requestBody:
         required: true
         content:
           application/json:
             schema:
-              type: object
-              title: Kling 4.5 Preview Draft to Video
+              description: ""
               properties:
                 model:
-                  type: string
-                  title: Model ID
                   description: Public APIPod model ID.
+                  title: Model ID
+                  type: string
                   const: kling-4.5-preview-draft
                 draft_task_id:
-                  type: string
-                  title: Draft Task ID
-                  description: Required. Platform `task_id` of a completed `480p` draft created on `kling-4.5-preview-t2v`
-                    or `kling-4.5-preview-i2v` within the last 14 days. Prompt, frames, duration, and
-                    aspect ratio are inherited automatically and must not be sent.
+                  default: ""
+                  description: Required. Pass the platform task_id of a completed 480p draft
+                    created on kling-4.5-preview-t2v or kling-4.5-preview-i2v
+                    within the last 14 days to render the 1080p final video
+                    ($0.220/s). Prompt, frames, duration, and aspect ratio are
+                    inherited automatically from the source draft and must be
+                    omitted.
+                  enum: []
                   minLength: 1
-                resolution:
+                  title: Draft Task ID
                   type: string
-                  title: Resolution
-                  description: Final output resolution is fixed at `1080p` ($0.220/s, billed strictly
+                resolution:
+                  default: 1080p
+                  description: Final video output resolution is fixed at 1080p ($0.220/s, billed
                     by the source 480p draft duration).
                   enum:
-                  - 1080p
-                  default: 1080p
-                callback_url:
+                    - 1080p
+                  title: Resolution
                   type: string
-                  title: Callback URL
-                  description: HTTPS URL that receives the task's terminal state.
-                  default: ''
               required:
-              - model
-              - draft_task_id
-            examples:
-              promote_draft_to_1080p:
-                summary: Promote a completed 480p draft to 1080p
-                value:
-                  model: kling-4.5-preview-draft
-                  draft_task_id: 9b2a1111-3333-4444-8888-555566667777
-                  resolution: 1080p
+                - model
+                - draft_task_id
+              title: Kling 4.5 Preview Draft to Video API
+              type: object
+            example:
+              model: kling-4.5-preview-draft
+              draft_task_id: value
+              resolution: 1080p
       responses:
-        '200':
+        "200":
           description: Task accepted
           content:
             application/json:
               schema:
-                type: object
-                title: Task Submit Response
-                description: Standard response for task submission
+                example:
+                  code: 200
+                  data:
+                    task_id: task-abc123
+                  message: success
                 properties:
                   code:
+                    example: 200
                     type: integer
                   data:
-                    type: object
-                    title: Task Submit Data
-                    description: Data content for task submission
                     properties:
                       task_id:
+                        description: Task ID
+                        example: task-abc123
                         type: string
-                        description: Task ID of the new 1080p final video task.
+                    required:
+                      - task_id
+                    type: object
                   message:
+                    example: success
                     type: string
                 required:
-                - code
-                - message
-                - data
+                  - code
+                  - message
+                  - data
+                title: Task Submit Response
+                type: object
               example:
                 code: 200
                 message: success
                 data:
-                  task_id: 3f8d5555-6666-7777-8888-999900001111
+                  task_id: vid_task_01JEXAMPLE
       x-codeSamples:
-      - lang: Shell
-        label: cURL
-        source: |-
-          curl https://api.apipod.ai/v1/videos/generations \
-            -H "Authorization: Bearer $APIPOD_API_KEY" \
-            -H "Content-Type: application/json" \
-            -d '{
-            "model": "kling-4.5-preview-draft",
-            "draft_task_id": "9b2a1111-3333-4444-8888-555566667777"
-          }'
-      - lang: Python
-        label: Python
-        source: |-
-          import os
-          import requests
-
-          payload = {
+        - lang: Shell
+          label: cURL
+          source: |-
+            curl https://api.apipod.ai/v1/videos/generations \
+              -H "Authorization: Bearer $APIPOD_API_KEY" \
+              -H "Content-Type: application/json" \
+              -d '{
               "model": "kling-4.5-preview-draft",
-              "draft_task_id": "9b2a1111-3333-4444-8888-555566667777",
-          }
+              "draft_task_id": "value",
+              "resolution": "1080p"
+            }'
+        - lang: Python
+          label: Python
+          source: |-
+            import os
+            import requests
 
-          response = requests.post(
-              "https://api.apipod.ai/v1/videos/generations",
-              headers={
-                  "Authorization": f"Bearer {os.environ['APIPOD_API_KEY']}",
-                  "Content-Type": "application/json",
+            payload = {
+              "model": "kling-4.5-preview-draft",
+              "draft_task_id": "value",
+              "resolution": "1080p"
+            }
+
+            response = requests.post(
+                "https://api.apipod.ai/v1/videos/generations",
+                headers={
+                    "Authorization": f"Bearer {os.environ['APIPOD_API_KEY']}",
+                    "Content-Type": "application/json",
+                },
+                json=payload,
+                timeout=60,
+            )
+            response.raise_for_status()
+            print(response.json())
+        - lang: Go
+          label: Go
+          source: >-
+            package main
+
+
+            import (
+                "bytes"
+                "encoding/json"
+                "fmt"
+                "net/http"
+                "os"
+            )
+
+
+            func main() {
+                payload := map[string]any{}
+                if err := json.Unmarshal([]byte(`{
+              "model": "kling-4.5-preview-draft",
+              "draft_task_id": "value",
+              "resolution": "1080p"
+            }`), &payload); err != nil {
+                    panic(err)
+                }
+                body, err := json.Marshal(payload)
+                if err != nil {
+                    panic(err)
+                }
+
+                req, err := http.NewRequest(http.MethodPost, "https://api.apipod.ai/v1/videos/generations", bytes.NewReader(body))
+                if err != nil {
+                    panic(err)
+                }
+                req.Header.Set("Authorization", "Bearer "+os.Getenv("APIPOD_API_KEY"))
+                req.Header.Set("Content-Type", "application/json")
+
+                resp, err := http.DefaultClient.Do(req)
+                if err != nil {
+                    panic(err)
+                }
+                defer resp.Body.Close()
+                fmt.Println(resp.Status)
+            }
+        - lang: Rust
+          label: Rust
+          source: |-
+            use reqwest::Client;
+            use serde_json::json;
+            use std::env;
+
+            #[tokio::main]
+            async fn main() -> Result<(), Box<dyn std::error::Error>> {
+                let payload = json!({
+              "model": "kling-4.5-preview-draft",
+              "draft_task_id": "value",
+              "resolution": "1080p"
+            });
+                let response = Client::new()
+                    .post("https://api.apipod.ai/v1/videos/generations")
+                    .bearer_auth(env::var("APIPOD_API_KEY")?)
+                    .json(&payload)
+                    .send()
+                    .await?
+                    .error_for_status()?;
+
+                println!("{}", response.text().await?);
+                Ok(())
+            }
+        - lang: JavaScript
+          label: JavaScript
+          source: >-
+            const response = await
+            fetch("https://api.apipod.ai/v1/videos/generations", {
+              method: "POST",
+              headers: {
+                Authorization: `Bearer ${process.env.APIPOD_API_KEY}`,
+                "Content-Type": "application/json",
               },
-              json=payload,
-              timeout=60,
-          )
-          response.raise_for_status()
-          print(response.json())
-      - lang: Go
-        label: Go
-        source: |-
-          package main
-
-          import (
-              "bytes"
-              "fmt"
-              "io"
-              "net/http"
-              "os"
-          )
-
-          func main() {
-              body := []byte(`{
-            "model": "kling-4.5-preview-draft",
-            "draft_task_id": "9b2a1111-3333-4444-8888-555566667777"
-          }`)
-
-              req, err := http.NewRequest(http.MethodPost, "https://api.apipod.ai/v1/videos/generations", bytes.NewReader(body))
-              if err != nil {
-                  panic(err)
-              }
-              req.Header.Set("Authorization", "Bearer "+os.Getenv("APIPOD_API_KEY"))
-              req.Header.Set("Content-Type", "application/json")
-
-              resp, err := http.DefaultClient.Do(req)
-              if err != nil {
-                  panic(err)
-              }
-              defer resp.Body.Close()
-              out, _ := io.ReadAll(resp.Body)
-              fmt.Println(resp.Status, string(out))
-          }
-      - lang: Rust
-        label: Rust
-        source: |-
-          use reqwest::Client;
-          use serde_json::json;
-          use std::env;
-
-          #[tokio::main]
-          async fn main() -> Result<(), Box<dyn std::error::Error>> {
-              let payload = json!({
+              body: JSON.stringify(
+              {
                 "model": "kling-4.5-preview-draft",
-                "draft_task_id": "9b2a1111-3333-4444-8888-555566667777"
-              });
-              let response = Client::new()
-                  .post("https://api.apipod.ai/v1/videos/generations")
-                  .bearer_auth(env::var("APIPOD_API_KEY")?)
-                  .json(&payload)
-                  .send()
-                  .await?
-                  .error_for_status()?;
+                "draft_task_id": "value",
+                "resolution": "1080p"
+              }
+              ),
+            });
 
-              println!("{}", response.text().await?);
-              Ok(())
-          }
-      - lang: JavaScript
-        label: JavaScript
-        source: |-
-          const response = await fetch("https://api.apipod.ai/v1/videos/generations", {
-            method: "POST",
-            headers: {
-              Authorization: `Bearer ${process.env.APIPOD_API_KEY}`,
-              "Content-Type": "application/json",
-            },
-            body: JSON.stringify({
-              model: "kling-4.5-preview-draft",
-              draft_task_id: "9b2a1111-3333-4444-8888-555566667777",
-            }),
-          });
 
-          if (!response.ok) {
-            throw new Error(`APIPod request failed: ${response.status} ${await response.text()}`);
-          }
+            if (!response.ok) {
+              throw new Error(`APIPod request failed: ${response.status} ${await response.text()}`);
+            }
 
-          console.log(await response.json());
+
+            console.log(await response.json());
 components:
   securitySchemes:
     bearerAuth:

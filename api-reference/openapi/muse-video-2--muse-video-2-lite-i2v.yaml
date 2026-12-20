@@ -2,11 +2,11 @@ openapi: 3.1.0
 info:
   title: Muse Video 2 Lite Image to Video API
   version: 1.0.0
-  description: Half-price Muse Video 2 Image-to-Video animating 1 first frame or
-    2 first+last frames into 5-60s clips at 720p ($0.02/s) or 1080p ($0.03/s).
-    In APIPod, the public model ID is muse-video-2-lite-i2v. It supports
-    image-to-video, accepts text and image inputs, and returns results through
-    asynchronous video tasks.
+  description: Muse Video 2 Lite Image to Video animates a single opening frame or
+    interpolates first+last keyframes into 5-60s clips at 720p ($0.02/s) and
+    1080p ($0.03/s) with optional aspect_ratio override. In APIPod, the public
+    model ID is muse-video-2-lite-i2v. It supports image-to-video, accepts text
+    and image inputs, and returns results through asynchronous video tasks.
 servers:
   - url: https://api.apipod.ai
     description: Production
@@ -14,11 +14,12 @@ paths:
   /v1/videos/generations:
     post:
       summary: Create Generation Task
-      description: Half-price Muse Video 2 Image-to-Video animating 1 first
-        frame or 2 first+last frames into 5-60s clips at 720p ($0.02/s) or 1080p
-        ($0.03/s). In APIPod, the public model ID is muse-video-2-lite-i2v. It
-        supports image-to-video, accepts text and image inputs, and returns
-        results through asynchronous video tasks.
+      description: Muse Video 2 Lite Image to Video animates a single opening frame or
+        interpolates first+last keyframes into 5-60s clips at 720p ($0.02/s) and
+        1080p ($0.03/s) with optional aspect_ratio override. In APIPod, the
+        public model ID is muse-video-2-lite-i2v. It supports image-to-video,
+        accepts text and image inputs, and returns results through asynchronous
+        video tasks.
       operationId: create-muse-video-2-muse-video-2-lite-i2v
       tags:
         - Muse Video 2 Lite Image to Video
@@ -29,43 +30,31 @@ paths:
         content:
           application/json:
             schema:
+              description: Half-price Muse Video 2 Image-to-Video API supporting 1 first frame
+                or 2 first+last frames at 5-60s and 720p/1080p.
               properties:
                 model:
-                  const: muse-video-2-lite-i2v
                   description: Public APIPod model ID.
                   title: Model ID
                   type: string
+                  const: muse-video-2-lite-i2v
                 prompt:
-                  description: Required. Describe the motion, camera movement,
-                    and transition from the starting frame (up to 8000
-                    characters).
+                  description: Describe the motion, camera movement, and transition from the
+                    starting frame.
                   maxLength: 8000
                   minLength: 1
                   title: Prompt
                   type: string
                 image_urls:
-                  description: 1 image for first-frame animation, or 2 images
-                    for first+last frame transition (public HTTP/HTTPS URLs).
+                  description: 1 image for first-frame animation, or 2 images for first+last frame
+                    transition (public HTTP/HTTPS URLs).
                   items:
-                    format: uri
                     type: string
-                  maxItems: 2
-                  minItems: 1
-                  title: Image URLs
+                  title: First & Last Frame Image
                   type: array
-                resolution:
-                  default: 720p
-                  description: Output video resolution ($0.02/s at 720p, $0.03/s
-                    at 1080p).
-                  enum:
-                    - 720p
-                    - 1080p
-                  title: Resolution
-                  type: string
                 duration:
                   default: 10
-                  description: Output video duration in seconds (5, 6, 7, 8, 9,
-                    10, 15, 20, 30, 40, 50, or 60).
+                  description: Duration in seconds (5, 6, 7, 8, 9, 10, 15, 20, 30, 40, 50, or 60).
                   enum:
                     - 5
                     - 6
@@ -81,19 +70,22 @@ paths:
                     - 60
                   title: Duration
                   type: integer
+                resolution:
+                  default: 720p
+                  description: Output video resolution.
+                  enum:
+                    - 720p
+                    - 1080p
+                  title: Resolution
+                  type: string
                 aspect_ratio:
-                  description: Optional output aspect ratio; omit to follow the
-                    first frame.
+                  default: ""
+                  description: Optional output aspect ratio; omit to follow the first frame.
                   enum:
                     - 16:9
                     - 9:16
                     - 1:1
                   title: Aspect Ratio
-                  type: string
-                callback_url:
-                  description: Optional webhook callback URL.
-                  format: uri
-                  title: Callback URL
                   type: string
               required:
                 - model
@@ -103,42 +95,38 @@ paths:
               type: object
             example:
               model: muse-video-2-lite-i2v
-              prompt: Slow push-in from the opening frame as soft breeze ripples
-                the silk curtain.
+              prompt: Animate the subject with a slow camera push-in, natural motion, and soft
+                cinematic lighting.
               image_urls:
-                - https://example.com/start-frame.png
-              resolution: 720p
+                - https://cdn.example.com/reference-1.jpg
               duration: 10
+              resolution: 720p
+              aspect_ratio: 16:9
       responses:
         "200":
           description: Task accepted
           content:
             application/json:
               schema:
-                description: Standard response for task submission
                 example:
                   code: 200
                   data:
-                    task_id: video-task-abc123
+                    task_id: task-abc123
                   message: success
                 properties:
                   code:
-                    description: ""
                     example: 200
                     type: integer
                   data:
-                    description: Data content for task submission
                     properties:
                       task_id:
-                        description: generation task id
-                        example: video-task-abc123
+                        description: Task ID
+                        example: task-abc123
                         type: string
                     required:
                       - task_id
-                    title: Task Submit Data
                     type: object
                   message:
-                    description: ""
                     example: success
                     type: string
                 required:
@@ -161,10 +149,13 @@ paths:
               -H "Content-Type: application/json" \
               -d '{
               "model": "muse-video-2-lite-i2v",
-              "prompt": "Slow push-in from the opening frame as soft breeze ripples the silk curtain.",
-              "image_urls": ["https://example.com/start-frame.png"],
+              "prompt": "Animate the subject with a slow camera push-in, natural motion, and soft cinematic lighting.",
+              "image_urls": [
+                "https://cdn.example.com/reference-1.jpg"
+              ],
+              "duration": 10,
               "resolution": "720p",
-              "duration": 10
+              "aspect_ratio": "16:9"
             }'
         - lang: Python
           label: Python
@@ -176,10 +167,13 @@ paths:
 
             payload = {
               "model": "muse-video-2-lite-i2v",
-              "prompt": "Slow push-in from the opening frame as soft breeze ripples the silk curtain.",
-              "image_urls": ["https://example.com/start-frame.png"],
+              "prompt": "Animate the subject with a slow camera push-in, natural motion, and soft cinematic lighting.",
+              "image_urls": [
+                "https://cdn.example.com/reference-1.jpg"
+              ],
+              "duration": 10,
               "resolution": "720p",
-              "duration": 10
+              "aspect_ratio": "16:9"
             }
 
 
@@ -196,6 +190,88 @@ paths:
             response.raise_for_status()
 
             print(response.json())
+        - lang: Go
+          label: Go
+          source: >-
+            package main
+
+
+            import (
+                "bytes"
+                "encoding/json"
+                "fmt"
+                "net/http"
+                "os"
+            )
+
+
+            func main() {
+                payload := map[string]any{}
+                if err := json.Unmarshal([]byte(`{
+              "model": "muse-video-2-lite-i2v",
+              "prompt": "Animate the subject with a slow camera push-in, natural motion, and soft cinematic lighting.",
+              "image_urls": [
+                "https://cdn.example.com/reference-1.jpg"
+              ],
+              "duration": 10,
+              "resolution": "720p",
+              "aspect_ratio": "16:9"
+            }`), &payload); err != nil {
+                    panic(err)
+                }
+                body, err := json.Marshal(payload)
+                if err != nil {
+                    panic(err)
+                }
+
+                req, err := http.NewRequest(http.MethodPost, "https://api.apipod.ai/v1/videos/generations", bytes.NewReader(body))
+                if err != nil {
+                    panic(err)
+                }
+                req.Header.Set("Authorization", "Bearer "+os.Getenv("APIPOD_API_KEY"))
+                req.Header.Set("Content-Type", "application/json")
+
+                resp, err := http.DefaultClient.Do(req)
+                if err != nil {
+                    panic(err)
+                }
+                defer resp.Body.Close()
+                fmt.Println(resp.Status)
+            }
+        - lang: Rust
+          label: Rust
+          source: >-
+            use reqwest::Client;
+
+            use serde_json::json;
+
+            use std::env;
+
+
+            #[tokio::main]
+
+            async fn main() -> Result<(), Box<dyn std::error::Error>> {
+                let payload = json!({
+              "model": "muse-video-2-lite-i2v",
+              "prompt": "Animate the subject with a slow camera push-in, natural motion, and soft cinematic lighting.",
+              "image_urls": [
+                "https://cdn.example.com/reference-1.jpg"
+              ],
+              "duration": 10,
+              "resolution": "720p",
+              "aspect_ratio": "16:9"
+            });
+                let response = Client::new()
+                    .post("https://api.apipod.ai/v1/videos/generations")
+                    .bearer_auth(env::var("APIPOD_API_KEY")?)
+                    .json(&payload)
+                    .send()
+                    .await?
+                    .error_for_status()?;
+
+                println!("{}", response.text().await?);
+                Ok(())
+            }
         - lang: JavaScript
           label: JavaScript
           source: >-
@@ -206,13 +282,18 @@ paths:
                 Authorization: `Bearer ${process.env.APIPOD_API_KEY}`,
                 "Content-Type": "application/json",
               },
-              body: JSON.stringify({
-                model: "muse-video-2-lite-i2v",
-                prompt: "Slow push-in from the opening frame as soft breeze ripples the silk curtain.",
-                image_urls: ["https://example.com/start-frame.png"],
-                resolution: "720p",
-                duration: 10,
-              }),
+              body: JSON.stringify(
+              {
+                "model": "muse-video-2-lite-i2v",
+                "prompt": "Animate the subject with a slow camera push-in, natural motion, and soft cinematic lighting.",
+                "image_urls": [
+                  "https://cdn.example.com/reference-1.jpg"
+                ],
+                "duration": 10,
+                "resolution": "720p",
+                "aspect_ratio": "16:9"
+              }
+              ),
             });
 
 

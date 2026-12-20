@@ -25,54 +25,59 @@ paths:
         content:
           application/json:
             schema:
-              type: object
-              title: Kling 2.6 Motion Control
+              description: ""
               properties:
                 model:
-                  type: string
-                  title: Model ID
                   description: APIPod 公开模型 ID。
+                  title: Model ID
+                  type: string
                   const: kling-2.6-motion-control
                 prompt:
-                  type: string
+                  description: 生成或编辑指令。 最大字符串长度：2500。 最小字符串长度：null。
+                  enum: []
                   title: Prompt
-                  description: 生成或编辑指令。 最大字符串长度：2500。
+                  type: string
                 image_url:
-                  type: string
+                  default: ""
+                  description: 可公开访问的源图片 URL。 最大字符串长度：null。 最小字符串长度：null。
+                  enum: []
                   title: Reference image
-                  description: 可公开访问的源图片 URL。
-                  default: ""
+                  type: string
                 video_url:
-                  type: string
-                  title: Reference video
-                  description: 可公开访问的源视频 URL。
                   default: ""
-                character_orientation:
+                  description: 可公开访问的源视频 URL。 最大字符串长度：null。 最小字符串长度：null。
+                  enum: []
+                  title: Reference video
                   type: string
-                  title: Character Orientation
-                  description: 人物朝向参考来源。
+                character_orientation:
+                  default: image
+                  description: 人物朝向参考来源。 最大字符串长度：null。 最小字符串长度：null。
                   enum:
                     - image
                     - video
-                  default: image
-                keep_original_sound:
-                  type: boolean
-                  title: Keep Original Sound
-                  description: 保留参考视频的原始音频。
-                  default: true
-                quality:
+                  title: Character Orientation
                   type: string
-                  title: Video Quallity
-                  description: 输出质量或图片分辨率档位。
+                keep_original_sound:
+                  default: true
+                  description: 保留参考视频的原始音频。
+                  enum: []
+                  title: Keep Original Sound
+                  type: boolean
+                quality:
+                  default: std
+                  description: 输出质量或图片分辨率档位。 最大字符串长度：null。 最小字符串长度：null。
                   enum:
                     - std
                     - pro
-                  default: std
+                  title: Video Quallity
+                  type: string
               required:
                 - model
                 - prompt
                 - image_url
                 - video_url
+              title: Kling 2.6 Motion Control
+              type: object
             example:
               model: kling-2.6-motion-control
               prompt: A cinematic tracking shot through a rain-soaked neon street, realistic
@@ -86,28 +91,38 @@ paths:
           content:
             application/json:
               schema:
-                type: object
-                title: Task Submit Response
                 description: Standard response for task submission
+                example:
+                  code: 200
+                  data:
+                    task_id: video-task-abc123
+                  message: success
                 properties:
                   code:
-                    type: integer
                     description: HTTP 状态码。
+                    example: 200
+                    type: integer
                   data:
-                    type: object
-                    title: Task Submit Data
                     description: 响应数据。
                     properties:
                       task_id:
-                        type: string
                         description: 用于查询任务状态的 APIPod 任务 ID。
+                        example: video-task-abc123
+                        type: string
+                    required:
+                      - task_id
+                    title: Task Submit Data
+                    type: object
                   message:
-                    type: string
                     description: 响应消息。
+                    example: success
+                    type: string
                 required:
                   - code
                   - message
                   - data
+                title: Task Submit Response
+                type: object
               example:
                 code: 200
                 message: success

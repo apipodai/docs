@@ -3,10 +3,10 @@ info:
   title: Seedream 5.0 Flash Text to Image API
   version: 1.0.0
   description: Seedream 5.0 Flash is the faster tier of ByteDance's Seedream 5
-    family with Pro-level prompt fidelity and text rendering. In APIPod, the
-    public model ID is seedream-5.0-flash. It generates a single 1K, 1.5K or 2K
-    image per request in PNG or JPEG, accepts text inputs, and returns results
-    through asynchronous image tasks.
+    family, matching Pro's prompt fidelity and text rendering at 1K/1.5K/2K
+    resolution with lower latency. In APIPod, the public model ID is
+    seedream-5.0-flash. It supports text-to-image, accepts text inputs, and
+    returns results through asynchronous image tasks.
 servers:
   - url: https://api.apipod.ai
     description: Production
@@ -15,10 +15,10 @@ paths:
     post:
       summary: Create Generation Task
       description: Seedream 5.0 Flash is the faster tier of ByteDance's Seedream 5
-        family with Pro-level prompt fidelity and text rendering. In APIPod, the
-        public model ID is seedream-5.0-flash. It generates a single 1K, 1.5K or
-        2K image per request in PNG or JPEG, accepts text inputs, and returns
-        results through asynchronous image tasks.
+        family, matching Pro's prompt fidelity and text rendering at 1K/1.5K/2K
+        resolution with lower latency. In APIPod, the public model ID is
+        seedream-5.0-flash. It supports text-to-image, accepts text inputs, and
+        returns results through asynchronous image tasks.
       operationId: create-seedream-5-0-flash-text-to-image
       tags:
         - Seedream 5.0 Flash Text to Image
@@ -29,31 +29,22 @@ paths:
         content:
           application/json:
             schema:
-              type: object
-              title: Seedream 5.0 Flash
+              description: ""
               properties:
                 model:
-                  type: string
-                  title: Model ID
                   description: Public APIPod model ID.
+                  title: Model ID
+                  type: string
                   const: seedream-5.0-flash
                 prompt:
-                  type: string
-                  title: Prompt
                   description: Describe the content of the image to be generated.
+                  enum: []
                   maxLength: 2000
-                quality:
+                  minLength: 1
+                  title: Prompt
                   type: string
-                  title: Quality
-                  description: "Output resolution tier: 1K, 1.5K or 2K (1.5K is priced as 1K)."
-                  enum:
-                    - 1K
-                    - 1.5K
-                    - 2K
-                  default: 2K
                 aspect_ratio:
-                  type: string
-                  title: Aspect Ratio
+                  default: 1:1
                   description: The generated image's width and height aspect ratio.
                   enum:
                     - 1:1
@@ -64,42 +55,80 @@ paths:
                     - 16:9
                     - 9:16
                     - 21:9
-                  default: 1:1
+                  maxLength: null
+                  minLength: null
+                  title: Aspect Ratio
+                  type: string
+                quality:
+                  default: 2K
+                  description: "Output resolution tier: 1K, 1.5K or 2K (1.5K is priced as 1K)."
+                  enum:
+                    - 1K
+                    - 1.5K
+                    - 2K
+                  maxLength: null
+                  minLength: null
+                  title: Quality
+                  type: string
+                output_format:
+                  default: png
+                  description: ""
+                  enum:
+                    - png
+                    - jpeg
+                  maxLength: null
+                  minLength: null
+                  title: Output format
+                  type: string
               required:
                 - model
                 - prompt
+              title: Seedream 5.0 Flash
+              type: object
             example:
               model: seedream-5.0-flash
               prompt: A premium product photograph on a dark studio set, precise typography,
                 soft rim lighting, highly detailed.
-              quality: 2K
               aspect_ratio: 1:1
+              quality: 2K
       responses:
         "200":
           description: Task accepted
           content:
             application/json:
               schema:
-                type: object
-                title: Task Submit Response
                 description: Standard response for task submission
+                example:
+                  code: 200
+                  data:
+                    task_id: ea481e2e-4900-4f68-bf6b-f32416ff10b3
+                  message: success
                 properties:
                   code:
+                    description: ""
+                    example: 200
                     type: integer
                   data:
-                    type: object
-                    title: Task Submit Data
                     description: Data content for task submission
                     properties:
                       task_id:
-                        type: string
                         description: generatation task id
+                        example: ea481e2e-4900-4f68-bf6b-f32416ff10b3
+                        type: string
+                    required:
+                      - task_id
+                    title: Task Submit Data
+                    type: object
                   message:
+                    description: ""
+                    example: success
                     type: string
                 required:
                   - code
                   - message
                   - data
+                title: Task Submit Response
+                type: object
               example:
                 code: 200
                 message: success
@@ -115,8 +144,8 @@ paths:
               -d '{
               "model": "seedream-5.0-flash",
               "prompt": "A premium product photograph on a dark studio set, precise typography, soft rim lighting, highly detailed.",
-              "quality": "2K",
-              "aspect_ratio": "1:1"
+              "aspect_ratio": "1:1",
+              "quality": "2K"
             }'
         - lang: Python
           label: Python
@@ -129,8 +158,8 @@ paths:
             payload = {
               "model": "seedream-5.0-flash",
               "prompt": "A premium product photograph on a dark studio set, precise typography, soft rim lighting, highly detailed.",
-              "quality": "2K",
-              "aspect_ratio": "1:1"
+              "aspect_ratio": "1:1",
+              "quality": "2K"
             }
 
 
@@ -167,8 +196,8 @@ paths:
                 if err := json.Unmarshal([]byte(`{
               "model": "seedream-5.0-flash",
               "prompt": "A premium product photograph on a dark studio set, precise typography, soft rim lighting, highly detailed.",
-              "quality": "2K",
-              "aspect_ratio": "1:1"
+              "aspect_ratio": "1:1",
+              "quality": "2K"
             }`), &payload); err != nil {
                     panic(err)
                 }
@@ -207,8 +236,8 @@ paths:
                 let payload = json!({
               "model": "seedream-5.0-flash",
               "prompt": "A premium product photograph on a dark studio set, precise typography, soft rim lighting, highly detailed.",
-              "quality": "2K",
-              "aspect_ratio": "1:1"
+              "aspect_ratio": "1:1",
+              "quality": "2K"
             });
                 let response = Client::new()
                     .post("https://api.apipod.ai/v1/images/generations")
@@ -235,8 +264,8 @@ paths:
               {
                 "model": "seedream-5.0-flash",
                 "prompt": "A premium product photograph on a dark studio set, precise typography, soft rim lighting, highly detailed.",
-                "quality": "2K",
-                "aspect_ratio": "1:1"
+                "aspect_ratio": "1:1",
+                "quality": "2K"
               }
               ),
             });

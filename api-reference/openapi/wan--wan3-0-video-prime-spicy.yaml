@@ -139,9 +139,9 @@ paths:
                 prompt_extend:
                   type: boolean
                   title: Prompt Extend
-                  description: "Whether the upstream rewrites (expands) the prompt before
+                  description: Whether the upstream rewrites (expands) the prompt before
                     generation. Omit to use the upstream default (true); set
-                    false to keep generation close to the literal prompt."
+                    false to keep generation close to the literal prompt.
                 enable_safety_checker:
                   type: boolean
                   title: Safety Checker

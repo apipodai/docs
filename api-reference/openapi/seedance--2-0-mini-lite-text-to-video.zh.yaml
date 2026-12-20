@@ -2,9 +2,8 @@ openapi: 3.1.0
 info:
   title: Seedance 2.0 Mini Lite Text to Video API
   version: 1.0.0
-  description: Seedance 2.0 Mini Lite 文生视频是特价轻量版满血路由，根据文本指令生成视频，不要求提供源媒体。Seedance
-    系列强调提示词遵循、连贯运动、多镜头叙事和音画同步。该模型为特价版满血路由：真人素材在提交生成前会经素材服务统一送审，请求中直接传入公开 URL
-    即可。在 APIPod 中，公开模型 ID 为
+  description: Seedance 2.0 Mini 文生视频是面向规模化调用的效率型路由，根据文本指令生成视频，不要求提供源媒体。Seedance
+    系列强调提示词遵循、连贯运动、多镜头叙事和音画同步。在 APIPod 中，公开模型 ID 为
     seedance-2.0-mini-lite-t2v，支持文生视频；接受文本输入，并通过异步视频任务返回结果。
 servers:
   - url: https://api.apipod.ai
@@ -13,9 +12,8 @@ paths:
   /v1/videos/generations:
     post:
       summary: 创建生成任务
-      description: Seedance 2.0 Mini Lite 文生视频是特价轻量版满血路由，根据文本指令生成视频，不要求提供源媒体。Seedance
-        系列强调提示词遵循、连贯运动、多镜头叙事和音画同步。该模型为特价版满血路由：真人素材在提交生成前会经素材服务统一送审，请求中直接传入公开 URL
-        即可。在 APIPod 中，公开模型 ID 为
+      description: Seedance 2.0 Mini 文生视频是面向规模化调用的效率型路由，根据文本指令生成视频，不要求提供源媒体。Seedance
+        系列强调提示词遵循、连贯运动、多镜头叙事和音画同步。在 APIPod 中，公开模型 ID 为
         seedance-2.0-mini-lite-t2v，支持文生视频；接受文本输入，并通过异步视频任务返回结果。
       operationId: create-seedance-2-0-mini-lite-text-to-video
       tags:
@@ -27,21 +25,21 @@ paths:
         content:
           application/json:
             schema:
-              type: object
-              title: Seedance 2.0 Mini Lite Text to Video
+              description: ""
               properties:
                 model:
-                  type: string
-                  title: Model ID
                   description: APIPod 公开模型 ID。
+                  title: Model ID
+                  type: string
                   const: seedance-2.0-mini-lite-t2v
                 prompt:
-                  type: string
+                  description: 生成或编辑指令。 最大字符串长度：30000。 最小字符串长度：null。
+                  enum: []
                   title: Prompt
-                  description: 生成或编辑指令。 最大字符串长度：30000。
+                  type: string
                 duration:
-                  type: integer
-                  title: Duration
+                  default: 5
+                  description: 视频时长，单位为秒。 最小值：4。 最大值：15。
                   enum:
                     - 4
                     - 5
@@ -55,19 +53,18 @@ paths:
                     - 13
                     - 14
                     - 15
-                  default: 5
-                  description: 视频时长，单位为秒。 最小值：4。 最大值：15。
+                  title: Duration
+                  type: integer
                 resolution:
-                  type: string
-                  title: Resolution
-                  description: 输出分辨率档位。
+                  default: 720p
+                  description: 输出分辨率档位。 最大字符串长度：null。 最小字符串长度：null。
                   enum:
                     - 720p
-                  default: 720p
-                aspect_ratio:
+                  title: Resolution
                   type: string
-                  title: Aspect Ratio
-                  description: 输出宽高比。
+                aspect_ratio:
+                  default: adaptive
+                  description: 输出宽高比。 最大字符串长度：null。 最小字符串长度：null。
                   enum:
                     - adaptive
                     - 16:9
@@ -76,15 +73,25 @@ paths:
                     - 3:4
                     - 9:16
                     - 21:9
-                  default: adaptive
+                  title: Aspect Ratio
+                  type: string
                 generate_audio:
-                  type: boolean
-                  title: Generate Audio
-                  description: 为视频生成同步音频。
                   default: true
+                  description: 为视频生成同步音频。
+                  enum: []
+                  title: Generate Audio
+                  type: boolean
+                watermark:
+                  default: false
+                  description: 添加上游水印。 最大字符串长度：null。 最小字符串长度：null。
+                  enum: []
+                  title: Watermark
+                  type: boolean
               required:
                 - model
                 - prompt
+              title: Seedance 2.0 Mini 文生视频(特价)
+              type: object
             example:
               model: seedance-2.0-mini-lite-t2v
               prompt: A cinematic tracking shot through a rain-soaked neon street, realistic
@@ -99,28 +106,38 @@ paths:
           content:
             application/json:
               schema:
-                type: object
-                title: Task Submit Response
                 description: Standard response for task submission
+                example:
+                  code: 200
+                  data:
+                    task_id: video-task-abc123
+                  message: success
                 properties:
                   code:
-                    type: integer
                     description: HTTP 状态码。
+                    example: 200
+                    type: integer
                   data:
-                    type: object
-                    title: Task Submit Data
                     description: 响应数据。
                     properties:
                       task_id:
-                        type: string
                         description: 用于查询任务状态的 APIPod 任务 ID。
+                        example: video-task-abc123
+                        type: string
+                    required:
+                      - task_id
+                    title: Task Submit Data
+                    type: object
                   message:
-                    type: string
                     description: 响应消息。
+                    example: success
+                    type: string
                 required:
                   - code
                   - message
                   - data
+                title: Task Submit Response
+                type: object
               example:
                 code: 200
                 message: success

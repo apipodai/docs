@@ -2,15 +2,12 @@ openapi: 3.1.0
 info:
   title: Seedance 2.0 Mini Lite Text to Video API
   version: 1.0.0
-  description: "Seedance 2.0 Mini Lite Text to Video is a special-price
-    full-capability route that turns text instructions into video without
-    requiring source media. The Seedance family emphasizes prompt following,
-    coherent motion, multi-shot storytelling, and synchronized audio. This is
-    the special-price full-capability route: media URLs are reviewed by the
-    asset service before submission, so plain public URLs still work in
-    requests. In APIPod, the public model ID is seedance-2.0-mini-lite-t2v. It
-    supports text-to-video, accepts text inputs, and returns results through
-    asynchronous video tasks."
+  description: Seedance 2.0 Mini Text to Video is a efficiency-oriented route for
+    scaled workloads that turns text instructions into video without requiring
+    source media. The Seedance family emphasizes prompt following, coherent
+    motion, multi-shot storytelling, and synchronized audio. In APIPod, the
+    public model ID is seedance-2.0-mini-lite-t2v. It supports text-to-video,
+    accepts text inputs, and returns results through asynchronous video tasks.
 servers:
   - url: https://api.apipod.ai
     description: Production
@@ -18,15 +15,13 @@ paths:
   /v1/videos/generations:
     post:
       summary: Create Generation Task
-      description: "Seedance 2.0 Mini Lite Text to Video is a special-price
-        full-capability route that turns text instructions into video without
+      description: Seedance 2.0 Mini Text to Video is a efficiency-oriented route for
+        scaled workloads that turns text instructions into video without
         requiring source media. The Seedance family emphasizes prompt following,
-        coherent motion, multi-shot storytelling, and synchronized audio. This
-        is the special-price full-capability route: media URLs are reviewed by
-        the asset service before submission, so plain public URLs still work in
-        requests. In APIPod, the public model ID is seedance-2.0-mini-lite-t2v.
-        It supports text-to-video, accepts text inputs, and returns results
-        through asynchronous video tasks."
+        coherent motion, multi-shot storytelling, and synchronized audio. In
+        APIPod, the public model ID is seedance-2.0-mini-lite-t2v. It supports
+        text-to-video, accepts text inputs, and returns results through
+        asynchronous video tasks.
       operationId: create-seedance-2-0-mini-lite-text-to-video
       tags:
         - Seedance 2.0 Mini Lite Text to Video
@@ -37,27 +32,28 @@ paths:
         content:
           application/json:
             schema:
-              type: object
-              title: Seedance 2.0 Mini Lite Text to Video
+              description: ""
               properties:
                 model:
-                  type: string
-                  title: Model ID
                   description: Public APIPod model ID.
+                  title: Model ID
+                  type: string
                   const: seedance-2.0-mini-lite-t2v
                 prompt:
-                  type: string
-                  title: Prompt
                   description: Generation or editing instructions, up to 30000 characters. It is
                     recommended to keep the prompt to no more than 500 Chinese
                     characters or 1,000 English words. Lengthy text will lead to
                     scattered information, and the model may ignore details and
                     only focus on key points, resulting in missing elements in
                     the generated video.
+                  enum: []
                   maxLength: 30000
+                  minLength: null
+                  title: Prompt
+                  type: string
                 duration:
-                  type: integer
-                  title: Duration
+                  default: 5
+                  description: ""
                   enum:
                     - 4
                     - 5
@@ -71,19 +67,21 @@ paths:
                     - 13
                     - 14
                     - 15
-                  default: 5
-                  minimum: 4
                   maximum: 15
+                  minimum: 4
+                  title: Duration
+                  type: integer
                 resolution:
-                  type: string
-                  title: Resolution
+                  default: 720p
                   description: Generate video resolution.
                   enum:
                     - 720p
-                  default: 720p
-                aspect_ratio:
+                  maxLength: null
+                  minLength: null
+                  title: Resolution
                   type: string
-                  title: Aspect Ratio
+                aspect_ratio:
+                  default: adaptive
                   description: Aspect ratio of the generated video,When the ratio is configured as
                     adaptive, the model will automatically adapt the aspect
                     ratio according to the generation scenario.
@@ -95,16 +93,30 @@ paths:
                     - 3:4
                     - 9:16
                     - 21:9
-                  default: adaptive
+                  maxLength: null
+                  minLength: null
+                  title: Aspect Ratio
+                  type: string
                 generate_audio:
-                  type: boolean
-                  title: Generate Audio
+                  default: true
                   description: Controls whether the generated video contains audio synchronized
                     with the visuals.
-                  default: true
+                  enum: []
+                  title: Generate Audio
+                  type: boolean
+                watermark:
+                  default: false
+                  description: Whether to add upstream or platform watermarks.
+                  enum: []
+                  maxLength: null
+                  minLength: null
+                  title: Watermark
+                  type: boolean
               required:
                 - model
                 - prompt
+              title: Seedance 2.0 Mini 文生视频(特价)
+              type: object
             example:
               model: seedance-2.0-mini-lite-t2v
               prompt: A cinematic tracking shot through a rain-soaked neon street, realistic
@@ -119,26 +131,38 @@ paths:
           content:
             application/json:
               schema:
-                type: object
-                title: Task Submit Response
                 description: Standard response for task submission
+                example:
+                  code: 200
+                  data:
+                    task_id: video-task-abc123
+                  message: success
                 properties:
                   code:
+                    description: ""
+                    example: 200
                     type: integer
                   data:
-                    type: object
-                    title: Task Submit Data
                     description: Data content for task submission
                     properties:
                       task_id:
-                        type: string
                         description: generatation task id
+                        example: video-task-abc123
+                        type: string
+                    required:
+                      - task_id
+                    title: Task Submit Data
+                    type: object
                   message:
+                    description: ""
+                    example: success
                     type: string
                 required:
                   - code
                   - message
                   - data
+                title: Task Submit Response
+                type: object
               example:
                 code: 200
                 message: success

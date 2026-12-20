@@ -25,7 +25,6 @@
           "duration": {
             "default": 5,
             "description": "Output video duration in seconds (integer 4-45, default 5). Billed linearly per second.",
-            "enum": [],
             "maximum": 45,
             "minimum": 4,
             "title": "Duration",
@@ -37,10 +36,6 @@
           },
           "image_urls": {
             "description": "Required. 1-2 public image URLs: image_urls[0] is the opening first frame, and optional image_urls[1] is the ending last frame (identical URLs create a seamless loop).",
-            "enum": [],
-            "items": {
-              "type": "string"
-            },
             "title": "First / Last Frame",
             "type": "array",
             "x-apipod-ui": {
@@ -59,7 +54,6 @@
           "negative_prompt": {
             "default": "",
             "description": "Optional elements or visual artifacts to exclude (up to 2,500 characters).",
-            "enum": [],
             "maxLength": 2500,
             "title": "Negative Prompt",
             "type": "string",
@@ -70,7 +64,6 @@
           "prompt": {
             "default": "",
             "description": "Required. Text description of the motion and scene transition (1-16,000 characters).",
-            "enum": [],
             "maxLength": 16000,
             "minLength": 1,
             "title": "Prompt",
@@ -89,11 +82,7 @@
             "title": "Resolution",
             "type": "string",
             "x-apipod-ui": {
-              "component": "button-group",
-              "labels": {
-                "1080p": "1080P",
-                "480p": "480P"
-              }
+              "component": "button-group"
             }
           }
         },
@@ -110,8 +99,8 @@
           "negative_prompt",
           "image_urls",
           "duration",
-          "resolution",
-          "aspect_ratio"
+          "aspect_ratio",
+          "resolution"
         ]
       },
       "Output": {

@@ -341,6 +341,16 @@
                             ]
                           }
                         ]
+                      },
+                      {
+                        "group": "Seedance 2.6",
+                        "pages": [
+                          "seedance/2-6-text-to-video",
+                          "seedance/2-6-image-to-video",
+                          "seedance/2-6-reference-to-video",
+                          "seedance/2-6-video-edit",
+                          "seedance/2-6-video-extend"
+                        ]
                       }
                     ]
                   },
@@ -413,11 +423,24 @@
                     "group": "Muse Video 2",
                     "icon": "clapperboard",
                     "pages": [
-                      "muse-video-2/muse-video-2-t2v",
-                      "muse-video-2/muse-video-2-i2v",
-                      "muse-video-2/muse-video-2-r2v",
-                      "muse-video-2/muse-video-2-edit",
-                      "muse-video-2/muse-video-2-extend"
+                      {
+                        "group": "Muse Video 2",
+                        "pages": [
+                          "muse-video-2/muse-video-2-t2v",
+                          "muse-video-2/muse-video-2-i2v",
+                          "muse-video-2/muse-video-2-r2v",
+                          "muse-video-2/muse-video-2-edit",
+                          "muse-video-2/muse-video-2-extend"
+                        ]
+                      },
+                      {
+                        "group": "Muse Video 2 Lite",
+                        "pages": [
+                          "muse-video-2/muse-video-2-lite-t2v",
+                          "muse-video-2/muse-video-2-lite-i2v",
+                          "muse-video-2/muse-video-2-lite-r2v"
+                        ]
+                      }
                     ]
                   },
                   {
@@ -981,6 +1004,16 @@
                             ]
                           }
                         ]
+                      },
+                      {
+                        "group": "Seedance 2.6",
+                        "pages": [
+                          "zh-CN/seedance/2-6-text-to-video",
+                          "zh-CN/seedance/2-6-image-to-video",
+                          "zh-CN/seedance/2-6-reference-to-video",
+                          "zh-CN/seedance/2-6-video-edit",
+                          "zh-CN/seedance/2-6-video-extend"
+                        ]
                       }
                     ]
                   },
@@ -1053,11 +1086,24 @@
                     "group": "Muse Video 2",
                     "icon": "clapperboard",
                     "pages": [
-                      "zh-CN/muse-video-2/muse-video-2-t2v",
-                      "zh-CN/muse-video-2/muse-video-2-i2v",
-                      "zh-CN/muse-video-2/muse-video-2-r2v",
-                      "zh-CN/muse-video-2/muse-video-2-edit",
-                      "zh-CN/muse-video-2/muse-video-2-extend"
+                      {
+                        "group": "Muse Video 2",
+                        "pages": [
+                          "zh-CN/muse-video-2/muse-video-2-t2v",
+                          "zh-CN/muse-video-2/muse-video-2-i2v",
+                          "zh-CN/muse-video-2/muse-video-2-r2v",
+                          "zh-CN/muse-video-2/muse-video-2-edit",
+                          "zh-CN/muse-video-2/muse-video-2-extend"
+                        ]
+                      },
+                      {
+                        "group": "Muse Video 2 特价版",
+                        "pages": [
+                          "zh-CN/muse-video-2/muse-video-2-lite-t2v",
+                          "zh-CN/muse-video-2/muse-video-2-lite-i2v",
+                          "zh-CN/muse-video-2/muse-video-2-lite-r2v"
+                        ]
+                      }
                     ]
                   },
                   {
@@ -1813,16 +1859,56 @@
       "api-reference/openapi/seedance--2-5-flash-lite-video-extend.zh.yaml",
       "api-reference/openapi/seedance--2-5-x-image-to-video.yaml",
       "api-reference/openapi/seedance--2-5-x-image-to-video.zh.yaml",
-      "api-reference/openapi/happywan-spicy--happywan-spicy.yaml",
-      "api-reference/openapi/happywan-spicy--happywan-spicy.zh.yaml",
-      "api-reference/openapi/happywan-prime-spicy--happywan-prime-spicy.yaml",
-      "api-reference/openapi/happywan-prime-spicy--happywan-prime-spicy.zh.yaml",
-      "api-reference/openapi/wan--wan3-0-prime-pro-spicy-t2v.yaml",
-      "api-reference/openapi/wan--wan3-0-prime-pro-spicy-t2v.zh.yaml",
+      "api-reference/openapi/magi-2-lite--magi-2-lite-i2v.yaml",
+      "api-reference/openapi/magi-2-lite--magi-2-lite-i2v.zh.yaml",
+      "api-reference/openapi/magi-2-lite--magi-2-lite-r2v.yaml",
+      "api-reference/openapi/magi-2-lite--magi-2-lite-r2v.zh.yaml",
+      "api-reference/openapi/magi-2-lite--magi-2-lite-t2v.yaml",
+      "api-reference/openapi/magi-2-lite--magi-2-lite-t2v.zh.yaml",
+      "api-reference/openapi/qwen-image--qwen-image-edit-spicy.yaml",
+      "api-reference/openapi/qwen-image--qwen-image-edit-spicy.zh.yaml",
+      "api-reference/openapi/seedance--2-6-image-to-video.yaml",
+      "api-reference/openapi/seedance--2-6-image-to-video.zh.yaml",
+      "api-reference/openapi/seedance--2-6-reference-to-video.yaml",
+      "api-reference/openapi/seedance--2-6-reference-to-video.zh.yaml",
+      "api-reference/openapi/seedance--2-6-spicy-image-to-video.yaml",
+      "api-reference/openapi/seedance--2-6-spicy-image-to-video.zh.yaml",
+      "api-reference/openapi/seedance--2-6-spicy-reference-to-video.yaml",
+      "api-reference/openapi/seedance--2-6-spicy-reference-to-video.zh.yaml",
+      "api-reference/openapi/seedance--2-6-spicy-text-to-video.yaml",
+      "api-reference/openapi/seedance--2-6-spicy-text-to-video.zh.yaml",
+      "api-reference/openapi/seedance--2-6-spicy-video-edit.yaml",
+      "api-reference/openapi/seedance--2-6-spicy-video-edit.zh.yaml",
+      "api-reference/openapi/seedance--2-6-spicy-video-extend.yaml",
+      "api-reference/openapi/seedance--2-6-spicy-video-extend.zh.yaml",
+      "api-reference/openapi/seedance--2-6-text-to-video.yaml",
+      "api-reference/openapi/seedance--2-6-text-to-video.zh.yaml",
+      "api-reference/openapi/seedance--2-6-video-edit.yaml",
+      "api-reference/openapi/seedance--2-6-video-edit.zh.yaml",
+      "api-reference/openapi/seedance--2-6-video-extend.yaml",
+      "api-reference/openapi/seedance--2-6-video-extend.zh.yaml",
+      "api-reference/openapi/wan--2-7-spicy-image-to-image.yaml",
+      "api-reference/openapi/wan--2-7-spicy-image-to-image.zh.yaml",
+      "api-reference/openapi/wan--2-7-spicy-image-to-image-pro.yaml",
+      "api-reference/openapi/wan--2-7-spicy-image-to-image-pro.zh.yaml",
+      "api-reference/openapi/wan--2-7-spicy-text-to-image.yaml",
+      "api-reference/openapi/wan--2-7-spicy-text-to-image.zh.yaml",
+      "api-reference/openapi/wan--2-7-spicy-text-to-image-pro.yaml",
+      "api-reference/openapi/wan--2-7-spicy-text-to-image-pro.zh.yaml",
       "api-reference/openapi/wan--wan3-0-prime-pro-spicy-i2v.yaml",
       "api-reference/openapi/wan--wan3-0-prime-pro-spicy-i2v.zh.yaml",
       "api-reference/openapi/wan--wan3-0-prime-pro-spicy-r2v.yaml",
       "api-reference/openapi/wan--wan3-0-prime-pro-spicy-r2v.zh.yaml",
+      "api-reference/openapi/wan--wan3-0-prime-pro-spicy-t2v.yaml",
+      "api-reference/openapi/wan--wan3-0-prime-pro-spicy-t2v.zh.yaml",
+      "api-reference/openapi/z-image--z-image-spicy.yaml",
+      "api-reference/openapi/z-image--z-image-spicy.zh.yaml",
+      "api-reference/openapi/z-image--z-image-spicy-pro.yaml",
+      "api-reference/openapi/z-image--z-image-spicy-pro.zh.yaml",
+      "api-reference/openapi/happywan-spicy--happywan-spicy.yaml",
+      "api-reference/openapi/happywan-spicy--happywan-spicy.zh.yaml",
+      "api-reference/openapi/happywan-prime-spicy--happywan-prime-spicy.yaml",
+      "api-reference/openapi/happywan-prime-spicy--happywan-prime-spicy.zh.yaml",
       "api-reference/openapi/wan--wan3-0-video-prime-pro-spicy.yaml",
       "api-reference/openapi/wan--wan3-0-video-prime-pro-spicy.zh.yaml"
     ],
@@ -4554,33 +4640,183 @@
       "permanent": true
     },
     {
-      "source": "/en/happywan-spicy/happywan-spicy",
-      "destination": "/happywan-spicy/happywan-spicy",
+      "source": "/en/magi-2-lite/magi-2-lite-i2v",
+      "destination": "/magi-2-lite/magi-2-lite-i2v",
       "permanent": true
     },
     {
-      "source": "/zh/happywan-spicy/happywan-spicy",
-      "destination": "/zh-CN/happywan-spicy/happywan-spicy",
+      "source": "/zh/magi-2-lite/magi-2-lite-i2v",
+      "destination": "/zh-CN/magi-2-lite/magi-2-lite-i2v",
       "permanent": true
     },
     {
-      "source": "/en/happywan-prime-spicy/happywan-prime-spicy",
-      "destination": "/happywan-prime-spicy/happywan-prime-spicy",
+      "source": "/en/magi-2-lite/magi-2-lite-r2v",
+      "destination": "/magi-2-lite/magi-2-lite-r2v",
       "permanent": true
     },
     {
-      "source": "/zh/happywan-prime-spicy/happywan-prime-spicy",
-      "destination": "/zh-CN/happywan-prime-spicy/happywan-prime-spicy",
+      "source": "/zh/magi-2-lite/magi-2-lite-r2v",
+      "destination": "/zh-CN/magi-2-lite/magi-2-lite-r2v",
       "permanent": true
     },
     {
-      "source": "/en/wan/wan3-0-prime-pro-spicy-t2v",
-      "destination": "/wan/wan3-0-prime-pro-spicy-t2v",
+      "source": "/en/magi-2-lite/magi-2-lite-t2v",
+      "destination": "/magi-2-lite/magi-2-lite-t2v",
       "permanent": true
     },
     {
-      "source": "/zh/wan/wan3-0-prime-pro-spicy-t2v",
-      "destination": "/zh-CN/wan/wan3-0-prime-pro-spicy-t2v",
+      "source": "/zh/magi-2-lite/magi-2-lite-t2v",
+      "destination": "/zh-CN/magi-2-lite/magi-2-lite-t2v",
+      "permanent": true
+    },
+    {
+      "source": "/en/qwen-image/qwen-image-edit-spicy",
+      "destination": "/qwen-image/qwen-image-edit-spicy",
+      "permanent": true
+    },
+    {
+      "source": "/zh/qwen-image/qwen-image-edit-spicy",
+      "destination": "/zh-CN/qwen-image/qwen-image-edit-spicy",
+      "permanent": true
+    },
+    {
+      "source": "/en/seedance/2-6-image-to-video",
+      "destination": "/seedance/2-6-image-to-video",
+      "permanent": true
+    },
+    {
+      "source": "/zh/seedance/2-6-image-to-video",
+      "destination": "/zh-CN/seedance/2-6-image-to-video",
+      "permanent": true
+    },
+    {
+      "source": "/en/seedance/2-6-reference-to-video",
+      "destination": "/seedance/2-6-reference-to-video",
+      "permanent": true
+    },
+    {
+      "source": "/zh/seedance/2-6-reference-to-video",
+      "destination": "/zh-CN/seedance/2-6-reference-to-video",
+      "permanent": true
+    },
+    {
+      "source": "/en/seedance/2-6-spicy-image-to-video",
+      "destination": "/seedance/2-6-spicy-image-to-video",
+      "permanent": true
+    },
+    {
+      "source": "/zh/seedance/2-6-spicy-image-to-video",
+      "destination": "/zh-CN/seedance/2-6-spicy-image-to-video",
+      "permanent": true
+    },
+    {
+      "source": "/en/seedance/2-6-spicy-reference-to-video",
+      "destination": "/seedance/2-6-spicy-reference-to-video",
+      "permanent": true
+    },
+    {
+      "source": "/zh/seedance/2-6-spicy-reference-to-video",
+      "destination": "/zh-CN/seedance/2-6-spicy-reference-to-video",
+      "permanent": true
+    },
+    {
+      "source": "/en/seedance/2-6-spicy-text-to-video",
+      "destination": "/seedance/2-6-spicy-text-to-video",
+      "permanent": true
+    },
+    {
+      "source": "/zh/seedance/2-6-spicy-text-to-video",
+      "destination": "/zh-CN/seedance/2-6-spicy-text-to-video",
+      "permanent": true
+    },
+    {
+      "source": "/en/seedance/2-6-spicy-video-edit",
+      "destination": "/seedance/2-6-spicy-video-edit",
+      "permanent": true
+    },
+    {
+      "source": "/zh/seedance/2-6-spicy-video-edit",
+      "destination": "/zh-CN/seedance/2-6-spicy-video-edit",
+      "permanent": true
+    },
+    {
+      "source": "/en/seedance/2-6-spicy-video-extend",
+      "destination": "/seedance/2-6-spicy-video-extend",
+      "permanent": true
+    },
+    {
+      "source": "/zh/seedance/2-6-spicy-video-extend",
+      "destination": "/zh-CN/seedance/2-6-spicy-video-extend",
+      "permanent": true
+    },
+    {
+      "source": "/en/seedance/2-6-text-to-video",
+      "destination": "/seedance/2-6-text-to-video",
+      "permanent": true
+    },
+    {
+      "source": "/zh/seedance/2-6-text-to-video",
+      "destination": "/zh-CN/seedance/2-6-text-to-video",
+      "permanent": true
+    },
+    {
+      "source": "/en/seedance/2-6-video-edit",
+      "destination": "/seedance/2-6-video-edit",
+      "permanent": true
+    },
+    {
+      "source": "/zh/seedance/2-6-video-edit",
+      "destination": "/zh-CN/seedance/2-6-video-edit",
+      "permanent": true
+    },
+    {
+      "source": "/en/seedance/2-6-video-extend",
+      "destination": "/seedance/2-6-video-extend",
+      "permanent": true
+    },
+    {
+      "source": "/zh/seedance/2-6-video-extend",
+      "destination": "/zh-CN/seedance/2-6-video-extend",
+      "permanent": true
+    },
+    {
+      "source": "/en/wan/2-7-spicy-image-to-image",
+      "destination": "/wan/2-7-spicy-image-to-image",
+      "permanent": true
+    },
+    {
+      "source": "/zh/wan/2-7-spicy-image-to-image",
+      "destination": "/zh-CN/wan/2-7-spicy-image-to-image",
+      "permanent": true
+    },
+    {
+      "source": "/en/wan/2-7-spicy-image-to-image-pro",
+      "destination": "/wan/2-7-spicy-image-to-image-pro",
+      "permanent": true
+    },
+    {
+      "source": "/zh/wan/2-7-spicy-image-to-image-pro",
+      "destination": "/zh-CN/wan/2-7-spicy-image-to-image-pro",
+      "permanent": true
+    },
+    {
+      "source": "/en/wan/2-7-spicy-text-to-image",
+      "destination": "/wan/2-7-spicy-text-to-image",
+      "permanent": true
+    },
+    {
+      "source": "/zh/wan/2-7-spicy-text-to-image",
+      "destination": "/zh-CN/wan/2-7-spicy-text-to-image",
+      "permanent": true
+    },
+    {
+      "source": "/en/wan/2-7-spicy-text-to-image-pro",
+      "destination": "/wan/2-7-spicy-text-to-image-pro",
+      "permanent": true
+    },
+    {
+      "source": "/zh/wan/2-7-spicy-text-to-image-pro",
+      "destination": "/zh-CN/wan/2-7-spicy-text-to-image-pro",
       "permanent": true
     },
     {
@@ -4601,6 +4837,56 @@
     {
       "source": "/zh/wan/wan3-0-prime-pro-spicy-r2v",
       "destination": "/zh-CN/wan/wan3-0-prime-pro-spicy-r2v",
+      "permanent": true
+    },
+    {
+      "source": "/en/wan/wan3-0-prime-pro-spicy-t2v",
+      "destination": "/wan/wan3-0-prime-pro-spicy-t2v",
+      "permanent": true
+    },
+    {
+      "source": "/zh/wan/wan3-0-prime-pro-spicy-t2v",
+      "destination": "/zh-CN/wan/wan3-0-prime-pro-spicy-t2v",
+      "permanent": true
+    },
+    {
+      "source": "/en/z-image/z-image-spicy",
+      "destination": "/z-image/z-image-spicy",
+      "permanent": true
+    },
+    {
+      "source": "/zh/z-image/z-image-spicy",
+      "destination": "/zh-CN/z-image/z-image-spicy",
+      "permanent": true
+    },
+    {
+      "source": "/en/z-image/z-image-spicy-pro",
+      "destination": "/z-image/z-image-spicy-pro",
+      "permanent": true
+    },
+    {
+      "source": "/zh/z-image/z-image-spicy-pro",
+      "destination": "/zh-CN/z-image/z-image-spicy-pro",
+      "permanent": true
+    },
+    {
+      "source": "/en/happywan-spicy/happywan-spicy",
+      "destination": "/happywan-spicy/happywan-spicy",
+      "permanent": true
+    },
+    {
+      "source": "/zh/happywan-spicy/happywan-spicy",
+      "destination": "/zh-CN/happywan-spicy/happywan-spicy",
+      "permanent": true
+    },
+    {
+      "source": "/en/happywan-prime-spicy/happywan-prime-spicy",
+      "destination": "/happywan-prime-spicy/happywan-prime-spicy",
+      "permanent": true
+    },
+    {
+      "source": "/zh/happywan-prime-spicy/happywan-prime-spicy",
+      "destination": "/zh-CN/happywan-prime-spicy/happywan-prime-spicy",
       "permanent": true
     },
     {

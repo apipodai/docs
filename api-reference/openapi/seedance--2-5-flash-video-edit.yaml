@@ -2,14 +2,13 @@ openapi: 3.1.0
 info:
   title: Seedance 2.5 Flash Video Edit API
   version: 1.0.0
-  description: Seedance 2.5 Flash Video Edit pins the omni-reference task type to video
-    editing. Provide the source video (4-30 seconds) plus optional reference
-    images or audios and describe the edit; the output keeps the source
-    timeline, aspect ratio, and duration - duration and aspect_ratio are not
-    exposed and any passed values are ignored. Constraints are validated at
-    submission time, so incompatible parameters fail fast instead of erroring
-    asynchronously. In APIPod, the public model ID is seedance-2.5-flash-edit, and
-    results are returned through asynchronous video tasks.
+  description: "Seedance 2.5 Flash Video Edit pins the upstream omni-reference
+    task type to video editing: provide the source video (4-30 seconds) plus
+    optional references and describe the edit. The output keeps the source
+    duration and aspect ratio, at 480P or 720P. In APIPod, the public model ID
+    is seedance-2.5-flash-edit. It supports video-to-video, accepts text, image,
+    audio and video inputs, and returns results through asynchronous video
+    tasks."
 servers:
   - url: https://api.apipod.ai
     description: Production
@@ -17,16 +16,14 @@ paths:
   /v1/videos/generations:
     post:
       summary: Create Generation Task
-      description: Seedance 2.5 Flash Video Edit pins the omni-reference task type to video
-        editing. Provide the source video (4-30 seconds) plus optional reference
-        images or audios and describe the edit; the output keeps the source
-        timeline, aspect ratio, and duration - duration and aspect_ratio are not
-        exposed and any passed values are ignored. Constraints are validated at
-        submission time, so incompatible parameters fail fast instead of
-        erroring asynchronously. In APIPod, the public model ID is
-        seedance-2.5-flash-edit, and results are returned through asynchronous video
-        tasks.
-      operationId: create-seedance-2-5-video-edit
+      description: "Seedance 2.5 Flash Video Edit pins the upstream omni-reference
+        task type to video editing: provide the source video (4-30 seconds) plus
+        optional references and describe the edit. The output keeps the source
+        duration and aspect ratio, at 480P or 720P. In APIPod, the public model
+        ID is seedance-2.5-flash-edit. It supports video-to-video, accepts text,
+        image, audio and video inputs, and returns results through asynchronous
+        video tasks."
+      operationId: create-seedance-2-5-flash-video-edit
       tags:
         - Seedance 2.5 Flash Video Edit
       security:
@@ -36,69 +33,71 @@ paths:
         content:
           application/json:
             schema:
-              type: object
-              title: Seedance 2.5 Flash Video Edit
+              description: ""
               properties:
                 model:
-                  type: string
-                  title: Model ID
                   description: Public APIPod model ID.
+                  title: Model ID
+                  type: string
                   const: seedance-2.5-flash-edit
                 prompt:
-                  type: string
-                  title: Prompt
-                  description: Editing instructions, up to 30000 characters. Use explicit edit
-                    verbs such as replace, remove, restyle, or change into, and
-                    address materials explicitly with @视频N / @图N tokens (for
-                    example, 删除 @视频1中的所有人). It is recommended to keep the prompt
-                    to no more than 500 Chinese characters or 1,000 English
-                    words.
+                  description: Generation or editing instructions, up to 30000 characters. It is
+                    recommended to keep the prompt to no more than 500 Chinese
+                    characters or 1,000 English words. Lengthy text will lead to
+                    scattered information, and the model may ignore details and
+                    only focus on key points, resulting in missing elements in
+                    the generated video.
                   maxLength: 30000
+                  minLength: 1
+                  title: Prompt
+                  type: string
                 image_urls:
-                  type: array
+                  description: Reference image URLs. Up to 10 images are supported; each image
+                    must be smaller than 30 MB.
                   title: Image Urls
-                  description: Optional reference image URLs (for example the character or style
-                    to keep). Up to 10 images are supported; each image must be
-                    smaller than 30 MB.
-                  maxItems: 10
+                  type: array
                   items:
                     type: string
                 video_urls:
-                  type: array
-                  title: Video Urls
-                  description: Reference video URLs. At least one is required (the source video to
-                    edit, 4-30 seconds); up to 5 videos are supported.
-                  minItems: 1
-                  maxItems: 5
+                  description: Reference video URLs; at least one is required (the source video to
+                    edit, 4-30 seconds).
                   items:
                     type: string
-                audio_urls:
+                  title: Video Urls
                   type: array
+                audio_urls:
+                  description: Reference audio URLs. Up to 5 audios are supported; each audio
+                    lasts 2-30 seconds and the total duration of all audios must
+                    not exceed 30 seconds. Audio cannot be uploaded alone; at
+                    least one reference video or image must be included.
                   title: Audio Urls
-                  description: Optional reference audio URLs. Up to 5 audios are supported; each
-                    audio lasts 2-30 seconds. Audio cannot be provided on its
-                    own.
-                  maxItems: 5
+                  type: array
                   items:
                     type: string
                 resolution:
-                  type: string
-                  title: Resolution
-                  description: Generate video resolution.
+                  default: 720p
+                  description: ""
                   enum:
                     - 480p
                     - 720p
-                  default: 720p
-                generate_audio:
+                  title: Resolution
+                  type: string
+                web_search:
+                  default: false
+                  description: ""
+                  title: Web Search
                   type: boolean
-                  title: Generate Audio
-                  description: Controls whether the generated video contains audio synchronized
-                    with the visuals.
+                generate_audio:
                   default: true
+                  description: ""
+                  title: Generate Audio
+                  type: boolean
               required:
                 - model
                 - prompt
                 - video_urls
+              title: Seedance 2.5 Flash Video Edit API
+              type: object
             example:
               model: seedance-2.5-flash-edit
               prompt: A cinematic tracking shot through a rain-soaked neon street, realistic
@@ -115,31 +114,38 @@ paths:
           content:
             application/json:
               schema:
-                type: object
-                title: Task Submit Response
                 description: Standard response for task submission
+                example:
+                  code: 200
+                  data:
+                    task_id: video-task-abc123
+                  message: success
                 properties:
                   code:
+                    description: ""
+                    example: 200
                     type: integer
                   data:
-                    type: object
-                    title: Task Submit Data
                     description: Data content for task submission
                     properties:
                       task_id:
-                        type: string
                         description: generatation task id
+                        example: video-task-abc123
+                        type: string
+                    required:
+                      - task_id
+                    title: Task Submit Data
+                    type: object
                   message:
+                    description: ""
+                    example: success
                     type: string
                 required:
                   - code
                   - message
                   - data
-                example:
-                  code: 200
-                  message: success
-                  data:
-                    task_id: vid_task_01JEXAMPLE
+                title: Task Submit Response
+                type: object
               example:
                 code: 200
                 message: success

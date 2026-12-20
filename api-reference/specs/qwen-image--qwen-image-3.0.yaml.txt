@@ -1,193 +1,239 @@
 {
-  "openapi": "3.0.4",
-  "info": {
-    "title": "Qwen Image 3.0",
-    "version": "1.0.0",
-    "x-apipod-metadata": {
-      "modelId": "qwen-image-3.0",
-      "modelType": "image",
-      "provider": "alibaba"
-    }
-  },
   "components": {
-    "securitySchemes": {
-      "apiKeyAuth": {
-        "type": "apiKey",
-        "in": "header",
-        "name": "Authorization",
-        "description": "APIPod API Key"
-      }
-    },
     "schemas": {
       "Input": {
-        "type": "object",
-        "title": "Qwen Image 3.0",
+        "description": "",
         "properties": {
           "aspect_ratio": {
-            "type": "string",
-            "title": "Aspect Ratio",
-            "description": "Output aspect ratio, used together with resolution. Any ratio from 1:8 to 8:1 is accepted.",
+            "default": "16:9",
+            "description": "The output image's aspect ratio.",
             "enum": [
-              "auto",
               "1:1",
-              "1:2",
-              "2:1",
-              "1:3",
-              "3:1",
               "1:4",
-              "4:1",
               "1:8",
-              "8:1",
               "2:3",
               "3:2",
               "3:4",
+              "4:1",
               "4:3",
               "4:5",
               "5:4",
+              "8:1",
               "9:16",
               "16:9",
-              "9:21",
               "21:9"
             ],
+            "title": "Aspect Ratio",
+            "type": "string",
             "x-apipod-ui": {
-              "component": "button-group"
+              "component": "select"
             }
           },
           "enable_thinking": {
-            "type": "boolean",
+            "default": true,
+            "description": "when enabled, the model will enhance reasoning capabilities to improve image generation quality, but it will increase generation time.",
+            "enum": [],
             "title": "Enable Thinking",
-            "description": "Enable reasoning before rendering to improve output quality at the cost of latency. Takes effect only when prompt_extend is enabled; the upstream default is on."
+            "type": "boolean",
+            "x-apipod-ui": {
+              "component": "switch"
+            }
           },
           "image_urls": {
+            "default": true,
+            "description": "",
+            "enum": [],
+            "title": "Image Urls",
             "type": "array",
-            "title": "Reference Images",
-            "description": "Optional. Omit for text-to-image; pass 1 to 3 images to switch the same model into instruction-based editing. Each input image is billed at $0.003 on top of the per-image output price.",
-            "items": {
-              "type": "string",
-              "title": "Image URL"
-            },
             "x-apipod-ui": {
               "component": "image-upload",
-              "maxSize": 20971520,
               "maxCount": 3
             }
           },
           "model": {
-            "type": "string",
+            "description": "模型标识符",
             "title": "Model ID",
-            "description": "Public APIPod model ID.",
+            "type": "string",
             "x-apipod-ui": {
               "component": "hidden",
               "value": "{modelId}"
             }
           },
           "n": {
-            "type": "integer",
-            "title": "Number of images",
-            "description": "Number of images to generate per request. Each returned image is billed separately.",
-            "enum": [
-              1,
-              2,
-              3,
-              4,
-              5,
-              6
-            ],
             "default": 1,
-            "minimum": 1,
+            "description": "",
+            "enum": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6"
+            ],
             "maximum": 6,
+            "minimum": 1,
+            "title": "Number of images",
+            "type": "integer",
             "x-apipod-ui": {
               "component": "button-group"
             }
           },
           "prompt": {
-            "type": "string",
+            "default": "",
+            "description": "The positive prompt for the generation.",
+            "enum": [],
+            "maxLength": 5000,
             "title": "Prompt",
-            "description": "What to generate, or how to edit the reference images when image_urls is present. Prompts up to about 4.5k tokens are accepted.",
-            "default": "A full newspaper front page: dense justified columns, a masthead, a wide news photograph, captions and page numbers, printed on slightly textured newsprint.",
-            "maxLength": 32000,
+            "type": "string",
             "x-apipod-ui": {
               "component": "textarea"
             }
           },
           "prompt_extend": {
-            "type": "boolean",
+            "default": true,
+            "description": "Enable intelligent prompt rewriting. The default value is true (recommended to enable). When enabled, the model will optimize positive prompts in the manner specified by prompt_extend_mode, which delivers significant improvements for simply described prompts.",
+            "enum": [],
             "title": "Prompt Extend",
-            "description": "Expand short prompts before rendering (adds 3 to 5 seconds). Disable for precise, already-detailed prompts.",
-            "default": true
+            "type": "boolean",
+            "x-apipod-ui": {
+              "component": "switch"
+            }
           },
           "prompt_extend_mode": {
-            "type": "string",
-            "title": "Prompt Extend Mode",
-            "description": "Prompt rewriting strategy when prompt_extend is enabled. direct (the default) supports both text-to-image and editing; agent rewrites in more detail and is supported for text-to-image only.",
+            "default": "direct",
+            "description": "Prompt rewriting modes when prompt_extend is enabled. direct (default) is available for both text-to-image and image editing; agent provides more refined rewriting and only supports text-to-image.",
             "enum": [
               "direct",
               "agent"
-            ]
-          },
-          "resolution": {
-            "type": "string",
-            "title": "Resolution",
-            "description": "Recommended output tier. Combined with aspect_ratio the API derives the exact pixel size. Requests without size are billed at the 2K tier.",
-            "enum": [
-              "1K",
-              "2K"
             ],
-            "default": "2K",
+            "title": "Prompt Extend Mode",
+            "type": "string",
             "x-apipod-ui": {
               "component": "button-group"
             }
           },
-          "seed": {
-            "type": "integer",
-            "title": "Seed",
-            "description": "Random seed from 0 to 2147483647. Reuse a seed for more stable results.",
-            "minimum": 0,
-            "maximum": 2147483647
-          },
-          "size": {
+          "resolution": {
+            "default": "1K",
+            "description": "Output image resolution parameters.",
+            "enum": [
+              "1K",
+              "2K"
+            ],
+            "maxLength": 5000,
+            "title": "Resolution",
             "type": "string",
-            "title": "Size",
-            "description": "Exact pixel override, WIDTHxHEIGHT. Total pixels must stay between 512*512 and 2048*2048 at 1:8 to 8:1. Takes precedence over resolution and aspect_ratio; omit to let the model choose."
+            "x-apipod-ui": {
+              "component": "button-group"
+            }
           },
           "watermark": {
-            "type": "boolean",
+            "default": false,
+            "description": "Whether to add a watermark, which will be placed in the bottom right corner of the image.",
+            "enum": [],
             "title": "Watermark",
-            "description": "Add an AI-generated watermark in the bottom right corner.",
-            "default": false
+            "type": "boolean",
+            "x-apipod-ui": {
+              "component": "switch"
+            }
           }
         },
         "required": [
           "model",
           "prompt"
+        ],
+        "title": "Qwen Image 3.0 API",
+        "type": "object",
+        "x-apipod-examples": [
+          {
+            "id": "ex_478a004b",
+            "name": "Close-up portrait",
+            "output": {
+              "media": [
+                "https://s.apipod.ai/images/2026/11/18/cded2197-5910-409b-9462-4971b842ce51.png"
+              ]
+            },
+            "values": {
+              "aspect_ratio": "2:3",
+              "n": 1,
+              "prompt": "A close portrait study with natural window light: pores, fine facial hair and individual eyelashes resolved, no plastic smoothing.",
+              "prompt_extend": true,
+              "resolution": "1K",
+              "watermark": false
+            }
+          },
+          {
+            "id": "ex_c387246b",
+            "name": "3×3教育信息图网格",
+            "output": {
+              "media": [
+                "https://s.apipod.ai/images/2026/11/18/ac8be4c7-d75c-4666-84ba-80b50505e0eb.png"
+              ]
+            },
+            "values": {
+              "aspect_ratio": "16:9",
+              "enable_thinking": true,
+              "image_urls": [],
+              "n": 1,
+              "prompt": "A 3x3 grid of educational infographics: tunnel safety comic, spatial geometry, projectile motion, parasitology, Sylow theorems and a DNA comparison, with legible Chinese and English labels.",
+              "prompt_extend": true,
+              "prompt_extend_mode": "direct",
+              "resolution": "1K",
+              "watermark": false
+            }
+          }
+        ],
+        "x-apipod-order-properties": [
+          "model",
+          "prompt",
+          "image_urls",
+          "resolution",
+          "aspect_ratio",
+          "prompt_extend",
+          "prompt_extend_mode",
+          "enable_thinking",
+          "watermark",
+          "n"
         ]
       },
       "Output": {
-        "type": "",
         "x-apipod-display": {
-          "component": "image"
+          "component": "image",
+          "streaming": false
         }
       },
       "SubmitResponse": {
-        "type": "object",
-        "title": "Task Submit Response",
         "description": "Standard response for task submission",
+        "example": {
+          "code": 200,
+          "data": {
+            "task_id": "ea481e2e-4900-4f68-bf6b-f32416ff10b3"
+          },
+          "message": "success"
+        },
         "properties": {
           "code": {
+            "description": "",
+            "example": 200,
             "type": "integer"
           },
           "data": {
-            "type": "object",
-            "title": "Task Submit Data",
             "description": "Data content for task submission",
             "properties": {
               "task_id": {
-                "type": "string",
-                "description": "generation task id"
+                "description": "generatation task id",
+                "example": "ea481e2e-4900-4f68-bf6b-f32416ff10b3",
+                "type": "string"
               }
-            }
+            },
+            "required": [
+              "task_id"
+            ],
+            "title": "Task Submit Data",
+            "type": "object"
           },
           "message": {
+            "description": "",
+            "example": "success",
             "type": "string"
           }
         },
@@ -195,50 +241,74 @@
           "code",
           "message",
           "data"
-        ]
+        ],
+        "title": "Task Submit Response",
+        "type": "object"
       },
       "TaskStatusResponse": {
-        "type": "object",
-        "title": "Task Status Response",
         "description": "Standard response for task status polling",
+        "example": {
+          "code": 200,
+          "data": {
+            "completed_at": 1764559663,
+            "result": [
+              "https://s.apipod.ai/images/2025/12/01/xxx.png"
+            ],
+            "status": "completed",
+            "task_id": "ea481e2e-4900-4f68-bf6b-f32416ff10b3"
+          },
+          "message": "success"
+        },
         "properties": {
           "code": {
+            "description": "",
+            "example": 200,
             "type": "integer"
           },
           "data": {
-            "type": "object",
-            "title": "Task Status Data",
             "description": "Data content for task status",
             "properties": {
               "completed_at": {
-                "type": "integer",
-                "description": "completed timestamp"
+                "description": "completed timestamp",
+                "example": 1764559663,
+                "type": "integer"
               },
               "result": {
-                "type": "array",
                 "description": "generated image url list",
                 "items": {
-                  "type": "string",
-                  "description": "image url"
-                }
+                  "description": "image url",
+                  "example": "https://s.apipod.ai/images/2025/12/01/xxx.png",
+                  "type": "string"
+                },
+                "type": "array"
               },
               "status": {
-                "type": "string",
                 "description": "task status",
                 "enum": [
                   "pending",
                   "processing",
                   "completed",
                   "failed"
-                ]
+                ],
+                "example": "completed",
+                "type": "string"
               },
               "task_id": {
-                "type": "string",
-                "description": "generation task id"
+                "description": "generatation task id",
+                "example": "ea481e2e-4900-4f68-bf6b-f32416ff10b3",
+                "type": "string"
               }
-            }
+            },
+            "required": [
+              "task_id",
+              "status"
+            ],
+            "title": "Task Status Data",
+            "type": "object"
           },
           "message": {
+            "description": "",
+            "example": "success",
             "type": "string"
           }
         },
@@ -246,63 +316,138 @@
           "code",
           "message",
           "data"
-        ]
+        ],
+        "title": "Task Status Response",
+        "type": "object"
+      }
+    },
+    "securitySchemes": {
+      "apiKeyAuth": {
+        "description": "APIPod API Key",
+        "in": "header",
+        "name": "Authorization",
+        "type": "apiKey"
       }
     }
   },
+  "info": {
+    "description": "",
+    "title": "Qwen Image 3.0 API",
+    "version": "1.0.0",
+    "x-apipod-metadata": {
+      "category": "",
+      "modelId": "qwen-image-3.0",
+      "modelType": "image",
+      "provider": "alibaba"
+    }
+  },
+  "openapi": "3.0.4",
   "paths": {
     "/v1/images/generations": {
       "post": {
-        "summary": "image API",
         "requestBody": {
-          "required": true,
           "content": {
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/Input"
               }
             }
-          }
+          },
+          "required": true
         },
         "responses": {
           "200": {
-            "description": "Success",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/SubmitResponse"
                 }
               }
-            }
+            },
+            "description": "Success"
           }
         },
-        "x-apipod-mode": "async",
+        "security": [
+          {
+            "apiKeyAuth": []
+          }
+        ],
+        "summary": "image API",
         "x-apipod-async": {
-          "taskIdField": "data.task_id",
-          "statusPath": "/v1/images/status/{task_id}",
           "polling": {
-            "interval": 2000,
-            "maxAttempts": 300,
-            "statusField": "data.status",
-            "outputField": "data.result",
             "completedValues": [
               "completed"
             ],
             "failedValues": [
               "failed",
               "error"
-            ]
-          }
-        }
+            ],
+            "interval": 2000,
+            "maxAttempts": 300,
+            "outputField": "data.result",
+            "statusField": "data.status"
+          },
+          "statusMethod": "GET",
+          "statusPath": "/v1/images/status/{task_id}",
+          "statusResponseFields": [
+            {
+              "description": "generatation task id",
+              "example": "ea481e2e-4900-4f68-bf6b-f32416ff10b3",
+              "name": "task_id",
+              "required": true,
+              "type": "string"
+            },
+            {
+              "description": "task status",
+              "enumValues": [
+                "pending",
+                "processing",
+                "completed",
+                "failed"
+              ],
+              "example": "completed",
+              "name": "status",
+              "required": true,
+              "type": "string"
+            },
+            {
+              "description": "generated image url list",
+              "items": {
+                "description": "image url",
+                "example": "https://s.apipod.ai/images/2025/12/01/xxx.png",
+                "name": "url",
+                "type": "string"
+              },
+              "name": "result",
+              "type": "array"
+            },
+            {
+              "description": "completed timestamp",
+              "example": 1764559663,
+              "name": "completed_at",
+              "type": "integer"
+            }
+          ],
+          "submitResponseFields": [
+            {
+              "description": "generatation task id",
+              "example": "ea481e2e-4900-4f68-bf6b-f32416ff10b3",
+              "name": "task_id",
+              "required": true,
+              "type": "string"
+            }
+          ],
+          "taskIdField": "data.task_id"
+        },
+        "x-apipod-mode": "async"
       }
     },
     "/v1/images/status/{task_id}": {
       "get": {
-        "summary": "Qwen Image 3.0 Task Status",
         "parameters": [
           {
-            "name": "task_id",
             "in": "path",
+            "name": "task_id",
             "required": true,
             "schema": {
               "type": "string"
@@ -311,16 +456,22 @@
         ],
         "responses": {
           "200": {
-            "description": "Task status",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/TaskStatusResponse"
                 }
               }
-            }
+            },
+            "description": "Task status"
           }
         },
+        "security": [
+          {
+            "apiKeyAuth": []
+          }
+        ],
+        "summary": "Qwen Image 3.0 API Task Status",
         "x-apipod-mode": "async-status"
       }
     }

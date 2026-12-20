@@ -29,43 +29,42 @@ paths:
         content:
           application/json:
             schema:
-              type: object
-              title: Seedream 5.5 Spicy API
+              description: ""
               properties:
                 model:
-                  type: string
-                  title: Model ID
                   description: Public APIPod model ID.
+                  title: Model ID
+                  type: string
                   const: seedream-5.5-spicy
                 prompt:
-                  type: string
-                  title: Prompt
                   description: Describe the content of the image to be generated.
-                  minLength: 1
+                  enum: []
                   maxLength: 2000
-                background:
+                  minLength: 1
+                  title: Prompt
                   type: string
-                  title: Background
+                background:
+                  default: auto
                   description: auto (default), transparent, or opaque. transparent returns an
                     image with an alpha channel and needs png.
                   enum:
                     - auto
                     - transparent
                     - opaque
-                  default: auto
-                resolution:
+                  title: Background
                   type: string
-                  title: Resolution
+                resolution:
+                  default: 1K
                   description: Output resolution tier.
                   enum:
                     - 1K
                     - 1.5K
                     - 2K
                     - 3K
-                  default: 1K
-                aspect_ratio:
+                  title: Resolution
                   type: string
-                  title: Aspect Ratio
+                aspect_ratio:
+                  default: 1:1
                   description: Output aspect ratio, one of 15 supported values.
                   enum:
                     - 1:1
@@ -83,27 +82,30 @@ paths:
                     - 4:1
                     - 1:8
                     - 8:1
-                  default: 1:1
-                output_format:
+                  title: Aspect Ratio
                   type: string
-                  title: Output format
+                output_format:
+                  default: png
+                  description: ""
                   enum:
                     - png
                     - jpeg
-                  default: png
+                  title: Output format
+                  type: string
                 enable_safety_checker:
-                  type: boolean
+                  default: true
+                  description: Enable content moderation for request inputs. Automated filtering
+                    cannot guarantee everything is caught; please put your own
+                    safeguards in place if stricter control is needed. Disabling
+                    this option requires account authorization, and upstream
+                    safety checks cannot be disabled.
                   title: Safety Checker
-                  description: "Enable APIPod content moderation for request inputs (default:
-                    false for non-restricted API requests; also accepts alias
-                    safety_checker). Set to true to enable input moderation.
-                    Restricted regions always enforce moderation and return HTTP
-                    403 if set to false. Upstream provider safety checks are
-                    unaffected."
-                  default: false
+                  type: boolean
               required:
                 - model
                 - prompt
+              title: Seedream 5.5 Spicy API
+              type: object
             example:
               model: seedream-5.5-spicy
               prompt: A premium product photograph on a dark studio set, precise typography,
@@ -116,26 +118,38 @@ paths:
           content:
             application/json:
               schema:
-                type: object
-                title: Task Submit Response
                 description: Standard response for task submission
+                example:
+                  code: 200
+                  data:
+                    task_id: ea481e2e-4900-4f68-bf6b-f32416ff10b3
+                  message: success
                 properties:
                   code:
+                    description: ""
+                    example: 200
                     type: integer
                   data:
-                    type: object
-                    title: Task Submit Data
                     description: Data content for task submission
                     properties:
                       task_id:
-                        type: string
                         description: generatation task id
+                        example: ea481e2e-4900-4f68-bf6b-f32416ff10b3
+                        type: string
+                    required:
+                      - task_id
+                    title: Task Submit Data
+                    type: object
                   message:
+                    description: ""
+                    example: success
                     type: string
                 required:
                   - code
                   - message
                   - data
+                title: Task Submit Response
+                type: object
               example:
                 code: 200
                 message: success

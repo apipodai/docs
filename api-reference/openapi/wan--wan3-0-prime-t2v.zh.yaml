@@ -2,9 +2,8 @@ openapi: 3.1.0
 info:
   title: WAN 3.0 Prime Text to Video API
   version: 1.0.0
-  description: Wan 3.0 Prime 文生视频是阿里 Wan 3.0
-    视频模型的高速版，直接根据文本提示词生成视频，不要求源媒体，端到端生成速度显著提升。在 APIPod 中，公开模型 ID 为
-    wan3.0-prime-t2v，支持文生视频；接受文本输入，并通过异步视频任务返回结果。
+  description: Wan 3.0 文生视频是阿里 Wan Video模型的独立任务模式，直接根据文本提示词生成视频，不要求源媒体。在 APIPod
+    中，公开模型 ID 为 wan3.0-prime-t2v，支持文生视频；接受文本输入，并通过异步视频任务返回结果。
 servers:
   - url: https://api.apipod.ai
     description: 生产环境
@@ -12,9 +11,8 @@ paths:
   /v1/videos/generations:
     post:
       summary: 创建生成任务
-      description: Wan 3.0 Prime 文生视频是阿里 Wan 3.0
-        视频模型的高速版，直接根据文本提示词生成视频，不要求源媒体，端到端生成速度显著提升。在 APIPod 中，公开模型 ID 为
-        wan3.0-prime-t2v，支持文生视频；接受文本输入，并通过异步视频任务返回结果。
+      description: Wan 3.0 文生视频是阿里 Wan Video模型的独立任务模式，直接根据文本提示词生成视频，不要求源媒体。在 APIPod
+        中，公开模型 ID 为 wan3.0-prime-t2v，支持文生视频；接受文本输入，并通过异步视频任务返回结果。
       operationId: create-wan-wan3-0-prime-t2v
       tags:
         - WAN 3.0 Prime Text to Video
@@ -25,22 +23,21 @@ paths:
         content:
           application/json:
             schema:
-              type: object
-              title: WAN 3.0 Prime Text to Video
+              description: ""
               properties:
                 model:
-                  type: string
-                  title: Model ID
                   description: APIPod 公开模型 ID。
+                  title: Model ID
+                  type: string
                   const: wan3.0-prime-t2v
                 prompt:
-                  type: string
-                  title: Prompt
                   description: 生成或编辑指令。 最大字符串长度：20000。 最小字符串长度：1。
-                aspect_ratio:
+                  enum: []
+                  title: Prompt
                   type: string
-                  title: Aspect Ratio
-                  description: 输出宽高比。
+                aspect_ratio:
+                  default: adaptive
+                  description: 输出宽高比。 最大字符串长度：null。 最小字符串长度：null。
                   enum:
                     - adaptive
                     - 16:9
@@ -48,36 +45,41 @@ paths:
                     - 1:1
                     - 3:4
                     - 9:16
-                  default: adaptive
-                resolution:
+                  title: Aspect Ratio
                   type: string
-                  title: Resolution
-                  description: 输出分辨率档位。
+                resolution:
+                  default: 1080P
+                  description: 输出分辨率档位。 最大字符串长度：null。 最小字符串长度：null。
                   enum:
                     - 480P
                     - 720P
                     - 1080P
-                  default: 1080P
+                  title: Resolution
+                  type: string
                 duration:
-                  type: integer
-                  title: Duration
+                  default: 5
                   description: 视频时长，单位为秒。 最小值：2。 最大值：30。
                   enum:
                     - -1
-                  default: 5
+                  title: Duration
+                  type: integer
                 generate_audio:
-                  type: boolean
-                  title: Generate Audio
-                  description: 为视频生成同步音频。
                   default: true
-                watermark:
+                  description: 为视频生成同步音频。
+                  enum: []
+                  title: Generate Audio
                   type: boolean
-                  title: Watermark
+                watermark:
                   default: false
                   description: 添加上游水印。
+                  enum: []
+                  title: Watermark
+                  type: boolean
               required:
                 - model
                 - prompt
+              title: WAN 3.0 Prime Text to Video
+              type: object
             example:
               model: wan3.0-prime-t2v
               prompt: A premium product photograph on a dark studio set, precise typography,
@@ -92,28 +94,38 @@ paths:
           content:
             application/json:
               schema:
-                type: object
-                title: Task Submit Response
                 description: Standard response for task submission
+                example:
+                  code: 200
+                  data:
+                    task_id: video-task-abc123
+                  message: success
                 properties:
                   code:
-                    type: integer
                     description: HTTP 状态码。
+                    example: 200
+                    type: integer
                   data:
-                    type: object
-                    title: Task Submit Data
                     description: 响应数据。
                     properties:
                       task_id:
-                        type: string
                         description: 用于查询任务状态的 APIPod 任务 ID。
+                        example: video-task-abc123
+                        type: string
+                    required:
+                      - task_id
+                    title: Task Submit Data
+                    type: object
                   message:
-                    type: string
                     description: 响应消息。
+                    example: success
+                    type: string
                 required:
                   - code
                   - message
                   - data
+                title: Task Submit Response
+                type: object
               example:
                 code: 200
                 message: success

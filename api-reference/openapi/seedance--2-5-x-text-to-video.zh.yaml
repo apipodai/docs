@@ -5,8 +5,7 @@ info:
   description: Seedance 2.5 X 低价版文生视频是 APIPod Seedance 2.5
     系列中成本最低的路由，按秒计费。根据文本提示词生成 5–30 秒、720P 的视频，画幅支持 1:1、2:3、3:2、3:4、4:3、9:16、16:9
     和 21:9。稳定性低于折扣版与特价版，高峰期排队更长、失败率更高；不支持 seed、generate_audio 与 watermark 参数。在
-    APIPod 中，公开模型 ID 为 seedance-2.5-x-t2v，支持文生视频；接受文本输入，并通过异步视频任务返回结果。当前 APIPod
-    模型目录将其标记为beta。
+    APIPod 中，公开模型 ID 为 seedance-2.5-x-t2v，支持文生视频；接受文本输入，并通过异步视频任务返回结果。
 servers:
   - url: https://api.apipod.ai
     description: 生产环境
@@ -18,7 +17,7 @@ paths:
         系列中成本最低的路由，按秒计费。根据文本提示词生成 5–30 秒、720P 的视频，画幅支持
         1:1、2:3、3:2、3:4、4:3、9:16、16:9 和 21:9。稳定性低于折扣版与特价版，高峰期排队更长、失败率更高；不支持
         seed、generate_audio 与 watermark 参数。在 APIPod 中，公开模型 ID 为
-        seedance-2.5-x-t2v，支持文生视频；接受文本输入，并通过异步视频任务返回结果。当前 APIPod 模型目录将其标记为beta。
+        seedance-2.5-x-t2v，支持文生视频；接受文本输入，并通过异步视频任务返回结果。
       operationId: create-seedance-2-5-x-text-to-video
       tags:
         - Seedance 2.5 X Text to Video
@@ -29,74 +28,43 @@ paths:
         content:
           application/json:
             schema:
-              type: object
-              title: Seedance 2.5 Text to Video
+              description: ""
               properties:
                 model:
-                  type: string
-                  title: Model ID
                   description: APIPod 公开模型 ID。
+                  title: Model ID
+                  type: string
                   const: seedance-2.5-x-t2v
                 prompt:
-                  type: string
-                  title: Prompt
                   description: 生成或编辑指令。 最大字符串长度：30000。 最小字符串长度：1。
-                duration:
-                  type: integer
-                  title: Duration
-                  description: 视频时长，单位为秒。 最小值：5。 最大值：30。
-                  enum:
-                    - 5
-                    - 6
-                    - 7
-                    - 8
-                    - 9
-                    - 10
-                    - 11
-                    - 12
-                    - 13
-                    - 14
-                    - 15
-                    - 16
-                    - 17
-                    - 18
-                    - 19
-                    - 20
-                    - 21
-                    - 22
-                    - 23
-                    - 24
-                    - 25
-                    - 26
-                    - 27
-                    - 28
-                    - 29
-                    - 30
-                  default: 5
-                resolution:
+                  title: Prompt
                   type: string
-                  title: Resolution
+                duration:
+                  default: 5
+                  description: 视频时长，单位为秒。 最小值：4。 最大值：30。
+                  title: Duration
+                  type: integer
+                resolution:
+                  default: 720p
                   description: 输出分辨率档位。
                   enum:
                     - 720p
-                  default: 720p
-                aspect_ratio:
+                  title: Resolution
                   type: string
-                  title: Aspect Ratio
+                aspect_ratio:
+                  default: 16:9
                   description: 输出宽高比。
                   enum:
                     - 16:9
                     - 9:16
                     - 1:1
-                    - 4:3
-                    - 3:4
-                    - 21:9
-                    - 2:3
-                    - 3:2
-                  default: 16:9
+                  title: Aspect Ratio
+                  type: string
               required:
                 - model
                 - prompt
+              title: Seedance 2.5 X Text to Video API
+              type: object
             example:
               model: seedance-2.5-x-t2v
               prompt: A cinematic tracking shot through a rain-soaked neon street, realistic
@@ -110,28 +78,38 @@ paths:
           content:
             application/json:
               schema:
-                type: object
-                title: Task Submit Response
                 description: Standard response for task submission
+                example:
+                  code: 200
+                  data:
+                    task_id: video-task-abc123
+                  message: success
                 properties:
                   code:
-                    type: integer
                     description: HTTP 状态码。
+                    example: 200
+                    type: integer
                   data:
-                    type: object
-                    title: Task Submit Data
                     description: 响应数据。
                     properties:
                       task_id:
-                        type: string
                         description: 用于查询任务状态的 APIPod 任务 ID。
+                        example: video-task-abc123
+                        type: string
+                    required:
+                      - task_id
+                    title: Task Submit Data
+                    type: object
                   message:
-                    type: string
                     description: 响应消息。
+                    example: success
+                    type: string
                 required:
                   - code
                   - message
                   - data
+                title: Task Submit Response
+                type: object
               example:
                 code: 200
                 message: success

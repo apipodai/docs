@@ -26,41 +26,40 @@ paths:
         content:
           application/json:
             schema:
-              type: object
-              title: Seedream 5.5 Spicy API
+              description: ""
               properties:
                 model:
-                  type: string
-                  title: Model ID
                   description: APIPod 公开模型 ID。
+                  title: Model ID
+                  type: string
                   const: seedream-5.5-spicy
                 prompt:
-                  type: string
-                  title: Prompt
                   description: 生成或编辑指令。 最大字符串长度：2000。 最小字符串长度：1。
-                background:
+                  enum: []
+                  title: Prompt
                   type: string
-                  title: Background
+                background:
+                  default: auto
                   description: 背景模式：auto（默认）、transparent（透明背景）或 opaque（不透明）。选择 transparent
                     会返回带透明通道的 RGBA 图片，需搭配 png 输出格式。
                   enum:
                     - auto
                     - transparent
                     - opaque
-                  default: auto
-                resolution:
+                  title: Background
                   type: string
-                  title: Resolution
-                  description: 输出分辨率档位（1K / 1.5K / 2K / 3K）。
+                resolution:
+                  default: 1K
+                  description: 输出分辨率档位（1K / 1.5K / 2K）。
                   enum:
                     - 1K
                     - 1.5K
                     - 2K
                     - 3K
-                  default: 1K
-                aspect_ratio:
+                  title: Resolution
                   type: string
-                  title: Aspect Ratio
+                aspect_ratio:
+                  default: 1:1
                   description: 输出宽高比，支持 15 种画幅比例。
                   enum:
                     - 1:1
@@ -78,25 +77,28 @@ paths:
                     - 4:1
                     - 1:8
                     - 8:1
-                  default: 1:1
-                output_format:
+                  title: Aspect Ratio
                   type: string
-                  title: Output format
+                output_format:
+                  default: png
+                  description: 输出图片格式。
                   enum:
                     - png
                     - jpeg
-                  default: png
-                  description: 输出图片格式。
+                  title: Output format
+                  type: string
                 enable_safety_checker:
-                  type: boolean
-                  title: Safety Checker
+                  default: true
                   description: 是否启用 APIPod 输入内容安全预检（非受限地区 API 默认 false，仅在显式设为 true 时执行预检；同时兼容
                     safety_checker 别名）。受限地区始终强制审核，传 false 将返回 403。此参数仅控制 APIPod
                     预检，不会透传给上游。
-                  default: false
+                  title: Safety Checker
+                  type: boolean
               required:
                 - model
                 - prompt
+              title: Seedream 5.5 Spicy API
+              type: object
             example:
               model: seedream-5.5-spicy
               prompt: A premium product photograph on a dark studio set, precise typography,
@@ -109,28 +111,38 @@ paths:
           content:
             application/json:
               schema:
-                type: object
-                title: Task Submit Response
                 description: Standard response for task submission
+                example:
+                  code: 200
+                  data:
+                    task_id: ea481e2e-4900-4f68-bf6b-f32416ff10b3
+                  message: success
                 properties:
                   code:
-                    type: integer
                     description: HTTP 状态码。
+                    example: 200
+                    type: integer
                   data:
-                    type: object
-                    title: Task Submit Data
                     description: 响应数据。
                     properties:
                       task_id:
-                        type: string
                         description: 用于查询任务状态的 APIPod 任务 ID。
+                        example: ea481e2e-4900-4f68-bf6b-f32416ff10b3
+                        type: string
+                    required:
+                      - task_id
+                    title: Task Submit Data
+                    type: object
                   message:
-                    type: string
                     description: 响应消息。
+                    example: success
+                    type: string
                 required:
                   - code
                   - message
                   - data
+                title: Task Submit Response
+                type: object
               example:
                 code: 200
                 message: success

@@ -25,7 +25,34 @@ paths:
         content:
           application/json:
             schema:
+              description: Value-priced HappyWan Text-to-Video API generating 10-45s clips at
+                480p/720p/1080p with native synchronized audio.
               properties:
+                model:
+                  description: APIPod 公开模型 ID。
+                  title: Model ID
+                  type: string
+                  const: happywan-lite-t2v
+                prompt:
+                  description: 生成或编辑指令。 最大字符串长度：25000。 最小字符串长度：1。
+                  enum: []
+                  title: prompt
+                  type: string
+                duration:
+                  default: 10
+                  description: 视频时长，单位为秒。 最小值：10。 最大值：45。
+                  enum: []
+                  title: duration
+                  type: integer
+                resolution:
+                  default: 720p
+                  description: 输出分辨率档位。
+                  enum:
+                    - 480p
+                    - 720p
+                    - 1080p
+                  title: resolution
+                  type: string
                 aspect_ratio:
                   default: 16:9
                   description: 输出宽高比。
@@ -35,60 +62,64 @@ paths:
                     - 1:1
                     - 3:4
                     - 9:16
+                  title: aspect_ratio
                   type: string
-                callback_url:
-                  description: 接收任务完成通知的 HTTPS 地址。
-                  format: uri
-                  type: string
-                duration:
-                  default: 10
-                  description: 视频时长，单位为秒。 最小值：10。 最大值：45。
-                  type: integer
                 generate_audio:
                   default: true
                   description: 为视频生成同步音频。
+                  enum: []
+                  title: generate_audio
                   type: boolean
-                model:
-                  const: happywan-lite-t2v
-                  type: string
-                  description: APIPod 公开模型 ID。
-                prompt:
-                  description: 生成或编辑指令。 最大字符串长度：25000。 最小字符串长度：1。
-                  type: string
-                resolution:
-                  default: 720p
-                  description: 输出分辨率档位。
-                  enum:
-                    - 480p
-                    - 720p
-                    - 1080p
-                  type: string
               required:
                 - model
                 - prompt
+              title: HappyWan Lite Text to Video
               type: object
             example:
-              aspect_ratio: 16:9
-              duration: 10
-              generate_audio: true
               model: happywan-lite-t2v
               prompt: A cinematic tracking shot through a rain-soaked neon street, realistic
                 motion, synchronized ambient sound.
+              duration: 10
               resolution: 720p
+              aspect_ratio: 16:9
+              generate_audio: true
       responses:
         "200":
           description: 任务已受理
           content:
             application/json:
               schema:
-                properties:
+                description: Standard response for task submission
+                example:
+                  code: 200
                   data:
+                    task_id: video-task-abc123
+                  message: success
+                properties:
+                  code:
+                    description: HTTP 状态码。
+                    example: 200
+                    type: integer
+                  data:
+                    description: 响应数据。
                     properties:
                       task_id:
-                        type: string
                         description: 用于查询任务状态的 APIPod 任务 ID。
+                        example: video-task-abc123
+                        type: string
+                    required:
+                      - task_id
+                    title: Task Submit Data
                     type: object
-                    description: 响应数据。
+                  message:
+                    description: 响应消息。
+                    example: success
+                    type: string
+                required:
+                  - code
+                  - message
+                  - data
+                title: Task Submit Response
                 type: object
               example:
                 code: 200
@@ -103,12 +134,12 @@ paths:
               -H "Authorization: Bearer $APIPOD_API_KEY" \
               -H "Content-Type: application/json" \
               -d '{
-              "aspect_ratio": "16:9",
-              "duration": 10,
-              "generate_audio": true,
               "model": "happywan-lite-t2v",
               "prompt": "A cinematic tracking shot through a rain-soaked neon street, realistic motion, synchronized ambient sound.",
-              "resolution": "720p"
+              "duration": 10,
+              "resolution": "720p",
+              "aspect_ratio": "16:9",
+              "generate_audio": true
             }'
         - lang: Python
           label: Python
@@ -119,12 +150,12 @@ paths:
 
 
             payload = {
-              "aspect_ratio": "16:9",
-              "duration": 10,
-              "generate_audio": True,
               "model": "happywan-lite-t2v",
               "prompt": "A cinematic tracking shot through a rain-soaked neon street, realistic motion, synchronized ambient sound.",
-              "resolution": "720p"
+              "duration": 10,
+              "resolution": "720p",
+              "aspect_ratio": "16:9",
+              "generate_audio": True
             }
 
 
@@ -159,12 +190,12 @@ paths:
             func main() {
                 payload := map[string]any{}
                 if err := json.Unmarshal([]byte(`{
-              "aspect_ratio": "16:9",
-              "duration": 10,
-              "generate_audio": true,
               "model": "happywan-lite-t2v",
               "prompt": "A cinematic tracking shot through a rain-soaked neon street, realistic motion, synchronized ambient sound.",
-              "resolution": "720p"
+              "duration": 10,
+              "resolution": "720p",
+              "aspect_ratio": "16:9",
+              "generate_audio": true
             }`), &payload); err != nil {
                     panic(err)
                 }
@@ -201,12 +232,12 @@ paths:
 
             async fn main() -> Result<(), Box<dyn std::error::Error>> {
                 let payload = json!({
-              "aspect_ratio": "16:9",
-              "duration": 10,
-              "generate_audio": true,
               "model": "happywan-lite-t2v",
               "prompt": "A cinematic tracking shot through a rain-soaked neon street, realistic motion, synchronized ambient sound.",
-              "resolution": "720p"
+              "duration": 10,
+              "resolution": "720p",
+              "aspect_ratio": "16:9",
+              "generate_audio": true
             });
                 let response = Client::new()
                     .post("https://api.apipod.ai/v1/videos/generations")
@@ -231,12 +262,12 @@ paths:
               },
               body: JSON.stringify(
               {
-                "aspect_ratio": "16:9",
-                "duration": 10,
-                "generate_audio": true,
                 "model": "happywan-lite-t2v",
                 "prompt": "A cinematic tracking shot through a rain-soaked neon street, realistic motion, synchronized ambient sound.",
-                "resolution": "720p"
+                "duration": 10,
+                "resolution": "720p",
+                "aspect_ratio": "16:9",
+                "generate_audio": true
               }
               ),
             });

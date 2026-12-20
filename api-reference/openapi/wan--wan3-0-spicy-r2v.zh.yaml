@@ -2,9 +2,9 @@ openapi: 3.1.0
 info:
   title: WAN 3.0 Spicy Reference to Video API
   version: 1.0.0
-  description: Wan 3.0 Spicy 参考生视频是阿里 Wan
-    Video模型的独立任务模式，使用图片、视频、音频、文件或网页参考素材引导生成。在 APIPod 中，公开模型 ID 为
-    wan3.0-spicy-r2v，支持图生视频、视频到视频；接受文本、图片、音频、视频、文件输入，并通过异步视频任务返回结果。
+  description: Wan 3.0 参考生视频是阿里 Wan Video模型的独立任务模式，使用图片、视频、音频、文件或网页参考素材引导生成。在
+    APIPod 中，公开模型 ID 为
+    wan3.0-spicy-r2v，支持参考生视频；接受文本、图片、音频、视频、文件输入，并通过异步视频任务返回结果。
 servers:
   - url: https://api.apipod.ai
     description: 生产环境
@@ -12,9 +12,9 @@ paths:
   /v1/videos/generations:
     post:
       summary: 创建生成任务
-      description: Wan 3.0 Spicy 参考生视频是阿里 Wan
-        Video模型的独立任务模式，使用图片、视频、音频、文件或网页参考素材引导生成。在 APIPod 中，公开模型 ID 为
-        wan3.0-spicy-r2v，支持图生视频、视频到视频；接受文本、图片、音频、视频、文件输入，并通过异步视频任务返回结果。
+      description: Wan 3.0 参考生视频是阿里 Wan Video模型的独立任务模式，使用图片、视频、音频、文件或网页参考素材引导生成。在
+        APIPod 中，公开模型 ID 为
+        wan3.0-spicy-r2v，支持参考生视频；接受文本、图片、音频、视频、文件输入，并通过异步视频任务返回结果。
       operationId: create-wan-wan3-0-spicy-r2v
       tags:
         - WAN 3.0 Spicy Reference to Video
@@ -25,67 +25,73 @@ paths:
         content:
           application/json:
             schema:
-              type: object
-              title: WAN 3.0 Spicy Reference to Video
+              description: ""
               properties:
                 model:
-                  type: string
-                  title: Model ID
                   description: APIPod 公开模型 ID。
+                  title: Model ID
+                  type: string
                   const: wan3.0-spicy-r2v
                 prompt:
-                  type: string
-                  title: Prompt
                   description: 生成或编辑指令。 最大字符串长度：20000。 最小字符串长度：0。
+                  enum: []
+                  title: Prompt
+                  type: string
                 image_urls:
-                  type: array
-                  title: Reference Images
                   description: 可公开访问的源图片或参考图 URL。
+                  enum: []
+                  title: Reference Images
+                  type: array
                   items:
                     type: string
                 video_urls:
-                  type: array
-                  title: Reference Videos
                   description: 可公开访问的参考视频 URL。
+                  enum: []
+                  title: Reference Videos
+                  type: array
                   items:
                     type: string
                 audio_urls:
-                  type: array
-                  title: Reference Audio
                   description: 可公开访问的参考音频 URL。
+                  enum: []
+                  title: Reference Audio
+                  type: array
                   items:
                     type: string
                 file_url:
-                  type: string
-                  title: Reference File
+                  default: ""
                   description: 参考文件最多一个，不能与 link_url 同时提供；支持
                     docx、doc、xlsx、xls、pptx、ppt、pdf、txt、key、pages、numbers 和 md
-                    格式。
-                  default: ""
+                    格式。 最大字符串长度：null。 最小字符串长度：null。
+                  enum: []
+                  title: Reference File
+                  type: string
                 link_url:
-                  type: string
-                  title: Reference Link
-                  description: 公开网页 URL，仅支持无需登录即可访问的页面，不能与 file_url 同时提供。
                   default: ""
-                duration:
-                  type: integer
-                  title: Duration
-                  default: 5
-                  minimum: 2
-                  maximum: 30
-                  description: 视频时长，单位为秒。 最小值：2。 最大值：30。
-                resolution:
+                  description: 公开网页 URL，仅支持无需登录即可访问的页面，不能与 file_url 同时提供。 最大字符串长度：null。
+                    最小字符串长度：null。
+                  enum: []
+                  title: Reference Link
                   type: string
-                  title: Resolution
+                duration:
+                  default: 5
+                  description: 视频时长，单位为秒。 最小值：2。 最大值：30。
+                  enum:
+                    - -1
+                  title: Duration
+                  type: integer
+                resolution:
+                  default: 1080P
+                  description: 输出分辨率档位。 最大字符串长度：null。 最小字符串长度：null。
                   enum:
                     - 480P
                     - 720P
                     - 1080P
-                  default: 1080P
-                  description: 输出分辨率档位。
-                aspect_ratio:
+                  title: Resolution
                   type: string
-                  title: Aspect Ratio
+                aspect_ratio:
+                  default: adaptive
+                  description: 输出宽高比。 最大字符串长度：null。 最小字符串长度：null。
                   enum:
                     - adaptive
                     - 16:9
@@ -93,31 +99,37 @@ paths:
                     - 1:1
                     - 3:4
                     - 9:16
-                  default: adaptive
-                  description: 输出宽高比。
-                generate_audio:
+                  title: Aspect Ratio
+                  type: string
+                prompt_extend:
+                  default: ""
+                  description: 是否启用智能提示词改写。
+                  enum: []
+                  title: Prompt Extend
                   type: boolean
-                  title: Generate Audio
+                generate_audio:
                   default: true
                   description: 为视频生成同步音频。
-                prompt_extend:
+                  enum: []
+                  title: Generate Audio
                   type: boolean
-                  title: Prompt Extend
-                  description: "是否由上游改写（扩写）提示词后再生成。不传则使用上游默认值（true）；设为 false 可让生成贴近字面提示词。"
                 watermark:
-                  type: boolean
-                  title: Watermark
                   default: false
                   description: 添加上游水印。
-                enable_safety_checker:
+                  enum: []
+                  title: Watermark
                   type: boolean
-                  title: Safety Checker
+                enable_safety_checker:
+                  default: true
                   description: 是否启用 APIPod 输入内容安全预检（非受限地区 API 默认 false，仅在显式设为 true 时执行预检；同时兼容
                     safety_checker 别名）。受限地区始终强制审核，传 false 将返回 403。此参数仅控制 APIPod
                     预检，不会透传给上游。
-                  default: false
+                  title: Safety Checker
+                  type: boolean
               required:
                 - model
+              title: Wan 3.0 Spicy R2V API
+              type: object
             example:
               model: wan3.0-spicy-r2v
               prompt: A premium product photograph on a dark studio set, precise typography,
@@ -138,28 +150,38 @@ paths:
           content:
             application/json:
               schema:
-                type: object
-                title: Task Submit Response
                 description: Standard response for task submission
+                example:
+                  code: 200
+                  data:
+                    task_id: video-task-abc123
+                  message: success
                 properties:
                   code:
-                    type: integer
                     description: HTTP 状态码。
+                    example: 200
+                    type: integer
                   data:
-                    type: object
-                    title: Task Submit Data
                     description: 响应数据。
                     properties:
                       task_id:
-                        type: string
                         description: 用于查询任务状态的 APIPod 任务 ID。
+                        example: video-task-abc123
+                        type: string
+                    required:
+                      - task_id
+                    title: Task Submit Data
+                    type: object
                   message:
-                    type: string
                     description: 响应消息。
+                    example: success
+                    type: string
                 required:
                   - code
                   - message
                   - data
+                title: Task Submit Response
+                type: object
               example:
                 code: 200
                 message: success

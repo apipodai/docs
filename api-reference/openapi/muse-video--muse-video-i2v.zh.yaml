@@ -1,8 +1,10 @@
 openapi: 3.1.0
 info:
-  title: MU Video 图生视频 API
+  title: MU Video Image to Video API
   version: 1.0.0
-  description: MU Video 图生视频以必填首帧加可选尾帧实现首帧 / 首尾帧生成，支持 5-60 秒 720P 输出、五种画幅、七档风格预设，并原生生成人声与音效。在 APIPod 中，公开模型 ID 为 muse-video-i2v。
+  description: Muse Video 图生视频版本模型，支持首帧或者首尾帧生视频，原生同步生成音频（人物台词、环境声），仅 720P，时长 5 /
+    10 / 20 / 30 秒或 40 / 50 / 60 秒，横屏 16:9、竖屏 9:16、方形 1:1、4:3、3:4。在 APIPod
+    中，公开模型 ID 为 muse-video-i2v，支持图生视频；接受文本、图片输入，并通过异步视频任务返回结果。
 servers:
   - url: https://api.apipod.ai
     description: 生产环境
@@ -10,10 +12,12 @@ paths:
   /v1/videos/generations:
     post:
       summary: 创建生成任务
-      description: MU Video 图生视频以必填首帧加可选尾帧实现首帧 / 首尾帧生成，支持 5-60 秒 720P 输出、五种画幅、七档风格预设，并原生生成人声与音效。在 APIPod 中，公开模型 ID 为 muse-video-i2v。
+      description: Muse Video 图生视频版本模型，支持首帧或者首尾帧生视频，原生同步生成音频（人物台词、环境声），仅 720P，时长 5 /
+        10 / 20 / 30 秒或 40 / 50 / 60 秒，横屏 16:9、竖屏 9:16、方形 1:1、4:3、3:4。在 APIPod
+        中，公开模型 ID 为 muse-video-i2v，支持图生视频；接受文本、图片输入，并通过异步视频任务返回结果。
       operationId: create-muse-video-muse-video-i2v
       tags:
-        - MU Video 图生视频
+        - MU Video Image to Video
       security:
         - bearerAuth: []
       requestBody:
@@ -21,28 +25,44 @@ paths:
         content:
           application/json:
             schema:
-              type: object
-              title: MU Video 图生视频
+              description: ""
               properties:
                 model:
-                  type: string
-                  title: 模型 ID
                   description: APIPod 公开模型 ID。
+                  title: Model ID
+                  type: string
                   const: muse-video-i2v
                 prompt:
+                  description: 生成或编辑指令。 最大字符串长度：4005。 最小字符串长度：1。
+                  title: Prompt
                   type: string
-                  title: 提示词
-                  description: 视频内容描述，必填，最多 4000 个字符。
-                  minLength: 1
-                  maxLength: 4000
-                first_frame_image:
+                image_urls:
+                  description: 可公开访问的源图片或参考图 URL。
+                  title: Image Urls
+                  type: array
+                  items:
+                    type: string
+                aspect_ratio:
+                  default: 16:9
+                  description: 输出宽高比。
+                  enum:
+                    - 16:9
+                    - 9:16
+                    - 1:1
+                    - 4:3
+                    - 3:4
+                  title: Aspect Ratio
                   type: string
-                  title: 首帧图片
-                  description: 必填。首帧图片的公网 URL。在 image_urls 中传第二个 URL（最多两个）即可作为尾帧。
+                resolution:
+                  default: 720p
+                  description: 输出分辨率档位。
+                  enum:
+                    - 720p
+                  title: Resolution
+                  type: string
                 duration:
-                  type: integer
-                  title: 时长
-                  description: 视频时长（秒）。
+                  default: 5
+                  description: 视频时长，单位为秒。
                   enum:
                     - 5
                     - 10
@@ -51,53 +71,27 @@ paths:
                     - 40
                     - 50
                     - 60
-                  default: 5
-                aspect_ratio:
-                  type: string
-                  title: 画幅
-                  description: 生成视频的画幅比例。
-                  enum:
-                    - 16:9
-                    - 9:16
-                    - 1:1
-                    - 4:3
-                    - 3:4
-                  default: 16:9
-                resolution:
-                  type: string
-                  title: 清晰度
-                  description: 输出清晰度。MU Video 目前仅支持 720p。
-                  enum:
-                    - 720p
-                  default: 720p
-                style_preset:
-                  type: string
-                  title: 风格预设
-                  description: 视频风格预设。
-                  enum:
-                    - none
-                    - cinematic_realistic
-                    - 2d_anime
-                    - 3d_xianxia
-                    - american_comic
-                    - cyberpunk_neon
-                    - ecommerce_ugc
-                  default: none
+                  title: Duration
+                  type: integer
                 generate_audio:
-                  type: boolean
-                  title: 生成声音
-                  description: 是否生成人声与音效。设为 false 即静音人声。
                   default: true
+                  description: 为视频生成同步音频。
+                  title: Generate Audio
+                  type: boolean
               required:
                 - model
                 - prompt
-                - first_frame_image
+              title: Muse Video I2V
+              type: object
             example:
               model: muse-video-i2v
-              prompt: A corgi surfing at sunset, cinematic, slow motion
-              duration: 10
-              aspect_ratio: "16:9"
-              style_preset: cinematic_realistic
+              prompt: Animate the subject with a slow camera push-in, natural motion, and soft
+                cinematic lighting.
+              image_urls:
+                - https://cdn.example.com/reference-1.jpg
+              aspect_ratio: 16:9
+              resolution: 720p
+              duration: 5
               generate_audio: true
       responses:
         "200":
@@ -105,26 +99,38 @@ paths:
           content:
             application/json:
               schema:
-                type: object
-                title: 任务提交响应
-                description: 任务提交标准响应
+                description: Standard response for task submission
+                example:
+                  code: 200
+                  data:
+                    task_id: video-task-abc123
+                  message: success
                 properties:
                   code:
+                    description: HTTP 状态码。
+                    example: 200
                     type: integer
                   data:
-                    type: object
-                    title: 任务提交数据
-                    description: 任务提交数据体
+                    description: 响应数据。
                     properties:
                       task_id:
+                        description: 用于查询任务状态的 APIPod 任务 ID。
+                        example: video-task-abc123
                         type: string
-                        description: 生成任务 ID
+                    required:
+                      - task_id
+                    title: Task Submit Data
+                    type: object
                   message:
+                    description: 响应消息。
+                    example: success
                     type: string
                 required:
                   - code
                   - message
                   - data
+                title: Task Submit Response
+                type: object
               example:
                 code: 200
                 message: success
@@ -139,11 +145,13 @@ paths:
               -H "Content-Type: application/json" \
               -d '{
               "model": "muse-video-i2v",
-              "prompt": "A corgi surfing at sunset, cinematic, slow motion",
-              "first_frame_image": "https://cdn.example.com/first-frame.jpg",
-              "duration": 10,
+              "prompt": "Animate the subject with a slow camera push-in, natural motion, and soft cinematic lighting.",
+              "image_urls": [
+                "https://cdn.example.com/reference-1.jpg"
+              ],
               "aspect_ratio": "16:9",
-              "style_preset": "cinematic_realistic",
+              "resolution": "720p",
+              "duration": 5,
               "generate_audio": true
             }'
         - lang: Python
@@ -156,11 +164,13 @@ paths:
 
             payload = {
               "model": "muse-video-i2v",
-              "prompt": "A corgi surfing at sunset, cinematic, slow motion",
-              "first_frame_image": "https://cdn.example.com/first-frame.jpg",
-              "duration": 10,
+              "prompt": "Animate the subject with a slow camera push-in, natural motion, and soft cinematic lighting.",
+              "image_urls": [
+                "https://cdn.example.com/reference-1.jpg"
+              ],
               "aspect_ratio": "16:9",
-              "style_preset": "cinematic_realistic",
+              "resolution": "720p",
+              "duration": 5,
               "generate_audio": True
             }
 
@@ -197,11 +207,13 @@ paths:
                 payload := map[string]any{}
                 if err := json.Unmarshal([]byte(`{
               "model": "muse-video-i2v",
-              "prompt": "A corgi surfing at sunset, cinematic, slow motion",
-              "first_frame_image": "https://cdn.example.com/first-frame.jpg",
-              "duration": 10,
+              "prompt": "Animate the subject with a slow camera push-in, natural motion, and soft cinematic lighting.",
+              "image_urls": [
+                "https://cdn.example.com/reference-1.jpg"
+              ],
               "aspect_ratio": "16:9",
-              "style_preset": "cinematic_realistic",
+              "resolution": "720p",
+              "duration": 5,
               "generate_audio": true
             }`), &payload); err != nil {
                     panic(err)
@@ -240,11 +252,13 @@ paths:
             async fn main() -> Result<(), Box<dyn std::error::Error>> {
                 let payload = json!({
               "model": "muse-video-i2v",
-              "prompt": "A corgi surfing at sunset, cinematic, slow motion",
-              "first_frame_image": "https://cdn.example.com/first-frame.jpg",
-              "duration": 10,
+              "prompt": "Animate the subject with a slow camera push-in, natural motion, and soft cinematic lighting.",
+              "image_urls": [
+                "https://cdn.example.com/reference-1.jpg"
+              ],
               "aspect_ratio": "16:9",
-              "style_preset": "cinematic_realistic",
+              "resolution": "720p",
+              "duration": 5,
               "generate_audio": true
             });
                 let response = Client::new()
@@ -271,12 +285,13 @@ paths:
               body: JSON.stringify(
               {
                 "model": "muse-video-i2v",
-                "prompt": "A corgi surfing at sunset, cinematic, slow motion",
-                "first_frame_image": "https://cdn.example.com/first-frame.jpg",
-              "first_frame_image": "https://cdn.example.com/first-frame.jpg",
-                "duration": 10,
+                "prompt": "Animate the subject with a slow camera push-in, natural motion, and soft cinematic lighting.",
+                "image_urls": [
+                  "https://cdn.example.com/reference-1.jpg"
+                ],
                 "aspect_ratio": "16:9",
-                "style_preset": "cinematic_realistic",
+                "resolution": "720p",
+                "duration": 5,
                 "generate_audio": true
               }
               ),
@@ -295,4 +310,4 @@ components:
       type: http
       scheme: bearer
       bearerFormat: APIPod API key
-      description: 使用 APIPod API Key 作为 Bearer token 放在 Authorization 请求头。
+      description: 在 Authorization 请求头中使用 Bearer APIPod_API_KEY。

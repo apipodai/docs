@@ -30,48 +30,62 @@ paths:
         content:
           application/json:
             schema:
-              type: object
-              title: Gemini Omni Extend
+              description: ""
               properties:
                 model:
-                  type: string
-                  title: Model ID
                   description: Public APIPod model ID.
+                  title: Model ID
+                  type: string
                   const: gemini-omni-extend
                 prompt:
-                  type: string
-                  title: Prompt
+                  description: ""
+                  enum: []
                   maxLength: 4000
-                video_url:
+                  minLength: null
+                  title: Prompt
                   type: string
-                  title: Video Url
+                video_url:
                   description: Video to be edited. The duration of the output video follows that
                     of the source video. If the source video lasts more than 10
                     seconds, the output video will be capped at 10 seconds.
+                  enum: []
+                  maxLength: null
+                  minLength: null
+                  title: Video Url
+                  type: string
                 image_urls:
-                  type: array
-                  title: Reference images
                   description: Optional,you can provide 0-5 reference images to extend video.
+                  enum: []
+                  title: Reference images
+                  type: array
                   items:
                     type: string
                 resolution:
-                  type: string
-                  title: Resolution
+                  default: 720p
+                  description: ""
                   enum:
                     - 720p
                     - 1080p
-                  default: 720p
-                aspect_ratio:
+                  maxLength: null
+                  minLength: null
+                  title: Resolution
                   type: string
-                  title: Aspect Ratio
+                aspect_ratio:
+                  default: 16:9
+                  description: ""
                   enum:
                     - 16:9
                     - 9:16
-                  default: 16:9
+                  maxLength: null
+                  minLength: null
+                  title: Aspect Ratio
+                  type: string
               required:
                 - model
                 - prompt
                 - video_url
+              title: Gemini Omni Extend
+              type: object
             example:
               model: gemini-omni-extend
               prompt: A cinematic tracking shot through a rain-soaked neon street, realistic
@@ -85,26 +99,38 @@ paths:
           content:
             application/json:
               schema:
-                type: object
-                title: Task Submit Response
                 description: Standard response for task submission
+                example:
+                  code: 200
+                  data:
+                    task_id: video-task-abc123
+                  message: success
                 properties:
                   code:
+                    description: ""
+                    example: 200
                     type: integer
                   data:
-                    type: object
-                    title: Task Submit Data
                     description: Data content for task submission
                     properties:
                       task_id:
-                        type: string
                         description: generatation task id
+                        example: video-task-abc123
+                        type: string
+                    required:
+                      - task_id
+                    title: Task Submit Data
+                    type: object
                   message:
+                    description: ""
+                    example: success
                     type: string
                 required:
                   - code
                   - message
                   - data
+                title: Task Submit Response
+                type: object
               example:
                 code: 200
                 message: success

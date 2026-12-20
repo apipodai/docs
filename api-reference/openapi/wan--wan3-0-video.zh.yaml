@@ -50,12 +50,9 @@ paths:
                 role:
                   type: string
                   title: Role
-                  description: "Explicit interpretation of image_urls. reference_images: all
-                    images are treated as reference images regardless of count.
-                    first_last_frame: images are treated as the first frame plus
-                    an optional last frame (max 2; cannot be combined with
-                    reference videos or audios). When omitted, the scenario is
-                    inferred from the materials."
+                  description: 显式指定 image_urls 的解析方式：reference_images
+                    表示所有图片均按参考图处理；first_last_frame 表示按首帧加可选尾帧处理（最多 2
+                    张，不能与参考视频或音频混用）。省略时由系统根据素材自动推断。
                   enum:
                     - reference_images
                     - first_last_frame

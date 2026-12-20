@@ -1,10 +1,10 @@
 openapi: 3.1.0
 info:
-  title: Seedream 5.0 Flash 图生图 API
+  title: Seedream 5.0 Flash Image to Image API
   version: 1.0.0
-  description: Seedream 5.0 Flash Edit 是 Seedream 5 系列中更快速的参考图编辑模式。在 APIPod 中，公开模型
-    ID 为 seedream-5.0-flash-edit，接受文本与 1-10 张参考图输入，支持交互式编辑和对单张透明 PNG
-    的透明背景编辑，并通过异步图片任务返回 1 张图片。
+  description: Seedream 5.0 Flash Edit 是 Seedream 5
+    系列中更快速的参考图编辑模式，支持多图融合、交互式编辑和透明背景编辑。在 APIPod 中，公开模型 ID 为
+    seedream-5.0-flash-edit，支持图片生成与编辑；接受文本、图片输入，并通过异步图片任务返回结果。
 servers:
   - url: https://api.apipod.ai
     description: 生产环境
@@ -12,12 +12,12 @@ paths:
   /v1/images/generations:
     post:
       summary: 创建生成任务
-      description: Seedream 5.0 Flash Edit 是 Seedream 5 系列中更快速的参考图编辑模式。在 APIPod 中，公开模型
-        ID 为 seedream-5.0-flash-edit，接受文本与 1-10 张参考图输入，支持交互式编辑和对单张透明 PNG
-        的透明背景编辑，并通过异步图片任务返回 1 张图片。
+      description: Seedream 5.0 Flash Edit 是 Seedream 5
+        系列中更快速的参考图编辑模式，支持多图融合、交互式编辑和透明背景编辑。在 APIPod 中，公开模型 ID 为
+        seedream-5.0-flash-edit，支持图片生成与编辑；接受文本、图片输入，并通过异步图片任务返回结果。
       operationId: create-seedream-5-0-flash-image-to-image
       tags:
-        - Seedream 5.0 Flash 图生图
+        - Seedream 5.0 Flash Image to Image
       security:
         - bearerAuth: []
       requestBody:
@@ -25,37 +25,28 @@ paths:
         content:
           application/json:
             schema:
-              type: object
-              title: Seedream 5.0 Flash Edit
+              description: ""
               properties:
                 model:
-                  type: string
-                  title: Model ID
                   description: APIPod 公开模型 ID。
+                  title: Model ID
+                  type: string
                   const: seedream-5.0-flash-edit
                 prompt:
-                  type: string
+                  description: 描述需要编辑的图片内容与修改指令。 最大字符串长度：2000。 最小字符串长度：1。
+                  enum: []
                   title: Prompt
-                  description: 生成或编辑指令。 最大字符串长度：2000。
+                  type: string
                 image_urls:
-                  type: array
+                  description: 1 至 10 张参考图片（可公开访问的 URL）。
+                  enum: []
                   title: Image Urls
-                  description: 可公开访问的源图片或参考图 URL。 最少项目数：1。 最多项目数：10。
+                  type: array
                   items:
                     type: string
-                quality:
-                  type: string
-                  title: Quality
-                  description: 输出质量或图片分辨率档位。
-                  enum:
-                    - 1K
-                    - 1.5K
-                    - 2K
-                  default: 2K
                 aspect_ratio:
-                  type: string
-                  title: Aspect Ratio
-                  description: 输出宽高比。
+                  default: 1:1
+                  description: 输出宽高比。 最大字符串长度：null。 最小字符串长度：null。
                   enum:
                     - 1:1
                     - 2:3
@@ -65,55 +56,77 @@ paths:
                     - 16:9
                     - 9:16
                     - 21:9
-                  default: 1:1
-                background:
+                  title: Aspect Ratio
                   type: string
-                  title: Background
-                  description: 背景处理模式。
+                quality:
+                  default: 2K
+                  description: 输出分辨率档位（1K / 1.5K / 2K）。 最大字符串长度：null。 最小字符串长度：null。
                   enum:
-                    - opaque
-                    - transparent
-                  default: opaque
+                    - 1K
+                    - 1.5K
+                    - 2K
+                  title: Quality
+                  type: string
+                output_format:
+                  default: png
+                  description: 输出图片格式。 最大字符串长度：null。 最小字符串长度：null。
+                  enum:
+                    - png
+                    - jpeg
+                  title: Output format
+                  type: string
               required:
                 - model
                 - prompt
                 - image_urls
+              title: Seedream 5.0 Flash Edit
+              type: object
             example:
               model: seedream-5.0-flash-edit
               prompt: Animate the subject with a slow camera push-in, natural motion, and soft
                 cinematic lighting.
               image_urls:
                 - https://cdn.example.com/reference-1.jpg
-              quality: 2K
               aspect_ratio: 1:1
+              quality: 2K
       responses:
         "200":
           description: 任务已受理
           content:
             application/json:
               schema:
-                type: object
-                title: Task Submit Response
                 description: Standard response for task submission
+                example:
+                  code: 200
+                  data:
+                    task_id: ea481e2e-4900-4f68-bf6b-f32416ff10b3
+                  message: success
                 properties:
                   code:
-                    type: integer
                     description: HTTP 状态码。
+                    example: 200
+                    type: integer
                   data:
-                    type: object
-                    title: Task Submit Data
                     description: 响应数据。
                     properties:
                       task_id:
-                        type: string
                         description: 用于查询任务状态的 APIPod 任务 ID。
+                        example: ea481e2e-4900-4f68-bf6b-f32416ff10b3
+                        type: string
+                    required:
+                      - task_id
+                    title: Task Submit Data
+                    type: object
                   message:
-                    type: string
                     description: 响应消息。
+                    example: success
+                    type: string
                 required:
                   - code
                   - message
                   - data
+                title: Task Submit Response
+                type: object
               example:
                 code: 200
                 message: success
@@ -132,8 +145,8 @@ paths:
               "image_urls": [
                 "https://cdn.example.com/reference-1.jpg"
               ],
-              "quality": "2K",
-              "aspect_ratio": "1:1"
+              "aspect_ratio": "1:1",
+              "quality": "2K"
             }'
         - lang: Python
           label: Python
@@ -149,8 +162,8 @@ paths:
               "image_urls": [
                 "https://cdn.example.com/reference-1.jpg"
               ],
-              "quality": "2K",
-              "aspect_ratio": "1:1"
+              "aspect_ratio": "1:1",
+              "quality": "2K"
             }
 
 
@@ -190,8 +203,8 @@ paths:
               "image_urls": [
                 "https://cdn.example.com/reference-1.jpg"
               ],
-              "quality": "2K",
-              "aspect_ratio": "1:1"
+              "aspect_ratio": "1:1",
+              "quality": "2K"
             }`), &payload); err != nil {
                     panic(err)
                 }
@@ -233,8 +246,8 @@ paths:
               "image_urls": [
                 "https://cdn.example.com/reference-1.jpg"
               ],
-              "quality": "2K",
-              "aspect_ratio": "1:1"
+              "aspect_ratio": "1:1",
+              "quality": "2K"
             });
                 let response = Client::new()
                     .post("https://api.apipod.ai/v1/images/generations")
@@ -264,8 +277,8 @@ paths:
                 "image_urls": [
                   "https://cdn.example.com/reference-1.jpg"
                 ],
-                "quality": "2K",
-                "aspect_ratio": "1:1"
+                "aspect_ratio": "1:1",
+                "quality": "2K"
               }
               ),
             });

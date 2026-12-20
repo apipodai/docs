@@ -6,7 +6,8 @@ info:
     public contract supports 4-, 8-, or 12-second clips and an optional
     first-frame image. In APIPod, the public model ID is sora-2-vip. It supports
     text-to-video and image-to-video, accepts text and image inputs, and returns
-    results through asynchronous video tasks.
+    results through asynchronous video tasks. The current APIPod model catalog
+    marks it as offline.
 servers:
   - url: https://api.apipod.ai
     description: Production
@@ -18,7 +19,8 @@ paths:
         public contract supports 4-, 8-, or 12-second clips and an optional
         first-frame image. In APIPod, the public model ID is sora-2-vip. It
         supports text-to-video and image-to-video, accepts text and image
-        inputs, and returns results through asynchronous video tasks.
+        inputs, and returns results through asynchronous video tasks. The
+        current APIPod model catalog marks it as offline.
       operationId: create-sora-2-sora-2-vip
       tags:
         - Sora 2 Official API
@@ -29,46 +31,56 @@ paths:
         content:
           application/json:
             schema:
-              type: object
-              title: Sora 2(VIP)
+              description: ""
               properties:
                 model:
-                  type: string
-                  title: Model ID
                   description: Public APIPod model ID.
+                  title: Model ID
+                  type: string
                   const: sora-2-vip
                 prompt:
-                  type: string
-                  title: Prompt
                   description: Describe the content of the video to be generated.
+                  enum: []
                   maxLength: 4000
-                image_url:
+                  minLength: null
+                  title: Prompt
                   type: string
-                  title: Image Url
+                image_url:
                   description: URL of the image to use as the first frame. Please do not upload
                     real portrait images, as this will most likely result in
                     failure. The image format must be consistent with the ratio,
                     and only 1280×720 (16:9 landscape) and 720×1280 (9:16
                     portrait) are supported.
+                  enum: []
+                  maxLength: null
+                  minLength: null
+                  title: Image Url
+                  type: string
                 duration:
-                  type: integer
-                  title: Duration
+                  default: 8
                   description: The video durations
                   enum:
                     - 8
                     - 12
-                  default: 8
+                  maximum: null
+                  minimum: null
+                  title: Duration
+                  type: integer
                 aspect_ratio:
-                  type: string
-                  title: Aspect Ratio
+                  default: 9:16
                   description: This parameter defines the aspect ratio of the video.
                   enum:
                     - 9:16
                     - 16:9
-                  default: 9:16
+                  maxLength: null
+                  minLength: null
+                  title: Aspect Ratio
+                  type: string
               required:
                 - model
                 - prompt
+              title: Sora 2(VIP)
+              type: object
             example:
               model: sora-2-vip
               prompt: A cinematic tracking shot through a rain-soaked neon street, realistic
@@ -82,26 +94,38 @@ paths:
           content:
             application/json:
               schema:
-                type: object
-                title: Task Submit Response
                 description: Standard response for task submission
+                example:
+                  code: 200
+                  data:
+                    task_id: video-task-abc123
+                  message: success
                 properties:
                   code:
+                    description: ""
+                    example: 200
                     type: integer
                   data:
-                    type: object
-                    title: Task Submit Data
                     description: Data content for task submission
                     properties:
                       task_id:
-                        type: string
                         description: generatation task id
+                        example: video-task-abc123
+                        type: string
+                    required:
+                      - task_id
+                    title: Task Submit Data
+                    type: object
                   message:
+                    description: ""
+                    example: success
                     type: string
                 required:
                   - code
                   - message
                   - data
+                title: Task Submit Response
+                type: object
               example:
                 code: 200
                 message: success

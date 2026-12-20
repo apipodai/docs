@@ -139,6 +139,18 @@ const apiGroups = [
               { en: "Seedance 2.5 X", zh: "Seedance 2.5 X 低价版", slugs: ["seedance/2-5-x-text-to-video", "seedance/2-5-x-image-to-video", "seedance/2-5-x-reference-to-video"] },
             ],
           },
+          {
+            en: "Seedance 2.6",
+            zh: "Seedance 2.6",
+            // spicy 版不对中国大陆地区开放，与 2.0/2.5 spicy 一致不进导航。
+            slugs: [
+              "seedance/2-6-text-to-video",
+              "seedance/2-6-image-to-video",
+              "seedance/2-6-reference-to-video",
+              "seedance/2-6-video-edit",
+              "seedance/2-6-video-extend",
+            ],
+          },
         ],
       },
       {
@@ -192,12 +204,27 @@ const apiGroups = [
         en: "Muse Video 2",
         zh: "Muse Video 2",
         icon: "clapperboard",
-        slugs: [
-          "muse-video-2/muse-video-2-t2v",
-          "muse-video-2/muse-video-2-i2v",
-          "muse-video-2/muse-video-2-r2v",
-          "muse-video-2/muse-video-2-edit",
-          "muse-video-2/muse-video-2-extend",
+        groups: [
+          {
+            en: "Muse Video 2",
+            zh: "Muse Video 2",
+            slugs: [
+              "muse-video-2/muse-video-2-t2v",
+              "muse-video-2/muse-video-2-i2v",
+              "muse-video-2/muse-video-2-r2v",
+              "muse-video-2/muse-video-2-edit",
+              "muse-video-2/muse-video-2-extend",
+            ],
+          },
+          {
+            en: "Muse Video 2 Lite",
+            zh: "Muse Video 2 特价版",
+            slugs: [
+              "muse-video-2/muse-video-2-lite-t2v",
+              "muse-video-2/muse-video-2-lite-i2v",
+              "muse-video-2/muse-video-2-lite-r2v",
+            ],
+          },
         ],
       },
       {

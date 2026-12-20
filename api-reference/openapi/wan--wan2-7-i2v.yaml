@@ -29,49 +29,59 @@ paths:
         content:
           application/json:
             schema:
-              type: object
-              title: WAN 2.7 Image to Video
+              description: ""
               properties:
                 model:
-                  type: string
-                  title: Model ID
                   description: Public APIPod model ID.
+                  title: Model ID
+                  type: string
                   const: wan2.7-i2v
                 prompt:
-                  type: string
-                  title: Prompt
                   description: Describe the content of the video to be generated.
+                  enum: []
                   maxLength: 5000
-                prompt_extend:
-                  type: boolean
-                  title: Prompt Extend
-                  description: Whether to enable intelligent prompt rewriting. After enabling, a
-                    large model will be used to intelligently rewrite the input
-                    prompt. The generation effect is significantly improved for
-                    short prompts, but it will increase time consumption.
-                  default: ""
-                negative_prompt:
+                  minLength: null
+                  title: Prompt
                   type: string
-                  title: Negative Prompt
+                prompt_extend:
+                  default: ""
                   description: Whether to enable intelligent prompt rewriting. After enabling, a
                     large model will be used to intelligently rewrite the input
                     prompt. The generation effect is significantly improved for
                     short prompts, but it will increase time consumption.
+                  enum: []
+                  title: Prompt Extend
+                  type: boolean
+                negative_prompt:
                   default: low resolution, errors, worst quality, poor quality, incomplete, extra
                     fingers, poor aspect ratio.
+                  description: Whether to enable intelligent prompt rewriting. After enabling, a
+                    large model will be used to intelligently rewrite the input
+                    prompt. The generation effect is significantly improved for
+                    short prompts, but it will increase time consumption.
+                  enum: []
                   maxLength: 500
+                  minLength: null
+                  title: Negative Prompt
+                  type: string
                 image_urls:
-                  type: array
-                  title: Image Urls
                   description: The image address of the first frame or the first and last frames.
+                  enum: []
+                  maxLength: null
+                  minLength: null
+                  title: Image Urls
+                  type: array
                   items:
                     type: string
                 audio_url:
-                  type: string
+                  description: ""
+                  enum: []
+                  maxLength: null
+                  minLength: null
                   title: Audio Url
-                video_url:
                   type: string
-                  title: Extend Video
+                video_url:
+                  default: ""
                   description: "Extend generating content based on the given video, with the
                     maximum duration of the continuation controlled by the
                     `duration` parameter. For example: when `duration=15` and
@@ -79,32 +89,42 @@ paths:
                     12-second continuation, resulting in a final output video
                     with a total duration of 15 seconds, which will be charged
                     as 15 seconds. Video duration: 2–10s."
-                  default: ""
-                resolution:
+                  enum: []
+                  maxLength: null
+                  minLength: null
+                  title: Extend Video
                   type: string
-                  title: Resolution
+                resolution:
+                  default: 1080P
                   description: Duration of the generated video.
                   enum:
                     - 720P
                     - 1080P
-                  default: 1080P
+                  maxLength: null
+                  minLength: null
+                  title: Resolution
+                  type: string
                 duration:
-                  type: integer
-                  title: Duration
-                  description: Duration of the generated video.
                   default: 5
-                  minimum: 2
+                  description: Duration of the generated video.
+                  enum: []
                   maximum: 15
+                  minimum: 2
+                  title: Duration
+                  type: integer
                 watermark:
-                  type: boolean
-                  title: Watermark
+                  default: false
                   description: Whether to add a watermark logo, with the watermark positioned at
                     the bottom right corner of the video.
-                  default: false
+                  enum: []
+                  title: Watermark
+                  type: boolean
               required:
                 - model
                 - prompt
                 - image_urls
+              title: WAN 2.7 Image to Video
+              type: object
             example:
               model: wan2.7-i2v
               prompt: Animate the subject with a slow camera push-in, natural motion, and soft
@@ -119,26 +139,38 @@ paths:
           content:
             application/json:
               schema:
-                type: object
-                title: Task Submit Response
                 description: Standard response for task submission
+                example:
+                  code: 200
+                  data:
+                    task_id: video-task-abc123
+                  message: success
                 properties:
                   code:
+                    description: ""
+                    example: 200
                     type: integer
                   data:
-                    type: object
-                    title: Task Submit Data
                     description: Data content for task submission
                     properties:
                       task_id:
-                        type: string
                         description: generatation task id
+                        example: video-task-abc123
+                        type: string
+                    required:
+                      - task_id
+                    title: Task Submit Data
+                    type: object
                   message:
+                    description: ""
+                    example: success
                     type: string
                 required:
                   - code
                   - message
                   - data
+                title: Task Submit Response
+                type: object
               example:
                 code: 200
                 message: success

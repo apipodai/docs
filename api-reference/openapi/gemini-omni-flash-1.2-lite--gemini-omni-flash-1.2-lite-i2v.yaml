@@ -31,58 +31,59 @@ paths:
         content:
           application/json:
             schema:
-              type: object
-              title: Gemini Omni Flash 1.2 Lite Image to Video
+              description: ""
               properties:
                 model:
-                  type: string
-                  title: Model ID
                   description: Public APIPod model ID.
+                  title: Model ID
+                  type: string
                   const: gemini-omni-flash-1.2-lite-i2v
                 prompt:
-                  type: string
-                  title: Prompt
                   description: Required. Text description of the video, up to 50000 characters.
-                  minLength: 1
                   maxLength: 50000
+                  minLength: 1
+                  title: Prompt
+                  type: string
                 image_urls:
-                  type: array
-                  title: First / Last Frame
                   description: First frame image is required; an optional second image is used as
                     the last frame for first-to-last generation (up to 10
                     seconds). Each image up to 5MB.
+                  title: First / Last Frame
+                  type: array
                   items:
                     type: string
                 duration:
-                  type: integer
-                  title: Duration
+                  default: 3
                   description: Video duration in seconds, 3-15. First/last frame generation
                     supports up to 10 seconds.
-                  default: 3
-                  minimum: 3
                   maximum: 15
+                  minimum: 3
+                  title: Duration
+                  type: integer
                 aspect_ratio:
-                  type: string
-                  title: Aspect Ratio
+                  default: 16:9
                   description: Aspect ratio of the generated video.
                   enum:
                     - 16:9
                     - 9:16
-                  default: 16:9
-                resolution:
+                  title: Aspect Ratio
                   type: string
-                  title: Resolution
+                resolution:
+                  default: 360p
                   description: Output resolution.
                   enum:
                     - 360p
                     - 720p
                     - 1080p
                     - 4k
-                  default: 360p
+                  title: Resolution
+                  type: string
               required:
                 - model
                 - prompt
                 - image_urls
+              title: Gemini Omni Flash 1.2 Lite Image to Video
+              type: object
             example:
               model: gemini-omni-flash-1.2-lite-i2v
               prompt: Animate the subject with a slow camera push-in, natural motion, and soft
@@ -98,26 +99,38 @@ paths:
           content:
             application/json:
               schema:
-                type: object
-                title: Task Submit Response
                 description: Standard response for task submission
+                example:
+                  code: 200
+                  data:
+                    task_id: video-task-abc123
+                  message: success
                 properties:
                   code:
+                    description: ""
+                    example: 200
                     type: integer
                   data:
-                    type: object
-                    title: Task Submit Data
                     description: Data content for task submission
                     properties:
                       task_id:
-                        type: string
                         description: generatation task id
+                        example: video-task-abc123
+                        type: string
+                    required:
+                      - task_id
+                    title: Task Submit Data
+                    type: object
                   message:
+                    description: ""
+                    example: success
                     type: string
                 required:
                   - code
                   - message
                   - data
+                title: Task Submit Response
+                type: object
               example:
                 code: 200
                 message: success

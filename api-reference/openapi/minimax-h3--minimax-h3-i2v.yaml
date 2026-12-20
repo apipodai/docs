@@ -32,48 +32,62 @@ paths:
         content:
           application/json:
             schema:
-              type: object
-              title: MiniMax H3 Image to Video
+              description: ""
               properties:
                 model:
-                  type: string
-                  title: Model ID
                   description: Public APIPod model ID.
+                  title: Model ID
+                  type: string
                   const: minimax-h3-i2v
                 prompt:
-                  type: string
-                  title: Prompt
-                  minLength: 1
+                  description: ""
+                  enum: []
                   maxLength: 7000
+                  minLength: 1
+                  title: Prompt
+                  type: string
                 first_frame_image:
-                  type: string
+                  default: ""
+                  description: ""
+                  enum: []
+                  maxLength: null
+                  minLength: null
                   title: First Frame Image
-                  default: ""
-                last_frame_image:
                   type: string
-                  title: Last Frame Image
+                last_frame_image:
                   default: ""
+                  description: ""
+                  enum: []
+                  maxLength: null
+                  minLength: null
+                  title: Last Frame Image
+                  type: string
                 duration:
-                  type: integer
-                  title: Duration
+                  default: 0
                   description: "Duration of the generated video in seconds. Available values:
                     4-15."
-                  default: 0
-                  minimum: 4
+                  enum: []
                   maximum: 15
+                  minimum: 4
+                  title: Duration
+                  type: integer
                 resolution:
-                  type: string
-                  title: Resolution
+                  default: 2K
                   description: "Video resolution. Available values: 768P and 2K."
                   enum:
                     - 768P
                     - 2K
-                  default: 2K
+                  maxLength: null
+                  minLength: null
+                  title: Resolution
+                  type: string
               required:
                 - model
                 - prompt
                 - duration
                 - resolution
+              title: MiniMax H3 Image to Video
+              type: object
             example:
               model: minimax-h3-i2v
               prompt: Animate the subject with a slow camera push-in, natural motion, and soft
@@ -86,26 +100,38 @@ paths:
           content:
             application/json:
               schema:
-                type: object
-                title: Task Submit Response
                 description: Standard response for task submission
+                example:
+                  code: 200
+                  data:
+                    task_id: video-task-abc123
+                  message: success
                 properties:
                   code:
+                    description: ""
+                    example: 200
                     type: integer
                   data:
-                    type: object
-                    title: Task Submit Data
                     description: Data content for task submission
                     properties:
                       task_id:
-                        type: string
                         description: generatation task id
+                        example: video-task-abc123
+                        type: string
+                    required:
+                      - task_id
+                    title: Task Submit Data
+                    type: object
                   message:
+                    description: ""
+                    example: success
                     type: string
                 required:
                   - code
                   - message
                   - data
+                title: Task Submit Response
+                type: object
               example:
                 code: 200
                 message: success

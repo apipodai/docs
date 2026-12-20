@@ -5,8 +5,7 @@ info:
   description: Seedance 2.0 X 低价版参考生视频是 APIPod 中成本最低的 Seedance 2.0
     多模态路由，按次固定计费，与时长和参考素材长度无关。最多组合 9 张参考图、3 段视频与 3 段音频，生成 5–15 秒、720P
     的视频；音频需搭配至少一张图片或一段视频。由于上游没有独立的首尾帧字段，该档位不提供首尾帧图生视频。在 APIPod 中，公开模型 ID 为
-    seedance-2.0-x-r2v，支持图生视频；接受文本、图片、视频输入，并通过异步视频任务返回结果。当前 APIPod
-    模型目录将其标记为beta。
+    seedance-2.0-x-r2v，支持参考生视频；接受文本、图片、音频、视频输入，并通过异步视频任务返回结果。
 servers:
   - url: https://api.apipod.ai
     description: 生产环境
@@ -17,8 +16,7 @@ paths:
       description: Seedance 2.0 X 低价版参考生视频是 APIPod 中成本最低的 Seedance 2.0
         多模态路由，按次固定计费，与时长和参考素材长度无关。最多组合 9 张参考图、3 段视频与 3 段音频，生成 5–15 秒、720P
         的视频；音频需搭配至少一张图片或一段视频。由于上游没有独立的首尾帧字段，该档位不提供首尾帧图生视频。在 APIPod 中，公开模型 ID 为
-        seedance-2.0-x-r2v，支持图生视频；接受文本、图片、视频输入，并通过异步视频任务返回结果。当前 APIPod
-        模型目录将其标记为beta。
+        seedance-2.0-x-r2v，支持参考生视频；接受文本、图片、音频、视频输入，并通过异步视频任务返回结果。
       operationId: create-seedance-2-0-x-reference-to-video
       tags:
         - Seedance 2.0 X Reference to Video
@@ -29,42 +27,38 @@ paths:
         content:
           application/json:
             schema:
-              type: object
-              title: Seedance 2.0 X Reference to Video
+              description: ""
               properties:
                 model:
-                  type: string
-                  title: Model ID
                   description: APIPod 公开模型 ID。
+                  title: Model ID
+                  type: string
                   const: seedance-2.0-x-r2v
                 prompt:
-                  type: string
-                  title: Prompt
                   description: 生成或编辑指令。 最大字符串长度：30000。 最小字符串长度：1。
+                  title: Prompt
+                  type: string
                 image_urls:
-                  type: array
+                  description: 可公开访问的源图片或参考图 URL。
                   title: Image Urls
-                  description: 可公开访问的源图片或参考图 URL。 最多项目数：9。
+                  type: array
                   items:
                     type: string
-                    format: uri
                 video_urls:
-                  type: array
+                  description: 可公开访问的参考视频 URL。
                   title: Video Urls
-                  description: 可公开访问的参考视频 URL。 最多项目数：3。
-                  items:
-                    type: string
-                    format: uri
-                audio_urls:
                   type: array
-                  title: Audio Urls
-                  description: 可公开访问的参考音频 URL。 最多项目数：3。
                   items:
                     type: string
-                    format: uri
+                audio_urls:
+                  description: 可公开访问的参考音频 URL。
+                  items:
+                    type: string
+                  title: Audio Urls
+                  type: array
                 duration:
-                  type: integer
-                  title: Duration
+                  default: 5
+                  description: 视频时长，单位为秒。 最小值：5。 最大值：15。
                   enum:
                     - 5
                     - 6
@@ -77,19 +71,18 @@ paths:
                     - 13
                     - 14
                     - 15
-                  default: 5
-                  description: 视频时长，单位为秒。 最小值：5。 最大值：15。
+                  title: Duration
+                  type: integer
                 resolution:
-                  type: string
-                  title: Resolution
-                  enum:
-                    - 720p
                   default: 720p
                   description: 输出分辨率档位。
-                aspect_ratio:
+                  enum:
+                    - 720p
+                  title: Resolution
                   type: string
-                  title: Aspect Ratio
-                  description: 输出宽高比。
+                aspect_ratio:
+                  default: 16:9
+                  description: 输出宽高比。 最大字符串长度：null。 最小字符串长度：null。
                   enum:
                     - 16:9
                     - 9:16
@@ -97,10 +90,13 @@ paths:
                     - 3:4
                     - 1:1
                     - 21:9
-                  default: 16:9
+                  title: Aspect Ratio
+                  type: string
               required:
                 - model
                 - prompt
+              title: Seedance 2.0 X Reference to Video
+              type: object
             example:
               model: seedance-2.0-x-r2v
               prompt: A cinematic tracking shot through a rain-soaked neon street, realistic
@@ -120,28 +116,38 @@ paths:
           content:
             application/json:
               schema:
-                type: object
-                title: Task Submit Response
                 description: Standard response for task submission
+                example:
+                  code: 200
+                  data:
+                    task_id: video-task-abc123
+                  message: success
                 properties:
                   code:
-                    type: integer
                     description: HTTP 状态码。
+                    example: 200
+                    type: integer
                   data:
-                    type: object
-                    title: Task Submit Data
                     description: 响应数据。
                     properties:
                       task_id:
-                        type: string
                         description: 用于查询任务状态的 APIPod 任务 ID。
+                        example: video-task-abc123
+                        type: string
+                    required:
+                      - task_id
+                    title: Task Submit Data
+                    type: object
                   message:
-                    type: string
                     description: 响应消息。
+                    example: success
+                    type: string
                 required:
                   - code
                   - message
                   - data
+                title: Task Submit Response
+                type: object
               example:
                 code: 200
                 message: success

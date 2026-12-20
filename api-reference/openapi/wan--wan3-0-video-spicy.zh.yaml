@@ -50,12 +50,9 @@ paths:
                 role:
                   type: string
                   title: Role
-                  description: "Explicit interpretation of image_urls. reference_images: all
-                    images are treated as reference images regardless of count.
-                    first_last_frame: images are treated as the first frame plus
-                    an optional last frame (max 2; cannot be combined with
-                    reference videos or audios). When omitted, the scenario is
-                    inferred from the materials."
+                  description: 显式指定 image_urls 的解析方式：reference_images
+                    表示所有图片均按参考图处理；first_last_frame 表示按首帧加可选尾帧处理（最多 2
+                    张，不能与参考视频或音频混用）。省略时由系统根据素材自动推断。
                   enum:
                     - reference_images
                     - first_last_frame
@@ -86,8 +83,6 @@ paths:
                   title: Duration
                   description: 视频时长，单位为秒。 最小值：2。 最大值：30。
                   default: 5
-                  minimum: 2
-                  maximum: 30
                 resolution:
                   type: string
                   title: Resolution
@@ -117,7 +112,7 @@ paths:
                 prompt_extend:
                   type: boolean
                   title: Prompt Extend
-                  description: "是否由上游改写（扩写）提示词后再生成。不传则使用上游默认值（true）；设为 false 可让生成贴近字面提示词。"
+                  description: 是否启用智能提示词改写。
                 enable_safety_checker:
                   type: boolean
                   title: Safety Checker

@@ -2,12 +2,11 @@ openapi: 3.1.0
 info:
   title: Gemini Omni Flash 1.1 Lite Reference to Video API
   version: 1.0.0
-  description: Gemini Omni Flash 1.1 Lite R2V is the reference-to-video mode of
-    the Gemini Omni Flash 1.1 budget tier, fusing one to seven reference images
-    into a fixed 10-second clip with synchronized audio while keeping subject
-    consistency. In APIPod, the public model ID is
-    gemini-omni-flash-1.1-lite-r2v. It supports image-to-video, accepts text and
-    image inputs, and returns results through asynchronous video tasks.
+  description: Gemini Omni Flash 1.1 Lite fuses 1-7 reference images of
+    characters, products or scenes into a consistent 10-second 720P or 1080P
+    video with synchronized audio. In APIPod, the public model ID is
+    gemini-omni-flash-1.1-lite-r2v. It supports reference-to-video, accepts text
+    and image inputs, and returns results through asynchronous video tasks.
 servers:
   - url: https://api.apipod.ai
     description: Production
@@ -15,12 +14,12 @@ paths:
   /v1/videos/generations:
     post:
       summary: Create Generation Task
-      description: Gemini Omni Flash 1.1 Lite R2V is the reference-to-video mode of
-        the Gemini Omni Flash 1.1 budget tier, fusing one to seven reference
-        images into a fixed 10-second clip with synchronized audio while keeping
-        subject consistency. In APIPod, the public model ID is
-        gemini-omni-flash-1.1-lite-r2v. It supports image-to-video, accepts text
-        and image inputs, and returns results through asynchronous video tasks.
+      description: Gemini Omni Flash 1.1 Lite fuses 1-7 reference images of
+        characters, products or scenes into a consistent 10-second 720P or 1080P
+        video with synchronized audio. In APIPod, the public model ID is
+        gemini-omni-flash-1.1-lite-r2v. It supports reference-to-video, accepts
+        text and image inputs, and returns results through asynchronous video
+        tasks.
       operationId: create-gemini-omni-flash-1.1-lite-gemini-omni-flash-1.1-lite-r2v
       tags:
         - Gemini Omni Flash 1.1 Lite Reference to Video
@@ -31,57 +30,54 @@ paths:
         content:
           application/json:
             schema:
-              type: object
-              title: Gemini Omni Flash 1.1 Lite Reference to Video
+              description: ""
               properties:
                 model:
-                  type: string
-                  title: Model ID
                   description: Public APIPod model ID.
+                  title: Model ID
+                  type: string
                   const: gemini-omni-flash-1.1-lite-r2v
                 prompt:
-                  type: string
-                  title: Prompt
-                  description: Required. Text description of the video, up to 30000 characters.
+                  description: ""
                   maxLength: 30000
                   minLength: 1
+                  title: Prompt
+                  type: string
                 image_urls:
+                  description: ""
+                  title: Image Urls
                   type: array
-                  title: Reference Images
-                  description: 1-7 reference images (characters, products or scenes) fused into
-                    the video.
                   items:
                     type: string
-                  minItems: 1
-                  maxItems: 7
                 duration:
-                  type: integer
-                  title: Duration
-                  description: Video duration in seconds. Gemini Omni Flash 1.1 Lite always
-                    generates 10 second videos.
+                  default: 10
+                  description: ""
                   enum:
                     - 10
-                  default: 10
-                resolution:
-                  type: string
-                  title: Resolution
-                  description: Output resolution.
-                  enum:
-                    - 720p
-                    - 1080p
-                  default: 720p
+                  title: Duration
+                  type: integer
                 aspect_ratio:
-                  type: string
-                  title: Aspect Ratio
-                  description: Aspect ratio of the generated video.
+                  default: 16:9
+                  description: ""
                   enum:
                     - 16:9
                     - 9:16
-                  default: 16:9
+                  title: Aspect Ratio
+                  type: string
+                resolution:
+                  default: 720p
+                  description: ""
+                  enum:
+                    - 720p
+                    - 1080p
+                  title: Resolution
+                  type: string
               required:
                 - model
                 - prompt
                 - image_urls
+              title: Gemini Omni Flash 1.1 Lite R2V
+              type: object
             example:
               model: gemini-omni-flash-1.1-lite-r2v
               prompt: A cinematic tracking shot through a rain-soaked neon street, realistic
@@ -89,34 +85,46 @@ paths:
               image_urls:
                 - https://cdn.example.com/reference-1.jpg
               duration: 10
-              resolution: 720p
               aspect_ratio: 16:9
+              resolution: 720p
       responses:
         "200":
           description: Task accepted
           content:
             application/json:
               schema:
-                type: object
-                title: Task Submit Response
                 description: Standard response for task submission
+                example:
+                  code: 200
+                  data:
+                    task_id: video-task-abc123
+                  message: success
                 properties:
                   code:
+                    description: ""
+                    example: 200
                     type: integer
                   data:
-                    type: object
-                    title: Task Submit Data
                     description: Data content for task submission
                     properties:
                       task_id:
-                        type: string
                         description: generatation task id
+                        example: video-task-abc123
+                        type: string
+                    required:
+                      - task_id
+                    title: Task Submit Data
+                    type: object
                   message:
+                    description: ""
+                    example: success
                     type: string
                 required:
                   - code
                   - message
                   - data
+                title: Task Submit Response
+                type: object
               example:
                 code: 200
                 message: success
@@ -136,8 +144,8 @@ paths:
                 "https://cdn.example.com/reference-1.jpg"
               ],
               "duration": 10,
-              "resolution": "720p",
-              "aspect_ratio": "16:9"
+              "aspect_ratio": "16:9",
+              "resolution": "720p"
             }'
         - lang: Python
           label: Python
@@ -154,8 +162,8 @@ paths:
                 "https://cdn.example.com/reference-1.jpg"
               ],
               "duration": 10,
-              "resolution": "720p",
-              "aspect_ratio": "16:9"
+              "aspect_ratio": "16:9",
+              "resolution": "720p"
             }
 
 
@@ -196,8 +204,8 @@ paths:
                 "https://cdn.example.com/reference-1.jpg"
               ],
               "duration": 10,
-              "resolution": "720p",
-              "aspect_ratio": "16:9"
+              "aspect_ratio": "16:9",
+              "resolution": "720p"
             }`), &payload); err != nil {
                     panic(err)
                 }
@@ -240,8 +248,8 @@ paths:
                 "https://cdn.example.com/reference-1.jpg"
               ],
               "duration": 10,
-              "resolution": "720p",
-              "aspect_ratio": "16:9"
+              "aspect_ratio": "16:9",
+              "resolution": "720p"
             });
                 let response = Client::new()
                     .post("https://api.apipod.ai/v1/videos/generations")
@@ -272,8 +280,8 @@ paths:
                   "https://cdn.example.com/reference-1.jpg"
                 ],
                 "duration": 10,
-                "resolution": "720p",
-                "aspect_ratio": "16:9"
+                "aspect_ratio": "16:9",
+                "resolution": "720p"
               }
               ),
             });

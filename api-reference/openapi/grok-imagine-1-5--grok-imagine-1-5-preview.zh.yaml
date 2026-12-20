@@ -25,49 +25,53 @@ paths:
         content:
           application/json:
             schema:
-              type: object
-              title: Grok Imagine 1.5 Video Preview
+              description: ""
               properties:
                 model:
-                  type: string
-                  title: Model ID
                   description: APIPod 公开模型 ID。
+                  title: Model ID
+                  type: string
                   const: grok-imagine-1.5-preview
                 prompt:
-                  type: string
+                  description: 生成或编辑指令。 最大字符串长度：4000。 最小字符串长度：null。
+                  enum: []
                   title: Prompt
-                  description: 生成或编辑指令。 最大字符串长度：4000。
+                  type: string
                 image_url:
-                  type: string
-                  title: Image Url
                   default: ""
-                  description: 可公开访问的源图片 URL。
-                duration:
-                  type: integer
-                  title: Duration
-                  description: 视频时长，单位为秒。 最小值：1。 最大值：15。
-                  default: 10
-                resolution:
+                  description: 可公开访问的源图片 URL。 最大字符串长度：null。 最小字符串长度：null。
+                  enum: []
+                  title: Image Url
                   type: string
-                  title: Resolution
-                  description: 输出分辨率档位。
+                duration:
+                  default: 10
+                  description: 视频时长，单位为秒。 最小值：1。 最大值：15。
+                  enum: []
+                  title: Duration
+                  type: integer
+                resolution:
+                  default: 720p
+                  description: 输出分辨率档位。 最大字符串长度：null。 最小字符串长度：null。
                   enum:
                     - 480p
                     - 720p
-                  default: 720p
-                aspect_ratio:
+                  title: Resolution
                   type: string
-                  title: Aspect Ratio
-                  description: 输出宽高比。
+                aspect_ratio:
+                  default: 16:9
+                  description: 输出宽高比。 最大字符串长度：null。 最小字符串长度：null。
                   enum:
                     - 1:1
                     - 16:9
                     - 9:16
-                  default: 16:9
+                  title: Aspect Ratio
+                  type: string
               required:
                 - model
                 - prompt
                 - image_url
+              title: Grok Imagine 1.5 Video Preview
+              type: object
             example:
               model: grok-imagine-1.5-preview
               prompt: A cinematic tracking shot through a rain-soaked neon street, realistic
@@ -82,28 +86,38 @@ paths:
           content:
             application/json:
               schema:
-                type: object
-                title: Task Submit Response
                 description: Standard response for task submission
+                example:
+                  code: 200
+                  data:
+                    task_id: video-task-abc123
+                  message: success
                 properties:
                   code:
-                    type: integer
                     description: HTTP 状态码。
+                    example: 200
+                    type: integer
                   data:
-                    type: object
-                    title: Task Submit Data
                     description: 响应数据。
                     properties:
                       task_id:
-                        type: string
                         description: 用于查询任务状态的 APIPod 任务 ID。
+                        example: video-task-abc123
+                        type: string
+                    required:
+                      - task_id
+                    title: Task Submit Data
+                    type: object
                   message:
-                    type: string
                     description: 响应消息。
+                    example: success
+                    type: string
                 required:
                   - code
                   - message
                   - data
+                title: Task Submit Response
+                type: object
               example:
                 code: 200
                 message: success

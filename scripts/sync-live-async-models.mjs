@@ -76,17 +76,34 @@ function modelSlug(modelID) {
   if (modelID === "seedream-5.5-spicy-edit") return "seedream/5-5-spicy-image-to-image";
   if (modelID.startsWith("seedream-")) return `seedream/${modelID.replaceAll(".", "-")}`;
   if (modelID.startsWith("nano-banana-")) return `nano-banana/${modelID}`;
+  if (modelID === "wan2.7-image-spicy") return "wan/2-7-spicy-text-to-image";
+  if (modelID === "wan2.7-image-spicy-edit") return "wan/2-7-spicy-image-to-image";
+  if (modelID === "wan2.7-image-pro-spicy") return "wan/2-7-spicy-text-to-image-pro";
+  if (modelID === "wan2.7-image-pro-spicy-edit") return "wan/2-7-spicy-image-to-image-pro";
   if (modelID.startsWith("wan2.7-")) return `wan/${modelID.replaceAll(".", "-")}`;
   if (modelID.startsWith("wan3.0-")) return `wan/${modelID.replaceAll(".", "-")}`;
   if (modelID.startsWith("veo3-1-")) return `veo/${modelID.replace("veo3-1", "3-1").replaceAll(".", "-")}`;
   if (modelID === "seedance-2.0-x-i2v") return "seedance/2-0-x-image-to-video";
   if (modelID === "seedance-2.5-x-i2v") return "seedance/2-5-x-image-to-video";
+  if (modelID === "seedance-2.5-spicy-draft") return "seedance/2-5-spicy-draft";
   if (modelID === "seedance-2.5-flash-lite-t2v") return "seedance/2-5-flash-lite-text-to-video";
   if (modelID === "seedance-2.5-flash-lite-i2v") return "seedance/2-5-flash-lite-image-to-video";
   if (modelID === "seedance-2.5-flash-lite-r2v") return "seedance/2-5-flash-lite-reference-to-video";
   if (modelID === "seedance-2.5-flash-lite-edit") return "seedance/2-5-flash-lite-video-edit";
   if (modelID === "seedance-2.5-flash-lite-extend") return "seedance/2-5-flash-lite-video-extend";
+  if (modelID === "seedance-2.6-t2v") return "seedance/2-6-text-to-video";
+  if (modelID === "seedance-2.6-i2v") return "seedance/2-6-image-to-video";
+  if (modelID === "seedance-2.6-r2v") return "seedance/2-6-reference-to-video";
+  if (modelID === "seedance-2.6-edit") return "seedance/2-6-video-edit";
+  if (modelID === "seedance-2.6-extend") return "seedance/2-6-video-extend";
+  if (modelID === "seedance-2.6-spicy-t2v") return "seedance/2-6-spicy-text-to-video";
+  if (modelID === "seedance-2.6-spicy-i2v") return "seedance/2-6-spicy-image-to-video";
+  if (modelID === "seedance-2.6-spicy-r2v") return "seedance/2-6-spicy-reference-to-video";
+  if (modelID === "seedance-2.6-spicy-edit") return "seedance/2-6-spicy-video-edit";
+  if (modelID === "seedance-2.6-spicy-extend") return "seedance/2-6-spicy-video-extend";
   if (modelID.startsWith("seedance-") || modelID.startsWith("doubao-seedance-")) return `seedance/${modelID.replaceAll(".", "-")}`;
+  if (modelID.startsWith("magi-2-lite-")) return `magi-2-lite/${modelID}`;
+  if (modelID.startsWith("magi-2-")) return `magi-2/${modelID}`;
   if (modelID.startsWith("muse-video-2-")) return `muse-video-2/${modelID}`;
   if (modelID.startsWith("pixverse-v7-")) return `pixverse-v7/${modelID}`;
   if (modelID.startsWith("happywan-prime-lite-")) return `happywan-prime-lite/${modelID}`;
@@ -422,8 +439,8 @@ function familyDescription(modelID, language) {
 
   if (modelID.startsWith("seedance-") || modelID.startsWith("doubao-seedance-")) {
     const normalized = modelID.replace(/^doubao-/, "");
-    // Seedance 2.5 与 2.0-x 直接使用线上数据库精写的双语描述，避免落入旧 1.0 Lite 兜底文案。
-    if (normalized.startsWith("seedance-2.5") || normalized.startsWith("seedance-2.0-x")) {
+    // Seedance 2.5、2.6 与 2.0-x 直接使用线上数据库精写的双语描述，避免落入旧 1.0 Lite 兜底文案。
+    if (normalized.startsWith("seedance-2.5") || normalized.startsWith("seedance-2.6") || normalized.startsWith("seedance-2.0-x")) {
       return "";
     }
     const mode = normalized.includes("-r2v") ? "r2v" : normalized.includes("-i2v") ? "i2v" : "t2v";
@@ -499,6 +516,10 @@ function familyDescription(modelID, language) {
     return zh
       ? "Kling 2.6 Motion Control 是可灵的动作控制模型，将参考视频中的动作和时序迁移到参考图片中的人物或主体，并可按请求保留参考视频音频。"
       : "Kling 2.6 Motion Control transfers motion and timing from a reference video to a character or subject in a reference image, with optional preservation of the reference video's audio.";
+  }
+
+  if (modelID.startsWith("wan2.7-image")) {
+    return "";
   }
 
   if (modelID.startsWith("wan2.7-") || modelID.startsWith("wan3.0-")) {
@@ -588,7 +609,10 @@ for (const model of missing) {
 
 for (const page of manifest.pages.filter((item) => item.schema && !item.handwritten && !item.slug.startsWith("query-") && inSyncScope(item.modelId))) {
   const model = catalog.get(page.modelId);
-  if (!model) throw new Error(`Model metadata missing for documented model: ${page.modelId || page.slug}`);
+  if (!model) {
+    console.warn(`Skipping offline/unlisted model metadata refresh: ${page.modelId || page.slug}`);
+    continue;
+  }
   const zhModel = catalogZh.get(page.modelId) || model;
   page.classifications = model.classifications;
   page.modelInfo = {
@@ -608,18 +632,23 @@ for (const page of manifest.pages.filter((item) => item.schema && !item.handwrit
 }
 
 const refreshPages = manifest.pages.filter((page) => page.schema && !page.handwritten && !page.slug.startsWith("query-") && inSyncScope(page.modelId || legacyModelIDs[page.slug]));
+let refreshedCount = 0;
 for (const page of refreshPages) {
   const modelID = page.modelId || legacyModelIDs[page.slug];
   const model = catalog.get(modelID);
-  if (!model) throw new Error(`Previously documented async model is no longer public: ${modelID}`);
+  if (!model) {
+    console.warn(`Skipping offline/unlisted model schema refresh: ${modelID}`);
+    continue;
+  }
   const schema = await getJSON(`/public/schemas/${encodeURIComponent(model.model_id)}`);
   const source = schema.data;
   if (!source?.openapi || !source?.paths) throw new Error(`Schema missing for ${model.model_id}`);
   page.source = `localhost:8080/public/schemas/${model.model_id}`;
   await fs.writeFile(sourceSnapshotPath(page.slug), `${JSON.stringify(source, null, 2)}\n`);
+  refreshedCount += 1;
 }
 
 manifest.generatedAt = new Date().toISOString();
 manifest.publicPageCount = manifest.pages.length;
 await fs.writeFile(manifestPath, `${JSON.stringify(manifest, null, 2)}\n`);
-console.log(`Fetched ${catalog.size} public async models; refreshed ${refreshPages.length} schemas and added ${missing.length} models.`);
+console.log(`Fetched ${catalog.size} public async models; refreshed ${refreshedCount}/${refreshPages.length} schemas and added ${missing.length} models.`);

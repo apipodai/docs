@@ -2,7 +2,12 @@ openapi: 3.1.0
 info:
   title: Genjutsu Motion Transfer API
   version: 1.0.0
-  description: Higgsfield Genjutsu Motion Transfer transfers movement, choreography, and camera motion from a 1-30s source MP4 video onto characters from 1-10 reference images. In APIPod, the public model ID is genjutsu-1.0-motion-transfer.
+  description: Higgsfield Genjutsu Motion Transfer extracts movement,
+    choreography, and camera motion from a 1-30s source MP4 video and transfers
+    it onto characters from 1-10 reference images at 480p, 720p, or 1080p. In
+    APIPod, the public model ID is genjutsu-1.0-motion-transfer. It supports
+    video-to-video, accepts video, image and text inputs, and returns results
+    through asynchronous video tasks.
 servers:
   - url: https://api.apipod.ai
     description: Production
@@ -10,7 +15,13 @@ paths:
   /v1/videos/generations:
     post:
       summary: Create Generation Task
-      description: Transfer motion from 1 source MP4 video (1-30s) onto 1-10 reference images. Output duration and aspect ratio follow the source video; billed at a 4-second minimum. Public model ID is genjutsu-1.0-motion-transfer.
+      description: Higgsfield Genjutsu Motion Transfer extracts movement,
+        choreography, and camera motion from a 1-30s source MP4 video and
+        transfers it onto characters from 1-10 reference images at 480p, 720p,
+        or 1080p. In APIPod, the public model ID is
+        genjutsu-1.0-motion-transfer. It supports video-to-video, accepts video,
+        image and text inputs, and returns results through asynchronous video
+        tasks.
       operationId: create-genjutsu-genjutsu-1-0-motion-transfer
       tags:
         - Genjutsu Motion Transfer
@@ -21,61 +32,60 @@ paths:
         content:
           application/json:
             schema:
-              type: object
-              title: Genjutsu Motion Transfer
+              description: Higgsfield Genjutsu Motion Transfer transfers the movement,
+                choreography, and camera motion from a 1-30s source MP4 video
+                onto characters from 1-10 reference images. Output duration and
+                aspect ratio follow the source video.
               properties:
                 model:
-                  type: string
-                  title: Model ID
                   description: Public APIPod model ID.
+                  title: Model ID
+                  type: string
                   const: genjutsu-1.0-motion-transfer
-                video_urls:
-                  type: array
-                  title: Source Video
-                  description: Required. Exactly 1 public HTTPS MP4 video URL (1-30s). Output duration and aspect ratio follow this video.
-                  items:
-                    type: string
-                    description: Public HTTPS MP4 video URL.
-                  minItems: 1
-                  maxItems: 1
-                image_urls:
-                  type: array
-                  title: Reference Images
-                  description: Required. 1-10 public HTTPS reference image URLs of the target character, outfit, or scene.
-                  items:
-                    type: string
-                    description: Public HTTPS image URL.
-                  minItems: 1
-                  maxItems: 10
                 prompt:
-                  type: string
-                  title: Prompt
-                  description: Optional text direction up to 5000 characters. Reference assets with @video_1 and @image_1.
+                  description: Optional text direction up to 5000 characters. You may omit it or
+                    reference assets with @video_1 and @image_1.
                   maxLength: 5000
-                resolution:
+                  title: Prompt (Optional)
                   type: string
-                  title: Resolution
-                  description: Output resolution (480p, 720p, or 1080p; default 720p).
+                video_urls:
+                  description: Required. Exactly 1 public HTTPS MP4 video URL (1-30s). Output
+                    duration and aspect ratio follow this video (billed at a
+                    4-second minimum).
+                  items:
+                    type: string
+                  title: Source Video
+                  type: array
+                image_urls:
+                  description: Required. 1-10 public HTTPS reference image URLs of the target
+                    character, outfit, or scene.
+                  items:
+                    type: string
+                  title: Reference Images
+                  type: array
+                resolution:
+                  default: 720p
+                  description: Output video resolution (480p, 720p, or 1080p; default 720p).
                   enum:
                     - 480p
                     - 720p
                     - 1080p
-                  default: 720p
-                callback_url:
+                  title: Resolution
                   type: string
-                  title: Callback URL
-                  description: Optional webhook URL to receive task completion notifications.
               required:
                 - model
                 - video_urls
                 - image_urls
+              title: Genjutsu Motion Transfer
+              type: object
             example:
               model: genjutsu-1.0-motion-transfer
+              prompt: A cinematic tracking shot through a rain-soaked neon street, realistic
+                motion, synchronized ambient sound.
               video_urls:
-                - https://cdn.example.com/source-dance.mp4
+                - https://cdn.example.com/reference.mp4
               image_urls:
-                - https://cdn.example.com/character-ref.png
-              prompt: Transfer the dance choreography from @video_1 onto the character in @image_1.
+                - https://cdn.example.com/reference-1.jpg
               resolution: 720p
       responses:
         "200":
@@ -83,23 +93,38 @@ paths:
           content:
             application/json:
               schema:
-                type: object
-                title: Task Submit Response
+                description: Standard response for task submission
+                example:
+                  code: 200
+                  data:
+                    task_id: video-task-abc123
+                  message: success
                 properties:
                   code:
+                    description: ""
+                    example: 200
                     type: integer
                   data:
-                    type: object
+                    description: Data content for task submission
                     properties:
                       task_id:
-                        type: string
                         description: generation task id
+                        example: video-task-abc123
+                        type: string
+                    required:
+                      - task_id
+                    title: Task Submit Data
+                    type: object
                   message:
+                    description: ""
+                    example: success
                     type: string
                 required:
                   - code
                   - message
                   - data
+                title: Task Submit Response
+                type: object
               example:
                 code: 200
                 message: success
@@ -114,16 +139,35 @@ paths:
               -H "Content-Type: application/json" \
               -d '{
               "model": "genjutsu-1.0-motion-transfer",
-              "video_urls": ["https://cdn.example.com/source-dance.mp4"],
-              "image_urls": ["https://cdn.example.com/character-ref.png"],
-              "prompt": "Transfer the dance choreography from @video_1 onto the character in @image_1.",
+              "prompt": "A cinematic tracking shot through a rain-soaked neon street, realistic motion, synchronized ambient sound.",
+              "video_urls": [
+                "https://cdn.example.com/reference.mp4"
+              ],
+              "image_urls": [
+                "https://cdn.example.com/reference-1.jpg"
+              ],
               "resolution": "720p"
             }'
         - lang: Python
           label: Python
           source: >-
             import os
+
             import requests
+
+
+            payload = {
+              "model": "genjutsu-1.0-motion-transfer",
+              "prompt": "A cinematic tracking shot through a rain-soaked neon street, realistic motion, synchronized ambient sound.",
+              "video_urls": [
+                "https://cdn.example.com/reference.mp4"
+              ],
+              "image_urls": [
+                "https://cdn.example.com/reference-1.jpg"
+              ],
+              "resolution": "720p"
+            }
+
 
             response = requests.post(
                 "https://api.apipod.ai/v1/videos/generations",
@@ -131,38 +175,127 @@ paths:
                     "Authorization": f"Bearer {os.environ['APIPOD_API_KEY']}",
                     "Content-Type": "application/json",
                 },
-                json={
-                    "model": "genjutsu-1.0-motion-transfer",
-                    "video_urls": ["https://cdn.example.com/source-dance.mp4"],
-                    "image_urls": ["https://cdn.example.com/character-ref.png"],
-                    "prompt": "Transfer the dance choreography from @video_1 onto the character in @image_1.",
-                    "resolution": "720p",
-                },
+                json=payload,
                 timeout=60,
             )
+
             response.raise_for_status()
+
             print(response.json())
-        - lang: JavaScript
-          label: Node.js
+        - lang: Go
+          label: Go
           source: >-
-            const response = await fetch("https://api.apipod.ai/v1/videos/generations", {
+            package main
+
+
+            import (
+                "bytes"
+                "encoding/json"
+                "fmt"
+                "net/http"
+                "os"
+            )
+
+
+            func main() {
+                payload := map[string]any{}
+                if err := json.Unmarshal([]byte(`{
+              "model": "genjutsu-1.0-motion-transfer",
+              "prompt": "A cinematic tracking shot through a rain-soaked neon street, realistic motion, synchronized ambient sound.",
+              "video_urls": [
+                "https://cdn.example.com/reference.mp4"
+              ],
+              "image_urls": [
+                "https://cdn.example.com/reference-1.jpg"
+              ],
+              "resolution": "720p"
+            }`), &payload); err != nil {
+                    panic(err)
+                }
+                body, err := json.Marshal(payload)
+                if err != nil {
+                    panic(err)
+                }
+
+                req, err := http.NewRequest(http.MethodPost, "https://api.apipod.ai/v1/videos/generations", bytes.NewReader(body))
+                if err != nil {
+                    panic(err)
+                }
+                req.Header.Set("Authorization", "Bearer "+os.Getenv("APIPOD_API_KEY"))
+                req.Header.Set("Content-Type", "application/json")
+
+                resp, err := http.DefaultClient.Do(req)
+                if err != nil {
+                    panic(err)
+                }
+                defer resp.Body.Close()
+                fmt.Println(resp.Status)
+            }
+        - lang: Rust
+          label: Rust
+          source: >-
+            use reqwest::Client;
+
+            use serde_json::json;
+
+            use std::env;
+
+
+            #[tokio::main]
+
+            async fn main() -> Result<(), Box<dyn std::error::Error>> {
+                let payload = json!({
+              "model": "genjutsu-1.0-motion-transfer",
+              "prompt": "A cinematic tracking shot through a rain-soaked neon street, realistic motion, synchronized ambient sound.",
+              "video_urls": [
+                "https://cdn.example.com/reference.mp4"
+              ],
+              "image_urls": [
+                "https://cdn.example.com/reference-1.jpg"
+              ],
+              "resolution": "720p"
+            });
+                let response = Client::new()
+                    .post("https://api.apipod.ai/v1/videos/generations")
+                    .bearer_auth(env::var("APIPOD_API_KEY")?)
+                    .json(&payload)
+                    .send()
+                    .await?
+                    .error_for_status()?;
+
+                println!("{}", response.text().await?);
+                Ok(())
+            }
+        - lang: JavaScript
+          label: JavaScript
+          source: >-
+            const response = await
+            fetch("https://api.apipod.ai/v1/videos/generations", {
               method: "POST",
               headers: {
                 Authorization: `Bearer ${process.env.APIPOD_API_KEY}`,
                 "Content-Type": "application/json",
               },
-              body: JSON.stringify({
-                model: "genjutsu-1.0-motion-transfer",
-                video_urls: ["https://cdn.example.com/source-dance.mp4"],
-                image_urls: ["https://cdn.example.com/character-ref.png"],
-                prompt: "Transfer the dance choreography from @video_1 onto the character in @image_1.",
-                resolution: "720p",
-              }),
+              body: JSON.stringify(
+              {
+                "model": "genjutsu-1.0-motion-transfer",
+                "prompt": "A cinematic tracking shot through a rain-soaked neon street, realistic motion, synchronized ambient sound.",
+                "video_urls": [
+                  "https://cdn.example.com/reference.mp4"
+                ],
+                "image_urls": [
+                  "https://cdn.example.com/reference-1.jpg"
+                ],
+                "resolution": "720p"
+              }
+              ),
             });
+
 
             if (!response.ok) {
               throw new Error(`APIPod request failed: ${response.status} ${await response.text()}`);
             }
+
 
             console.log(await response.json());
 components:

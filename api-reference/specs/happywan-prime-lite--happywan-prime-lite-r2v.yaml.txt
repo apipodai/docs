@@ -2,6 +2,7 @@
   "components": {
     "schemas": {
       "Input": {
+        "description": "Value-priced accelerated HappyWan Prime Reference-to-Video API fusing up to 50 images, 10 videos, and 10 audios into 10-45s clips with native audio.",
         "properties": {
           "aspect_ratio": {
             "default": "16:9",
@@ -15,116 +16,112 @@
               "21:9",
               "adaptive"
             ],
+            "title": "Aspect Ratio",
             "type": "string",
             "x-apipod-ui": {
-              "order": 8,
-              "widget": "select"
+              "component": "select"
             }
           },
           "audio_urls": {
             "description": "Up to 10 public HTTP(S) reference audio URLs (each <= 10s; requires at least 1 image or video).",
+            "enum": [],
             "items": {
-              "format": "uri",
               "type": "string"
             },
             "maxItems": 10,
+            "title": "Reference Audios",
             "type": "array",
             "x-apipod-ui": {
-              "order": 4,
-              "widget": "audio-upload"
-            }
-          },
-          "callback_url": {
-            "description": "Optional webhook callback URL.",
-            "format": "uri",
-            "type": "string",
-            "x-apipod-ui": {
-              "advanced": true,
-              "order": 9,
-              "widget": "input"
+              "component": "audio-upload",
+              "maxCount": 10
             }
           },
           "duration": {
             "default": 10,
             "description": "Duration in seconds (10-45).",
+            "enum": [],
             "maximum": 45,
             "minimum": 10,
+            "title": "Duration",
             "type": "integer",
             "x-apipod-ui": {
-              "order": 7,
-              "widget": "slider"
+              "component": "slider"
             }
           },
           "image_urls": {
+            "default": "",
             "description": "Up to 50 public HTTP(S) reference image URLs.",
+            "enum": [],
             "items": {
-              "format": "uri",
               "type": "string"
             },
             "maxItems": 50,
+            "title": "Reference Images",
             "type": "array",
             "x-apipod-ui": {
-              "order": 2,
-              "widget": "image-upload"
+              "component": "image-upload",
+              "maxCount": 50
             }
           },
           "model": {
-            "default": "happywan-prime-lite-r2v",
-            "enum": [
-              "happywan-prime-lite-r2v"
-            ],
+            "description": "模型标识符",
+            "title": "Model ID",
             "type": "string",
             "x-apipod-ui": {
-              "hidden": true
+              "component": "hidden",
+              "value": "{modelId}"
             }
           },
           "negative_prompt": {
+            "default": "",
             "description": "Optional elements to avoid in the generated video.",
+            "enum": [],
             "maxLength": 2500,
+            "minLength": 1,
+            "title": "Negative Prompt",
             "type": "string",
             "x-apipod-ui": {
-              "advanced": true,
-              "order": 5,
-              "rows": 2,
-              "widget": "textarea"
+              "component": "textarea"
             }
           },
           "prompt": {
-            "description": "Prompt referencing your uploaded images, video, and audio assets.",
+            "default": "",
+            "description": "Prompt referencing your uploaded images, videos, and audio assets.",
+            "enum": [],
             "maxLength": 25000,
             "minLength": 1,
+            "title": "Prompt",
             "type": "string",
             "x-apipod-ui": {
-              "order": 1,
-              "rows": 4,
-              "widget": "textarea"
+              "component": "textarea"
             }
           },
           "resolution": {
             "default": "720p",
-            "description": "Output video resolution ($0.042/s at 480p, $0.084/s at 720p, $0.168/s at 1080p).",
+            "description": "Output video resolution",
             "enum": [
               "480p",
               "720p",
               "1080p"
             ],
+            "title": "Resolution",
             "type": "string",
             "x-apipod-ui": {
-              "order": 6,
-              "widget": "select"
+              "component": "select"
             }
           },
           "video_urls": {
-            "description": "Up to 1 public HTTP(S) reference video URL (no extra input-video surcharge).",
+            "description": "Up to 10 public HTTP(S) reference video URLs (no extra input-video surcharge).",
+            "enum": [],
             "items": {
-              "format": "uri",
               "type": "string"
             },
-            "maxItems": 1,
+            "maxItems": 10,
+            "title": "Reference Videos",
             "type": "array",
             "x-apipod-ui": {
-              "order": 3,
-              "widget": "video-upload"
+              "component": "video-upload",
+              "maxCount": 10
             }
           }
         },
@@ -132,31 +129,161 @@
           "model",
           "prompt"
         ],
-        "type": "object"
+        "title": "HappyWan Prime Lite Reference to Video",
+        "type": "object",
+        "x-apipod-order-properties": [
+          "model",
+          "prompt",
+          "negative_prompt",
+          "image_urls",
+          "video_urls",
+          "audio_urls",
+          "duration",
+          "resolution",
+          "aspect_ratio"
+        ]
+      },
+      "Output": {
+        "description": "Response from HappyWan Prime Lite Reference to Video",
+        "example": {},
+        "properties": {},
+        "title": "HappyWan Prime Lite Reference to Video Response",
+        "type": "object",
+        "x-apipod-display": {
+          "component": "video",
+          "streaming": false
+        }
       },
       "SubmitResponse": {
-        "properties": {
+        "description": "Standard response for task submission",
+        "example": {
+          "code": 200,
           "data": {
+            "task_id": "video-task-abc123"
+          },
+          "message": "success"
+        },
+        "properties": {
+          "code": {
+            "description": "",
+            "example": 200,
+            "type": "integer"
+          },
+          "data": {
+            "description": "Data content for task submission",
             "properties": {
               "task_id": {
+                "description": "generation task id",
+                "example": "video-task-abc123",
                 "type": "string"
               }
             },
+            "required": [
+              "task_id"
+            ],
+            "title": "Task Submit Data",
             "type": "object"
+          },
+          "message": {
+            "description": "",
+            "example": "success",
+            "type": "string"
           }
         },
+        "required": [
+          "code",
+          "message",
+          "data"
+        ],
+        "title": "Task Submit Response",
+        "type": "object"
+      },
+      "TaskStatusResponse": {
+        "description": "Standard response for task status polling",
+        "example": {
+          "code": 200,
+          "data": {
+            "completed_at": 1764559663,
+            "result": [
+              "https://s.apipod.ai/videos/2025/12/01/xxx.mp4"
+            ],
+            "status": "completed",
+            "task_id": "video-task-abc123"
+          },
+          "message": "success"
+        },
+        "properties": {
+          "code": {
+            "description": "",
+            "example": 200,
+            "type": "integer"
+          },
+          "data": {
+            "description": "Data content for task status",
+            "properties": {
+              "completed_at": {
+                "description": "completed timestamp",
+                "example": 1764559663,
+                "type": "integer"
+              },
+              "result": {
+                "description": "generated video url list",
+                "items": {
+                  "description": "video url",
+                  "example": "https://s.apipod.ai/videos/2025/12/01/xxx.mp4",
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "status": {
+                "description": "task status",
+                "enum": [
+                  "pending",
+                  "processing",
+                  "completed",
+                  "failed"
+                ],
+                "example": "completed",
+                "type": "string"
+              },
+              "task_id": {
+                "description": "generation task id",
+                "example": "video-task-abc123",
+                "type": "string"
+              }
+            },
+            "required": [
+              "task_id",
+              "status"
+            ],
+            "title": "Task Status Data",
+            "type": "object"
+          },
+          "message": {
+            "description": "",
+            "example": "success",
+            "type": "string"
+          }
+        },
+        "required": [
+          "code",
+          "message",
+          "data"
+        ],
+        "title": "Task Status Response",
         "type": "object"
       }
     },
     "securitySchemes": {
-      "apiKeyAuth": {
+      "httpAuth": {
+        "description": "Bearer Token",
         "scheme": "bearer",
         "type": "http"
       }
     }
   },
   "info": {
-    "description": "Value-priced accelerated HappyWan Prime Reference-to-Video API fusing up to 50 images, 1 video, and 10 audios into 10-45s clips with native audio.",
+    "description": "Value-priced accelerated HappyWan Prime Reference-to-Video API fusing up to 50 images, 10 videos, and 10 audios into 10-45s clips with native audio.",
     "title": "HappyWan Prime Lite Reference to Video",
     "version": "1.0.0",
     "x-apipod-metadata": {
@@ -194,10 +321,10 @@
         },
         "security": [
           {
-            "apiKeyAuth": []
+            "httpAuth": []
           }
         ],
-        "summary": "Create HappyWan Prime Lite Reference-to-Video Task",
+        "summary": "HappyWan Prime Lite Reference to Video",
         "x-apipod-async": {
           "polling": {
             "completedValues": [
@@ -207,15 +334,97 @@
               "failed",
               "error"
             ],
-            "interval": 5000,
-            "maxAttempts": 600,
+            "interval": 3000,
+            "maxAttempts": 900,
             "outputField": "data.result",
             "statusField": "data.status"
           },
-          "statusEndpoint": "/v1/videos/tasks/{task_id}",
+          "statusMethod": "GET",
+          "statusPath": "/v1/videos/status/{task_id}",
+          "statusResponseFields": [
+            {
+              "description": "generation task id",
+              "example": "video-task-abc123",
+              "name": "task_id",
+              "required": true,
+              "type": "string"
+            },
+            {
+              "description": "task status",
+              "enumValues": [
+                "pending",
+                "processing",
+                "completed",
+                "failed"
+              ],
+              "example": "completed",
+              "name": "status",
+              "required": true,
+              "type": "string"
+            },
+            {
+              "description": "generated video url list",
+              "items": {
+                "description": "video url",
+                "example": "https://s.apipod.ai/videos/2025/12/01/xxx.mp4",
+                "name": "url",
+                "type": "string"
+              },
+              "name": "result",
+              "type": "array"
+            },
+            {
+              "description": "completed timestamp",
+              "example": 1764559663,
+              "name": "completed_at",
+              "type": "integer"
+            }
+          ],
+          "submitResponseFields": [
+            {
+              "description": "generation task id",
+              "example": "video-task-abc123",
+              "name": "task_id",
+              "required": true,
+              "type": "string"
+            }
+          ],
           "taskIdField": "data.task_id"
         },
         "x-apipod-mode": "async"
+      }
+    },
+    "/v1/videos/status/{task_id}": {
+      "get": {
+        "parameters": [
+          {
+            "in": "path",
+            "name": "task_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TaskStatusResponse"
+                }
+              }
+            },
+            "description": "Task status"
+          }
+        },
+        "security": [
+          {
+            "httpAuth": []
+          }
+        ],
+        "summary": "HappyWan Prime Lite Reference to Video Task Status",
+        "x-apipod-mode": "async-status"
       }
     }
   }

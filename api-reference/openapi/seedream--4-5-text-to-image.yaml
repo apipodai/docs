@@ -5,7 +5,8 @@ info:
   description: Seedream 4.5 is ByteDance's text-to-image model for prompt-faithful
     composition, detailed visual styles, and text rendering. In APIPod, the
     public model ID is seedream-v4.5. It supports text-to-image, accepts text
-    inputs, and returns results through asynchronous image tasks.
+    inputs, and returns results through asynchronous image tasks. The current
+    APIPod model catalog marks it as offline.
 servers:
   - url: https://api.apipod.ai
     description: Production
@@ -16,7 +17,8 @@ paths:
       description: Seedream 4.5 is ByteDance's text-to-image model for prompt-faithful
         composition, detailed visual styles, and text rendering. In APIPod, the
         public model ID is seedream-v4.5. It supports text-to-image, accepts
-        text inputs, and returns results through asynchronous image tasks.
+        text inputs, and returns results through asynchronous image tasks. The
+        current APIPod model catalog marks it as offline.
       operationId: create-seedream-4-5-text-to-image
       tags:
         - Seedream V4.5 Text to Image
@@ -27,30 +29,32 @@ paths:
         content:
           application/json:
             schema:
-              type: object
-              title: Seedream V4.5
+              description: ""
               properties:
                 model:
-                  type: string
-                  title: Model ID
                   description: Public APIPod model ID.
+                  title: Model ID
+                  type: string
                   const: seedream-v4.5
                 prompt:
-                  type: string
-                  title: Prompt
                   description: Describe the content of the image to be generated.
+                  enum: []
                   maxLength: 4000
-                quality:
+                  minLength: null
+                  title: Prompt
                   type: string
-                  title: Quality
+                quality:
+                  default: 2K
                   description: Output image resolution.
                   enum:
                     - 2K
                     - 4K
-                  default: 2K
-                aspect_ratio:
+                  maxLength: null
+                  minLength: null
+                  title: Quality
                   type: string
-                  title: Aspect Ratio
+                aspect_ratio:
+                  default: 1:1
                   description: The generated image's width and height aspect ratio.
                   enum:
                     - 1:1
@@ -61,15 +65,23 @@ paths:
                     - 16:9
                     - 9:16
                     - 21:9
-                  default: 1:1
-                callback_url:
+                  maxLength: null
+                  minLength: null
+                  title: Aspect Ratio
                   type: string
-                  title: Callback URL
-                  description: CallBack Notification URL.
+                callback_url:
                   default: ""
+                  description: CallBack Notification URL.
+                  enum: []
+                  maxLength: null
+                  minLength: null
+                  title: Callback URL
+                  type: string
               required:
                 - model
                 - prompt
+              title: Seedream V4.5
+              type: object
             example:
               model: seedream-v4.5
               prompt: A premium product photograph on a dark studio set, precise typography,
@@ -82,26 +94,38 @@ paths:
           content:
             application/json:
               schema:
-                type: object
-                title: Task Submit Response
                 description: Standard response for task submission
+                example:
+                  code: 200
+                  data:
+                    task_id: ea481e2e-4900-4f68-bf6b-f32416ff10b3
+                  message: success
                 properties:
                   code:
+                    description: ""
+                    example: 200
                     type: integer
                   data:
-                    type: object
-                    title: Task Submit Data
                     description: Data content for task submission
                     properties:
                       task_id:
-                        type: string
                         description: generatation task id
+                        example: ea481e2e-4900-4f68-bf6b-f32416ff10b3
+                        type: string
+                    required:
+                      - task_id
+                    title: Task Submit Data
+                    type: object
                   message:
+                    description: ""
+                    example: success
                     type: string
                 required:
                   - code
                   - message
                   - data
+                title: Task Submit Response
+                type: object
               example:
                 code: 200
                 message: success

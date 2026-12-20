@@ -2,17 +2,16 @@ openapi: 3.1.0
 info:
   title: Nano Banana 3 API
   version: 1.0.0
-  description: Nano Banana 3 is Google DeepMind's next-generation image generation
-    and precision editing model (gemini-nano-banana-3). In APIPod, the public
-    model ID is nano-banana-3 and maps directly to Google's native
-    generateContent protocol. It supports 1K, 2K, 4K, and 8K outputs across 14
-    aspect ratios (512px is not supported), native RGBA transparent PNGs,
-    single-call 3-6 full-canvas layer decomposition, single/multi-object and
-    visual-markup segmentation, promptable dense visual perception, editable
+  description: Nano Banana 3 (gemini-nano-banana-3) supports 1K/2K/4K/8K output
+    across 14 aspect ratios, native RGBA transparent PNG generation and
+    alpha-preserving editing, single-call 3-6 full-canvas layer decomposition,
+    object & visual-markup segmentation, dense visual perception, editable
     layered SVG (task=svg_layering), direct 1-14 image upsampling
-    (task=upscale), binary hard mask pixel-locked editing (mask_url +
-    image_urls[0]), configurable thinking_level, and Google Web & Image Search
-    grounding.
+    (task=upscale), binary hard mask editing, configurable thinking levels, and
+    Google Web & Image Search grounding. In APIPod, the public model ID is
+    nano-banana-3. It supports text-to-image and image generation and editing,
+    accepts text and image inputs, and returns results through asynchronous
+    image tasks.
 servers:
   - url: https://api.apipod.ai
     description: Production
@@ -20,17 +19,16 @@ paths:
   /v1/images/generations:
     post:
       summary: Create Generation Task
-      description: Nano Banana 3 is Google DeepMind's next-generation image generation
-        and precision editing model (gemini-nano-banana-3). In APIPod, the
-        public model ID is nano-banana-3 and maps directly to Google's native
-        generateContent protocol. It supports 1K, 2K, 4K, and 8K outputs across
-        14 aspect ratios (512px is not supported), native RGBA transparent PNGs,
-        single-call 3-6 full-canvas layer decomposition, single/multi-object and
-        visual-markup segmentation, promptable dense visual perception, editable
-        layered SVG (task=svg_layering), direct 1-14 image upsampling
-        (task=upscale), binary hard mask pixel-locked editing (mask_url +
-        image_urls[0]), configurable thinking_level, and Google Web & Image
-        Search grounding.
+      description: Nano Banana 3 (gemini-nano-banana-3) supports 1K/2K/4K/8K output
+        across 14 aspect ratios, native RGBA transparent PNG generation and
+        alpha-preserving editing, single-call 3-6 full-canvas layer
+        decomposition, object & visual-markup segmentation, dense visual
+        perception, editable layered SVG (task=svg_layering), direct 1-14 image
+        upsampling (task=upscale), binary hard mask editing, configurable
+        thinking levels, and Google Web & Image Search grounding. In APIPod, the
+        public model ID is nano-banana-3. It supports text-to-image and image
+        generation and editing, accepts text and image inputs, and returns
+        results through asynchronous image tasks.
       operationId: create-nano-banana-nano-banana-3
       tags:
         - Nano Banana 3
@@ -41,169 +39,175 @@ paths:
         content:
           application/json:
             schema:
-              type: object
-              title: Nano Banana 3
+              description: "Google DeepMind Nano Banana 3 (gemini-nano-banana-3) via native
+                Gemini generateContent: 1K-8K resolution, 14 aspect ratios,
+                native RGBA transparency, 3-6 full-canvas layer decomposition,
+                editable layered SVG (svg_layering), direct 1-14 image
+                upsampling (upscale), binary hard mask editing, configurable
+                thinking_level, and Google Web & Image Search grounding."
               properties:
                 model:
-                  type: string
-                  title: Model ID
                   description: Public APIPod model ID.
+                  title: Model ID
+                  type: string
                   const: nano-banana-3
                 prompt:
-                  type: string
-                  title: Prompt
                   description: Text instruction for generation, editing, layer decomposition,
-                    segmentation, dense visual perception, or SVG creation.
-                    Required unless task is upscale.
+                    segmentation, dense perception, or SVG creation. Optional
+                    when task is upscale.
+                  enum: []
                   maxLength: 32000
+                  title: Prompt
+                  type: string
                 image_urls:
-                  type: array
+                  description: Up to 14 reference image URLs or base64 data URIs (<= 20MB each).
+                    When mask_url is provided, image_urls[0] acts as the
+                    BASE_IMAGE.
+                  enum: []
                   title: Reference Images
-                  description: Up to 14 reference image URLs or base64 data URIs (<= 20MB
-                    each). When mask_url is provided, image_urls[0] is annotated
-                    as BASE_IMAGE. Required (1-14 images) when task is upscale.
-                  maxItems: 14
+                  type: array
                   items:
                     type: string
                 mask_url:
+                  description: Optional binary black/white PNG mask (same size as image_urls[0]).
+                    White pixels are edited; black pixels stay strictly locked.
+                    Cannot be combined with task=upscale or task=svg_layering.
+                  enum: []
+                  title: Hard Mask (Binary PNG)
                   type: string
-                  title: Hard Mask URL
-                  description: Optional binary black/white PNG mask (URL or base64 data URI,
-                    same dimensions as image_urls[0]). White pixels are edited;
-                    black pixels stay strictly locked. Requires image_urls and
-                    cannot be combined with task=upscale or task=svg_layering.
+                task:
+                  default: ""
+                  description: "Optional specialized workflow: svg_layering outputs editable
+                    layered SVG (<text> + <g>) plus PNG preview; upscale
+                    directly upsamples 1-14 input images to 2K/4K/8K."
+                  enum:
+                    - svg_layering
+                    - upscale
+                  maxLength: 32000
+                  title: Specialized Task
+                  type: string
+                background:
+                  default: auto
+                  description: Set transparent for native 32-bit RGBA PNG cutouts (requires PNG
+                    output). Keep auto for multi-layer decomposition.
+                  enum:
+                    - auto
+                    - opaque
+                    - transparent
+                  title: Background
+                  type: string
                 resolution:
-                  type: string
-                  title: Resolution
+                  default: 1K
                   description: Output resolution tier. 512px is not supported on Nano Banana 3.
                   enum:
                     - 1K
                     - 2K
                     - 4K
                     - 8K
-                  default: 1K
-                quality:
+                  title: Resolution
                   type: string
-                  title: Quality (Legacy Alias)
-                  description: Legacy resolution alias (1K, 2K, 4K, 8K). When both resolution
-                    and quality are provided, resolution takes precedence.
-                  enum:
-                    - 1K
-                    - 2K
-                    - 4K
-                    - 8K
                 aspect_ratio:
-                  type: string
-                  title: Aspect Ratio
-                  description: Output aspect ratio across 14 official ratios (including 1:4,
-                    4:1, 1:8, 8:1 banners), or auto to let the model or base
-                    image decide.
+                  default: auto
+                  description: Output aspect ratio (14 official ratios including ultra-wide
+                    banners, or auto).
                   enum:
                     - auto
                     - 1:1
-                    - 1:4
-                    - 1:8
                     - 2:3
                     - 3:2
                     - 3:4
-                    - 4:1
                     - 4:3
                     - 4:5
                     - 5:4
-                    - 8:1
                     - 9:16
                     - 16:9
                     - 21:9
-                  default: auto
-                background:
+                    - 1:4
+                    - 4:1
+                    - 1:8
+                    - 8:1
+                  title: Aspect Ratio
                   type: string
-                  title: Background
-                  description: Background alpha mode. Use transparent for true 32-bit RGBA
-                    PNG cutouts (cannot be combined with output_format=jpeg).
-                    Keep auto for multi-layer decomposition so Layer 0 remains
-                    opaque.
-                  enum:
-                    - auto
-                    - opaque
-                    - transparent
                 output_format:
-                  type: string
-                  title: Output Format
-                  description: Raster output container. Use png for transparent backgrounds
-                    or layer decomposition; jpeg cannot be combined with
-                    background=transparent or task=svg_layering.
+                  default: png
+                  description: Raster output container. Use png for transparent backgrounds or
+                    layer decomposition.
                   enum:
                     - png
                     - jpeg
-                task:
+                  title: Output Format
                   type: string
-                  title: Specialized Task
-                  description: Optional specialized workflow. svg_layering emits an editable
-                    layered SVG (image/svg+xml with live <text> and <g> groups)
-                    plus a PNG preview. upscale directly upsamples 1-14 input
-                    images to 2K, 4K, or 8K.
-                  enum:
-                    - svg_layering
-                    - upscale
                 thinking_level:
-                  type: string
-                  title: Thinking Level
+                  default: medium
                   description: Configurable visual reasoning depth before rendering.
                   enum:
                     - minimal
                     - medium
                     - high
-                google_search:
-                  type: boolean
-                  title: Google Web Search
-                  description: Enable Google Web Search grounding for up-to-date factual context.
+                  title: Thinking Level
+                  type: string
                 image_search:
-                  type: boolean
-                  title: Google Image Search
+                  default: false
                   description: Enable Google Image Search grounding for real-world visual
                     references.
-                callback_url:
-                  type: string
-                  title: Callback URL
-                  description: Optional webhook URL notified when the async task completes or
-                    fails.
+                  enum: []
+                  title: Google Image Search
+                  type: boolean
+                google_search:
+                  default: false
+                  description: Enable Google Web Search grounding for up-to-date factual visual
+                    context.
+                  enum: []
+                  title: Google Web Search
+                  type: boolean
               required:
                 - model
+              title: Nano Banana 3
+              type: object
             example:
               model: nano-banana-3
-              prompt: A brass steampunk compass game icon with crisp silhouette edges,
-                zero white outline, zero outer glow, and zero drop shadow.
-              resolution: 2K
-              aspect_ratio: 1:1
-              background: transparent
-              output_format: png
-              thinking_level: high
+              prompt: A premium product photograph on a dark studio set, precise typography,
+                soft rim lighting, highly detailed.
+              resolution: 1K
+              aspect_ratio: auto
       responses:
         "200":
           description: Task accepted
           content:
             application/json:
               schema:
-                type: object
-                title: Task Submit Response
                 description: Standard response for task submission
+                example:
+                  code: 200
+                  data:
+                    task_id: ea481e2e-4900-4f68-bf6b-f32416ff10b3
+                  message: success
                 properties:
                   code:
+                    description: ""
+                    example: 200
                     type: integer
                   data:
-                    type: object
-                    title: Task Submit Data
                     description: Data content for task submission
                     properties:
                       task_id:
+                        description: generatation task id
+                        example: ea481e2e-4900-4f68-bf6b-f32416ff10b3
                         type: string
-                        description: generation task id
+                    required:
+                      - task_id
+                    title: Task Submit Data
+                    type: object
                   message:
+                    description: ""
+                    example: success
                     type: string
                 required:
                   - code
                   - message
                   - data
+                title: Task Submit Response
+                type: object
               example:
                 code: 200
                 message: success
@@ -218,12 +222,9 @@ paths:
               -H "Content-Type: application/json" \
               -d '{
               "model": "nano-banana-3",
-              "prompt": "A brass steampunk compass game icon with crisp silhouette edges, zero white outline, zero outer glow, and zero drop shadow.",
-              "resolution": "2K",
-              "aspect_ratio": "1:1",
-              "background": "transparent",
-              "output_format": "png",
-              "thinking_level": "high"
+              "prompt": "A premium product photograph on a dark studio set, precise typography, soft rim lighting, highly detailed.",
+              "resolution": "1K",
+              "aspect_ratio": "auto"
             }'
         - lang: Python
           label: Python
@@ -235,12 +236,9 @@ paths:
 
             payload = {
               "model": "nano-banana-3",
-              "prompt": "A brass steampunk compass game icon with crisp silhouette edges, zero white outline, zero outer glow, and zero drop shadow.",
-              "resolution": "2K",
-              "aspect_ratio": "1:1",
-              "background": "transparent",
-              "output_format": "png",
-              "thinking_level": "high"
+              "prompt": "A premium product photograph on a dark studio set, precise typography, soft rim lighting, highly detailed.",
+              "resolution": "1K",
+              "aspect_ratio": "auto"
             }
 
 
@@ -273,14 +271,14 @@ paths:
 
 
             func main() {
-                payload := map[string]any{
-                    "model":          "nano-banana-3",
-                    "prompt":         "A brass steampunk compass game icon with crisp silhouette edges, zero white outline, zero outer glow, and zero drop shadow.",
-                    "resolution":     "2K",
-                    "aspect_ratio":   "1:1",
-                    "background":     "transparent",
-                    "output_format":  "png",
-                    "thinking_level": "high",
+                payload := map[string]any{}
+                if err := json.Unmarshal([]byte(`{
+              "model": "nano-banana-3",
+              "prompt": "A premium product photograph on a dark studio set, precise typography, soft rim lighting, highly detailed.",
+              "resolution": "1K",
+              "aspect_ratio": "auto"
+            }`), &payload); err != nil {
+                    panic(err)
                 }
                 body, err := json.Marshal(payload)
                 if err != nil {
@@ -315,14 +313,11 @@ paths:
 
             async fn main() -> Result<(), Box<dyn std::error::Error>> {
                 let payload = json!({
-                    "model": "nano-banana-3",
-                    "prompt": "A brass steampunk compass game icon with crisp silhouette edges, zero white outline, zero outer glow, and zero drop shadow.",
-                    "resolution": "2K",
-                    "aspect_ratio": "1:1",
-                    "background": "transparent",
-                    "output_format": "png",
-                    "thinking_level": "high"
-                });
+              "model": "nano-banana-3",
+              "prompt": "A premium product photograph on a dark studio set, precise typography, soft rim lighting, highly detailed.",
+              "resolution": "1K",
+              "aspect_ratio": "auto"
+            });
                 let response = Client::new()
                     .post("https://api.apipod.ai/v1/images/generations")
                     .bearer_auth(env::var("APIPOD_API_KEY")?)
@@ -344,16 +339,14 @@ paths:
                 Authorization: `Bearer ${process.env.APIPOD_API_KEY}`,
                 "Content-Type": "application/json",
               },
-              body: JSON.stringify({
-                model: "nano-banana-3",
-                prompt:
-                  "A brass steampunk compass game icon with crisp silhouette edges, zero white outline, zero outer glow, and zero drop shadow.",
-                resolution: "2K",
-                aspect_ratio: "1:1",
-                background: "transparent",
-                output_format: "png",
-                thinking_level: "high",
-              }),
+              body: JSON.stringify(
+              {
+                "model": "nano-banana-3",
+                "prompt": "A premium product photograph on a dark studio set, precise typography, soft rim lighting, highly detailed.",
+                "resolution": "1K",
+                "aspect_ratio": "auto"
+              }
+              ),
             });
 
 

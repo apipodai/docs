@@ -1,31 +1,12 @@
 {
-  "openapi": "3.0.4",
-  "info": {
-    "title": "Seedance 2.0 Reference to Video",
-    "version": "1.0.0",
-    "x-apipod-metadata": {
-      "modelId": "seedance-2.0-r2v",
-      "modelType": "video",
-      "provider": "bytedance"
-    }
-  },
   "components": {
-    "securitySchemes": {
-      "apiKeyAuth": {
-        "type": "apiKey",
-        "in": "header",
-        "name": "Authorization",
-        "description": "APIPod API Key"
-      }
-    },
     "schemas": {
       "Input": {
-        "type": "object",
-        "title": "Seedance 2.0 Reference to Video",
+        "description": "",
         "properties": {
           "aspect_ratio": {
-            "type": "string",
-            "title": "Aspect Ratio",
+            "default": "adaptive",
+            "description": "",
             "enum": [
               "adaptive",
               "1:1",
@@ -35,7 +16,10 @@
               "16:9",
               "21:9"
             ],
-            "default": "adaptive",
+            "maxLength": null,
+            "minLength": null,
+            "title": "Aspect Ratio",
+            "type": "string",
             "x-apipod-ui": {
               "component": "button-group",
               "labels": {
@@ -66,20 +50,21 @@
             }
           },
           "audio_urls": {
-            "type": "array",
-            "title": "Audio Urls",
-            "description": "Please note that audio files cannot be uploaded alone; at least one reference video or image must be included.",
             "default": "",
+            "description": "Please note that audio files cannot be uploaded alone; at least one reference video or image must be included.",
+            "enum": [],
+            "title": "Audio Urls",
+            "type": "array",
             "x-apipod-ui": {
-              "component": "files-upload",
               "accept": ".wav,.mp3",
-              "maxSize": 15728640,
-              "maxCount": 3
+              "component": "files-upload",
+              "maxCount": 3,
+              "maxSize": 15728640
             }
           },
           "duration": {
-            "type": "integer",
-            "title": "Duration",
+            "default": 5,
+            "description": "",
             "enum": [
               "4",
               "5",
@@ -94,62 +79,71 @@
               "14",
               "15"
             ],
-            "default": 5,
-            "minimum": 4,
             "maximum": 15,
+            "minimum": 4,
+            "title": "Duration",
+            "type": "integer",
             "x-apipod-ui": {
-              "component": "button-group",
+              "component": "slider",
               "labels": {
                 "1": ",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,"
               }
             }
           },
           "generate_audio": {
-            "type": "boolean",
-            "title": "Generate Audio",
-            "description": "Controls whether the generated video contains audio synchronized with the visuals.",
             "default": true,
+            "description": "Controls whether the generated video contains audio synchronized with the visuals.",
+            "enum": [],
+            "title": "Generate Audio",
+            "type": "boolean",
             "x-apipod-ui": {
               "component": "switch"
             }
           },
           "image_urls": {
-            "type": "array",
+            "description": "",
+            "enum": [],
             "title": "Image Urls",
+            "type": "array",
             "x-apipod-ui": {
               "component": "image-upload",
               "maxCount": 9
             }
           },
           "model": {
-            "type": "string",
-            "title": "Model ID",
             "description": "模型标识符",
+            "title": "Model ID",
+            "type": "string",
             "x-apipod-ui": {
               "component": "hidden",
               "value": "{modelId}"
             }
           },
           "prompt": {
-            "type": "string",
-            "title": "Prompt",
-            "description": "Generation or editing instructions, up to 30000 characters. It is recommended to keep the prompt to no more than 500 Chinese characters or 1,000 English words. Lengthy text will lead to scattered information, and the model may ignore details and only focus on key points, resulting in missing elements in the generated video.",
             "default": "",
+            "description": "Generation or editing instructions, up to 30000 characters. It is recommended to keep the prompt to no more than 500 Chinese characters or 1,000 English words. Lengthy text will lead to scattered information, and the model may ignore details and only focus on key points, resulting in missing elements in the generated video.",
+            "enum": [],
             "maxLength": 30000,
+            "minLength": null,
+            "title": "Prompt",
+            "type": "string",
             "x-apipod-ui": {
               "component": "textarea"
             }
           },
           "resolution": {
-            "type": "string",
-            "title": "Resolution",
+            "default": "720p",
+            "description": "",
             "enum": [
               "480p",
               "720p",
               "1080p",
               "4k"
             ],
-            "default": "720p",
+            "maxLength": null,
+            "minLength": null,
+            "title": "Resolution",
+            "type": "string",
             "x-apipod-ui": {
               "component": "button-group",
               "labels": {
@@ -161,21 +155,44 @@
               }
             }
           },
-          "video_urls": {
-            "type": "array",
-            "title": "Video Urls",
-            "default": "",
+          "return_last_frame": {
+            "default": false,
+            "description": "Whether to return the last frame image of the generated video. Using this parameter enables the generation of multiple consecutive videos: taking the last frame of the previous generated video as the first frame of the next video task to quickly generate multiple consecutive videos, and the first item in the returned result is this image.",
+            "enum": [],
+            "title": "Return Last Frame",
+            "type": "boolean",
             "x-apipod-ui": {
-              "component": "files-upload",
+              "component": "switch"
+            }
+          },
+          "video_urls": {
+            "default": "",
+            "description": "",
+            "enum": [],
+            "title": "Video Urls",
+            "type": "array",
+            "x-apipod-ui": {
               "accept": ".mp4",
+              "component": "files-upload",
               "maxCount": 3
             }
           },
-          "web_search": {
-            "type": "boolean",
-            "title": "Web Search",
-            "description": "After enabling, the model will independently decide whether to search Internet content (such as products, weather, etc.) based on the user's prompt. This can improve the timeliness of generated videos but will also introduce a certain degree of latency.",
+          "watermark": {
             "default": false,
+            "description": "",
+            "enum": [],
+            "title": "Watermark",
+            "type": "boolean",
+            "x-apipod-ui": {
+              "component": "switch"
+            }
+          },
+          "web_search": {
+            "default": false,
+            "description": "After enabling, the model will independently decide whether to search Internet content (such as products, weather, etc.) based on the user's prompt. This can improve the timeliness of generated videos but will also introduce a certain degree of latency.",
+            "enum": [],
+            "title": "Web Search",
+            "type": "boolean",
             "x-apipod-ui": {
               "component": "switch"
             }
@@ -185,6 +202,8 @@
           "model",
           "prompt"
         ],
+        "title": "Seedance 2.0 Reference to Video",
+        "type": "object",
         "x-apipod-order-properties": [
           "model",
           "prompt",
@@ -194,36 +213,51 @@
           "duration",
           "resolution",
           "aspect_ratio",
-                    "web_search",
-          "generate_audio"
-          ]
+          "generate_audio",
+          "web_search",
+          "return_last_frame",
+          "watermark"
+        ]
       },
       "Output": {
-        "type": "",
         "x-apipod-display": {
-          "component": "video"
+          "component": "video",
+          "streaming": false
         }
       },
       "SubmitResponse": {
-        "type": "object",
-        "title": "Task Submit Response",
         "description": "Standard response for task submission",
+        "example": {
+          "code": 200,
+          "data": {
+            "task_id": "video-task-abc123"
+          },
+          "message": "success"
+        },
         "properties": {
           "code": {
+            "description": "",
+            "example": 200,
             "type": "integer"
           },
           "data": {
-            "type": "object",
-            "title": "Task Submit Data",
             "description": "Data content for task submission",
             "properties": {
               "task_id": {
-                "type": "string",
-                "description": "generatation task id"
+                "description": "generatation task id",
+                "example": "video-task-abc123",
+                "type": "string"
               }
-            }
+            },
+            "required": [
+              "task_id"
+            ],
+            "title": "Task Submit Data",
+            "type": "object"
           },
           "message": {
+            "description": "",
+            "example": "success",
             "type": "string"
           }
         },
@@ -231,50 +265,74 @@
           "code",
           "message",
           "data"
-        ]
+        ],
+        "title": "Task Submit Response",
+        "type": "object"
       },
       "TaskStatusResponse": {
-        "type": "object",
-        "title": "Task Status Response",
         "description": "Standard response for task status polling",
+        "example": {
+          "code": 200,
+          "data": {
+            "completed_at": 1764559663,
+            "result": [
+              "https://s.apipod.ai/videos/2025/12/01/xxx.mp4"
+            ],
+            "status": "completed",
+            "task_id": "video-task-abc123"
+          },
+          "message": "success"
+        },
         "properties": {
           "code": {
+            "description": "",
+            "example": 200,
             "type": "integer"
           },
           "data": {
-            "type": "object",
-            "title": "Task Status Data",
             "description": "Data content for task status",
             "properties": {
               "completed_at": {
-                "type": "integer",
-                "description": "completed timestamp"
+                "description": "completed timestamp",
+                "example": 1764559663,
+                "type": "integer"
               },
               "result": {
-                "type": "array",
                 "description": "generated video url list",
                 "items": {
-                  "type": "string",
-                  "description": "video url"
-                }
+                  "description": "video url",
+                  "example": "https://s.apipod.ai/videos/2025/12/01/xxx.mp4",
+                  "type": "string"
+                },
+                "type": "array"
               },
               "status": {
-                "type": "string",
                 "description": "task status",
                 "enum": [
                   "pending",
                   "processing",
                   "completed",
                   "failed"
-                ]
+                ],
+                "example": "completed",
+                "type": "string"
               },
               "task_id": {
-                "type": "string",
-                "description": "generatation task id"
+                "description": "generatation task id",
+                "example": "video-task-abc123",
+                "type": "string"
               }
-            }
+            },
+            "required": [
+              "task_id",
+              "status"
+            ],
+            "title": "Task Status Data",
+            "type": "object"
           },
           "message": {
+            "description": "",
+            "example": "success",
             "type": "string"
           }
         },
@@ -282,63 +340,138 @@
           "code",
           "message",
           "data"
-        ]
+        ],
+        "title": "Task Status Response",
+        "type": "object"
+      }
+    },
+    "securitySchemes": {
+      "apiKeyAuth": {
+        "description": "APIPod API Key",
+        "in": "header",
+        "name": "Authorization",
+        "type": "apiKey"
       }
     }
   },
+  "info": {
+    "description": "",
+    "title": "Seedance 2.0 Reference to Video",
+    "version": "1.0.0",
+    "x-apipod-metadata": {
+      "category": "",
+      "modelId": "seedance-2.0-r2v",
+      "modelType": "video",
+      "provider": "bytedance"
+    }
+  },
+  "openapi": "3.0.4",
   "paths": {
     "/v1/videos/generations": {
       "post": {
-        "summary": "video API",
         "requestBody": {
-          "required": true,
           "content": {
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/Input"
               }
             }
-          }
+          },
+          "required": true
         },
         "responses": {
           "200": {
-            "description": "Success",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/SubmitResponse"
                 }
               }
-            }
+            },
+            "description": "Success"
           }
         },
-        "x-apipod-mode": "async",
+        "security": [
+          {
+            "apiKeyAuth": []
+          }
+        ],
+        "summary": "video API",
         "x-apipod-async": {
-          "taskIdField": "data.task_id",
-          "statusPath": "/v1/videos/status/{task_id}",
           "polling": {
-            "interval": 3000,
-            "maxAttempts": 900,
-            "statusField": "data.status",
-            "outputField": "data.result",
             "completedValues": [
               "completed"
             ],
             "failedValues": [
               "failed",
               "error"
-            ]
-          }
-        }
+            ],
+            "interval": 3000,
+            "maxAttempts": 900,
+            "outputField": "data.result",
+            "statusField": "data.status"
+          },
+          "statusMethod": "GET",
+          "statusPath": "/v1/videos/status/{task_id}",
+          "statusResponseFields": [
+            {
+              "description": "generatation task id",
+              "example": "video-task-abc123",
+              "name": "task_id",
+              "required": true,
+              "type": "string"
+            },
+            {
+              "description": "task status",
+              "enumValues": [
+                "pending",
+                "processing",
+                "completed",
+                "failed"
+              ],
+              "example": "completed",
+              "name": "status",
+              "required": true,
+              "type": "string"
+            },
+            {
+              "description": "generated video url list",
+              "items": {
+                "description": "video url",
+                "example": "https://s.apipod.ai/videos/2025/12/01/xxx.mp4",
+                "name": "url",
+                "type": "string"
+              },
+              "name": "result",
+              "type": "array"
+            },
+            {
+              "description": "completed timestamp",
+              "example": 1764559663,
+              "name": "completed_at",
+              "type": "integer"
+            }
+          ],
+          "submitResponseFields": [
+            {
+              "description": "generatation task id",
+              "example": "video-task-abc123",
+              "name": "task_id",
+              "required": true,
+              "type": "string"
+            }
+          ],
+          "taskIdField": "data.task_id"
+        },
+        "x-apipod-mode": "async"
       }
     },
     "/v1/videos/status/{task_id}": {
       "get": {
-        "summary": "Seedance 2.0 Reference to Video Task Status",
         "parameters": [
           {
-            "name": "task_id",
             "in": "path",
+            "name": "task_id",
             "required": true,
             "schema": {
               "type": "string"
@@ -347,16 +480,22 @@
         ],
         "responses": {
           "200": {
-            "description": "Task status",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/TaskStatusResponse"
                 }
               }
-            }
+            },
+            "description": "Task status"
           }
         },
+        "security": [
+          {
+            "apiKeyAuth": []
+          }
+        ],
+        "summary": "Seedance 2.0 Reference to Video Task Status",
         "x-apipod-mode": "async-status"
       }
     }

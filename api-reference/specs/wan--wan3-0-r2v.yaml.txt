@@ -1,31 +1,12 @@
 {
-  "openapi": "3.0.4",
-  "info": {
-    "title": "WAN 3.0 Reference to Video",
-    "version": "1.0.0",
-    "x-apipod-metadata": {
-      "modelId": "wan3.0-r2v",
-      "modelType": "video",
-      "provider": "alibaba"
-    }
-  },
   "components": {
-    "securitySchemes": {
-      "apiKeyAuth": {
-        "type": "apiKey",
-        "in": "header",
-        "name": "Authorization",
-        "description": "APIPod API Key"
-      }
-    },
     "schemas": {
       "Input": {
-        "type": "object",
-        "title": "WAN 3.0 Reference to Video",
+        "description": "",
         "properties": {
           "aspect_ratio": {
-            "type": "string",
-            "title": "Aspect Ratio",
+            "default": "adaptive",
+            "description": "",
             "enum": [
               "adaptive",
               "16:9",
@@ -34,117 +15,139 @@
               "3:4",
               "9:16"
             ],
-            "default": "adaptive",
+            "maxLength": null,
+            "minLength": null,
+            "title": "Aspect Ratio",
+            "type": "string",
             "x-apipod-ui": {
               "component": "button-group"
             }
           },
           "audio_urls": {
-            "type": "array",
-            "title": "Reference Audio",
             "description": "Refer to the audio, with a maximum of 5 segments and a total duration no more than 15 seconds.",
+            "enum": [],
+            "title": "Reference Audio",
+            "type": "array",
             "x-apipod-ui": {
               "component": "audio-upload",
-              "maxSize": 15728640,
-              "maxCount": 5
+              "maxCount": 5,
+              "maxSize": 15728640
             }
           },
           "duration": {
-            "type": "integer",
-            "title": "Duration",
+            "default": 5,
+            "description": "",
             "enum": [
               "-1"
             ],
-            "default": 5,
-            "minimum": 2,
             "maximum": 51,
+            "minimum": 2,
+            "title": "Duration",
+            "type": "integer",
             "x-apipod-ui": {
               "component": "slider"
             }
           },
           "file_url": {
-            "type": "string",
-            "title": "Reference File",
-            "description": "Reference File, maximum one, cannot be input together with link url. support format：docx、doc、xlsx、xls、pptx、ppt、pdf、txt、key、pages、numbers、md。",
             "default": "",
+            "description": "Reference File, maximum one, cannot be input together with link url. support format：docx、doc、xlsx、xls、pptx、ppt、pdf、txt、key、pages、numbers、md。",
+            "enum": [],
+            "maxLength": null,
+            "minLength": null,
+            "title": "Reference File",
+            "type": "string",
             "x-apipod-ui": {
               "component": "single-file"
             }
           },
           "generate_audio": {
-            "type": "boolean",
-            "title": "Generate Audio",
             "default": true,
+            "description": "",
+            "enum": [],
+            "title": "Generate Audio",
+            "type": "boolean",
             "x-apipod-ui": {
               "component": "switch"
             }
           },
           "image_urls": {
-            "type": "array",
-            "title": "Reference Images",
             "description": "Refer to the images, up to 10.",
+            "enum": [],
+            "title": "Reference Images",
+            "type": "array",
             "x-apipod-ui": {
               "component": "image-upload",
-              "maxSize": 20971520,
-              "maxCount": 10
+              "maxCount": 10,
+              "maxSize": 20971520
             }
           },
           "link_url": {
-            "type": "string",
-            "title": "Reference Link",
-            "description": "The URL address of the public web page. Only public web pages that do not require login are supported for parsing. Cannot be input together with file.",
             "default": "",
+            "description": "The URL address of the public web page. Only public web pages that do not require login are supported for parsing. Cannot be input together with file.",
+            "enum": [],
+            "maxLength": null,
+            "minLength": null,
+            "title": "Reference Link",
+            "type": "string",
             "x-apipod-ui": {
               "component": "text"
             }
           },
           "model": {
-            "type": "string",
-            "title": "Model ID",
             "description": "模型标识符",
+            "title": "Model ID",
+            "type": "string",
             "x-apipod-ui": {
               "component": "hidden",
               "value": "{modelId}"
             }
           },
           "prompt": {
-            "type": "string",
-            "title": "Prompt",
-            "description": "Text prompt used to describe the expected generated video content.",
             "default": "",
-            "minLength": 0,
+            "description": "Text prompt used to describe the expected generated video content.",
+            "enum": [],
             "maxLength": 20000,
+            "minLength": 0,
+            "title": "Prompt",
+            "type": "string",
             "x-apipod-ui": {
               "component": "textarea"
             }
           },
           "resolution": {
-            "type": "string",
-            "title": "Resolution",
+            "default": "1080P",
+            "description": "",
             "enum": [
               "480P",
               "720P",
               "1080P"
             ],
-            "default": "1080P",
+            "maxLength": null,
+            "minLength": null,
+            "title": "Resolution",
+            "type": "string",
             "x-apipod-ui": {
               "component": "button-group"
             }
           },
           "video_urls": {
-            "type": "array",
-            "title": "Reference Videos",
             "description": "Reference videos. Maximum 5 clips, total duration no more than 15 seconds.",
+            "enum": [],
+            "title": "Reference Videos",
+            "type": "array",
             "x-apipod-ui": {
               "component": "video-upload",
-              "maxSize": 104857600,
-              "maxCount": 5
+              "maxCount": 5,
+              "maxDuration": 15,
+              "maxSize": 104857600
             }
           },
           "watermark": {
-            "type": "boolean",
-            "title": "Watermark",
             "default": false,
+            "description": "",
+            "enum": [],
+            "title": "Watermark",
+            "type": "boolean",
             "x-apipod-ui": {
               "component": "switch"
             }
@@ -153,6 +156,8 @@
         "required": [
           "model"
         ],
+        "title": "WAN 3.0 参考生视频",
+        "type": "object",
         "x-apipod-order-properties": [
           "model",
           "prompt",
@@ -169,31 +174,44 @@
         ]
       },
       "Output": {
-        "type": "",
         "x-apipod-display": {
-          "component": "video"
+          "component": "video",
+          "streaming": false
         }
       },
       "SubmitResponse": {
-        "type": "object",
-        "title": "Task Submit Response",
         "description": "Standard response for task submission",
+        "example": {
+          "code": 200,
+          "data": {
+            "task_id": "video-task-abc123"
+          },
+          "message": "success"
+        },
         "properties": {
           "code": {
+            "description": "",
+            "example": 200,
             "type": "integer"
           },
           "data": {
-            "type": "object",
-            "title": "Task Submit Data",
             "description": "Data content for task submission",
             "properties": {
               "task_id": {
-                "type": "string",
-                "description": "generatation task id"
+                "description": "generatation task id",
+                "example": "video-task-abc123",
+                "type": "string"
               }
-            }
+            },
+            "required": [
+              "task_id"
+            ],
+            "title": "Task Submit Data",
+            "type": "object"
           },
           "message": {
+            "description": "",
+            "example": "success",
             "type": "string"
           }
         },
@@ -201,50 +219,74 @@
           "code",
           "message",
           "data"
-        ]
+        ],
+        "title": "Task Submit Response",
+        "type": "object"
       },
       "TaskStatusResponse": {
-        "type": "object",
-        "title": "Task Status Response",
         "description": "Standard response for task status polling",
+        "example": {
+          "code": 200,
+          "data": {
+            "completed_at": 1764559663,
+            "result": [
+              "https://s.apipod.ai/videos/2025/12/01/xxx.mp4"
+            ],
+            "status": "completed",
+            "task_id": "video-task-abc123"
+          },
+          "message": "success"
+        },
         "properties": {
           "code": {
+            "description": "",
+            "example": 200,
             "type": "integer"
           },
           "data": {
-            "type": "object",
-            "title": "Task Status Data",
             "description": "Data content for task status",
             "properties": {
               "completed_at": {
-                "type": "integer",
-                "description": "completed timestamp"
+                "description": "completed timestamp",
+                "example": 1764559663,
+                "type": "integer"
               },
               "result": {
-                "type": "array",
                 "description": "generated video url list",
                 "items": {
-                  "type": "string",
-                  "description": "video url"
-                }
+                  "description": "video url",
+                  "example": "https://s.apipod.ai/videos/2025/12/01/xxx.mp4",
+                  "type": "string"
+                },
+                "type": "array"
               },
               "status": {
-                "type": "string",
                 "description": "task status",
                 "enum": [
                   "pending",
                   "processing",
                   "completed",
                   "failed"
-                ]
+                ],
+                "example": "completed",
+                "type": "string"
               },
               "task_id": {
-                "type": "string",
-                "description": "generatation task id"
+                "description": "generatation task id",
+                "example": "video-task-abc123",
+                "type": "string"
               }
-            }
+            },
+            "required": [
+              "task_id",
+              "status"
+            ],
+            "title": "Task Status Data",
+            "type": "object"
           },
           "message": {
+            "description": "",
+            "example": "success",
             "type": "string"
           }
         },
@@ -252,63 +294,138 @@
           "code",
           "message",
           "data"
-        ]
+        ],
+        "title": "Task Status Response",
+        "type": "object"
+      }
+    },
+    "securitySchemes": {
+      "apiKeyAuth": {
+        "description": "APIPod API Key",
+        "in": "header",
+        "name": "Authorization",
+        "type": "apiKey"
       }
     }
   },
+  "info": {
+    "description": "",
+    "title": "WAN 3.0 参考生视频",
+    "version": "1.0.0",
+    "x-apipod-metadata": {
+      "category": "",
+      "modelId": "wan3.0-r2v",
+      "modelType": "video",
+      "provider": "alibaba"
+    }
+  },
+  "openapi": "3.0.4",
   "paths": {
     "/v1/videos/generations": {
       "post": {
-        "summary": "video API",
         "requestBody": {
-          "required": true,
           "content": {
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/Input"
               }
             }
-          }
+          },
+          "required": true
         },
         "responses": {
           "200": {
-            "description": "Success",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/SubmitResponse"
                 }
               }
-            }
+            },
+            "description": "Success"
           }
         },
-        "x-apipod-mode": "async",
+        "security": [
+          {
+            "apiKeyAuth": []
+          }
+        ],
+        "summary": "video API",
         "x-apipod-async": {
-          "taskIdField": "data.task_id",
-          "statusPath": "/v1/videos/status/{task_id}",
           "polling": {
-            "interval": 3000,
-            "maxAttempts": 900,
-            "statusField": "data.status",
-            "outputField": "data.result",
             "completedValues": [
               "completed"
             ],
             "failedValues": [
               "failed",
               "error"
-            ]
-          }
-        }
+            ],
+            "interval": 3000,
+            "maxAttempts": 900,
+            "outputField": "data.result",
+            "statusField": "data.status"
+          },
+          "statusMethod": "GET",
+          "statusPath": "/v1/videos/status/{task_id}",
+          "statusResponseFields": [
+            {
+              "description": "generatation task id",
+              "example": "video-task-abc123",
+              "name": "task_id",
+              "required": true,
+              "type": "string"
+            },
+            {
+              "description": "task status",
+              "enumValues": [
+                "pending",
+                "processing",
+                "completed",
+                "failed"
+              ],
+              "example": "completed",
+              "name": "status",
+              "required": true,
+              "type": "string"
+            },
+            {
+              "description": "generated video url list",
+              "items": {
+                "description": "video url",
+                "example": "https://s.apipod.ai/videos/2025/12/01/xxx.mp4",
+                "name": "url",
+                "type": "string"
+              },
+              "name": "result",
+              "type": "array"
+            },
+            {
+              "description": "completed timestamp",
+              "example": 1764559663,
+              "name": "completed_at",
+              "type": "integer"
+            }
+          ],
+          "submitResponseFields": [
+            {
+              "description": "generatation task id",
+              "example": "video-task-abc123",
+              "name": "task_id",
+              "required": true,
+              "type": "string"
+            }
+          ],
+          "taskIdField": "data.task_id"
+        },
+        "x-apipod-mode": "async"
       }
     },
     "/v1/videos/status/{task_id}": {
       "get": {
-        "summary": "WAN 3.0 参考生视频 Task Status",
         "parameters": [
           {
-            "name": "task_id",
             "in": "path",
+            "name": "task_id",
             "required": true,
             "schema": {
               "type": "string"
@@ -317,16 +434,22 @@
         ],
         "responses": {
           "200": {
-            "description": "Task status",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/TaskStatusResponse"
                 }
               }
-            }
+            },
+            "description": "Task status"
           }
         },
+        "security": [
+          {
+            "apiKeyAuth": []
+          }
+        ],
+        "summary": "WAN 3.0 参考生视频 Task Status",
         "x-apipod-mode": "async-status"
       }
     }

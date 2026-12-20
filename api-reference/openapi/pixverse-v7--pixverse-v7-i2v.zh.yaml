@@ -39,7 +39,7 @@ paths:
                   title: Prompt
                   type: string
                 image_urls:
-                  description: 单张可公开访问的首帧图 URL（不支持尾帧；输出画幅强制跟随首帧图，不支持 aspect_ratio）。支持 JPG、JPEG、PNG、WEBP；单张 ≤ 10MB，单边 ≤ 4096px。
+                  description: 可公开访问的源图片或参考图 URL。
                   enum: []
                   items:
                     type: string

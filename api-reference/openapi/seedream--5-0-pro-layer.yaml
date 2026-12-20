@@ -3,10 +3,11 @@ info:
   title: Seedream 5.0 Pro Layer API
   version: 1.0.0
   description: Seedream 5.0 Pro Layer decomposes one design image into a base
-    image and up to 16 transparent PNG layers. In APIPod, the public model ID is
-    seedream-5.0-pro-layer. It accepts a prompt and one image URL in image_url,
-    returns each layer as an object in result with its url, z_index, bounding
-    box, name, and description, and is billed once per request.
+    image and up to 16 transparent PNG layers, returning each layer's z_index,
+    bounding box, name, and description for re-editing posters and covers. In
+    APIPod, the public model ID is seedream-5.0-pro-layer. It supports image
+    generation and editing, accepts text and image inputs, and returns results
+    through asynchronous image tasks.
 servers:
   - url: https://api.apipod.ai
     description: Production
@@ -15,11 +16,11 @@ paths:
     post:
       summary: Create Generation Task
       description: Seedream 5.0 Pro Layer decomposes one design image into a base
-        image and up to 16 transparent PNG layers. In APIPod, the public model
-        ID is seedream-5.0-pro-layer. It accepts a prompt and one image URL in
-        image_url, returns each layer as an object in result with its url,
-        z_index, bounding box, name, and description, and is billed once per
-        request.
+        image and up to 16 transparent PNG layers, returning each layer's
+        z_index, bounding box, name, and description for re-editing posters and
+        covers. In APIPod, the public model ID is seedream-5.0-pro-layer. It
+        supports image generation and editing, accepts text and image inputs,
+        and returns results through asynchronous image tasks.
       operationId: create-seedream-5-0-pro-layer
       tags:
         - Seedream 5.0 Pro Layer
@@ -30,73 +31,102 @@ paths:
         content:
           application/json:
             schema:
-              type: object
-              title: Seedream 5.0 Pro Layer
+              description: ""
               properties:
                 model:
-                  type: string
-                  title: Model ID
                   description: Public APIPod model ID.
+                  title: Model ID
+                  type: string
                   const: seedream-5.0-pro-layer
                 prompt:
-                  type: string
-                  title: Prompt
                   description: Describe the layers to extract; use <bbox>x1 y1 x2 y2</bbox>
                     (0-1000 normalized) to target text or subjects.
+                  enum: []
                   maxLength: 2000
+                  minLength: 1
+                  title: Prompt
+                  type: string
                 image_url:
-                  type: string
+                  description: Exactly 1 image to decompose into a base image and up to 16
+                    transparent PNG layers.
+                  enum: []
+                  maxLength: null
+                  minLength: null
                   title: Image Url
-                  description: Publicly accessible URL of the image to decompose into a base image
-                    and up to 16 transparent PNG layers.
-                quality:
                   type: string
-                  title: Quality
+                quality:
+                  default: 1K
                   description: Output tier. auto keeps each layer's size in the source image
                     (clamped to 1K-2K); the base image keeps the source aspect
                     ratio.
                   enum:
-                    - auto
                     - 1K
                     - 1.5K
                     - 2K
-                  default: auto
+                  maxLength: null
+                  minLength: null
+                  title: Quality
+                  type: string
+                output_format:
+                  default: png
+                  description: ""
+                  enum:
+                    - png
+                    - jpeg
+                  maxLength: null
+                  minLength: null
+                  title: Output format
+                  type: string
               required:
                 - model
                 - prompt
                 - image_url
+              title: Seedream 5.0 Pro Layer
+              type: object
             example:
               model: seedream-5.0-pro-layer
               prompt: A premium product photograph on a dark studio set, precise typography,
                 soft rim lighting, highly detailed.
               image_url: https://cdn.example.com/reference.jpg
-              quality: auto
+              quality: 1K
       responses:
         "200":
           description: Task accepted
           content:
             application/json:
               schema:
-                type: object
-                title: Task Submit Response
                 description: Standard response for task submission
+                example:
+                  code: 200
+                  data:
+                    task_id: ea481e2e-4900-4f68-bf6b-f32416ff10b3
+                  message: success
                 properties:
                   code:
+                    description: ""
+                    example: 200
                     type: integer
                   data:
-                    type: object
-                    title: Task Submit Data
                     description: Data content for task submission
                     properties:
                       task_id:
-                        type: string
                         description: generatation task id
+                        example: ea481e2e-4900-4f68-bf6b-f32416ff10b3
+                        type: string
+                    required:
+                      - task_id
+                    title: Task Submit Data
+                    type: object
                   message:
+                    description: ""
+                    example: success
                     type: string
                 required:
                   - code
                   - message
                   - data
+                title: Task Submit Response
+                type: object
               example:
                 code: 200
                 message: success
@@ -113,7 +143,7 @@ paths:
               "model": "seedream-5.0-pro-layer",
               "prompt": "A premium product photograph on a dark studio set, precise typography, soft rim lighting, highly detailed.",
               "image_url": "https://cdn.example.com/reference.jpg",
-              "quality": "auto"
+              "quality": "1K"
             }'
         - lang: Python
           label: Python
@@ -127,7 +157,7 @@ paths:
               "model": "seedream-5.0-pro-layer",
               "prompt": "A premium product photograph on a dark studio set, precise typography, soft rim lighting, highly detailed.",
               "image_url": "https://cdn.example.com/reference.jpg",
-              "quality": "auto"
+              "quality": "1K"
             }
 
 
@@ -165,7 +195,7 @@ paths:
               "model": "seedream-5.0-pro-layer",
               "prompt": "A premium product photograph on a dark studio set, precise typography, soft rim lighting, highly detailed.",
               "image_url": "https://cdn.example.com/reference.jpg",
-              "quality": "auto"
+              "quality": "1K"
             }`), &payload); err != nil {
                     panic(err)
                 }
@@ -205,7 +235,7 @@ paths:
               "model": "seedream-5.0-pro-layer",
               "prompt": "A premium product photograph on a dark studio set, precise typography, soft rim lighting, highly detailed.",
               "image_url": "https://cdn.example.com/reference.jpg",
-              "quality": "auto"
+              "quality": "1K"
             });
                 let response = Client::new()
                     .post("https://api.apipod.ai/v1/images/generations")
@@ -233,7 +263,7 @@ paths:
                 "model": "seedream-5.0-pro-layer",
                 "prompt": "A premium product photograph on a dark studio set, precise typography, soft rim lighting, highly detailed.",
                 "image_url": "https://cdn.example.com/reference.jpg",
-                "quality": "auto"
+                "quality": "1K"
               }
               ),
             });

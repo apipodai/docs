@@ -434,6 +434,44 @@ const zhDescriptionTranslations = {
   "Publicly accessible URL of the image to decompose into a base image and up to max_images transparent PNG layers.": "待拆分为底图和最多 max_images 个透明 PNG 图层的图片 URL（需可公开访问）。",
   "Upper bound of decomposed layers (2-100, default 30). Billing counts max_images regardless of the actual layer count.": "拆分图层的数量上限（2–100，默认 30）。计费按 max_images 计算，与实际拆出的图层数无关。",
   "Describe the layers to extract; use <bbox>x1 y1 x2 y2</bbox> (0-1000 normalized) to target text or subjects.": "可选。描述要拆出的主体或文字；可使用 <bbox>x1 y1 x2 y2</bbox>（0–1000 归一化坐标）精确定位目标元素。",
+  "Independent of image quality, defaults to high, with no additional fees and no increase in image token consumption. It mainly controls the complexity of generated images.": "独立于图片质量，默认值为 high，不产生额外费用，也不增加图片 token 消耗，主要用于控制生成画面的复杂程度。",
+  "Optional context enhancement switch; inherits default behavior when omitted.": "可选的上下文增强开关；省略时沿用默认行为。",
+  "Platform task ID of a completed draft created within the last 7 days by the same user. When set, creates the 1080p final video and reuses the draft prompt, media, duration, aspect ratio, seed, and audio setting; those fields cannot be set again.": "同一用户在最近 7 天内完成的样片任务 ID。设置后将生成 1080p 成片并复用样片的提示词、素材、时长、画幅、seed 和音频设置，这些字段不可再次传入。",
+  "Platform task ID of a completed seedance-2.5-spicy-draft preview created within the last 7 days by the same user. When set, creates the 1080p or 4k final video and reuses the draft prompt, media, duration, aspect ratio, seed, and audio setting; those fields cannot be set again.": "同一用户在最近 7 天内完成的 seedance-2.5-spicy-draft 样片任务 ID。设置后将生成 1080p 或 4k 成片并复用样片的提示词、素材、时长、画幅、seed 和音频设置，这些字段不可再次传入。",
+  "when enabled, the model will enhance reasoning capabilities to improve image generation quality, but it will increase generation time.": "开启后模型会增强推理能力以提升出图质量，但会增加生成耗时。",
+  "Transcribe audio to guide lip sync. Disable for singing, music, laughter, or non-speech audio.": "转录音频以引导口型同步；如果是唱歌、音乐、笑声或非语音音频，建议关闭。",
+  "Explicit first frame image (mutually exclusive with reference media).": "显式指定的首帧图片（与参考素材互斥）。",
+  "Explicit first frame image URL or base64 data URI.": "显式指定的首帧图片 URL 或 base64 Data URI。",
+  "Explicit first frame image URL.": "显式指定的首帧图片 URL。",
+  "Optional explicit first frame image URL.": "可选的显式首帧图片 URL。",
+  "Enable Google Image Search grounding for real-world visual references.": "开启 Google 图片搜索联网增强，以获取真实世界的视觉参考。",
+  "Middle-frame image URLs, in chronological order. Up to 8 images, also limited by duration. Mention them in the prompt as @keyframe_1, @keyframe_2, ….": "按时间顺序排列的中间关键帧图片 URL，最多 8 张（同时受时长限制）；可在提示词中通过 @keyframe_1、@keyframe_2 等引用。",
+  "Referenced elements. Detailed information about elements referenced in the prompt. A single task can reference a maximum of three elements.": "提示词中引用的主体元素详情，单次任务最多引用 3 个元素。",
+  "Subjects used only for this task. Up to 7 items, of which at most 3 can be video subjects. Mention them in the prompt as @name. image_urls, video_urls, elements, and voices together cannot exceed 15 items.": "仅用于本次任务的主体列表，最多 7 项（其中视频主体不超过 3 项），在提示词中用 @name 引用。image_urls、video_urls、elements 与 voices 总数不能超过 15 项。",
+  "Explicit last frame image (can be used alone for last-frame-only I2V).": "显式指定的尾帧图片（可单独传入实现仅尾帧图生视频）。",
+  "Explicit last frame image URL or base64 data URI. Can be passed alone for last-frame-only generation.": "显式指定的尾帧图片 URL 或 base64 Data URI，可单独传入用于仅尾帧生成。",
+  "Explicit last frame image URL. Can be passed alone for last-frame-only generation.": "显式指定的尾帧图片 URL，可单独传入用于仅尾帧生成。",
+  "Optional explicit last frame image URL (paired with first_frame_image).": "可选的显式尾帧图片 URL（需与 first_frame_image 搭配使用）。",
+  "Optional explicit last frame image URL (requires first_frame_image).": "可选的显式尾帧图片 URL（须同时提供 first_frame_image）。",
+  "Optional explicit last frame public image URL. Must be paired with first_frame_image and cannot be combined with image_urls.": "可选的显式尾帧公网图片 URL，须与 first_frame_image 搭配使用，不能与 image_urls 同时传入。",
+  "Optional binary black/white PNG mask (same size as image_urls[0]). White pixels are edited; black pixels stay strictly locked. Cannot be combined with task=upscale or task=svg_layering.": "可选的黑白二值 PNG 蒙版（尺寸须与 image_urls[0] 一致）。白色区域会被编辑，黑色区域严格锁定。不能与 task=upscale 或 task=svg_layering 同时使用。",
+  "Amount of motion. Use less for smaller gestures and calmer expressions; prompt takes precedence where they overlap.": "动作幅度控制。选择较小幅度可获得更克制的手势和平稳表情；与提示词冲突时以提示词为准。",
+  "Shot prompts. Takes effect when multi_shots is true. Used to describe the text and duration of each shot. Supports up to 5 shots. Each shot duration is 1-12 seconds. If you need to use elements, add them after the prompt.": "分镜提示词，在 multi_shots 为 true 时生效，用于描述各镜头的文本与时长（最多 5 个分镜，每镜 1–12 秒）。如需引用元素，请附在提示词之后。",
+  "Enable multi-shot generation (alias `multi_shots`). Without `multi_prompt`, the model splits the prompt into shots automatically.": "启用多镜头生成（兼容别名 multi_shots）。未传 multi_prompt 时，模型会自动将提示词拆分为多个镜头。",
+  "Whether to use multi-shot mode. true enables multi-shot mode, false enables single-shot mode.": "是否启用多镜头模式：true 为多镜头模式，false 为单镜头模式。",
+  "disabled skips prompt expansion; balanced rewrites in ~1s; quality spends up to ~30s on a richer prompt.": "提示词扩写模式：disabled 跳过扩写；balanced 约 1 秒完成改写；quality 耗时最长约 30 秒生成更丰富的提示词。",
+  "Prompt rewriting modes when prompt_extend is enabled. direct (default) is available for both text-to-image and image editing; agent provides more refined rewriting and only supports text-to-image.": "prompt_extend 开启时的提示词改写模式：direct（默认）同时支持文生图与图片编辑；agent 改写更精细，仅支持文生图。",
+  "Whether the reference materials contain real people (human faces). Defaults to true: materials are submitted to the asset review service and replaced with assetId:// references before task creation. Set to false only when the materials are confirmed face-free to skip review and pass material URLs through as-is.": "参考素材是否包含真人（人脸）。默认为 true，会在创建任务前送审并替换为 assetId:// 引用；仅在确认素材不含人脸时设为 false，以跳过审核并直接透传素材 URL。",
+  "Task mode: auto (T2V/I2V or auto-detect), reference (R2V), edit (video editing; requires video + adaptive ratio + duration -1), extend (video extension; requires video + adaptive ratio).": "任务模式：auto（文生/图生视频或自动识别）、reference（参考生视频）、edit（视频编辑，须提供视频、adaptive 画幅且 duration 为 -1）、extend（视频延长，须提供视频和 adaptive 画幅）。",
+  "Return the last frame image (JPEG, no watermark) alongside the video.": "在返回视频的同时返回尾帧图片（JPEG 格式，无水印）。",
+  "Whether to return the last frame image of the generated video. Using this parameter enables the generation of multiple consecutive videos: taking the last frame of the previous generated video as the first frame of the next video task to quickly generate multiple consecutive videos, and the first item in the returned result is this image.": "是否返回生成视频的尾帧图片。开启后可将上一段视频的尾帧作为下一段任务的首帧以连续生成视频，返回结果的第一项即为该尾帧图片。",
+  "Explicit interpretation of image_urls. reference_images: all images are treated as reference images regardless of count. first_last_frame: images are treated as the first frame plus an optional last frame (max 2; cannot be combined with reference videos or audios). When omitted, the scenario is inferred from the materials.": "显式指定 image_urls 的解析方式：reference_images 表示所有图片均按参考图处理；first_last_frame 表示按首帧加可选尾帧处理（最多 2 张，不能与参考视频或音频混用）。省略时由系统根据素材自动推断。",
+  "1-2 public JPG/PNG image URLs (first frame required, optional second image as last frame). Short side >=300 px, long side <=6000 px, aspect ratio 0.4-2.5.": "1 至 2 张可公开访问的 JPG/PNG 图片 URL（首帧必填，第二张为可选尾帧）。短边 >=300 px，长边 <=6000 px，宽高比 0.4–2.5。",
+  "Provide a first frame, an end-only last frame (via last_frame_image), or both. Output aspect ratio follows the input frame.": "可提供首帧、仅尾帧（通过 last_frame_image）或同时提供首尾帧；输出画幅跟随输入帧。",
+  "Optional audio clip (>=2s, max 15 MB) pinned as output soundtrack. Cannot be combined with reference audio_urls.": "可选音频片段（>=2 秒，最大 15 MB），作为输出视频的固定配乐，不能与参考音频 audio_urls 同时使用。",
+  "Optional audio clip (>=2s, max 15 MB) pinned as the output soundtrack. Requires duration >= 2s.": "可选音频片段（>=2 秒，最大 15 MB），作为输出视频的固定配乐，要求 duration >= 2 秒。",
+  "Configurable visual reasoning depth before rendering.": "可配置的渲染前视觉推理深度。",
+  "Standalone voice references used only for this task. Up to 3 items. Mention them in the prompt as @name. Audio bound on a subject via voice_url is separate and does not count toward this quota.": "仅用于本次任务的独立音色参考，最多 3 项，在提示词中用 @name 引用。通过 voice_url 绑定在主体上的音频独立计算，不占用此配额。",
 };
 
 function localizedSchema(schema, language, context = "request") {
@@ -538,11 +576,21 @@ function pageBody(page, language) {
   if (page.slug.endsWith("/grok-imagine-i2v")) conditions.push(zh ? "`image_url`/`image_urls` 与 `task_id` 二选一；两种来源不能同时使用。`index` 仅可与 `task_id` 一起使用。" : "Provide either `image_url`/`image_urls` or `task_id`, but not both. `index` is valid only with `task_id`.");
   if (page.slug.includes("reference-to-video") || page.slug.endsWith("minimax-h3-r2v")) conditions.push(zh ? "必须至少提供一种参考素材；图片、视频和音频的数量上限以 API 参数定义为准。" : "Provide at least one reference asset. The per-media limits are defined by the API schema.");
   if (page.slug.endsWith("gemini-omni-r2v")) conditions.push(zh ? "必须提供 1–5 张参考图。" : "Provide between one and five reference images.");
-  const conditionBlock = conditions.length
-    ? `\n\n<Warning title=${JSON.stringify(zh ? "条件校验" : "Conditional validation")}>${conditions.join(" ")}</Warning>\n`
-    : "\n";
+  const isSpicy = /(?:^|[-/])spicy(?:$|[-/])/.test(page.modelId || page.slug);
+  const blocks = [];
+  if (isSpicy) {
+    blocks.push(
+      zh
+        ? `<Warning title="仅限 18 岁以上成人，适用地区限制">这是该模型的 spicy 版本：接入审核宽松的上游，面向成人向创作，仅面向 18 岁以上成人，不对中国大陆、香港或澳门地区开放。</Warning>`
+        : `<Warning title="Adults only (18+) and region-restricted">This is the spicy variant of the model: it routes to a relaxed-moderation upstream for mature-theme creative work and is intended for adult audiences (18+) only. It is not available in mainland China, Hong Kong, or Macau.</Warning>`
+    );
+  }
+  if (conditions.length) {
+    blocks.push(`<Warning title=${JSON.stringify(zh ? "条件校验" : "Conditional validation")}>${conditions.join(" ")}</Warning>`);
+  }
+  const trailing = blocks.length ? `\n\n${blocks.join("\n\n")}\n` : "\n";
 
-  return `---\ntitle: ${JSON.stringify(page.title)}\ndescription: ${JSON.stringify(introduction.summary)}\n---${conditionBlock}`;
+  return `---\ntitle: ${JSON.stringify(page.title)}\ndescription: ${JSON.stringify(introduction.summary)}\n---${trailing}`;
 }
 
 // 图片任务的 result：普通模型为 URL 字符串，带逐图元数据的模型（图层拆分
@@ -738,6 +786,26 @@ const targetModelPages = manifest.pages.filter(
   (item) => item.schema && !item.handwritten && !item.slug.startsWith("query-") && inSyncScope(item.modelId)
 );
 
+async function writePreservingCustomBody(targetPath, generatedContent) {
+  let finalContent = generatedContent;
+  try {
+    const existing = await fs.readFile(targetPath, "utf8");
+    const existingBody = existing.replace(/^---[\s\S]*?---\s*/, "").trim();
+    const isAutoConditionOnly =
+      existingBody.startsWith('<Warning title="Conditional validation">') ||
+      existingBody.startsWith('<Warning title="条件校验">');
+    if (existingBody && !isAutoConditionOnly) {
+      const generatedFrontmatter = generatedContent.match(/^---[\s\S]*?---/)?.[0];
+      if (generatedFrontmatter) {
+        finalContent = `${generatedFrontmatter}\n\n${existingBody}\n`;
+      }
+    }
+  } catch {
+    // New page; write generatedContent directly.
+  }
+  await fs.writeFile(targetPath, finalContent);
+}
+
 for (const page of targetModelPages) {
   const spec = await readSourceSpec(page.slug);
   const found = operation(spec);
@@ -751,8 +819,8 @@ for (const page of targetModelPages) {
   };
   await fs.mkdir(path.dirname(path.join(root, `${page.slug}.mdx`)), { recursive: true });
   await fs.mkdir(path.dirname(path.join(root, `zh-CN/${page.slug}.mdx`)), { recursive: true });
-  await fs.writeFile(path.join(root, `${page.slug}.mdx`), addOpenAPI(pageBody(page, "en"), mintlifySpecName));
-  await fs.writeFile(path.join(root, `zh-CN/${page.slug}.mdx`), addOpenAPI(pageBody(page, "zh"), zhMintlifySpecName));
+  await writePreservingCustomBody(path.join(root, `${page.slug}.mdx`), addOpenAPI(pageBody(page, "en"), mintlifySpecName));
+  await writePreservingCustomBody(path.join(root, `zh-CN/${page.slug}.mdx`), addOpenAPI(pageBody(page, "zh"), zhMintlifySpecName));
 }
 
 function queryPageWithInlineApiReference(page, language, spec) {
