@@ -5,7 +5,7 @@ info:
   description: Kling 4.5 Preview Lite Image to Video animates 1 or 2 frame images
     (required first frame plus optional last frame in image_urls, preserving
     identical URLs for seamless loops) into 4 to 45 second silent clips at 480p
-    ($0.04/s) or 1080p ($0.12/s). In APIPod, the public model ID is
+    ($0.04/s) or 1080p ($0.10/s). In APIPod, the public model ID is
     kling-4.5-preview-lite-i2v. It supports image-to-video, accepts text and
     image inputs, and returns results through asynchronous video tasks.
 servers:
@@ -18,7 +18,7 @@ paths:
       description: Kling 4.5 Preview Lite Image to Video animates 1 or 2 frame images
         (required first frame plus optional last frame in image_urls, preserving
         identical URLs for seamless loops) into 4 to 45 second silent clips at
-        480p ($0.04/s) or 1080p ($0.12/s). In APIPod, the public model ID is
+        480p ($0.04/s) or 1080p ($0.10/s). In APIPod, the public model ID is
         kling-4.5-preview-lite-i2v. It supports image-to-video, accepts text and
         image inputs, and returns results through asynchronous video tasks.
       operationId: create-kling-4.5-kling-4.5-preview-lite-i2v
@@ -33,7 +33,7 @@ paths:
             schema:
               description: Special-offer Kling 4.5 preview Image-to-Video API animating 1-2
                 frame images (first frame and optional last frame) into 4-45
-                second silent clips at 480p ($0.04/s) or 1080p ($0.12/s).
+                second silent clips at 480p ($0.04/s) or 1080p ($0.10/s).
               properties:
                 model:
                   description: Public APIPod model ID.

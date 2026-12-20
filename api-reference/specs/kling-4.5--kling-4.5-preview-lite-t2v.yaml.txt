@@ -2,7 +2,7 @@
   "components": {
     "schemas": {
       "Input": {
-        "description": "Special-offer Kling 4.5 preview Text-to-Video API generating 4-45 second silent clips at 480p ($0.04/s) or 1080p ($0.12/s) across 6 aspect ratios.",
+        "description": "Special-offer Kling 4.5 preview Text-to-Video API generating 4-45 second silent clips at 480p ($0.04/s) or 1080p ($0.10/s) across 6 aspect ratios.",
         "properties": {
           "aspect_ratio": {
             "default": "16:9",
@@ -253,7 +253,7 @@
     }
   },
   "info": {
-    "description": "Special-offer Kling 4.5 preview Text-to-Video API generating 4-45 second silent clips at 480p ($0.04/s) or 1080p ($0.12/s) across 6 aspect ratios.",
+    "description": "Special-offer Kling 4.5 preview Text-to-Video API generating 4-45 second silent clips at 480p ($0.04/s) or 1080p ($0.10/s) across 6 aspect ratios.",
     "title": "Kling 4.5 Preview Lite Text to Video",
     "version": "1.0.0",
     "x-apipod-metadata": {

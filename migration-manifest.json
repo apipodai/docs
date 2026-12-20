@@ -7039,8 +7039,8 @@
         }
       },
       "introduction": {
-        "en": "Kling 4.5 Preview Lite Image to Video animates 1 or 2 frame images (required first frame plus optional last frame in image_urls, preserving identical URLs for seamless loops) into 4 to 45 second silent clips at 480p ($0.04/s) or 1080p ($0.12/s). In APIPod, the public model ID is kling-4.5-preview-lite-i2v. It supports image-to-video, accepts text and image inputs, and returns results through asynchronous video tasks.",
-        "zh": "Kling 4.5 Preview Lite 图生视频（kling-4.5-preview-lite-i2v）支持传入 1 张首帧或 2 张首尾帧图片（含首尾同图无缝循环镜头），单次生成 4–45 秒 480p（$0.04/秒）或 1080p（$0.12/秒）无声高清视频，省略画幅时自动跟随首帧比例。在 APIPod 中，公开模型 ID 为 kling-4.5-preview-lite-i2v，支持图生视频；接受文本、图片输入，并通过异步视频任务返回结果。"
+        "en": "Kling 4.5 Preview Lite Image to Video animates 1 or 2 frame images (required first frame plus optional last frame in image_urls, preserving identical URLs for seamless loops) into 4 to 45 second silent clips at 480p ($0.04/s) or 1080p ($0.10/s). In APIPod, the public model ID is kling-4.5-preview-lite-i2v. It supports image-to-video, accepts text and image inputs, and returns results through asynchronous video tasks.",
+        "zh": "Kling 4.5 Preview Lite 图生视频（kling-4.5-preview-lite-i2v）支持传入 1 张首帧或 2 张首尾帧图片（含首尾同图无缝循环镜头），单次生成 4–45 秒 480p（$0.04/秒）或 1080p（$0.10/秒）无声高清视频，省略画幅时自动跟随首帧比例。在 APIPod 中，公开模型 ID 为 kling-4.5-preview-lite-i2v，支持图生视频；接受文本、图片输入，并通过异步视频任务返回结果。"
       }
     },
     {
@@ -7068,8 +7068,8 @@
         }
       },
       "introduction": {
-        "en": "Kling 4.5 Preview Lite Text to Video generates 4 to 45 second silent cinematic clips from prompts up to 16,000 characters at 480p ($0.04/s) or 1080p ($0.12/s), supporting six aspect ratios (16:9, 9:16, 4:3, 3:4, 1:1, 21:9) and optional negative_prompt. In APIPod, the public model ID is kling-4.5-preview-lite-t2v. It supports text-to-video, accepts text inputs, and returns results through asynchronous video tasks.",
-        "zh": "Kling 4.5 Preview Lite 文生视频（kling-4.5-preview-lite-t2v）是可灵 4.5 系列下的纯文生抢先特价模型，支持最长 16,000 字符分镜提示词与可选反向提示词，单次直出 4–45 秒 480p（$0.04/秒）或 1080p（$0.12/秒）无声高清视频，覆盖六种画幅。在 APIPod 中，公开模型 ID 为 kling-4.5-preview-lite-t2v，支持文生视频；接受文本输入，并通过异步视频任务返回结果。"
+        "en": "Kling 4.5 Preview Lite Text to Video generates 4 to 45 second silent cinematic clips from prompts up to 16,000 characters at 480p ($0.04/s) or 1080p ($0.10/s), supporting six aspect ratios (16:9, 9:16, 4:3, 3:4, 1:1, 21:9) and optional negative_prompt. In APIPod, the public model ID is kling-4.5-preview-lite-t2v. It supports text-to-video, accepts text inputs, and returns results through asynchronous video tasks.",
+        "zh": "Kling 4.5 Preview Lite 文生视频（kling-4.5-preview-lite-t2v）是可灵 4.5 系列下的纯文生抢先特价模型，支持最长 16,000 字符分镜提示词与可选反向提示词，单次直出 4–45 秒 480p（$0.04/秒）或 1080p（$0.10/秒）无声高清视频，覆盖六种画幅。在 APIPod 中，公开模型 ID 为 kling-4.5-preview-lite-t2v，支持文生视频；接受文本输入，并通过异步视频任务返回结果。"
       }
     },
     {
