@@ -417,10 +417,7 @@
                       "muse-video-2/muse-video-2-i2v",
                       "muse-video-2/muse-video-2-r2v",
                       "muse-video-2/muse-video-2-edit",
-                      "muse-video-2/muse-video-2-extend",
-                      "muse-video-2/muse-video-2-lite-t2v",
-                      "muse-video-2/muse-video-2-lite-i2v",
-                      "muse-video-2/muse-video-2-lite-r2v"
+                      "muse-video-2/muse-video-2-extend"
                     ]
                   },
                   {
@@ -1060,10 +1057,7 @@
                       "zh-CN/muse-video-2/muse-video-2-i2v",
                       "zh-CN/muse-video-2/muse-video-2-r2v",
                       "zh-CN/muse-video-2/muse-video-2-edit",
-                      "zh-CN/muse-video-2/muse-video-2-extend",
-                      "zh-CN/muse-video-2/muse-video-2-lite-t2v",
-                      "zh-CN/muse-video-2/muse-video-2-lite-i2v",
-                      "zh-CN/muse-video-2/muse-video-2-lite-r2v"
+                      "zh-CN/muse-video-2/muse-video-2-extend"
                     ]
                   },
                   {
@@ -1615,6 +1609,8 @@
       "api-reference/openapi/seedance--2-5-spicy-video-edit.zh.yaml",
       "api-reference/openapi/seedance--2-5-spicy-video-extend.yaml",
       "api-reference/openapi/seedance--2-5-spicy-video-extend.zh.yaml",
+      "api-reference/openapi/seedance--2-5-spicy-draft.yaml",
+      "api-reference/openapi/seedance--2-5-spicy-draft.zh.yaml",
       "api-reference/openapi/seedance--2-0-x-text-to-video.yaml",
       "api-reference/openapi/seedance--2-0-x-text-to-video.zh.yaml",
       "api-reference/openapi/seedance--2-0-x-reference-to-video.yaml",
@@ -3535,6 +3531,16 @@
     {
       "source": "/zh/seedance/2-5-spicy-video-extend",
       "destination": "/zh-CN/seedance/2-5-spicy-video-extend",
+      "permanent": true
+    },
+    {
+      "source": "/en/seedance/2-5-spicy-draft",
+      "destination": "/seedance/2-5-spicy-draft",
+      "permanent": true
+    },
+    {
+      "source": "/zh/seedance/2-5-spicy-draft",
+      "destination": "/zh-CN/seedance/2-5-spicy-draft",
       "permanent": true
     },
     {

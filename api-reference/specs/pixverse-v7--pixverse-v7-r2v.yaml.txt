@@ -22,7 +22,7 @@
             }
           },
           "audio_urls": {
-            "description": "Up to 5 reference audio URLs (requires at least 1 image or video).",
+            "description": "Up to 5 reference audio URLs (requires at least 1 reference image or video; total refs <= 40). Supports MP3, M4A, WAV, AAC; 3-30s each, <= 30s combined; max 15MB per audio.",
             "items": {
               "type": "string"
             },
@@ -55,8 +55,10 @@
             }
           },
           "image_urls": {
-            "default": "",
-            "description": "Up to 30 reference image URLs (total refs <= 40).",
+            "description": "Up to 30 reference image URLs (combined images + videos + audios <= 40). Supports JPG, JPEG, PNG, WEBP; max 10MB per image; max 4096px per side.",
+            "items": {
+              "type": "string"
+            },
             "title": "Reference Images",
             "type": "array",
             "x-apipod-ui": {
@@ -101,7 +103,7 @@
             }
           },
           "video_urls": {
-            "description": "Up to 5 reference video URLs (total refs <= 40).",
+            "description": "Up to 5 reference video URLs (3-30s each, <= 30s combined; total refs <= 40). Supports MP4, MOV, WebM; max 50MB per video. Reference video duration is added to output duration for billing (up to 90 billed seconds).",
             "items": {
               "type": "string"
             },

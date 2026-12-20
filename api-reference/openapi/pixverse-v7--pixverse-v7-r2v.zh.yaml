@@ -41,19 +41,19 @@ paths:
                   title: Prompt
                   type: string
                 image_urls:
-                  description: 可公开访问的源图片或参考图 URL。
+                  description: 最多 30 张可公开访问的参考图片 URL（图片 + 视频 + 音频合计 ≤ 40）。支持 JPG、JPEG、PNG、WEBP；单张 ≤ 10MB，单边 ≤ 4096px。
                   title: Reference Images
                   type: array
                   items:
                     type: string
                 video_urls:
-                  description: 最多 5 段可公开访问的参考视频 URL（单段 3–30 秒，总长 ≤ 30 秒，合计参考素材 ≤ 40）。参考视频总时长计入计费秒数（与输出时长相加，封顶 90 秒）。
+                  description: 最多 5 段可公开访问的参考视频 URL（单段 3–30 秒，合并总长 ≤ 30 秒，合计参考素材 ≤ 40）。支持 MP4、MOV、WebM；单段 ≤ 50MB。参考视频总时长计入计费秒数（与输出时长相加，封顶 90 秒）。
                   items:
                     type: string
                   title: Reference Videos
                   type: array
                 audio_urls:
-                  description: 可公开访问的参考音频 URL。
+                  description: 最多 5 条可公开访问的参考音频 URL（须至少配合 1 张参考图或 1 段参考视频，合计参考素材 ≤ 40）。支持 MP3、M4A、WAV、AAC；单条 3–30 秒，合并总长 ≤ 30 秒；单条 ≤ 15MB。
                   items:
                     type: string
                   title: Reference Audios

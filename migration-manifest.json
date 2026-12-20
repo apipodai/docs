@@ -4429,6 +4429,42 @@
       ]
     },
     {
+      "slug": "seedance/2-5-spicy-draft",
+      "title": "Seedance 2.5 Spicy Draft",
+      "legacy": "/seedance/2-5-spicy-draft",
+      "schema": true,
+      "modelId": "seedance-2.5-spicy-draft",
+      "classifications": [
+        "image_to_video",
+        "video_to_video"
+      ],
+      "modelInfo": {
+        "providerId": "bytedance",
+        "inputTypes": [
+          "text",
+          "image",
+          "video",
+          "audio"
+        ],
+        "outputTypes": [
+          "video"
+        ],
+        "lifecycle": "ga",
+        "displayName": {
+          "en": "Seedance 2.5 Spicy Draft",
+          "zh": "Seedance 2.5 Spicy Draft"
+        }
+      },
+      "introduction": {
+        "en": "Seedance 2.5 Spicy Draft is a two-stage workflow on a relaxed-moderation route (18+ only, region-restricted): submit a normal request to create a low-cost 480p draft preview, then submit the completed draft's task ID as draft_task_id to render the 1080p or 4k final video. The final video reuses the draft prompt, media, duration, aspect ratio, seed, and audio setting, and always runs on the same generation account as the draft. In APIPod, the public model ID is seedance-2.5-spicy-draft, and results are returned through asynchronous video tasks.",
+        "zh": "Seedance 2.5 Spicy Draft 是审核宽松专线上的两段式工作流（仅限 18+ 且适用地区限制）：按普通请求提交生成低成本的 480p 样片，样片完成后把其任务 ID 作为 draft_task_id 提交即可生成 1080p 或 4k 成片。成片复用样片的提示词、素材、时长、画幅、seed 与音频设置，并固定在生成样片的同一账号上执行。在 APIPod 中，公开模型 ID 为 seedance-2.5-spicy-draft，并通过异步视频任务返回结果。"
+      },
+      "source": "localhost:8080/public/schemas/seedance-2.5-spicy-draft",
+      "example_prompts": [
+        "A cinematic tracking shot through a rain-soaked neon street, realistic motion, synchronized ambient sound."
+      ]
+    },
+    {
       "slug": "seedance/2-0-x-text-to-video",
       "title": "Seedance 2.0 X Text to Video",
       "legacy": "/seedance/2-0-x-text-to-video",
@@ -7188,8 +7224,8 @@
         }
       },
       "introduction": {
-        "en": "Half-price Muse Video 2 Text-to-Video generating 5-60s clips at 720p ($0.02/s) or 1080p ($0.03/s) across 12 discrete durations and 5 aspect ratios. In APIPod, the public model ID is muse-video-2-lite-t2v. It supports text-to-video, accepts text inputs, and returns results through asynchronous video tasks.",
-        "zh": "Muse Video 2 标准版 5 折特价文生视频：支持 12 档离散时长（5–60 秒）、720p（$0.02/秒）与 1080p（$0.03/秒）及 5 种画幅（16:9 / 9:16 / 1:1 / 4:3 / 3:4）。在 APIPod 中，公开模型 ID 为 muse-video-2-lite-t2v，支持文生视频；接受文本输入，并通过异步视频任务返回结果。"
+        "en": "Half-price Muse Video 2 Text-to-Video generating 5-60s clips at 720p ($0.02/s) or 1080p ($0.03/s) across 12 discrete durations and 3 aspect ratios. In APIPod, the public model ID is muse-video-2-lite-t2v. It supports text-to-video, accepts text inputs, and returns results through asynchronous video tasks.",
+        "zh": "Muse Video 2 标准版 5 折特价文生视频：支持 12 档离散时长（5–60 秒）、720p（$0.02/秒）与 1080p（$0.03/秒）及 3 种画幅（16:9 / 9:16 / 1:1）。在 APIPod 中，公开模型 ID 为 muse-video-2-lite-t2v，支持文生视频；接受文本输入，并通过异步视频任务返回结果。"
       }
     },
     {

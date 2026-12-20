@@ -44,8 +44,7 @@
             }
           },
           "image_urls": {
-            "default": 5,
-            "description": "Single first-frame image URL (last frame is not supported).",
+            "description": "Single first-frame image URL (last frame is not supported; output aspect ratio automatically follows this image). Supports JPG, JPEG, PNG, WEBP; max 10MB; max 4096px per side.",
             "enum": [],
             "items": {
               "type": "string"
