@@ -1,0 +1,67 @@
+{
+  "components": {
+    "schemas": {
+      "Input": {
+        "title": "Seedance 2.6 Saver Image to Video",
+        "type": "object",
+        "properties": {
+          "model": {
+            "type": "string",
+            "title": "Model ID",
+            "const": "seedance-2.6-saver-i2v",
+            "enum": [
+              "seedance-2.6-saver-i2v"
+            ],
+            "description": "Public APIPod model ID."
+          },
+          "prompt": {
+            "type": "string",
+            "title": "Prompt",
+            "maxLength": 15000,
+            "description": "Optional prompt; when omitted, generation follows the supplied reference assets."
+          },
+          "image_urls": {
+            "type": "array",
+            "title": "Image URLs",
+            "minItems": 1,
+            "maxItems": 2,
+            "items": {
+              "type": "string",
+              "format": "uri"
+            },
+            "description": "First frame image (required) and optional last frame image (1–2 public HTTP(S) URLs). Output aspect ratio follows the first frame."
+          },
+          "duration": {
+            "type": "integer",
+            "title": "Duration",
+            "minimum": 4,
+            "maximum": 30,
+            "default": 5,
+            "description": "Output duration in seconds (4–30 integer, default 5)."
+          },
+          "resolution": {
+            "type": "string",
+            "title": "Resolution",
+            "enum": [
+              "480p",
+              "720p",
+              "1080p"
+            ],
+            "default": "720p",
+            "description": "Output resolution (480p / 720p / 1080p, default 720p)."
+          },
+          "generate_audio": {
+            "type": "boolean",
+            "title": "Generate Audio",
+            "default": true,
+            "description": "Generate synchronized native audio; pass false to mute."
+          }
+        },
+        "required": [
+          "model",
+          "image_urls"
+        ]
+      }
+    }
+  }
+}

@@ -39,6 +39,14 @@ openapi: "api-reference/openapi/query-image-task.zh.yaml GET /v1/images/status/{
 - token 字段仅在上游提供商上报 token 用量时出现。
 - 任务处于 `pending`、`processing` 或 `failed` 时不返回 `usage`。
 
+## 后台异步转存与 `upstream_urls`
+
+对于采用上游直连（`passthrough`）交付策略的渠道，任务拿到上游 URL 后会立即标记为 `completed` 返回，避免等待转存耗时；同时 APIPod 会在后台将产物异步转存至托管对象存储（默认 R2，若账号配置了 OSS 则转存至 OSS）：
+
+- **异步转存完成前**：`result` 返回上游直连地址，不返回 `upstream_urls`。
+- **异步转存完成后**：`result` 自动切换为转存后的托管存储地址，并在 `upstream_urls` 中按相同顺序单独保留原始上游地址。
+- 仅在转存已完成且 `upstream_urls` 与 `result` 不同时才会输出该字段；同步转存渠道不会返回 `upstream_urls`。
+
 ## 图片元数据（图层拆分）
 
 图层拆分模型（`seedream-5.0-pro-layer`、`seedream-5.0-flash-layer`）会返回一张底图和最多 16 个透明 PNG 图层。对于这类模型，`result` 中的每一项不再是 URL 字符串，而是携带图片 URL 及其元数据的对象。底图（`z_index: 0`）始终在第一位。

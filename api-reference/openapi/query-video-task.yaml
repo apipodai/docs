@@ -63,6 +63,16 @@ paths:
                         items:
                           type: string
                         description: Generated artifact URLs returned after completion.
+                      upstream_urls:
+                        type: array
+                        items:
+                          type: string
+                        description: Original upstream provider URLs preserved after asynchronous
+                          background mirroring into APIPod managed storage
+                          (default R2, or user-configured OSS) on passthrough
+                          routes. Present only when status is completed,
+                          mirroring has finished, and the mirrored URLs differ
+                          from result.
                       completed_at:
                         type: integer
                         description: Unix completion timestamp in seconds.

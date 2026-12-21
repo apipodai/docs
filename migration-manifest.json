@@ -3703,11 +3703,14 @@
       ]
     },
     {
-      "slug": "seedance/2-5-lite-text-to-video",
-      "title": "Seedance 2.5 Lite Text to Video",
+      "slug": "seedance/2-5-upscale-text-to-video",
+      "title": {
+        "en": "Seedance 2.5 Upscale Text to Video",
+        "zh": "Seedance 2.5 超分版文生视频"
+      },
       "legacy": "/seedance/2-5-lite-text-to-video",
       "schema": true,
-      "modelId": "seedance-2.5-lite-t2v",
+      "modelId": "seedance-2.5-upscale-t2v",
       "classifications": [
         "text_to_video"
       ],
@@ -3729,14 +3732,21 @@
         "en": "Seedance 2.5 Text to Video Special‑Offer model, approximately 40% off the official price, full‑powered, supports realistic human generation, and stable in performance. In APIPod, the public model ID is seedance-2.5-lite-t2v. It supports text-to-video, accepts text inputs, and returns results through asynchronous video tasks.",
         "zh": "Seedance 2.5 文生视频特价版本模型，官方价格直降约40%，全功能可用，支持真实人物生成，性能稳定。在 APIPod 中，公开模型 ID 为 seedance-2.5-lite-t2v，支持文生视频；接受文本输入，并通过异步视频任务返回结果。"
       },
-      "source": "localhost:8080/public/schemas/seedance-2.5-lite-t2v"
+      "source": "localhost:8080/public/schemas/seedance-2.5-upscale-t2v",
+      "description": {
+        "en": "Seedance 2.5 Upscale Text-to-Video generates 480p base clips via the official model and upscales them to 720p via APIPod AI super-resolution (4–30s, native audio). Public model ID: seedance-2.5-upscale-t2v. Legacy model ID seedance-2.5-lite-t2v remains supported via transparent automatic routing.",
+        "zh": "Seedance 2.5 超分版文生视频：官方原生模型 480p 起稿并经 APIPod 自研 AI 超分输出 720p（支持 4–30 秒与原生音频）。公开模型 ID 为 seedance-2.5-upscale-t2v；旧模型 ID seedance-2.5-lite-t2v 仍保持透明自动兼容。"
+      }
     },
     {
-      "slug": "seedance/2-5-lite-image-to-video",
-      "title": "Seedance 2.5 Lite Image to Video",
+      "slug": "seedance/2-5-upscale-image-to-video",
+      "title": {
+        "en": "Seedance 2.5 Upscale Image to Video",
+        "zh": "Seedance 2.5 超分版图生视频"
+      },
       "legacy": "/seedance/2-5-lite-image-to-video",
       "schema": true,
-      "modelId": "seedance-2.5-lite-i2v",
+      "modelId": "seedance-2.5-upscale-i2v",
       "classifications": [
         "image_to_video"
       ],
@@ -3759,14 +3769,21 @@
         "en": "Seedance 2.5 Image to Video Special‑Offer model, approximately 40% off the official price, full‑powered, supports realistic human generation, and stable in performance. In APIPod, the public model ID is seedance-2.5-lite-i2v. It supports image-to-video, accepts text and image inputs, and returns results through asynchronous video tasks.",
         "zh": "Seedance 2.5图生视频特惠版模型，官方价格直降约40%，全功能可用，支持写实人物生成，性能稳定。在 APIPod 中，公开模型 ID 为 seedance-2.5-lite-i2v，支持图生视频；接受文本、图片输入，并通过异步视频任务返回结果。"
       },
-      "source": "localhost:8080/public/schemas/seedance-2.5-lite-i2v"
+      "source": "localhost:8080/public/schemas/seedance-2.5-upscale-i2v",
+      "description": {
+        "en": "Seedance 2.5 Upscale Image-to-Video animates first/last frames at 480p and delivers AI-upscaled 720p video with native audio (4–30s). Public model ID: seedance-2.5-upscale-i2v. Legacy model ID seedance-2.5-lite-i2v remains supported via transparent automatic routing.",
+        "zh": "Seedance 2.5 超分版图生视频：支持首帧/首尾帧驱动，官方 480p 起稿并经 AI 超分交付 720p 音画成片（4–30 秒）。公开模型 ID 为 seedance-2.5-upscale-i2v；旧模型 ID seedance-2.5-lite-i2v 仍保持透明自动兼容。"
+      }
     },
     {
-      "slug": "seedance/2-5-lite-reference-to-video",
-      "title": "Seedance 2.5 Lite Reference to Video",
+      "slug": "seedance/2-5-upscale-reference-to-video",
+      "title": {
+        "en": "Seedance 2.5 Upscale Reference to Video",
+        "zh": "Seedance 2.5 超分版全能参考"
+      },
       "legacy": "/seedance/2-5-lite-reference-to-video",
       "schema": true,
-      "modelId": "seedance-2.5-lite-r2v",
+      "modelId": "seedance-2.5-upscale-r2v",
       "classifications": [
         "reference_to_video"
       ],
@@ -3791,7 +3808,11 @@
         "en": "Seedance 2.5 Reference to Video Model, **Full‑Power Version**, comes with a material library, no facial distortion, **100% real‑human pass rate**, **long‑term stability**. Priced at approximately 60% of the official rate. **Material and Scene Limitations** 1. Text Prompts: Chinese text is recommended to be no more than 500 characters; English text is recommended to be no more than 1000 words. 2. Image Input: Supports jpeg, png, webp, bmp, tiff, gif, heic, heif; single‑image size below 30 MB, aspect ratio (0.4, 2.5), width and height range (300px, 6000px). In APIPod, the public model ID is seedance-2.5-lite-r2v. It supports reference-to-video, accepts text, image, audio and video inputs, and returns results through asynchronous video tasks.",
         "zh": "Seedance 2.5 参考素材生视频特价模型，**满血**，附带素材库，自动审核，**100%真人通过**，**长期运行稳定**。价格约为官方定价的60%。 **素材与场景限制** 1. 文本提示词：中文建议不超过500字符；英文建议不超过1000单词。 2. 图片输入：支持jpeg、png、webp、bmp、tiff、gif、heic、heif格式；单张图片大小小于30 MB，宽高比范围(0.4, 2.5)，宽高像素区间(300px, 6000px)。 3. 图片数量：不超过30张。 4. 视频输入：单条视频时长[2, 30]秒；最多支持10条参考视频；全部视频总时长不得超过30秒。 5. 音频输入：单条音频时长[2, 30]秒；最多支持10条参考音频片段；全部音频片段总时长不得超过30秒。 6. 音频不可单独输入，必须同时至少提供一张参考图片或一条参考视频。 🔸备注🔸：由于计费公式不同，`带视频输入`的单价更低：**无视频场景 = 单价 × 输出量**；**带视频场景 = 单价 ×（输入量 + 输出量）**。在 APIPod 中，公开模型 ID 为 seedance-2.5-lite-r2v，支持参考生视频；接受文本、图片、音频、视频输入，并通过异步视频任务返回结果。"
       },
-      "source": "localhost:8080/public/schemas/seedance-2.5-lite-r2v"
+      "source": "localhost:8080/public/schemas/seedance-2.5-upscale-r2v",
+      "description": {
+        "en": "Seedance 2.5 Upscale Reference-to-Video combines up to 30 images, 10 videos, and 10 audio clips at 480p base with AI super-resolution to 720p (4–30s). Public model ID: seedance-2.5-upscale-r2v. Legacy model ID seedance-2.5-lite-r2v remains supported via transparent automatic routing.",
+        "zh": "Seedance 2.5 超分版全能参考生视频：支持最多 30 图 / 10 视频 / 10 音频参考，官方 480p 生成并经 AI 超分交付 720p（4–30 秒）。公开模型 ID 为 seedance-2.5-upscale-r2v；旧模型 ID seedance-2.5-lite-r2v 仍保持透明自动兼容。"
+      }
     },
     {
       "slug": "veo/3-1-lite",
@@ -7440,15 +7461,18 @@
       }
     },
     {
-      "slug": "seedance/2-5-flash-lite-image-to-video",
-      "title": "Seedance 2.5 Flash Lite I2V",
+      "slug": "seedance/2-5-flash-upscale-image-to-video",
+      "title": {
+        "en": "Seedance 2.5 Flash Upscale Image to Video",
+        "zh": "Seedance 2.5 Flash 超分版图生视频"
+      },
       "legacy": "/seedance/2-5-flash-lite-image-to-video",
       "schema": true,
-      "modelId": "seedance-2.5-flash-lite-i2v",
+      "modelId": "seedance-2.5-flash-upscale-i2v",
       "classifications": [
         "image_to_video"
       ],
-      "source": "localhost:8080/public/schemas/seedance-2.5-flash-lite-i2v",
+      "source": "localhost:8080/public/schemas/seedance-2.5-flash-upscale-i2v",
       "modelInfo": {
         "providerId": "bytedance",
         "inputTypes": [
@@ -7467,18 +7491,25 @@
       "introduction": {
         "en": "Seedance 2.5 Flash I2V(UpScale) animates one or two frame images into a 4-30 second clip with native audio, rendered natively at 480P and AI-upscaled to 720P; the output aspect ratio follows the first frame. In APIPod, the public model ID is seedance-2.5-flash-lite-i2v. It supports image-to-video, accepts text and image inputs, and returns results through asynchronous video tasks.",
         "zh": "Seedance 2.5 Flash 超分版图生视频把 1-2 张帧图以 Flash 高速档动化为 4-30 秒 480P 底片，再经 AI 超分至 720P 交付，输出画幅自动跟随首帧。在 APIPod 中，公开模型 ID 为 seedance-2.5-flash-lite-i2v，支持图生视频；接受文本、图片输入，并通过异步视频任务返回结果。"
+      },
+      "description": {
+        "en": "Seedance 2.5 Flash Upscale Image-to-Video animates first/last frames at 480p and AI-upscales to 720p (4–30s). Public model ID: seedance-2.5-flash-upscale-i2v. Legacy model ID seedance-2.5-flash-lite-i2v remains supported via transparent automatic routing.",
+        "zh": "Seedance 2.5 Flash 超分版图生视频：支持首尾帧驱动，官方 Flash 480p 生成并经 AI 超分输出 720p（4–30 秒）。公开模型 ID 为 seedance-2.5-flash-upscale-i2v；旧模型 ID seedance-2.5-flash-lite-i2v 仍保持透明自动兼容。"
       }
     },
     {
-      "slug": "seedance/2-5-flash-lite-reference-to-video",
-      "title": "Seedance 2.5 Flash Lite R2V",
+      "slug": "seedance/2-5-flash-upscale-reference-to-video",
+      "title": {
+        "en": "Seedance 2.5 Flash Upscale Reference to Video",
+        "zh": "Seedance 2.5 Flash 超分版全能参考"
+      },
       "legacy": "/seedance/2-5-flash-lite-reference-to-video",
       "schema": true,
-      "modelId": "seedance-2.5-flash-lite-r2v",
+      "modelId": "seedance-2.5-flash-upscale-r2v",
       "classifications": [
         "reference_to_video"
       ],
-      "source": "localhost:8080/public/schemas/seedance-2.5-flash-lite-r2v",
+      "source": "localhost:8080/public/schemas/seedance-2.5-flash-upscale-r2v",
       "modelInfo": {
         "providerId": "bytedance",
         "inputTypes": [
@@ -7499,18 +7530,25 @@
       "introduction": {
         "en": "Seedance 2.5 Flash R2V(UpScale) combines reference images, videos, and audios (up to 10 / 5 / 5) into a 4-30 second clip with native audio, rendered at 480P and AI-upscaled to 720P. In APIPod, the public model ID is seedance-2.5-flash-lite-r2v. It supports reference-to-video, accepts text, image, audio and video inputs, and returns results through asynchronous video tasks.",
         "zh": "Seedance 2.5 Flash 超分版参考生视频支持多模态参考素材混剪（上限 图 10 / 视频 5 / 音频 5），先生成 4-30 秒 480P 底片再经 AI 超分至 720P 交付。在 APIPod 中，公开模型 ID 为 seedance-2.5-flash-lite-r2v，支持参考生视频；接受文本、图片、音频、视频输入，并通过异步视频任务返回结果。"
+      },
+      "description": {
+        "en": "Seedance 2.5 Flash Upscale Reference-to-Video supports up to 10 images, 5 videos, and 5 audio clips at 480p base with AI super-resolution to 720p (4–30s). Public model ID: seedance-2.5-flash-upscale-r2v. Legacy model ID seedance-2.5-flash-lite-r2v remains supported via transparent automatic routing.",
+        "zh": "Seedance 2.5 Flash 超分版全能参考：支持最多 10 图 / 5 视频 / 5 音频参考，官方 Flash 480p 生成并经 AI 超分交付 720p（4–30 秒）。公开模型 ID 为 seedance-2.5-flash-upscale-r2v；旧模型 ID seedance-2.5-flash-lite-r2v 仍保持透明自动兼容。"
       }
     },
     {
-      "slug": "seedance/2-5-flash-lite-text-to-video",
-      "title": "Seedance 2.5 Flash Lite T2V",
+      "slug": "seedance/2-5-flash-upscale-text-to-video",
+      "title": {
+        "en": "Seedance 2.5 Flash Upscale Text to Video",
+        "zh": "Seedance 2.5 Flash 超分版文生视频"
+      },
       "legacy": "/seedance/2-5-flash-lite-text-to-video",
       "schema": true,
-      "modelId": "seedance-2.5-flash-lite-t2v",
+      "modelId": "seedance-2.5-flash-upscale-t2v",
       "classifications": [
         "text_to_video"
       ],
-      "source": "localhost:8080/public/schemas/seedance-2.5-flash-lite-t2v",
+      "source": "localhost:8080/public/schemas/seedance-2.5-flash-upscale-t2v",
       "modelInfo": {
         "providerId": "bytedance",
         "inputTypes": [
@@ -7528,18 +7566,25 @@
       "introduction": {
         "en": "Seedance 2.5 Flash T2V(UpScale) renders a 4-30 second clip natively at 480P with Flash-tier speed and AI-upscales it to 720P with native audio. Same request format as Seedance 2.5 Flash at lower batch cost. In APIPod, the public model ID is seedance-2.5-flash-lite-t2v. It supports text-to-video, accepts text inputs, and returns results through asynchronous video tasks.",
         "zh": "Seedance 2.5 Flash 超分版文生视频先以 Flash 高速档生成 4-30 秒 480P 原生底片，再经 AI 视频超分至 720P 交付，保留原生音频与联网搜索能力。接口与 Seedance 2.5 Flash 完全一致。在 APIPod 中，公开模型 ID 为 seedance-2.5-flash-lite-t2v，支持文生视频；接受文本输入，并通过异步视频任务返回结果。"
+      },
+      "description": {
+        "en": "Seedance 2.5 Flash Upscale Text-to-Video generates fast 480p clips and AI-upscales them to 720p with native audio (4–30s). Public model ID: seedance-2.5-flash-upscale-t2v. Legacy model ID seedance-2.5-flash-lite-t2v remains supported via transparent automatic routing.",
+        "zh": "Seedance 2.5 Flash 超分版文生视频：官方 Flash 480p 高速起稿并经 AI 超分交付 720p 音画成片（4–30 秒）。公开模型 ID 为 seedance-2.5-flash-upscale-t2v；旧模型 ID seedance-2.5-flash-lite-t2v 仍保持透明自动兼容。"
       }
     },
     {
-      "slug": "seedance/2-5-flash-lite-video-edit",
-      "title": "Seedance 2.5 Flash Lite Video Edit",
+      "slug": "seedance/2-5-flash-upscale-video-edit",
+      "title": {
+        "en": "Seedance 2.5 Flash Upscale Video Edit",
+        "zh": "Seedance 2.5 Flash 超分版视频编辑"
+      },
       "legacy": "/seedance/2-5-flash-lite-video-edit",
       "schema": true,
-      "modelId": "seedance-2.5-flash-lite-edit",
+      "modelId": "seedance-2.5-flash-upscale-edit",
       "classifications": [
         "video_to_video"
       ],
-      "source": "localhost:8080/public/schemas/seedance-2.5-flash-lite-edit",
+      "source": "localhost:8080/public/schemas/seedance-2.5-flash-upscale-edit",
       "modelInfo": {
         "providerId": "bytedance",
         "inputTypes": [
@@ -7560,18 +7605,25 @@
       "introduction": {
         "en": "Seedance 2.5 Flash Video Edit(UpScale) pins the upstream omni-reference task type to video editing: provide the source video (4-30 seconds) plus optional references and describe the edit. The output keeps the source duration and aspect ratio, rendered at 480P and AI-upscaled to 720P. In APIPod, the public model ID is seedance-2.5-flash-lite-edit. It supports video-to-video, accepts text, image, audio and video inputs, and returns results through asynchronous video tasks.",
         "zh": "Seedance 2.5 Flash 超分版视频编辑将上游全模态参考子任务固定为视频编辑：传入 4-30 秒源视频与可选参考素材，输出保持源视频时长与画幅，先生成 480P 底片再经 AI 超分至 720P。在 APIPod 中，公开模型 ID 为 seedance-2.5-flash-lite-edit，支持视频到视频；接受文本、图片、音频、视频输入，并通过异步视频任务返回结果。"
+      },
+      "description": {
+        "en": "Seedance 2.5 Flash Upscale Video Edit edits a source video (4–30s) at 480p base and AI-upscales the edited output to 720p. Public model ID: seedance-2.5-flash-upscale-edit. Legacy model ID seedance-2.5-flash-lite-edit remains supported via transparent automatic routing.",
+        "zh": "Seedance 2.5 Flash 超分版视频编辑：对 4–30 秒源视频执行提示词编辑，官方 Flash 480p 渲染并经 AI 超分交付 720p。公开模型 ID 为 seedance-2.5-flash-upscale-edit；旧模型 ID seedance-2.5-flash-lite-edit 仍保持透明自动兼容。"
       }
     },
     {
-      "slug": "seedance/2-5-flash-lite-video-extend",
-      "title": "Seedance 2.5 Flash Lite Video Extend",
+      "slug": "seedance/2-5-flash-upscale-video-extend",
+      "title": {
+        "en": "Seedance 2.5 Flash Upscale Video Extend",
+        "zh": "Seedance 2.5 Flash 超分版视频延长"
+      },
       "legacy": "/seedance/2-5-flash-lite-video-extend",
       "schema": true,
-      "modelId": "seedance-2.5-flash-lite-extend",
+      "modelId": "seedance-2.5-flash-upscale-extend",
       "classifications": [
         "video_to_video"
       ],
-      "source": "localhost:8080/public/schemas/seedance-2.5-flash-lite-extend",
+      "source": "localhost:8080/public/schemas/seedance-2.5-flash-upscale-extend",
       "modelInfo": {
         "providerId": "bytedance",
         "inputTypes": [
@@ -7592,6 +7644,10 @@
       "introduction": {
         "en": "Seedance 2.5 Flash Video Extend(UpScale) pins the upstream omni-reference task type to video extension: provide the source video and describe the continuation (forward or backward). The output is 4-30 seconds with adaptive aspect ratio, rendered at 480P and AI-upscaled to 720P. In APIPod, the public model ID is seedance-2.5-flash-lite-extend. It supports video-to-video, accepts text, image, audio and video inputs, and returns results through asynchronous video tasks.",
         "zh": "Seedance 2.5 Flash 超分版视频延长将上游全模态参考子任务固定为视频延长：传入源视频并描述延续方向（向前或向后），输出 4-30 秒、画幅 adaptive，先生成 480P 底片再经 AI 超分至 720P。在 APIPod 中，公开模型 ID 为 seedance-2.5-flash-lite-extend，支持视频到视频；接受文本、图片、音频、视频输入，并通过异步视频任务返回结果。"
+      },
+      "description": {
+        "en": "Seedance 2.5 Flash Upscale Video Extend extends a source clip by 4–30s at 480p base and AI-upscales the result to 720p. Public model ID: seedance-2.5-flash-upscale-extend. Legacy model ID seedance-2.5-flash-lite-extend remains supported via transparent automatic routing.",
+        "zh": "Seedance 2.5 Flash 超分版视频延长：对既有视频续写 4–30 秒，官方 Flash 480p 生成并经 AI 超分输出 720p。公开模型 ID 为 seedance-2.5-flash-upscale-extend；旧模型 ID seedance-2.5-flash-lite-extend 仍保持透明自动兼容。"
       }
     },
     {
@@ -8305,6 +8361,149 @@
         "en": "Z-Image Spicy Pro on APIPod doubles the resolution ceiling of the relaxed-moderation Z-Image route to 2560px per side and leaves prompt rewriting off by default for precise control. Same 6B S3-DiT foundation (anti-homogenization, bilingual text rendering), same reproducible seeds. In APIPod, the public model ID is z-image-spicy-pro. It supports text-to-image, accepts text inputs, and returns results through asynchronous image tasks.",
         "zh": "Z-Image Spicy Pro 将审核宽松 Z-Image 专线的分辨率上限提升至单边 2560px，并默认关闭提示词改写以精确控制。同样基于 6B S3-DiT 基座（抗同质化、中英文字渲染），支持可复现种子。在 APIPod 中，公开模型 ID 为 z-image-spicy-pro，支持文生图；接受文本输入，并通过异步图片任务返回结果。"
       }
+    },
+    {
+      "slug": "seedance/2-5-saver-text-to-video",
+      "modelId": "seedance-2.5-saver-t2v",
+      "title": {
+        "en": "Seedance 2.5 Saver Text to Video",
+        "zh": "Seedance 2.5 折扣版文生视频"
+      },
+      "description": {
+        "en": "Seedance 2.5 Saver Text-to-Video provides discounted pay-per-second routing with 480p/720p/1080p native output, 4–30s duration, native audio toggle, and mp4/mov container export. Public model ID: seedance-2.5-saver-t2v.",
+        "zh": "Seedance 2.5 折扣版文生视频：按秒折扣计费，支持原生 480p/720p/1080p、4–30 秒时长、6 档固定画幅、音轨开关与 mp4/mov 导出。公开模型 ID 为 seedance-2.5-saver-t2v。"
+      },
+      "source": "localhost:8080/public/schemas/seedance-2.5-saver-t2v"
+    },
+    {
+      "slug": "seedance/2-5-saver-image-to-video",
+      "modelId": "seedance-2.5-saver-i2v",
+      "title": {
+        "en": "Seedance 2.5 Saver Image to Video",
+        "zh": "Seedance 2.5 折扣版图生视频"
+      },
+      "description": {
+        "en": "Seedance 2.5 Saver Image-to-Video animates first frame or first+last frames at 480p/720p/1080p (4–30s, aspect ratio follows the first frame) with discounted pay-per-second billing. Public model ID: seedance-2.5-saver-i2v.",
+        "zh": "Seedance 2.5 折扣版图生视频：支持首帧或首尾帧驱动，原生 480p/720p/1080p、4–30 秒时长、画幅跟随首帧，按秒折扣计费。公开模型 ID 为 seedance-2.5-saver-i2v。"
+      },
+      "source": "localhost:8080/public/schemas/seedance-2.5-saver-i2v"
+    },
+    {
+      "slug": "seedance/2-5-saver-reference-to-video",
+      "modelId": "seedance-2.5-saver-r2v",
+      "title": {
+        "en": "Seedance 2.5 Saver Reference to Video",
+        "zh": "Seedance 2.5 折扣版全能参考"
+      },
+      "description": {
+        "en": "Seedance 2.5 Saver Reference-to-Video supports up to 30 images, 10 videos (≤30s total), and 10 audios (≤30s total, audio-only driving supported) with 50 max total assets and discounted per-second billing (no 5/3 minimum floor). Public model ID: seedance-2.5-saver-r2v.",
+        "zh": "Seedance 2.5 折扣版全能参考：支持最多 30 张图、10 段视频（合计 ≤30 秒）、10 段音频（合计 ≤30 秒，支持纯音频驱动），合计最多 50 项素材；按输出时长与参考视频时长计费（不适用 5/3 最低时长地板）。公开模型 ID 为 seedance-2.5-saver-r2v。"
+      },
+      "source": "localhost:8080/public/schemas/seedance-2.5-saver-r2v"
+    },
+    {
+      "slug": "seedance/2-5-saver-video-edit",
+      "modelId": "seedance-2.5-saver-edit",
+      "title": {
+        "en": "Seedance 2.5 Saver Video Edit",
+        "zh": "Seedance 2.5 折扣版视频编辑"
+      },
+      "description": {
+        "en": "Seedance 2.5 Saver Video Edit modifies an existing source video via prompt and optional reference assets. Output duration and aspect ratio automatically follow the source video (do not pass duration or aspect_ratio). Public model ID: seedance-2.5-saver-edit.",
+        "zh": "Seedance 2.5 折扣版视频编辑：传入源视频与编辑指令（可附加参考图/视频/音频），输出时长与画幅自动跟随源视频（无需也不允许传 duration 与 aspect_ratio）。公开模型 ID 为 seedance-2.5-saver-edit。"
+      },
+      "source": "localhost:8080/public/schemas/seedance-2.5-saver-edit"
+    },
+    {
+      "slug": "seedance/2-5-saver-video-extend",
+      "modelId": "seedance-2.5-saver-extend",
+      "title": {
+        "en": "Seedance 2.5 Saver Video Extend",
+        "zh": "Seedance 2.5 折扣版视频续写"
+      },
+      "description": {
+        "en": "Seedance 2.5 Saver Video Extend continues an existing source video by 4–30 additional seconds at 480p/720p/1080p while keeping the source aspect ratio. Public model ID: seedance-2.5-saver-extend.",
+        "zh": "Seedance 2.5 折扣版视频续写：对既有源视频续写 4–30 秒新增时长，支持原生 480p/720p/1080p，输出画幅自动跟随源视频。公开模型 ID 为 seedance-2.5-saver-extend。"
+      },
+      "source": "localhost:8080/public/schemas/seedance-2.5-saver-extend"
+    },
+    {
+      "slug": "seedance/2-6-saver-text-to-video",
+      "modelId": "seedance-2.6-saver-t2v",
+      "title": {
+        "en": "Seedance 2.6 Saver Text to Video",
+        "zh": "Seedance 2.6 折扣版文生视频"
+      },
+      "description": {
+        "en": "Seedance 2.6 Saver Text-to-Video offers discounted pay-per-second routing with 480p/720p/1080p native output, 4–30s integer durations, and 6 fixed aspect ratios. Public model ID: seedance-2.6-saver-t2v. Legacy model ID seedance-2.6-lite-t2v remains supported via transparent automatic routing.",
+        "zh": "Seedance 2.6 折扣版文生视频：按秒折扣计费，支持原生 480p/720p/1080p、4–30 秒整数时长与 6 档固定画幅（不支持 -1 自动时长与 adaptive）。公开模型 ID 为 seedance-2.6-saver-t2v；旧模型 ID seedance-2.6-lite-t2v 仍保持透明自动兼容。"
+      },
+      "source": "localhost:8080/public/schemas/seedance-2.6-saver-t2v"
+    },
+    {
+      "slug": "seedance/2-6-saver-image-to-video",
+      "modelId": "seedance-2.6-saver-i2v",
+      "title": {
+        "en": "Seedance 2.6 Saver Image to Video",
+        "zh": "Seedance 2.6 折扣版图生视频"
+      },
+      "description": {
+        "en": "Seedance 2.6 Saver Image-to-Video animates first frame or first+last frames at 480p/720p/1080p (4–30s, aspect ratio follows the first frame) with discounted pay-per-second billing. Public model ID: seedance-2.6-saver-i2v. Legacy model ID seedance-2.6-lite-i2v remains supported via transparent automatic routing.",
+        "zh": "Seedance 2.6 折扣版图生视频：支持首帧/首尾帧动画，原生 480p/720p/1080p、4–30 秒整数时长、画幅跟随首帧，按秒折扣计费。公开模型 ID 为 seedance-2.6-saver-i2v；旧模型 ID seedance-2.6-lite-i2v 仍保持透明自动兼容。"
+      },
+      "source": "localhost:8080/public/schemas/seedance-2.6-saver-i2v"
+    },
+    {
+      "slug": "seedance/2-6-saver-reference-to-video",
+      "modelId": "seedance-2.6-saver-r2v",
+      "title": {
+        "en": "Seedance 2.6 Saver Reference to Video",
+        "zh": "Seedance 2.6 折扣版全能参考"
+      },
+      "description": {
+        "en": "Seedance 2.6 Saver Reference-to-Video accepts up to 30 images, 10 videos, and 10 audios (50 total max) at 480p/720p/1080p with discounted pay-per-second billing (no 5/3 minimum floor). Public model ID: seedance-2.6-saver-r2v. Legacy model ID seedance-2.6-lite-r2v remains supported via transparent automatic routing.",
+        "zh": "Seedance 2.6 折扣版全能参考：支持最多 30 图 / 10 视频 / 10 音频（合计 ≤50），原生 480p/720p/1080p，按输出与参考视频时长折扣计费（不适用 5/3 最低地板）。公开模型 ID 为 seedance-2.6-saver-r2v；旧模型 ID seedance-2.6-lite-r2v 仍保持透明自动兼容。"
+      },
+      "source": "localhost:8080/public/schemas/seedance-2.6-saver-r2v"
+    },
+    {
+      "slug": "seedance/2-6-flash-saver-text-to-video",
+      "modelId": "seedance-2.6-flash-saver-t2v",
+      "title": {
+        "en": "Seedance 2.6 Flash Saver Text to Video",
+        "zh": "Seedance 2.6 Flash 折扣版文生视频"
+      },
+      "description": {
+        "en": "Seedance 2.6 Flash Saver Text-to-Video delivers fast, discounted pay-per-second routing at 480p/720p/1080p (4–30s integer durations, 6 fixed aspect ratios). Public model ID: seedance-2.6-flash-saver-t2v. Legacy model ID seedance-2.6-flash-lite-t2v remains supported via transparent automatic routing.",
+        "zh": "Seedance 2.6 Flash 折扣版文生视频：高速按秒折扣路由，支持 480p/720p/1080p、4–30 秒整数时长与 6 档固定画幅，适合大批量分镜试拍。公开模型 ID 为 seedance-2.6-flash-saver-t2v；旧模型 ID seedance-2.6-flash-lite-t2v 仍保持透明自动兼容。"
+      },
+      "source": "localhost:8080/public/schemas/seedance-2.6-flash-saver-t2v"
+    },
+    {
+      "slug": "seedance/2-6-flash-saver-image-to-video",
+      "modelId": "seedance-2.6-flash-saver-i2v",
+      "title": {
+        "en": "Seedance 2.6 Flash Saver Image to Video",
+        "zh": "Seedance 2.6 Flash 折扣版图生视频"
+      },
+      "description": {
+        "en": "Seedance 2.6 Flash Saver Image-to-Video animates first/last frames at 480p/720p/1080p (4–30s, aspect ratio follows the first frame) with discounted pay-per-second billing. Public model ID: seedance-2.6-flash-saver-i2v. Legacy model ID seedance-2.6-flash-lite-i2v remains supported via transparent automatic routing.",
+        "zh": "Seedance 2.6 Flash 折扣版图生视频：支持首帧/首尾帧驱动，480p/720p/1080p、4–30 秒整数时长、画幅跟随首帧，按秒折扣计费。公开模型 ID 为 seedance-2.6-flash-saver-i2v；旧模型 ID seedance-2.6-flash-lite-i2v 仍保持透明自动兼容。"
+      },
+      "source": "localhost:8080/public/schemas/seedance-2.6-flash-saver-i2v"
+    },
+    {
+      "slug": "seedance/2-6-flash-saver-reference-to-video",
+      "modelId": "seedance-2.6-flash-saver-r2v",
+      "title": {
+        "en": "Seedance 2.6 Flash Saver Reference to Video",
+        "zh": "Seedance 2.6 Flash 折扣版全能参考"
+      },
+      "description": {
+        "en": "Seedance 2.6 Flash Saver Reference-to-Video supports up to 10 images, 5 videos, and 5 audios (20 total max) at 480p/720p/1080p with discounted pay-per-second billing. Public model ID: seedance-2.6-flash-saver-r2v. Legacy model ID seedance-2.6-flash-lite-r2v remains supported via transparent automatic routing.",
+        "zh": "Seedance 2.6 Flash 折扣版全能参考：支持最多 10 图 / 5 视频 / 5 音频（合计 ≤20），480p/720p/1080p，按秒折扣计费（不适用 5/3 最低地板）。公开模型 ID 为 seedance-2.6-flash-saver-r2v；旧模型 ID seedance-2.6-flash-lite-r2v 仍保持透明自动兼容。"
+      },
+      "source": "localhost:8080/public/schemas/seedance-2.6-flash-saver-r2v"
     }
   ]
 }

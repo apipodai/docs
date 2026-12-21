@@ -37,3 +37,11 @@ When `status` is `completed`, the response includes a `usage` object with the fi
 - `usage.cost` is the settled amount in USD after any post-completion adjustment; it matches the cost shown in the dashboard.
 - Token fields are present only when the upstream provider reports token usage; most resolution/duration-based video models return `cost` only.
 - `usage` is absent while the task is `pending` or `processing` and on `failed` tasks.
+
+## Background mirroring and `upstream_urls`
+
+For routes configured with direct upstream delivery (`passthrough`), tasks transition to `completed` immediately once the upstream URL is available so clients do not wait on transfer latency. In parallel, APIPod asynchronously mirrors the output into managed storage (Cloudflare R2 by default, or OSS if configured on your account):
+
+- **Before mirroring finishes**: `result` contains the upstream URL and `upstream_urls` is omitted.
+- **After mirroring finishes**: `result` switches to the managed storage URL and `upstream_urls` is included with the original upstream URLs in matching order.
+- `upstream_urls` is omitted whenever it would be identical to `result`, or on routes that transfer synchronously before completion.

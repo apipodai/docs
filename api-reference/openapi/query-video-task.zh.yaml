@@ -61,6 +61,12 @@ paths:
                         items:
                           type: string
                         description: 任务完成后返回的生成结果 URL 列表。
+                      upstream_urls:
+                        type: array
+                        items:
+                          type: string
+                        description: 上游直连渠道在后台异步转存至托管存储（默认 R2，若用户配置了 OSS 则为 OSS）完成后保留的原始上游 URL
+                          列表。仅在 status 为 completed、转存已完成且与当前 result 不同时返回。
                       completed_at:
                         type: integer
                         description: 任务完成时间，Unix 秒级时间戳。

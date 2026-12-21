@@ -1,0 +1,62 @@
+{
+  "components": {
+    "schemas": {
+      "Input": {
+        "title": "Seedance 2.5 Saver Video Extend",
+        "type": "object",
+        "properties": {
+          "model": {
+            "type": "string",
+            "title": "Model ID",
+            "const": "seedance-2.5-saver-extend",
+            "enum": [
+              "seedance-2.5-saver-extend"
+            ],
+            "description": "Public APIPod model ID."
+          },
+          "video_url": {
+            "type": "string",
+            "format": "uri",
+            "title": "Source Video URL",
+            "description": "Public HTTP(S) URL of the source video to edit or extend."
+          },
+          "prompt": {
+            "type": "string",
+            "title": "Prompt",
+            "maxLength": 15000,
+            "description": "Optional prompt; when omitted, generation follows the supplied reference assets."
+          },
+          "duration": {
+            "type": "integer",
+            "title": "Duration",
+            "minimum": 4,
+            "maximum": 30,
+            "default": 5,
+            "description": "Additional duration in seconds (4–30, default 5)."
+          },
+          "resolution": {
+            "type": "string",
+            "title": "Resolution",
+            "enum": [
+              "480p",
+              "720p",
+              "1080p"
+            ],
+            "default": "720p",
+            "description": "Output resolution (480p / 720p / 1080p, default 720p)."
+          },
+          "generate_audio": {
+            "type": "boolean",
+            "title": "Generate Audio",
+            "default": true,
+            "description": "Generate synchronized native audio; pass false to mute."
+          }
+        },
+        "required": [
+          "model",
+          "video_url"
+        ]
+      }
+    }
+  }
+}

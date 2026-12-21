@@ -1,0 +1,184 @@
+openapi: 3.1.0
+info:
+  title: Seedance 2.5 折扣版视频续写 API
+  version: 1.0.0
+  description: Seedance 2.5 折扣版视频续写：对既有源视频续写 4–30 秒新增时长，支持原生
+    480p/720p/1080p，输出画幅自动跟随源视频。公开模型 ID 为 seedance-2.5-saver-extend。
+servers:
+  - url: https://api.apipod.ai
+    description: 生产环境
+paths:
+  /v1/videos/generations:
+    post:
+      summary: 创建生成任务
+      description: Seedance 2.5 折扣版视频续写：对既有源视频续写 4–30 秒新增时长，支持原生
+        480p/720p/1080p，输出画幅自动跟随源视频。公开模型 ID 为 seedance-2.5-saver-extend。
+      operationId: create-seedance-2-5-saver-video-extend
+      tags:
+        - Seedance 2.5 折扣版视频续写
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              title: Seedance 2.5 折扣版视频续写
+              properties:
+                model:
+                  type: string
+                  title: Model ID
+                  const: seedance-2.5-saver-extend
+                  enum:
+                    - seedance-2.5-saver-extend
+                  description: APIPod 公开模型 ID。
+                video_url:
+                  type: string
+                  format: uri
+                  title: Source Video URL
+                  description: 待编辑或续写的源视频公开 HTTP(S) 链接。
+                prompt:
+                  type: string
+                  title: Prompt
+                  maxLength: 15000
+                  description: 可选提示词；省略时按纯素材驱动生成。
+                duration:
+                  type: integer
+                  title: Duration
+                  minimum: 4
+                  maximum: 30
+                  default: 5
+                  description: 新增续写时长（4–30 秒整数，默认 5 秒）。
+                resolution:
+                  type: string
+                  title: Resolution
+                  enum:
+                    - 480p
+                    - 720p
+                    - 1080p
+                  default: 720p
+                  description: 输出分辨率档位（480p / 720p / 1080p，默认 720p）。
+                generate_audio:
+                  type: boolean
+                  title: Generate Audio
+                  default: true
+                  description: 是否生成原生同步音轨，传 false 关闭音轨。
+              required:
+                - model
+                - video_url
+            example:
+              model: seedance-2.5-saver-extend
+              video_url: https://media.example.com/source.mp4
+              prompt: Continuing from the end frame, the traveler exits the station as the
+                camera glides onto the avenue.
+              duration: 5
+              resolution: 720p
+              generate_audio: true
+      responses:
+        "200":
+          description: 任务已受理
+          content:
+            application/json:
+              schema:
+                type: object
+                title: Task Submit Response
+                properties:
+                  code:
+                    type: integer
+                    example: 200
+                  message:
+                    type: string
+                    example: success
+                  data:
+                    type: object
+                    properties:
+                      task_id:
+                        type: string
+                        example: vid_task_01JEXAMPLE
+                    required:
+                      - task_id
+                required:
+                  - code
+                  - message
+                  - data
+              example:
+                code: 200
+                message: success
+                data:
+                  task_id: vid_task_01JEXAMPLE
+      x-codeSamples:
+        - lang: Shell
+          label: cURL
+          source: >-
+            curl https://api.apipod.ai/v1/videos/generations \
+              -H "Authorization: Bearer $APIPOD_API_KEY" \
+              -H "Content-Type: application/json" \
+              -d '{
+              "model": "seedance-2.5-saver-extend",
+              "video_url": "https://media.example.com/source.mp4",
+              "prompt": "Continuing from the end frame, the traveler exits the station as the camera glides onto the avenue.",
+              "duration": 5,
+              "resolution": "720p",
+              "generate_audio": true
+            }'
+        - lang: Python
+          label: Python
+          source: >-
+            import os
+
+            import requests
+
+
+            payload = {
+              "model": "seedance-2.5-saver-extend",
+              "video_url": "https://media.example.com/source.mp4",
+              "prompt": "Continuing from the end frame, the traveler exits the station as the camera glides onto the avenue.",
+              "duration": 5,
+              "resolution": "720p",
+              "generate_audio": True
+            }
+
+
+            response = requests.post(
+                "https://api.apipod.ai/v1/videos/generations",
+                headers={
+                    "Authorization": f"Bearer {os.environ['APIPOD_API_KEY']}",
+                    "Content-Type": "application/json",
+                },
+                json=payload,
+                timeout=60,
+            )
+
+            response.raise_for_status()
+
+            print(response.json())
+        - lang: JavaScript
+          label: JavaScript
+          source: >-
+            const response = await
+            fetch("https://api.apipod.ai/v1/videos/generations", {
+              method: "POST",
+              headers: {
+                Authorization: `Bearer ${process.env.APIPOD_API_KEY}`,
+                "Content-Type": "application/json",
+              },
+              body: JSON.stringify({
+              "model": "seedance-2.5-saver-extend",
+              "video_url": "https://media.example.com/source.mp4",
+              "prompt": "Continuing from the end frame, the traveler exits the station as the camera glides onto the avenue.",
+              "duration": 5,
+              "resolution": "720p",
+              "generate_audio": true
+            }),
+
+            });
+
+            if (!response.ok) throw new Error(`HTTP ${response.status}`);
+
+            console.log(await response.json());
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer

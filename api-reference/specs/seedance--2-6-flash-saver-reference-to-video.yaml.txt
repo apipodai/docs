@@ -1,0 +1,99 @@
+{
+  "components": {
+    "schemas": {
+      "Input": {
+        "title": "Seedance 2.6 Flash Saver Reference to Video",
+        "type": "object",
+        "properties": {
+          "model": {
+            "type": "string",
+            "title": "Model ID",
+            "const": "seedance-2.6-flash-saver-r2v",
+            "enum": [
+              "seedance-2.6-flash-saver-r2v"
+            ],
+            "description": "Public APIPod model ID."
+          },
+          "prompt": {
+            "type": "string",
+            "title": "Prompt",
+            "maxLength": 15000,
+            "description": "Optional prompt; when omitted, generation follows the supplied reference assets."
+          },
+          "image_urls": {
+            "type": "array",
+            "title": "Reference Images",
+            "maxItems": 10,
+            "items": {
+              "type": "string",
+              "format": "uri"
+            },
+            "description": "Public HTTP(S) reference image URLs (up to 10)."
+          },
+          "video_urls": {
+            "type": "array",
+            "title": "Reference Videos",
+            "maxItems": 5,
+            "items": {
+              "type": "string",
+              "format": "uri"
+            },
+            "description": "Public HTTP(S) reference video URLs (up to 5, ≤30s total)."
+          },
+          "audio_urls": {
+            "type": "array",
+            "title": "Reference Audios",
+            "maxItems": 5,
+            "items": {
+              "type": "string",
+              "format": "uri"
+            },
+            "description": "Public HTTP(S) reference audio URLs (up to 5, ≤30s total)."
+          },
+          "duration": {
+            "type": "integer",
+            "title": "Duration",
+            "minimum": 4,
+            "maximum": 30,
+            "default": 5,
+            "description": "Output duration in seconds (4–30 integer, default 5)."
+          },
+          "resolution": {
+            "type": "string",
+            "title": "Resolution",
+            "enum": [
+              "480p",
+              "720p",
+              "1080p"
+            ],
+            "default": "720p",
+            "description": "Output resolution (480p / 720p / 1080p, default 720p)."
+          },
+          "aspect_ratio": {
+            "type": "string",
+            "title": "Aspect Ratio",
+            "enum": [
+              "16:9",
+              "9:16",
+              "1:1",
+              "4:3",
+              "3:4",
+              "21:9"
+            ],
+            "default": "16:9",
+            "description": "Output aspect ratio (6 fixed ratios; adaptive is not supported)."
+          },
+          "generate_audio": {
+            "type": "boolean",
+            "title": "Generate Audio",
+            "default": true,
+            "description": "Generate synchronized native audio; pass false to mute."
+          }
+        },
+        "required": [
+          "model"
+        ]
+      }
+    }
+  }
+}

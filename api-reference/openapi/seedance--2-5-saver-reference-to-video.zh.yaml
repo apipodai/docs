@@ -1,0 +1,238 @@
+openapi: 3.1.0
+info:
+  title: Seedance 2.5 折扣版全能参考 API
+  version: 1.0.0
+  description: Seedance 2.5 折扣版全能参考：支持最多 30 张图、10 段视频（合计 ≤30 秒）、10 段音频（合计 ≤30
+    秒，支持纯音频驱动），合计最多 50 项素材；按输出时长与参考视频时长计费（不适用 5/3 最低时长地板）。公开模型 ID 为
+    seedance-2.5-saver-r2v。
+servers:
+  - url: https://api.apipod.ai
+    description: 生产环境
+paths:
+  /v1/videos/generations:
+    post:
+      summary: 创建生成任务
+      description: Seedance 2.5 折扣版全能参考：支持最多 30 张图、10 段视频（合计 ≤30 秒）、10 段音频（合计 ≤30
+        秒，支持纯音频驱动），合计最多 50 项素材；按输出时长与参考视频时长计费（不适用 5/3 最低时长地板）。公开模型 ID 为
+        seedance-2.5-saver-r2v。
+      operationId: create-seedance-2-5-saver-reference-to-video
+      tags:
+        - Seedance 2.5 折扣版全能参考
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              title: Seedance 2.5 折扣版全能参考
+              properties:
+                model:
+                  type: string
+                  title: Model ID
+                  const: seedance-2.5-saver-r2v
+                  enum:
+                    - seedance-2.5-saver-r2v
+                  description: APIPod 公开模型 ID。
+                prompt:
+                  type: string
+                  title: Prompt
+                  maxLength: 15000
+                  description: 可选提示词；省略时按纯素材驱动生成。
+                image_urls:
+                  type: array
+                  title: Reference Images
+                  maxItems: 30
+                  items:
+                    type: string
+                    format: uri
+                  description: 参考图片公网链接数组（最多 30 张）。
+                video_urls:
+                  type: array
+                  title: Reference Videos
+                  maxItems: 10
+                  items:
+                    type: string
+                    format: uri
+                  description: 参考视频公网链接数组（最多 10 段，总时长 ≤30 秒）。
+                audio_urls:
+                  type: array
+                  title: Reference Audios
+                  maxItems: 10
+                  items:
+                    type: string
+                    format: uri
+                  description: 参考音频公网链接数组（最多 10 段，总时长 ≤30 秒，支持仅传音频）。
+                duration:
+                  type: integer
+                  title: Duration
+                  minimum: 4
+                  maximum: 30
+                  default: 5
+                  description: 输出时长（4–30 秒整数，默认 5 秒）。
+                resolution:
+                  type: string
+                  title: Resolution
+                  enum:
+                    - 480p
+                    - 720p
+                    - 1080p
+                  default: 720p
+                  description: 输出分辨率档位（480p / 720p / 1080p，默认 720p）。
+                aspect_ratio:
+                  type: string
+                  title: Aspect Ratio
+                  enum:
+                    - 16:9
+                    - 9:16
+                    - 1:1
+                    - 4:3
+                    - 3:4
+                    - 21:9
+                  default: 16:9
+                  description: 输出宽高比（6 档固定比例，不支持 adaptive）。
+                generate_audio:
+                  type: boolean
+                  title: Generate Audio
+                  default: true
+                  description: 是否生成原生同步音轨，传 false 关闭音轨。
+              required:
+                - model
+            example:
+              model: seedance-2.5-saver-r2v
+              prompt: Keep the courtyard composition from the reference image and follow the
+                lateral tracking move from the reference video.
+              image_urls:
+                - https://media.example.com/garden.jpg
+              video_urls:
+                - https://media.example.com/tracking.mp4
+              duration: 10
+              resolution: 1080p
+              aspect_ratio: 16:9
+              generate_audio: true
+      responses:
+        "200":
+          description: 任务已受理
+          content:
+            application/json:
+              schema:
+                type: object
+                title: Task Submit Response
+                properties:
+                  code:
+                    type: integer
+                    example: 200
+                  message:
+                    type: string
+                    example: success
+                  data:
+                    type: object
+                    properties:
+                      task_id:
+                        type: string
+                        example: vid_task_01JEXAMPLE
+                    required:
+                      - task_id
+                required:
+                  - code
+                  - message
+                  - data
+              example:
+                code: 200
+                message: success
+                data:
+                  task_id: vid_task_01JEXAMPLE
+      x-codeSamples:
+        - lang: Shell
+          label: cURL
+          source: >-
+            curl https://api.apipod.ai/v1/videos/generations \
+              -H "Authorization: Bearer $APIPOD_API_KEY" \
+              -H "Content-Type: application/json" \
+              -d '{
+              "model": "seedance-2.5-saver-r2v",
+              "prompt": "Keep the courtyard composition from the reference image and follow the lateral tracking move from the reference video.",
+              "image_urls": [
+                "https://media.example.com/garden.jpg"
+              ],
+              "video_urls": [
+                "https://media.example.com/tracking.mp4"
+              ],
+              "duration": 10,
+              "resolution": "1080p",
+              "aspect_ratio": "16:9",
+              "generate_audio": true
+            }'
+        - lang: Python
+          label: Python
+          source: >-
+            import os
+
+            import requests
+
+
+            payload = {
+              "model": "seedance-2.5-saver-r2v",
+              "prompt": "Keep the courtyard composition from the reference image and follow the lateral tracking move from the reference video.",
+              "image_urls": [
+                "https://media.example.com/garden.jpg"
+              ],
+              "video_urls": [
+                "https://media.example.com/tracking.mp4"
+              ],
+              "duration": 10,
+              "resolution": "1080p",
+              "aspect_ratio": "16:9",
+              "generate_audio": True
+            }
+
+
+            response = requests.post(
+                "https://api.apipod.ai/v1/videos/generations",
+                headers={
+                    "Authorization": f"Bearer {os.environ['APIPOD_API_KEY']}",
+                    "Content-Type": "application/json",
+                },
+                json=payload,
+                timeout=60,
+            )
+
+            response.raise_for_status()
+
+            print(response.json())
+        - lang: JavaScript
+          label: JavaScript
+          source: >-
+            const response = await
+            fetch("https://api.apipod.ai/v1/videos/generations", {
+              method: "POST",
+              headers: {
+                Authorization: `Bearer ${process.env.APIPOD_API_KEY}`,
+                "Content-Type": "application/json",
+              },
+              body: JSON.stringify({
+              "model": "seedance-2.5-saver-r2v",
+              "prompt": "Keep the courtyard composition from the reference image and follow the lateral tracking move from the reference video.",
+              "image_urls": [
+                "https://media.example.com/garden.jpg"
+              ],
+              "video_urls": [
+                "https://media.example.com/tracking.mp4"
+              ],
+              "duration": 10,
+              "resolution": "1080p",
+              "aspect_ratio": "16:9",
+              "generate_audio": true
+            }),
+
+            });
+
+            if (!response.ok) throw new Error(`HTTP ${response.status}`);
+
+            console.log(await response.json());
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer

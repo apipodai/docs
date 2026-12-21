@@ -60,6 +60,10 @@ curl "https://api.apipod.ai/v1/videos/status/$APIPOD_TASK_ID" \
 
 图片状态响应可在 `data` 中返回 `error_code` 和 `error_message`；视频状态响应通过 `error` 返回客户端安全消息；Webhook 使用 `error` 和可选 `error_code`。读取结果或错误字段前，应先判断 `status`。
 
+## 后台异步转存与 `upstream_urls`
+
+对于采用上游直连交付的渠道，APIPod 在拿到上游直连地址后会立即将任务标记为 `completed` 并返回，同时在后台异步将产物转存至托管存储（默认 R2，若账号配置了 OSS 则为 OSS）。转存完成后，后续的状态查询接口与 MCP `check_job` 会在 `result` 中返回托管存储地址，并在 `upstream_urls` 中单独返回原始上游地址；转存完成前（或两者相同时）不输出 `upstream_urls`。Webhook 回调在任务完成时即时发送，不包含 `upstream_urls`。
+
 <CardGroup cols={2}>
   <Card title="使用 Webhook" icon="webhook" href="/zh-CN/webhooks">
     无需持续轮询即可接收任务终态结果。

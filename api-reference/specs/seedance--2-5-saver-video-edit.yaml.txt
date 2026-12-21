@@ -1,0 +1,86 @@
+{
+  "components": {
+    "schemas": {
+      "Input": {
+        "title": "Seedance 2.5 Saver Video Edit",
+        "type": "object",
+        "properties": {
+          "model": {
+            "type": "string",
+            "title": "Model ID",
+            "const": "seedance-2.5-saver-edit",
+            "enum": [
+              "seedance-2.5-saver-edit"
+            ],
+            "description": "Public APIPod model ID."
+          },
+          "video_url": {
+            "type": "string",
+            "format": "uri",
+            "title": "Source Video URL",
+            "description": "Public HTTP(S) URL of the source video to edit or extend."
+          },
+          "prompt": {
+            "type": "string",
+            "title": "Prompt",
+            "minLength": 1,
+            "maxLength": 15000,
+            "description": "Required video generation or editing prompt."
+          },
+          "image_urls": {
+            "type": "array",
+            "title": "Reference Images",
+            "maxItems": 30,
+            "items": {
+              "type": "string",
+              "format": "uri"
+            },
+            "description": "Public HTTP(S) reference image URLs (up to 30)."
+          },
+          "video_urls": {
+            "type": "array",
+            "title": "Reference Videos",
+            "maxItems": 9,
+            "items": {
+              "type": "string",
+              "format": "uri"
+            },
+            "description": "Public HTTP(S) reference video URLs (up to 9, source video counts as 1 of 10)."
+          },
+          "audio_urls": {
+            "type": "array",
+            "title": "Reference Audios",
+            "maxItems": 10,
+            "items": {
+              "type": "string",
+              "format": "uri"
+            },
+            "description": "Public HTTP(S) reference audio URLs (up to 10, ≤30s total)."
+          },
+          "resolution": {
+            "type": "string",
+            "title": "Resolution",
+            "enum": [
+              "480p",
+              "720p",
+              "1080p"
+            ],
+            "default": "720p",
+            "description": "Output resolution (480p / 720p / 1080p, default 720p)."
+          },
+          "generate_audio": {
+            "type": "boolean",
+            "title": "Generate Audio",
+            "default": true,
+            "description": "Generate synchronized native audio; pass false to mute."
+          }
+        },
+        "required": [
+          "model",
+          "video_url",
+          "prompt"
+        ]
+      }
+    }
+  }
+}

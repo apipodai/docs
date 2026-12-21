@@ -1,0 +1,71 @@
+{
+  "components": {
+    "schemas": {
+      "Input": {
+        "title": "Seedance 2.6 Saver Text to Video",
+        "type": "object",
+        "properties": {
+          "model": {
+            "type": "string",
+            "title": "Model ID",
+            "const": "seedance-2.6-saver-t2v",
+            "enum": [
+              "seedance-2.6-saver-t2v"
+            ],
+            "description": "Public APIPod model ID."
+          },
+          "prompt": {
+            "type": "string",
+            "title": "Prompt",
+            "minLength": 1,
+            "maxLength": 15000,
+            "description": "Required video generation or editing prompt."
+          },
+          "duration": {
+            "type": "integer",
+            "title": "Duration",
+            "minimum": 4,
+            "maximum": 30,
+            "default": 5,
+            "description": "Output duration in seconds (4–30 integer, default 5; -1 auto not supported)."
+          },
+          "resolution": {
+            "type": "string",
+            "title": "Resolution",
+            "enum": [
+              "480p",
+              "720p",
+              "1080p"
+            ],
+            "default": "720p",
+            "description": "Output resolution (480p / 720p / 1080p, default 720p)."
+          },
+          "aspect_ratio": {
+            "type": "string",
+            "title": "Aspect Ratio",
+            "enum": [
+              "16:9",
+              "9:16",
+              "1:1",
+              "4:3",
+              "3:4",
+              "21:9"
+            ],
+            "default": "16:9",
+            "description": "Output aspect ratio (6 fixed ratios; adaptive is not supported)."
+          },
+          "generate_audio": {
+            "type": "boolean",
+            "title": "Generate Audio",
+            "default": true,
+            "description": "Generate synchronized native audio; pass false to mute."
+          }
+        },
+        "required": [
+          "model",
+          "prompt"
+        ]
+      }
+    }
+  }
+}
