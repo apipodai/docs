@@ -1,0 +1,158 @@
+openapi: 3.1.0
+info:
+  title: Seedance 2.5 Flash Saver Image to Video API
+  version: 1.0.0
+  description: "Seedance 2.5 Flash Saver Image-to-Video animates 1 first frame
+    or 2 first+last frames into 4–30s 480p/720p clips with fast discounted
+    pay-per-second routing. Omit aspect_ratio to adapt automatically to the
+    first frame. Public model ID: seedance-2.5-flash-saver-i2v."
+servers:
+  - url: https://api.apipod.ai
+    description: Production
+paths:
+  /v1/videos/generations:
+    post:
+      summary: Create Generation Task
+      description: "Seedance 2.5 Flash Saver Image-to-Video animates 1 first
+        frame or 2 first+last frames into 4–30s 480p/720p clips with fast
+        discounted pay-per-second routing. Public model ID:
+        seedance-2.5-flash-saver-i2v."
+      operationId: create-seedance-2-5-flash-saver-image-to-video
+      tags:
+        - Seedance 2.5 Flash Saver Image to Video
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              title: Seedance 2.5 Flash Saver Image to Video
+              properties:
+                model:
+                  type: string
+                  title: Model ID
+                  const: seedance-2.5-flash-saver-i2v
+                  enum:
+                    - seedance-2.5-flash-saver-i2v
+                  description: Public APIPod model ID.
+                prompt:
+                  type: string
+                  title: Prompt
+                  minLength: 1
+                  maxLength: 15000
+                  description: Required motion and camera prompt (up to 15,000 characters).
+                image_urls:
+                  type: array
+                  title: Frame Images
+                  minItems: 1
+                  maxItems: 2
+                  items:
+                    type: string
+                    format: uri
+                  description: 1 public HTTP(S) image for first frame, or 2 images for first + last frame.
+                first_frame_image:
+                  type: string
+                  format: uri
+                  title: First Frame Image
+                  description: Alternative explicit first frame HTTP(S) image URL.
+                last_frame_image:
+                  type: string
+                  format: uri
+                  title: Last Frame Image
+                  description: Optional last frame HTTP(S) image URL (requires first frame).
+                duration:
+                  type: integer
+                  title: Duration
+                  minimum: 4
+                  maximum: 30
+                  default: 4
+                  description: Output duration in seconds (4–30 integer, default 4).
+                resolution:
+                  type: string
+                  title: Resolution
+                  enum:
+                    - 480p
+                    - 720p
+                  default: 720p
+                  description: Output resolution (480p or 720p, default 720p).
+                aspect_ratio:
+                  type: string
+                  title: Aspect Ratio
+                  enum:
+                    - 16:9
+                    - 9:16
+                    - 1:1
+                    - 4:3
+                    - 3:4
+                    - 21:9
+                    - adaptive
+                  description: Optional output aspect ratio; omit to auto-adapt to the first frame.
+                callback_url:
+                  type: string
+                  format: uri
+                  title: Callback URL
+                  description: Optional webhook URL notified when the task completes.
+              required:
+                - model
+                - prompt
+                - image_urls
+            example:
+              model: seedance-2.5-flash-saver-i2v
+              prompt: Leaves sway gently in a warm summer breeze while camera stays steady.
+              image_urls:
+                - https://example.com/first-frame.jpg
+              duration: 5
+              resolution: 720p
+      responses:
+        "200":
+          description: Task accepted
+          content:
+            application/json:
+              schema:
+                type: object
+                title: Task Submit Response
+                properties:
+                  code:
+                    type: integer
+                    example: 200
+                  message:
+                    type: string
+                    example: success
+                  data:
+                    type: object
+                    properties:
+                      task_id:
+                        type: string
+                        example: vid_task_01JEXAMPLE
+                    required:
+                      - task_id
+                required:
+                  - code
+                  - message
+                  - data
+              example:
+                code: 200
+                message: success
+                data:
+                  task_id: vid_task_01JEXAMPLE
+      x-codeSamples:
+        - lang: Shell
+          label: cURL
+          source: >-
+            curl https://api.apipod.ai/v1/videos/generations \
+              -H "Authorization: Bearer $APIPOD_API_KEY" \
+              -H "Content-Type: application/json" \
+              -d '{
+              "model": "seedance-2.5-flash-saver-i2v",
+              "prompt": "Leaves sway gently in a warm summer breeze while camera stays steady.",
+              "image_urls": ["https://example.com/first-frame.jpg"],
+              "duration": 5,
+              "resolution": "720p"
+            }'
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
