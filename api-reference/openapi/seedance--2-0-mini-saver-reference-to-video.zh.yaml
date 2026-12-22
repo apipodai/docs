@@ -1,0 +1,161 @@
+openapi: 3.1.0
+info:
+  title: Seedance 2.0 Mini 折扣版全能参考 API
+  version: 1.0.0
+  description: "Seedance 2.0 Mini 折扣版全能参考：轻量按秒折扣计费，支持最多 9 图 / 3 视频（合计 ≤15 秒）/ 3 音频（合计 ≤12，需至少包含 1 张参考图或 1 段参考视频），输出 4–15 秒 480p/720p 视频。公开模型 ID 为 seedance-2.0-mini-saver-r2v。"
+servers:
+  - url: https://api.apipod.ai
+    description: 生产环境
+paths:
+  /v1/videos/generations:
+    post:
+      summary: 创建生成任务
+      description: "Seedance 2.0 Mini 折扣版全能参考：轻量按秒折扣计费，支持最多 9 图 / 3 视频（合计 ≤15 秒）/ 3 音频（合计 ≤12，需至少包含 1 张参考图或 1 段参考视频），输出 4–15 秒 480p/720p 视频。公开模型 ID 为 seedance-2.0-mini-saver-r2v。"
+      operationId: create-seedance-2-0-mini-saver-reference-to-video
+      tags:
+        - Seedance 2.0 Mini 折扣版全能参考
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              title: Seedance 2.0 Mini 折扣版全能参考
+              properties:
+                model:
+                  type: string
+                  title: Model ID
+                  const: seedance-2.0-mini-saver-r2v
+                  enum:
+                    - seedance-2.0-mini-saver-r2v
+                  description: APIPod 公开模型 ID。
+                prompt:
+                  type: string
+                  title: Prompt
+                  minLength: 1
+                  maxLength: 4000
+                  description: 必填非空视频生成描述（上限 4,000 字符）。
+                duration:
+                  type: integer
+                  title: Duration
+                  minimum: 4
+                  maximum: 15
+                  default: 4
+                  description: 输出时长（4–15 秒整数，默认 4 秒，不支持 -1 自动时长）。
+                resolution:
+                  type: string
+                  title: Resolution
+                  enum:
+                    - 480p
+                    - 720p
+                  default: 720p
+                  description: 输出分辨率（支持 480p/720p，默认 720p）。
+                image_urls:
+                  type: array
+                  title: Reference Images
+                  maxItems: 9
+                  items:
+                    type: string
+                    format: uri
+                  description: 最多 9 张公开 HTTP(S) 参考图。
+                video_urls:
+                  type: array
+                  title: Reference Videos
+                  maxItems: 3
+                  items:
+                    type: string
+                    format: uri
+                  description: 最多 3 段公开 HTTP(S) 参考视频（总时长 ≤15 秒）。
+                audio_urls:
+                  type: array
+                  title: Reference Audios
+                  maxItems: 3
+                  items:
+                    type: string
+                    format: uri
+                  description: 最多 3 段公开 HTTP(S) 参考音频（不支持纯音频参考，须搭配至少 1 图或 1 视频，素材总数 ≤12）。
+                aspect_ratio:
+                  type: string
+                  title: Aspect Ratio
+                  enum:
+                    - 16:9
+                    - 9:16
+                    - 1:1
+                    - 4:3
+                    - 3:4
+                    - 21:9
+                  default: 16:9
+                  description: 输出宽高比（6 档固定比例，默认 16:9）。
+                callback_url:
+                  type: string
+                  format: uri
+                  title: Callback URL
+                  description: 可选任务终态回调地址。
+              required:
+                - model
+                - prompt
+            example:
+              model: seedance-2.0-mini-saver-r2v
+              prompt: 保持参考图中的主角造型，沿用参考视频的运镜节奏。
+              image_urls:
+                - https://example.com/character.jpg
+              video_urls:
+                - https://example.com/camera-ref.mp4
+              duration: 8
+              resolution: 720p
+              aspect_ratio: 16:9
+      responses:
+        "200":
+          description: 任务已受理
+          content:
+            application/json:
+              schema:
+                type: object
+                title: Task Submit Response
+                properties:
+                  code:
+                    type: integer
+                    example: 200
+                  message:
+                    type: string
+                    example: success
+                  data:
+                    type: object
+                    properties:
+                      task_id:
+                        type: string
+                        example: vid_task_01JEXAMPLE
+                    required:
+                      - task_id
+                required:
+                  - code
+                  - message
+                  - data
+              example:
+                code: 200
+                message: success
+                data:
+                  task_id: vid_task_01JEXAMPLE
+      x-codeSamples:
+        - lang: Shell
+          label: cURL
+          source: >-
+            curl https://api.apipod.ai/v1/videos/generations \
+              -H "Authorization: Bearer $APIPOD_API_KEY" \
+              -H "Content-Type: application/json" \
+              -d '{
+              "model": "seedance-2.0-mini-saver-r2v",
+              "prompt": "保持参考图中的主角造型，沿用参考视频的运镜节奏。",
+              "image_urls": ["https://example.com/character.jpg"],
+              "video_urls": ["https://example.com/camera-ref.mp4"],
+              "duration": 8,
+              "resolution": "720p",
+              "aspect_ratio": "16:9"
+            }'
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer

@@ -5,7 +5,7 @@ info:
   description: "Seedance 2.5 Saver Reference-to-Video supports up to 30 images, 10
     videos (≤30s total), and 10 audios (≤30s total, audio-only driving
     supported) with 50 max total assets and discounted per-second billing (no
-    5/3 minimum floor). Public model ID: seedance-2.5-saver-r2v."
+    5/3 floor: max(input + output, ceil(output × 5/3))). Public model ID: seedance-2.5-saver-r2v."
 servers:
   - url: https://api.apipod.ai
     description: Production
@@ -16,7 +16,7 @@ paths:
       description: "Seedance 2.5 Saver Reference-to-Video supports up to 30 images, 10
         videos (≤30s total), and 10 audios (≤30s total, audio-only driving
         supported) with 50 max total assets and discounted per-second billing
-        (no 5/3 minimum floor). Public model ID: seedance-2.5-saver-r2v."
+        (with reference video: discounted rate × max(input + output, ceil(output × 5/3))). Public model ID: seedance-2.5-saver-r2v."
       operationId: create-seedance-2-5-saver-reference-to-video
       tags:
         - Seedance 2.5 Saver Reference to Video

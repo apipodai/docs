@@ -2,7 +2,7 @@ openapi: 3.1.0
 info:
   title: Seedance 2.5 Flash 折扣版文生视频 API
   version: 1.0.0
-  description: Seedance 2.5 Flash 折扣版文生视频：高速按秒折扣路由（无 5/3 最低时长地板），支持
+  description: Seedance 2.5 Flash 折扣版文生视频：高速按秒折扣路由（带参考视频按折扣单价 × Max(输入+输出, ceil(输出×5/3))），支持
     480p/720p（默认 720p，不支持 1080p/4k）、4–30 秒整数时长与 6 档固定画幅及 adaptive。公开模型 ID 为
     seedance-2.5-flash-saver-t2v。
 servers:
@@ -12,7 +12,7 @@ paths:
   /v1/videos/generations:
     post:
       summary: 创建生成任务
-      description: Seedance 2.5 Flash 折扣版文生视频：高速按秒折扣路由（无 5/3 最低时长地板），支持
+      description: Seedance 2.5 Flash 折扣版文生视频：高速按秒折扣路由（带参考视频按折扣单价 × Max(输入+输出, ceil(输出×5/3))），支持
         480p/720p（默认 720p，不支持 1080p/4k）、4–30 秒整数时长与 6 档固定画幅及 adaptive。公开模型 ID 为
         seedance-2.5-flash-saver-t2v。
       operationId: create-seedance-2-5-flash-saver-text-to-video

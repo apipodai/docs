@@ -5,7 +5,7 @@ info:
   description: "Seedance 2.5 Flash Saver Reference-to-Video combines up to 10
     images, 5 videos (<=30s combined), and 5 audios (20 total max, audio-only
     supported) at 480p/720p (4–30s integer durations) with fast discounted
-    pay-per-second billing and no 5/3 minimum floor. Public model ID:
+    pay-per-second billing (with reference video: discounted rate × max(input + output, ceil(output × 5/3))). Public model ID:
     seedance-2.5-flash-saver-r2v."
 servers:
   - url: https://api.apipod.ai

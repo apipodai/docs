@@ -3,7 +3,7 @@ info:
   title: Seedance 2.6 Flash 折扣版全能参考 API
   version: 1.0.0
   description: Seedance 2.6 Flash 折扣版全能参考：支持最多 10 图 / 5 视频 / 5 音频（合计
-    ≤20），480p/720p/1080p，按秒折扣计费（不适用 5/3 最低地板）。公开模型 ID 为
+    ≤20），480p/720p/1080p，按输出时长计费，带参考视频享更低折扣单价并按 Max(输入+输出, ceil(输出×5/3)) 结算。公开模型 ID 为
     seedance-2.6-flash-saver-r2v；旧模型 ID seedance-2.6-flash-lite-r2v 仍保持透明自动兼容。
 servers:
   - url: https://api.apipod.ai
@@ -13,7 +13,7 @@ paths:
     post:
       summary: 创建生成任务
       description: Seedance 2.6 Flash 折扣版全能参考：支持最多 10 图 / 5 视频 / 5 音频（合计
-        ≤20），480p/720p/1080p，按秒折扣计费（不适用 5/3 最低地板）。公开模型 ID 为
+        ≤20），480p/720p/1080p，按输出时长计费，带参考视频享更低折扣单价并按 Max(输入+输出, ceil(输出×5/3)) 结算。公开模型 ID 为
         seedance-2.6-flash-saver-r2v；旧模型 ID seedance-2.6-flash-lite-r2v
         仍保持透明自动兼容。
       operationId: create-seedance-2-6-flash-saver-reference-to-video

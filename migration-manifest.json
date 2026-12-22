@@ -8396,8 +8396,8 @@
         "zh": "Seedance 2.5 折扣版全能参考"
       },
       "description": {
-        "en": "Seedance 2.5 Saver Reference-to-Video supports up to 30 images, 10 videos (≤30s total), and 10 audios (≤30s total, audio-only driving supported) with 50 max total assets and discounted per-second billing (no 5/3 minimum floor). Public model ID: seedance-2.5-saver-r2v.",
-        "zh": "Seedance 2.5 折扣版全能参考：支持最多 30 张图、10 段视频（合计 ≤30 秒）、10 段音频（合计 ≤30 秒，支持纯音频驱动），合计最多 50 项素材；按输出时长与参考视频时长计费（不适用 5/3 最低时长地板）。公开模型 ID 为 seedance-2.5-saver-r2v。"
+        "en": "Seedance 2.5 Saver Reference-to-Video supports up to 30 images, 10 videos (≤30s total), and 10 audios (≤30s total, audio-only driving supported) with 50 max total assets and discounted per-second billing (with reference video: discounted rate × max(input + output, ceil(output × 5/3))). Public model ID: seedance-2.5-saver-r2v.",
+        "zh": "Seedance 2.5 折扣版全能参考：支持最多 30 张图、10 段视频（合计 ≤30 秒）、10 段音频（合计 ≤30 秒，支持纯音频驱动），合计最多 50 项素材；按输出时长计费，带参考视频享更低折扣单价并按 Max(输入+输出, ceil(输出×5/3)) 结算。公开模型 ID 为 seedance-2.5-saver-r2v。"
       },
       "source": "localhost:8080/public/schemas/seedance-2.5-saver-r2v"
     },
@@ -8461,8 +8461,8 @@
         "zh": "Seedance 2.6 折扣版全能参考"
       },
       "description": {
-        "en": "Seedance 2.6 Saver Reference-to-Video accepts up to 30 images, 10 videos, and 10 audios (50 total max) at 480p/720p/1080p with discounted pay-per-second billing (no 5/3 minimum floor). Public model ID: seedance-2.6-saver-r2v. Legacy model ID seedance-2.6-lite-r2v remains supported via transparent automatic routing.",
-        "zh": "Seedance 2.6 折扣版全能参考：支持最多 30 图 / 10 视频 / 10 音频（合计 ≤50），原生 480p/720p/1080p，按输出与参考视频时长折扣计费（不适用 5/3 最低地板）。公开模型 ID 为 seedance-2.6-saver-r2v；旧模型 ID seedance-2.6-lite-r2v 仍保持透明自动兼容。"
+        "en": "Seedance 2.6 Saver Reference-to-Video accepts up to 30 images, 10 videos, and 10 audios (50 total max) at 480p/720p/1080p with discounted pay-per-second billing (with reference video: discounted rate × max(input + output, ceil(output × 5/3))). Public model ID: seedance-2.6-saver-r2v. Legacy model ID seedance-2.6-lite-r2v remains supported via transparent automatic routing.",
+        "zh": "Seedance 2.6 折扣版全能参考：支持最多 30 图 / 10 视频 / 10 音频（合计 ≤50），原生 480p/720p/1080p，按输出时长计费，带参考视频享更低折扣单价并按 Max(输入+输出, ceil(输出×5/3)) 结算。公开模型 ID 为 seedance-2.6-saver-r2v；旧模型 ID seedance-2.6-lite-r2v 仍保持透明自动兼容。"
       },
       "source": "localhost:8080/public/schemas/seedance-2.6-saver-r2v"
     },
@@ -8501,7 +8501,7 @@
       },
       "description": {
         "en": "Seedance 2.6 Flash Saver Reference-to-Video supports up to 10 images, 5 videos, and 5 audios (20 total max) at 480p/720p/1080p with discounted pay-per-second billing. Public model ID: seedance-2.6-flash-saver-r2v. Legacy model ID seedance-2.6-flash-lite-r2v remains supported via transparent automatic routing.",
-        "zh": "Seedance 2.6 Flash 折扣版全能参考：支持最多 10 图 / 5 视频 / 5 音频（合计 ≤20），480p/720p/1080p，按秒折扣计费（不适用 5/3 最低地板）。公开模型 ID 为 seedance-2.6-flash-saver-r2v；旧模型 ID seedance-2.6-flash-lite-r2v 仍保持透明自动兼容。"
+        "zh": "Seedance 2.6 Flash 折扣版全能参考：支持最多 10 图 / 5 视频 / 5 音频（合计 ≤20），480p/720p/1080p，按输出时长计费，带参考视频享更低折扣单价并按 Max(输入+输出, ceil(输出×5/3)) 结算。公开模型 ID 为 seedance-2.6-flash-saver-r2v；旧模型 ID seedance-2.6-flash-lite-r2v 仍保持透明自动兼容。"
       },
       "source": "localhost:8080/public/schemas/seedance-2.6-flash-saver-r2v"
     }

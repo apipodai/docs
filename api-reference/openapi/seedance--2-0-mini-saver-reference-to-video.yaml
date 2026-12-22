@@ -1,0 +1,161 @@
+openapi: 3.1.0
+info:
+  title: Seedance 2.0 Mini Saver Reference to Video API
+  version: 1.0.0
+  description: "Seedance 2.0 Mini Saver Reference-to-Video fuses up to 9 images, 3 videos (<=15s total), and 3 audios (12 total; at least 1 image or video required) into 4–15s 480p/720p clips with lightweight discounted pay-per-second routing. Public model ID: seedance-2.0-mini-saver-r2v."
+servers:
+  - url: https://api.apipod.ai
+    description: Production
+paths:
+  /v1/videos/generations:
+    post:
+      summary: Create Generation Task
+      description: "Seedance 2.0 Mini Saver Reference-to-Video fuses up to 9 images, 3 videos (<=15s total), and 3 audios (12 total; at least 1 image or video required) into 4–15s 480p/720p clips with lightweight discounted pay-per-second routing. Public model ID: seedance-2.0-mini-saver-r2v."
+      operationId: create-seedance-2-0-mini-saver-reference-to-video
+      tags:
+        - Seedance 2.0 Mini Saver Reference to Video
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              title: Seedance 2.0 Mini Saver Reference to Video
+              properties:
+                model:
+                  type: string
+                  title: Model ID
+                  const: seedance-2.0-mini-saver-r2v
+                  enum:
+                    - seedance-2.0-mini-saver-r2v
+                  description: Public APIPod model ID.
+                prompt:
+                  type: string
+                  title: Prompt
+                  minLength: 1
+                  maxLength: 4000
+                  description: Required video generation prompt (up to 4,000 characters).
+                duration:
+                  type: integer
+                  title: Duration
+                  minimum: 4
+                  maximum: 15
+                  default: 4
+                  description: Output duration in seconds (4–15 integer, default 4; -1 auto not supported).
+                resolution:
+                  type: string
+                  title: Resolution
+                  enum:
+                    - 480p
+                    - 720p
+                  default: 720p
+                  description: Output resolution (480p/720p, default 720p).
+                image_urls:
+                  type: array
+                  title: Reference Images
+                  maxItems: 9
+                  items:
+                    type: string
+                    format: uri
+                  description: Up to 9 public HTTP(S) reference images.
+                video_urls:
+                  type: array
+                  title: Reference Videos
+                  maxItems: 3
+                  items:
+                    type: string
+                    format: uri
+                  description: Up to 3 public HTTP(S) reference videos (<=15s combined).
+                audio_urls:
+                  type: array
+                  title: Reference Audios
+                  maxItems: 3
+                  items:
+                    type: string
+                    format: uri
+                  description: Up to 3 public HTTP(S) reference audios (must be paired with at least 1 image or video; 12 total refs max).
+                aspect_ratio:
+                  type: string
+                  title: Aspect Ratio
+                  enum:
+                    - 16:9
+                    - 9:16
+                    - 1:1
+                    - 4:3
+                    - 3:4
+                    - 21:9
+                  default: 16:9
+                  description: Output aspect ratio (6 fixed ratios, default 16:9).
+                callback_url:
+                  type: string
+                  format: uri
+                  title: Callback URL
+                  description: Optional webhook URL notified when the task reaches a terminal state.
+              required:
+                - model
+                - prompt
+            example:
+              model: seedance-2.0-mini-saver-r2v
+              prompt: Keep the subject from the reference image and match the camera motion of the reference video.
+              image_urls:
+                - https://example.com/character.jpg
+              video_urls:
+                - https://example.com/camera-ref.mp4
+              duration: 8
+              resolution: 720p
+              aspect_ratio: 16:9
+      responses:
+        "200":
+          description: Task accepted
+          content:
+            application/json:
+              schema:
+                type: object
+                title: Task Submit Response
+                properties:
+                  code:
+                    type: integer
+                    example: 200
+                  message:
+                    type: string
+                    example: success
+                  data:
+                    type: object
+                    properties:
+                      task_id:
+                        type: string
+                        example: vid_task_01JEXAMPLE
+                    required:
+                      - task_id
+                required:
+                  - code
+                  - message
+                  - data
+              example:
+                code: 200
+                message: success
+                data:
+                  task_id: vid_task_01JEXAMPLE
+      x-codeSamples:
+        - lang: Shell
+          label: cURL
+          source: >-
+            curl https://api.apipod.ai/v1/videos/generations \
+              -H "Authorization: Bearer $APIPOD_API_KEY" \
+              -H "Content-Type: application/json" \
+              -d '{
+              "model": "seedance-2.0-mini-saver-r2v",
+              "prompt": "Keep the subject from the reference image and match the camera motion of the reference video.",
+              "image_urls": ["https://example.com/character.jpg"],
+              "video_urls": ["https://example.com/camera-ref.mp4"],
+              "duration": 8,
+              "resolution": "720p",
+              "aspect_ratio": "16:9"
+            }'
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer

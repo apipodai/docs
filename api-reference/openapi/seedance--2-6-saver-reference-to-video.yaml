@@ -4,7 +4,7 @@ info:
   version: 1.0.0
   description: "Seedance 2.6 Saver Reference-to-Video accepts up to 30 images, 10
     videos, and 10 audios (50 total max) at 480p/720p/1080p with discounted
-    pay-per-second billing (no 5/3 minimum floor). Public model ID:
+    pay-per-second billing (with reference video: discounted rate × max(input + output, ceil(output × 5/3))). Public model ID:
     seedance-2.6-saver-r2v. Legacy model ID seedance-2.6-lite-r2v remains
     supported via transparent automatic routing."
 servers:
@@ -16,7 +16,7 @@ paths:
       summary: Create Generation Task
       description: "Seedance 2.6 Saver Reference-to-Video accepts up to 30 images, 10
         videos, and 10 audios (50 total max) at 480p/720p/1080p with discounted
-        pay-per-second billing (no 5/3 minimum floor). Public model ID:
+        pay-per-second billing (with reference video: discounted rate × max(input + output, ceil(output × 5/3))). Public model ID:
         seedance-2.6-saver-r2v. Legacy model ID seedance-2.6-lite-r2v remains
         supported via transparent automatic routing."
       operationId: create-seedance-2-6-saver-reference-to-video
