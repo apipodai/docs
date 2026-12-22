@@ -84,6 +84,15 @@ function modelSlug(modelID) {
   if (modelID.startsWith("wan3.0-")) return `wan/${modelID.replaceAll(".", "-")}`;
   if (modelID.startsWith("veo3-1-")) return `veo/${modelID.replace("veo3-1", "3-1").replaceAll(".", "-")}`;
   if (modelID === "seedance-2.0-x-i2v") return "seedance/2-0-x-image-to-video";
+  if (modelID === "seedance-2.0-upscale-t2v" || modelID === "seedance-2.0-lite-t2v") return "seedance/2-0-upscale-text-to-video";
+  if (modelID === "seedance-2.0-upscale-i2v" || modelID === "seedance-2.0-lite-i2v") return "seedance/2-0-upscale-image-to-video";
+  if (modelID === "seedance-2.0-upscale-r2v" || modelID === "seedance-2.0-lite-r2v") return "seedance/2-0-upscale-reference-to-video";
+  if (modelID === "seedance-2.0-fast-upscale-t2v" || modelID === "seedance-2.0-fast-lite-t2v") return "seedance/2-0-fast-upscale-text-to-video";
+  if (modelID === "seedance-2.0-fast-upscale-i2v" || modelID === "seedance-2.0-fast-lite-i2v") return "seedance/2-0-fast-upscale-image-to-video";
+  if (modelID === "seedance-2.0-fast-upscale-r2v" || modelID === "seedance-2.0-fast-lite-r2v") return "seedance/2-0-fast-upscale-reference-to-video";
+  if (modelID === "seedance-2.0-mini-upscale-t2v" || modelID === "seedance-2.0-mini-lite-t2v") return "seedance/2-0-mini-upscale-text-to-video";
+  if (modelID === "seedance-2.0-mini-upscale-i2v" || modelID === "seedance-2.0-mini-lite-i2v") return "seedance/2-0-mini-upscale-image-to-video";
+  if (modelID === "seedance-2.0-mini-upscale-r2v" || modelID === "seedance-2.0-mini-lite-r2v") return "seedance/2-0-mini-upscale-reference-to-video";
   if (modelID === "seedance-2.5-x-i2v") return "seedance/2-5-x-image-to-video";
   if (modelID === "seedance-2.5-spicy-draft") return "seedance/2-5-spicy-draft";
   if (modelID === "seedance-2.5-saver-t2v") return "seedance/2-5-saver-text-to-video";

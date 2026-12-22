@@ -3225,7 +3225,7 @@
       }
     },
     {
-      "slug": "seedance/2-0-lite-text-to-video",
+      "slug": "seedance/2-0-upscale-text-to-video",
       "title": "Seedance 2.0 Lite Text to Video",
       "legacy": "/seedance/2-0-lite-text-to-video",
       "schema": true,
@@ -3254,7 +3254,7 @@
       "source": "localhost:8080/public/schemas/seedance-2.0-lite-t2v"
     },
     {
-      "slug": "seedance/2-0-lite-image-to-video",
+      "slug": "seedance/2-0-upscale-image-to-video",
       "title": "Seedance 2.0 Lite Image to Video",
       "legacy": "/seedance/2-0-lite-image-to-video",
       "schema": true,
@@ -3285,7 +3285,7 @@
       "source": "localhost:8080/public/schemas/seedance-2.0-lite-i2v"
     },
     {
-      "slug": "seedance/2-0-lite-reference-to-video",
+      "slug": "seedance/2-0-upscale-reference-to-video",
       "title": "Seedance 2.0 Lite Reference to Video",
       "legacy": "/seedance/2-0-lite-reference-to-video",
       "schema": true,
@@ -3318,7 +3318,7 @@
       "source": "localhost:8080/public/schemas/seedance-2.0-lite-r2v"
     },
     {
-      "slug": "seedance/2-0-fast-lite-text-to-video",
+      "slug": "seedance/2-0-fast-upscale-text-to-video",
       "title": "Seedance 2.0 Fast Lite Text to Video",
       "legacy": "/seedance/2-0-fast-lite-text-to-video",
       "schema": true,
@@ -3347,7 +3347,7 @@
       "source": "localhost:8080/public/schemas/seedance-2.0-fast-lite-t2v"
     },
     {
-      "slug": "seedance/2-0-fast-lite-image-to-video",
+      "slug": "seedance/2-0-fast-upscale-image-to-video",
       "title": "Seedance 2.0 Fast Lite Image to Video",
       "legacy": "/seedance/2-0-fast-lite-image-to-video",
       "schema": true,
@@ -3377,7 +3377,7 @@
       "source": "localhost:8080/public/schemas/seedance-2.0-fast-lite-i2v"
     },
     {
-      "slug": "seedance/2-0-fast-lite-reference-to-video",
+      "slug": "seedance/2-0-fast-upscale-reference-to-video",
       "title": "Seedance 2.0 Fast Lite Reference to Video",
       "legacy": "/seedance/2-0-fast-lite-reference-to-video",
       "schema": true,
@@ -3410,7 +3410,7 @@
       "source": "localhost:8080/public/schemas/seedance-2.0-fast-lite-r2v"
     },
     {
-      "slug": "seedance/2-0-mini-lite-text-to-video",
+      "slug": "seedance/2-0-mini-upscale-text-to-video",
       "title": "Seedance 2.0 Mini Lite Text to Video",
       "legacy": "/seedance/2-0-mini-lite-text-to-video",
       "schema": true,
@@ -3439,7 +3439,7 @@
       "source": "localhost:8080/public/schemas/seedance-2.0-mini-lite-t2v"
     },
     {
-      "slug": "seedance/2-0-mini-lite-image-to-video",
+      "slug": "seedance/2-0-mini-upscale-image-to-video",
       "title": "Seedance 2.0 Mini Lite Image to Video",
       "legacy": "/seedance/2-0-mini-lite-image-to-video",
       "schema": true,
@@ -3470,7 +3470,7 @@
       "source": "localhost:8080/public/schemas/seedance-2.0-mini-lite-i2v"
     },
     {
-      "slug": "seedance/2-0-mini-lite-reference-to-video",
+      "slug": "seedance/2-0-mini-upscale-reference-to-video",
       "title": "Seedance 2.0 Mini Lite Reference to Video",
       "legacy": "/seedance/2-0-mini-lite-reference-to-video",
       "schema": true,

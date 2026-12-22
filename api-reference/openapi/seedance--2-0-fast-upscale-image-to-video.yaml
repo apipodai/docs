@@ -1,0 +1,350 @@
+openapi: 3.1.0
+info:
+  title: Seedance 2.0 Fast Upscale Image to Video API
+  version: 1.0.0
+  description: "Seedance 2.0 Fast Upscale Image to Video generates 480p base clips via the official model and upscales them to 720p via APIPod AI super-resolution (4–15s, native audio). Public model ID: seedance-2.0-fast-upscale-i2v. Legacy model ID seedance-2.0-fast-lite-i2v remains supported via transparent automatic routing."
+servers:
+  - url: https://api.apipod.ai
+    description: Production
+paths:
+  /v1/videos/generations:
+    post:
+      summary: Create Generation Task
+      description: "Seedance 2.0 Fast Upscale Image to Video generates 480p base clips via the official model and upscales them to 720p via APIPod AI super-resolution (4–15s, native audio). Public model ID: seedance-2.0-fast-upscale-i2v. Legacy model ID seedance-2.0-fast-lite-i2v remains supported via transparent automatic routing."
+      operationId: create-seedance-2-0-fast-upscale-image-to-video
+      tags:
+        - Seedance 2.0 Fast Upscale Image to Video
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              description: ""
+              properties:
+                model:
+                  description: "Public APIPod model ID (legacy alias: seedance-2.0-fast-lite-i2v, transparently routed)."
+                  title: Model ID
+                  type: string
+                  const: seedance-2.0-fast-upscale-i2v
+                prompt:
+                  description: Generation or editing instructions, up to 30000 characters. It is
+                    recommended to keep the prompt to no more than 500 Chinese
+                    characters or 1,000 English words. Lengthy text will lead to
+                    scattered information, and the model may ignore details and
+                    only focus on key points, resulting in missing elements in
+                    the generated video.
+                  enum: []
+                  maxLength: 30000
+                  minLength: 1
+                  title: Prompt
+                  type: string
+                image_urls:
+                  description: ""
+                  enum: []
+                  maxLength: null
+                  minLength: null
+                  title: Image Urls
+                  type: array
+                  items:
+                    type: string
+                duration:
+                  default: 5
+                  description: ""
+                  enum:
+                    - 4
+                    - 5
+                    - 6
+                    - 7
+                    - 8
+                    - 9
+                    - 10
+                    - 11
+                    - 12
+                    - 13
+                    - 14
+                    - 15
+                  maximum: 15
+                  minimum: 4
+                  title: Duration
+                  type: integer
+                resolution:
+                  default: 720p
+                  description: Generate video resolution.
+                  enum:
+                    - 720p
+                  maxLength: null
+                  minLength: null
+                  title: Resolution
+                  type: string
+                aspect_ratio:
+                  default: 16:9
+                  description: >
+                    Aspect ratio of the generated video,When the ratio is
+                    configured as adaptive,automatically select the closest
+                    aspect ratio based on the proportion of the uploaded first
+                    frame image.
+                  enum:
+                    - adaptive
+                    - 4:3
+                    - 1:1
+                    - 3:4
+                    - 9:16
+                    - 16:9
+                    - 21:9
+                  maxLength: null
+                  minLength: null
+                  title: Aspect Ratio
+                  type: string
+                generate_audio:
+                  default: true
+                  description: Controls whether the generated video contains audio synchronized
+                    with the visuals.
+                  enum: []
+                  maxLength: null
+                  minLength: null
+                  title: Generate Audio
+                  type: boolean
+                watermark:
+                  default: false
+                  description: Whether the generated video contains a watermark.
+                  enum: []
+                  maxLength: null
+                  minLength: null
+                  title: Watermark
+                  type: boolean
+              required:
+                - model
+                - prompt
+                - image_urls
+              title: Seedance 2.0 Fast 首尾帧(特价)
+              type: object
+            example:
+              model: seedance-2.0-fast-upscale-i2v
+              prompt: Animate the subject with a slow camera push-in, natural motion, and soft
+                cinematic lighting.
+              image_urls:
+                - https://cdn.example.com/reference-1.jpg
+              duration: 5
+              resolution: 720p
+              aspect_ratio: 16:9
+              generate_audio: true
+      responses:
+        "200":
+          description: Task accepted
+          content:
+            application/json:
+              schema:
+                description: Standard response for task submission
+                example:
+                  code: 200
+                  data:
+                    task_id: video-task-abc123
+                  message: success
+                properties:
+                  code:
+                    description: ""
+                    example: 200
+                    type: integer
+                  data:
+                    description: Data content for task submission
+                    properties:
+                      task_id:
+                        description: generatation task id
+                        example: video-task-abc123
+                        type: string
+                    required:
+                      - task_id
+                    title: Task Submit Data
+                    type: object
+                  message:
+                    description: ""
+                    example: success
+                    type: string
+                required:
+                  - code
+                  - message
+                  - data
+                title: Task Submit Response
+                type: object
+              example:
+                code: 200
+                message: success
+                data:
+                  task_id: vid_task_01JEXAMPLE
+      x-codeSamples:
+        - lang: Shell
+          label: cURL
+          source: >-
+            curl https://api.apipod.ai/v1/videos/generations \
+              -H "Authorization: Bearer $APIPOD_API_KEY" \
+              -H "Content-Type: application/json" \
+              -d '{
+              "model": "seedance-2.0-fast-upscale-i2v",
+              "prompt": "Animate the subject with a slow camera push-in, natural motion, and soft cinematic lighting.",
+              "image_urls": [
+                "https://cdn.example.com/reference-1.jpg"
+              ],
+              "duration": 5,
+              "resolution": "720p",
+              "aspect_ratio": "16:9",
+              "generate_audio": true
+            }'
+        - lang: Python
+          label: Python
+          source: >-
+            import os
+
+            import requests
+
+
+            payload = {
+              "model": "seedance-2.0-fast-upscale-i2v",
+              "prompt": "Animate the subject with a slow camera push-in, natural motion, and soft cinematic lighting.",
+              "image_urls": [
+                "https://cdn.example.com/reference-1.jpg"
+              ],
+              "duration": 5,
+              "resolution": "720p",
+              "aspect_ratio": "16:9",
+              "generate_audio": True
+            }
+
+
+            response = requests.post(
+                "https://api.apipod.ai/v1/videos/generations",
+                headers={
+                    "Authorization": f"Bearer {os.environ['APIPOD_API_KEY']}",
+                    "Content-Type": "application/json",
+                },
+                json=payload,
+                timeout=60,
+            )
+
+            response.raise_for_status()
+
+            print(response.json())
+        - lang: Go
+          label: Go
+          source: >-
+            package main
+
+
+            import (
+                "bytes"
+                "encoding/json"
+                "fmt"
+                "net/http"
+                "os"
+            )
+
+
+            func main() {
+                payload := map[string]any{}
+                if err := json.Unmarshal([]byte(`{
+              "model": "seedance-2.0-fast-upscale-i2v",
+              "prompt": "Animate the subject with a slow camera push-in, natural motion, and soft cinematic lighting.",
+              "image_urls": [
+                "https://cdn.example.com/reference-1.jpg"
+              ],
+              "duration": 5,
+              "resolution": "720p",
+              "aspect_ratio": "16:9",
+              "generate_audio": true
+            }`), &payload); err != nil {
+                    panic(err)
+                }
+                body, err := json.Marshal(payload)
+                if err != nil {
+                    panic(err)
+                }
+
+                req, err := http.NewRequest(http.MethodPost, "https://api.apipod.ai/v1/videos/generations", bytes.NewReader(body))
+                if err != nil {
+                    panic(err)
+                }
+                req.Header.Set("Authorization", "Bearer "+os.Getenv("APIPOD_API_KEY"))
+                req.Header.Set("Content-Type", "application/json")
+
+                resp, err := http.DefaultClient.Do(req)
+                if err != nil {
+                    panic(err)
+                }
+                defer resp.Body.Close()
+                fmt.Println(resp.Status)
+            }
+        - lang: Rust
+          label: Rust
+          source: >-
+            use reqwest::Client;
+
+            use serde_json::json;
+
+            use std::env;
+
+
+            #[tokio::main]
+
+            async fn main() -> Result<(), Box<dyn std::error::Error>> {
+                let payload = json!({
+              "model": "seedance-2.0-fast-upscale-i2v",
+              "prompt": "Animate the subject with a slow camera push-in, natural motion, and soft cinematic lighting.",
+              "image_urls": [
+                "https://cdn.example.com/reference-1.jpg"
+              ],
+              "duration": 5,
+              "resolution": "720p",
+              "aspect_ratio": "16:9",
+              "generate_audio": true
+            });
+                let response = Client::new()
+                    .post("https://api.apipod.ai/v1/videos/generations")
+                    .bearer_auth(env::var("APIPOD_API_KEY")?)
+                    .json(&payload)
+                    .send()
+                    .await?
+                    .error_for_status()?;
+
+                println!("{}", response.text().await?);
+                Ok(())
+            }
+        - lang: JavaScript
+          label: JavaScript
+          source: >-
+            const response = await
+            fetch("https://api.apipod.ai/v1/videos/generations", {
+              method: "POST",
+              headers: {
+                Authorization: `Bearer ${process.env.APIPOD_API_KEY}`,
+                "Content-Type": "application/json",
+              },
+              body: JSON.stringify(
+              {
+                "model": "seedance-2.0-fast-upscale-i2v",
+                "prompt": "Animate the subject with a slow camera push-in, natural motion, and soft cinematic lighting.",
+                "image_urls": [
+                  "https://cdn.example.com/reference-1.jpg"
+                ],
+                "duration": 5,
+                "resolution": "720p",
+                "aspect_ratio": "16:9",
+                "generate_audio": true
+              }
+              ),
+            });
+
+
+            if (!response.ok) {
+              throw new Error(`APIPod request failed: ${response.status} ${await response.text()}`);
+            }
+
+
+            console.log(await response.json());
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: APIPod API key
+      description: Use your APIPod API key as a Bearer token in the Authorization header.

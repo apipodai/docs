@@ -1,0 +1,11 @@
+---
+title: "Seedance 2.0 Fast Upscale Reference to Video"
+description: "Seedance 2.0 Fast Upscale R2V (480p base + AI upscale to 720p). New ID: seedance-2.0-fast-upscale-r2v; legacy alias seedance-2.0-fast-lite-r2v remains supported."
+openapi: "api-reference/openapi/seedance--2-0-fast-upscale-reference-to-video.yaml POST /v1/videos/generations"
+---
+
+<Note title="Legacy model ID compatibility">
+This model was renamed from `seedance-2.0-fast-lite-r2v` to `seedance-2.0-fast-upscale-r2v`. Use `seedance-2.0-fast-upscale-r2v` for new integrations; existing requests using the legacy ID `seedance-2.0-fast-lite-r2v` remain supported via transparent automatic routing.
+</Note>
+
+<Warning title="Conditional validation">Provide at least one reference asset. The per-media limits are defined by the API schema.</Warning>
