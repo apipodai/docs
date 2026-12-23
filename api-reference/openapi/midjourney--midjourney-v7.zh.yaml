@@ -63,7 +63,8 @@ paths:
                   enum:
                     - 1K
                     - 2K
-                  description: 输出分辨率档位（2K 9:16 对应 1152x2048；传入 size 时以 size 为准）。
+                    - 4K
+                  description: 输出分辨率档位（长边对齐：1K=1024px、2K=2048px、4K=4096px，如 2K 9:16 对应 1152x2048；传入 size 时以 size 为准）。
                 size:
                   title: Size
                   type: string
@@ -91,7 +92,6 @@ paths:
                 Nordic basalt cliff at dawn, warm low sunlight --ar 4:3
               aspect_ratio: 4:3
               resolution: 2K
-              size: 2048x1536
               n: 1
       responses:
         "200":
@@ -141,7 +141,6 @@ paths:
               "prompt": "Minimalist brutalist concrete art museum cantilevered over a misty Nordic basalt cliff at dawn, warm low sunlight --ar 4:3",
               "aspect_ratio": "4:3",
               "resolution": "2K",
-              "size": "2048x1536",
               "n": 1
             }'
         - lang: Python
@@ -157,7 +156,6 @@ paths:
               "prompt": "Minimalist brutalist concrete art museum cantilevered over a misty Nordic basalt cliff at dawn, warm low sunlight --ar 4:3",
               "aspect_ratio": "4:3",
               "resolution": "2K",
-              "size": "2048x1536",
               "n": 1
             }
 
@@ -197,7 +195,6 @@ paths:
               "prompt": "Minimalist brutalist concrete art museum cantilevered over a misty Nordic basalt cliff at dawn, warm low sunlight --ar 4:3",
               "aspect_ratio": "4:3",
               "resolution": "2K",
-              "size": "2048x1536",
               "n": 1
             }`), &payload); err != nil {
                     panic(err)
@@ -239,7 +236,6 @@ paths:
               "prompt": "Minimalist brutalist concrete art museum cantilevered over a misty Nordic basalt cliff at dawn, warm low sunlight --ar 4:3",
               "aspect_ratio": "4:3",
               "resolution": "2K",
-              "size": "2048x1536",
               "n": 1
             });
                 let response = Client::new()
@@ -269,7 +265,6 @@ paths:
                 "prompt": "Minimalist brutalist concrete art museum cantilevered over a misty Nordic basalt cliff at dawn, warm low sunlight --ar 4:3",
                 "aspect_ratio": "4:3",
                 "resolution": "2K",
-                "size": "2048x1536",
                 "n": 1
               }
               ),

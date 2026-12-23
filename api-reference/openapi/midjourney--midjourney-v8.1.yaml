@@ -70,8 +70,10 @@ paths:
                   enum:
                     - 1K
                     - 2K
-                  description: Output resolution tier when explicit size is omitted (e.g. 2K 9:16
-                    maps to 1152x2048).
+                    - 4K
+                  description: Output resolution tier aligned on the longest side (1K=1024px,
+                    2K=2048px, 4K=4096px; e.g. 2K 9:16 maps to 1152x2048). Ignored when
+                    explicit size is provided.
                 size:
                   title: Size
                   type: string
@@ -101,7 +103,6 @@ paths:
                 hour, crisp diagonal sunlight beam --ar 16:9
               aspect_ratio: 16:9
               resolution: 2K
-              size: 2048x1152
               n: 1
       responses:
         "200":
@@ -151,7 +152,6 @@ paths:
               "prompt": "Cantilevered smoked glass sanctuary hovering above alpine clouds at blue hour, crisp diagonal sunlight beam --ar 16:9",
               "aspect_ratio": "16:9",
               "resolution": "2K",
-              "size": "2048x1152",
               "n": 1
             }'
         - lang: Python
@@ -167,7 +167,6 @@ paths:
               "prompt": "Cantilevered smoked glass sanctuary hovering above alpine clouds at blue hour, crisp diagonal sunlight beam --ar 16:9",
               "aspect_ratio": "16:9",
               "resolution": "2K",
-              "size": "2048x1152",
               "n": 1
             }
 
@@ -207,7 +206,6 @@ paths:
               "prompt": "Cantilevered smoked glass sanctuary hovering above alpine clouds at blue hour, crisp diagonal sunlight beam --ar 16:9",
               "aspect_ratio": "16:9",
               "resolution": "2K",
-              "size": "2048x1152",
               "n": 1
             }`), &payload); err != nil {
                     panic(err)
@@ -249,7 +247,6 @@ paths:
               "prompt": "Cantilevered smoked glass sanctuary hovering above alpine clouds at blue hour, crisp diagonal sunlight beam --ar 16:9",
               "aspect_ratio": "16:9",
               "resolution": "2K",
-              "size": "2048x1152",
               "n": 1
             });
                 let response = Client::new()
@@ -279,7 +276,6 @@ paths:
                 "prompt": "Cantilevered smoked glass sanctuary hovering above alpine clouds at blue hour, crisp diagonal sunlight beam --ar 16:9",
                 "aspect_ratio": "16:9",
                 "resolution": "2K",
-                "size": "2048x1152",
                 "n": 1
               }
               ),

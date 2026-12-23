@@ -72,9 +72,10 @@
                     "default": "2K",
                     "enum": [
                       "1K",
-                      "2K"
+                      "2K",
+                      "4K"
                     ],
-                    "description": "Output resolution tier when explicit size is omitted (e.g. 2K 9:16 maps to 1152x2048)."
+                    "description": "Output resolution tier aligned on the longest side (1K=1024px, 2K=2048px, 4K=4096px; e.g. 2K 9:16 maps to 1152x2048). Ignored when explicit size is provided."
                   },
                   "size": {
                     "title": "Size",
@@ -108,7 +109,6 @@
                 "prompt": "Cantilevered smoked glass sanctuary hovering above alpine clouds at blue hour, crisp diagonal sunlight beam --ar 16:9",
                 "aspect_ratio": "16:9",
                 "resolution": "2K",
-                "size": "2048x1152",
                 "n": 1
               }
             }
@@ -169,27 +169,27 @@
           {
             "lang": "Shell",
             "label": "cURL",
-            "source": "curl https://api.apipod.ai/v1/images/generations \\\n  -H \"Authorization: Bearer $APIPOD_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\n  \"model\": \"midjourney-v8.1\",\n  \"prompt\": \"Cantilevered smoked glass sanctuary hovering above alpine clouds at blue hour, crisp diagonal sunlight beam --ar 16:9\",\n  \"aspect_ratio\": \"16:9\",\n  \"resolution\": \"2K\",\n  \"size\": \"2048x1152\",\n  \"n\": 1\n}'"
+            "source": "curl https://api.apipod.ai/v1/images/generations \\\n  -H \"Authorization: Bearer $APIPOD_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\n  \"model\": \"midjourney-v8.1\",\n  \"prompt\": \"Cantilevered smoked glass sanctuary hovering above alpine clouds at blue hour, crisp diagonal sunlight beam --ar 16:9\",\n  \"aspect_ratio\": \"16:9\",\n  \"resolution\": \"2K\",\n  \"n\": 1\n}'"
           },
           {
             "lang": "Python",
             "label": "Python",
-            "source": "import os\nimport requests\n\npayload = {\n  \"model\": \"midjourney-v8.1\",\n  \"prompt\": \"Cantilevered smoked glass sanctuary hovering above alpine clouds at blue hour, crisp diagonal sunlight beam --ar 16:9\",\n  \"aspect_ratio\": \"16:9\",\n  \"resolution\": \"2K\",\n  \"size\": \"2048x1152\",\n  \"n\": 1\n}\n\nresponse = requests.post(\n    \"https://api.apipod.ai/v1/images/generations\",\n    headers={\n        \"Authorization\": f\"Bearer {os.environ['APIPOD_API_KEY']}\",\n        \"Content-Type\": \"application/json\",\n    },\n    json=payload,\n    timeout=60,\n)\nresponse.raise_for_status()\nprint(response.json())"
+            "source": "import os\nimport requests\n\npayload = {\n  \"model\": \"midjourney-v8.1\",\n  \"prompt\": \"Cantilevered smoked glass sanctuary hovering above alpine clouds at blue hour, crisp diagonal sunlight beam --ar 16:9\",\n  \"aspect_ratio\": \"16:9\",\n  \"resolution\": \"2K\",\n  \"n\": 1\n}\n\nresponse = requests.post(\n    \"https://api.apipod.ai/v1/images/generations\",\n    headers={\n        \"Authorization\": f\"Bearer {os.environ['APIPOD_API_KEY']}\",\n        \"Content-Type\": \"application/json\",\n    },\n    json=payload,\n    timeout=60,\n)\nresponse.raise_for_status()\nprint(response.json())"
           },
           {
             "lang": "Go",
             "label": "Go",
-            "source": "package main\n\nimport (\n    \"bytes\"\n    \"encoding/json\"\n    \"fmt\"\n    \"net/http\"\n    \"os\"\n)\n\nfunc main() {\n    payload := map[string]any{}\n    if err := json.Unmarshal([]byte(`{\n  \"model\": \"midjourney-v8.1\",\n  \"prompt\": \"Cantilevered smoked glass sanctuary hovering above alpine clouds at blue hour, crisp diagonal sunlight beam --ar 16:9\",\n  \"aspect_ratio\": \"16:9\",\n  \"resolution\": \"2K\",\n  \"size\": \"2048x1152\",\n  \"n\": 1\n}`), &payload); err != nil {\n        panic(err)\n    }\n    body, err := json.Marshal(payload)\n    if err != nil {\n        panic(err)\n    }\n\n    req, err := http.NewRequest(http.MethodPost, \"https://api.apipod.ai/v1/images/generations\", bytes.NewReader(body))\n    if err != nil {\n        panic(err)\n    }\n    req.Header.Set(\"Authorization\", \"Bearer \"+os.Getenv(\"APIPOD_API_KEY\"))\n    req.Header.Set(\"Content-Type\", \"application/json\")\n\n    resp, err := http.DefaultClient.Do(req)\n    if err != nil {\n        panic(err)\n    }\n    defer resp.Body.Close()\n    fmt.Println(resp.Status)\n}"
+            "source": "package main\n\nimport (\n    \"bytes\"\n    \"encoding/json\"\n    \"fmt\"\n    \"net/http\"\n    \"os\"\n)\n\nfunc main() {\n    payload := map[string]any{}\n    if err := json.Unmarshal([]byte(`{\n  \"model\": \"midjourney-v8.1\",\n  \"prompt\": \"Cantilevered smoked glass sanctuary hovering above alpine clouds at blue hour, crisp diagonal sunlight beam --ar 16:9\",\n  \"aspect_ratio\": \"16:9\",\n  \"resolution\": \"2K\",\n  \"n\": 1\n}`), &payload); err != nil {\n        panic(err)\n    }\n    body, err := json.Marshal(payload)\n    if err != nil {\n        panic(err)\n    }\n\n    req, err := http.NewRequest(http.MethodPost, \"https://api.apipod.ai/v1/images/generations\", bytes.NewReader(body))\n    if err != nil {\n        panic(err)\n    }\n    req.Header.Set(\"Authorization\", \"Bearer \"+os.Getenv(\"APIPOD_API_KEY\"))\n    req.Header.Set(\"Content-Type\", \"application/json\")\n\n    resp, err := http.DefaultClient.Do(req)\n    if err != nil {\n        panic(err)\n    }\n    defer resp.Body.Close()\n    fmt.Println(resp.Status)\n}"
           },
           {
             "lang": "Rust",
             "label": "Rust",
-            "source": "use reqwest::Client;\nuse serde_json::json;\nuse std::env;\n\n#[tokio::main]\nasync fn main() -> Result<(), Box<dyn std::error::Error>> {\n    let payload = json!({\n  \"model\": \"midjourney-v8.1\",\n  \"prompt\": \"Cantilevered smoked glass sanctuary hovering above alpine clouds at blue hour, crisp diagonal sunlight beam --ar 16:9\",\n  \"aspect_ratio\": \"16:9\",\n  \"resolution\": \"2K\",\n  \"size\": \"2048x1152\",\n  \"n\": 1\n});\n    let response = Client::new()\n        .post(\"https://api.apipod.ai/v1/images/generations\")\n        .bearer_auth(env::var(\"APIPOD_API_KEY\")?)\n        .json(&payload)\n        .send()\n        .await?\n        .error_for_status()?;\n\n    println!(\"{}\", response.text().await?);\n    Ok(())\n}"
+            "source": "use reqwest::Client;\nuse serde_json::json;\nuse std::env;\n\n#[tokio::main]\nasync fn main() -> Result<(), Box<dyn std::error::Error>> {\n    let payload = json!({\n  \"model\": \"midjourney-v8.1\",\n  \"prompt\": \"Cantilevered smoked glass sanctuary hovering above alpine clouds at blue hour, crisp diagonal sunlight beam --ar 16:9\",\n  \"aspect_ratio\": \"16:9\",\n  \"resolution\": \"2K\",\n  \"n\": 1\n});\n    let response = Client::new()\n        .post(\"https://api.apipod.ai/v1/images/generations\")\n        .bearer_auth(env::var(\"APIPOD_API_KEY\")?)\n        .json(&payload)\n        .send()\n        .await?\n        .error_for_status()?;\n\n    println!(\"{}\", response.text().await?);\n    Ok(())\n}"
           },
           {
             "lang": "JavaScript",
             "label": "JavaScript",
-            "source": "const response = await fetch(\"https://api.apipod.ai/v1/images/generations\", {\n  method: \"POST\",\n  headers: {\n    Authorization: `Bearer ${process.env.APIPOD_API_KEY}`,\n    \"Content-Type\": \"application/json\",\n  },\n  body: JSON.stringify(\n  {\n    \"model\": \"midjourney-v8.1\",\n    \"prompt\": \"Cantilevered smoked glass sanctuary hovering above alpine clouds at blue hour, crisp diagonal sunlight beam --ar 16:9\",\n    \"aspect_ratio\": \"16:9\",\n    \"resolution\": \"2K\",\n    \"size\": \"2048x1152\",\n    \"n\": 1\n  }\n  ),\n});\n\nif (!response.ok) {\n  throw new Error(`APIPod request failed: ${response.status} ${await response.text()}`);\n}\n\nconsole.log(await response.json());"
+            "source": "const response = await fetch(\"https://api.apipod.ai/v1/images/generations\", {\n  method: \"POST\",\n  headers: {\n    Authorization: `Bearer ${process.env.APIPOD_API_KEY}`,\n    \"Content-Type\": \"application/json\",\n  },\n  body: JSON.stringify(\n  {\n    \"model\": \"midjourney-v8.1\",\n    \"prompt\": \"Cantilevered smoked glass sanctuary hovering above alpine clouds at blue hour, crisp diagonal sunlight beam --ar 16:9\",\n    \"aspect_ratio\": \"16:9\",\n    \"resolution\": \"2K\",\n    \"n\": 1\n  }\n  ),\n});\n\nif (!response.ok) {\n  throw new Error(`APIPod request failed: ${response.status} ${await response.text()}`);\n}\n\nconsole.log(await response.json());"
           }
         ]
       }

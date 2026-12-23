@@ -72,8 +72,10 @@ paths:
                   enum:
                     - 1K
                     - 2K
-                  description: Output resolution tier when explicit size is omitted (e.g. 2K 9:16
-                    maps to 1152x2048).
+                    - 4K
+                  description: Output resolution tier aligned on the longest side (1K=1024px,
+                    2K=2048px, 4K=4096px; e.g. 2K 9:16 maps to 1152x2048). Ignored when
+                    explicit size is provided.
                 size:
                   title: Size
                   type: string
@@ -103,7 +105,6 @@ paths:
                 impasto oil painting --ar 9:16
               aspect_ratio: 9:16
               resolution: 2K
-              size: 1152x2048
               n: 1
       responses:
         "200":
@@ -153,7 +154,6 @@ paths:
               "prompt": "Solitary white stone lighthouse in golden morning light, vertical impasto oil painting --ar 9:16",
               "aspect_ratio": "9:16",
               "resolution": "2K",
-              "size": "1152x2048",
               "n": 1
             }'
         - lang: Python
@@ -169,7 +169,6 @@ paths:
               "prompt": "Solitary white stone lighthouse in golden morning light, vertical impasto oil painting --ar 9:16",
               "aspect_ratio": "9:16",
               "resolution": "2K",
-              "size": "1152x2048",
               "n": 1
             }
 
@@ -209,7 +208,6 @@ paths:
               "prompt": "Solitary white stone lighthouse in golden morning light, vertical impasto oil painting --ar 9:16",
               "aspect_ratio": "9:16",
               "resolution": "2K",
-              "size": "1152x2048",
               "n": 1
             }`), &payload); err != nil {
                     panic(err)
@@ -251,7 +249,6 @@ paths:
               "prompt": "Solitary white stone lighthouse in golden morning light, vertical impasto oil painting --ar 9:16",
               "aspect_ratio": "9:16",
               "resolution": "2K",
-              "size": "1152x2048",
               "n": 1
             });
                 let response = Client::new()
@@ -281,7 +278,6 @@ paths:
                 "prompt": "Solitary white stone lighthouse in golden morning light, vertical impasto oil painting --ar 9:16",
                 "aspect_ratio": "9:16",
                 "resolution": "2K",
-                "size": "1152x2048",
                 "n": 1
               }
               ),
