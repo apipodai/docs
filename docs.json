@@ -2248,6 +2248,66 @@
       "permanent": true
     },
     {
+      "source": "/muse-video-2/muse-video-2-lite-t2v",
+      "destination": "/muse-video-2/muse-video-2-saver-t2v",
+      "permanent": true
+    },
+    {
+      "source": "/en/muse-video-2/muse-video-2-lite-t2v",
+      "destination": "/muse-video-2/muse-video-2-saver-t2v",
+      "permanent": true
+    },
+    {
+      "source": "/zh/muse-video-2/muse-video-2-lite-t2v",
+      "destination": "/zh-CN/muse-video-2/muse-video-2-saver-t2v",
+      "permanent": true
+    },
+    {
+      "source": "/zh-CN/muse-video-2/muse-video-2-lite-t2v",
+      "destination": "/zh-CN/muse-video-2/muse-video-2-saver-t2v",
+      "permanent": true
+    },
+    {
+      "source": "/muse-video-2/muse-video-2-lite-i2v",
+      "destination": "/muse-video-2/muse-video-2-saver-i2v",
+      "permanent": true
+    },
+    {
+      "source": "/en/muse-video-2/muse-video-2-lite-i2v",
+      "destination": "/muse-video-2/muse-video-2-saver-i2v",
+      "permanent": true
+    },
+    {
+      "source": "/zh/muse-video-2/muse-video-2-lite-i2v",
+      "destination": "/zh-CN/muse-video-2/muse-video-2-saver-i2v",
+      "permanent": true
+    },
+    {
+      "source": "/zh-CN/muse-video-2/muse-video-2-lite-i2v",
+      "destination": "/zh-CN/muse-video-2/muse-video-2-saver-i2v",
+      "permanent": true
+    },
+    {
+      "source": "/muse-video-2/muse-video-2-lite-r2v",
+      "destination": "/muse-video-2/muse-video-2-saver-r2v",
+      "permanent": true
+    },
+    {
+      "source": "/en/muse-video-2/muse-video-2-lite-r2v",
+      "destination": "/muse-video-2/muse-video-2-saver-r2v",
+      "permanent": true
+    },
+    {
+      "source": "/zh/muse-video-2/muse-video-2-lite-r2v",
+      "destination": "/zh-CN/muse-video-2/muse-video-2-saver-r2v",
+      "permanent": true
+    },
+    {
+      "source": "/zh-CN/muse-video-2/muse-video-2-lite-r2v",
+      "destination": "/zh-CN/muse-video-2/muse-video-2-saver-r2v",
+      "permanent": true
+    },
+    {
       "source": "/2065583m0",
       "destination": "/introduction",
       "permanent": true
@@ -2360,50 +2420,6 @@
     {
       "source": "/seedance/2-5-flash-lite-video-extend",
       "destination": "/seedance/2-5-flash-upscale-video-extend",
-      "permanent": true
-    },
-    {
-      "destination": "/seedance/2-5-saver-text-to-video",
-      "permanent": true
-    },
-    {
-      "destination": "/seedance/2-5-saver-image-to-video",
-      "permanent": true
-    },
-    {
-      "destination": "/seedance/2-5-saver-reference-to-video",
-      "permanent": true
-    },
-    {
-      "destination": "/seedance/2-5-saver-video-edit",
-      "permanent": true
-    },
-    {
-      "destination": "/seedance/2-5-saver-video-extend",
-      "permanent": true
-    },
-    {
-      "destination": "/seedance/2-6-saver-text-to-video",
-      "permanent": true
-    },
-    {
-      "destination": "/seedance/2-6-saver-image-to-video",
-      "permanent": true
-    },
-    {
-      "destination": "/seedance/2-6-saver-reference-to-video",
-      "permanent": true
-    },
-    {
-      "destination": "/seedance/2-6-flash-saver-text-to-video",
-      "permanent": true
-    },
-    {
-      "destination": "/seedance/2-6-flash-saver-image-to-video",
-      "permanent": true
-    },
-    {
-      "destination": "/seedance/2-6-flash-saver-reference-to-video",
       "permanent": true
     },
     {

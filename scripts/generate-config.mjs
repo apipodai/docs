@@ -549,7 +549,20 @@ const redirects = [
   { source: "/en/seedream/5-5-layer-decomposition", destination: "/seedream/5-5-layer", permanent: true },
   { source: "/zh/seedream/5-5-layer-decomposition", destination: "/zh-CN/seedream/5-5-layer", permanent: true },
   { source: "/zh-CN/seedream/5-5-layer-decomposition", destination: "/zh-CN/seedream/5-5-layer", permanent: true },
+  { source: "/muse-video-2/muse-video-2-lite-t2v", destination: "/muse-video-2/muse-video-2-saver-t2v", permanent: true },
+  { source: "/en/muse-video-2/muse-video-2-lite-t2v", destination: "/muse-video-2/muse-video-2-saver-t2v", permanent: true },
+  { source: "/zh/muse-video-2/muse-video-2-lite-t2v", destination: "/zh-CN/muse-video-2/muse-video-2-saver-t2v", permanent: true },
+  { source: "/zh-CN/muse-video-2/muse-video-2-lite-t2v", destination: "/zh-CN/muse-video-2/muse-video-2-saver-t2v", permanent: true },
+  { source: "/muse-video-2/muse-video-2-lite-i2v", destination: "/muse-video-2/muse-video-2-saver-i2v", permanent: true },
+  { source: "/en/muse-video-2/muse-video-2-lite-i2v", destination: "/muse-video-2/muse-video-2-saver-i2v", permanent: true },
+  { source: "/zh/muse-video-2/muse-video-2-lite-i2v", destination: "/zh-CN/muse-video-2/muse-video-2-saver-i2v", permanent: true },
+  { source: "/zh-CN/muse-video-2/muse-video-2-lite-i2v", destination: "/zh-CN/muse-video-2/muse-video-2-saver-i2v", permanent: true },
+  { source: "/muse-video-2/muse-video-2-lite-r2v", destination: "/muse-video-2/muse-video-2-saver-r2v", permanent: true },
+  { source: "/en/muse-video-2/muse-video-2-lite-r2v", destination: "/muse-video-2/muse-video-2-saver-r2v", permanent: true },
+  { source: "/zh/muse-video-2/muse-video-2-lite-r2v", destination: "/zh-CN/muse-video-2/muse-video-2-saver-r2v", permanent: true },
+  { source: "/zh-CN/muse-video-2/muse-video-2-lite-r2v", destination: "/zh-CN/muse-video-2/muse-video-2-saver-r2v", permanent: true },
   ...manifest.pages
+    .filter((page) => Boolean(page.legacy))
     .map((page) => ({ source: page.legacy, destination: `/${page.slug}`, permanent: true }))
     .filter((redirect) => redirect.source !== redirect.destination),
   ...manifest.pages.flatMap((page) => [
