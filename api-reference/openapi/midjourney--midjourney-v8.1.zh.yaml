@@ -1,0 +1,291 @@
+openapi: 3.1.0
+info:
+  title: Midjourney V8.1 API
+  version: 1.0.0
+  description: Midjourney V8.1 基于全新重写 V8 高速引擎（较 V7 最高提速 5 倍），兼顾高响应速度与经典艺术表现力。支持最长
+    8192 字符提示词（含 --ar 指令）、8 种画幅比例（最长边 ≤ 4096px）与 1–10 张参考图引导生成（固定 n=1）。在 APIPod
+    中，公开模型 ID 为 midjourney-v8.1，按实际 Token 用量透明计费。
+servers:
+  - url: https://api.apipod.ai
+    description: 生产环境
+paths:
+  /v1/images/generations:
+    post:
+      summary: 创建生成任务
+      description: Midjourney V8.1 基于全新重写 V8 高速引擎（较 V7 最高提速 5 倍），兼顾高响应速度与经典艺术表现力。支持最长
+        8192 字符提示词（含 --ar 指令）、8 种画幅比例（最长边 ≤ 4096px）与 1–10 张参考图引导生成（固定 n=1）。在
+        APIPod 中，公开模型 ID 为 midjourney-v8.1，按实际 Token 用量透明计费。
+      operationId: create-midjourney-midjourney-v8.1
+      tags:
+        - Midjourney V8.1
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              title: Midjourney V8.1 API
+              type: object
+              required:
+                - model
+                - prompt
+              properties:
+                model:
+                  title: Model ID
+                  type: string
+                  const: midjourney-v8.1
+                  description: APIPod 公开模型 ID。
+                prompt:
+                  title: Prompt
+                  type: string
+                  minLength: 1
+                  maxLength: 8192
+                  description: 非空图片描述或编辑指令，最多 8192 字符，支持内联 --ar 等 Midjourney 原生参数。
+                aspect_ratio:
+                  title: Aspect Ratio
+                  type: string
+                  default: 1:1
+                  enum:
+                    - 1:1
+                    - 3:2
+                    - 2:3
+                    - 4:3
+                    - 3:4
+                    - 16:9
+                    - 9:16
+                    - 21:9
+                  description: 输出画幅比例预设（未传 size 时与 resolution 组合换算像素尺寸）。
+                resolution:
+                  title: Resolution
+                  type: string
+                  default: 2K
+                  enum:
+                    - 1K
+                    - 2K
+                  description: 输出分辨率档位（2K 9:16 对应 1152x2048；传入 size 时以 size 为准）。
+                size:
+                  title: Size
+                  type: string
+                  description: 可选精确像素尺寸 WIDTHxHEIGHT（最长边不超过 4096，例如 1152x2048）；优先级高于 aspect_ratio
+                    与 resolution。
+                image_urls:
+                  title: Image URLs
+                  type: array
+                  maxItems: 10
+                  items:
+                    type: string
+                  description: 可选 1–10 张参考图（公网图片链接或 Base64 Data URI），传入时自动切换为参考图引导编辑。
+                n:
+                  title: Number of images
+                  type: integer
+                  default: 1
+                  enum:
+                    - 1
+                  minimum: 1
+                  maximum: 1
+                  description: 每次请求固定生成 1 张图片。
+            example:
+              model: midjourney-v8.1
+              prompt: Cantilevered smoked glass sanctuary hovering above alpine clouds at blue
+                hour, crisp diagonal sunlight beam --ar 16:9
+              aspect_ratio: 16:9
+              resolution: 2K
+              size: 2048x1152
+              n: 1
+      responses:
+        "200":
+          description: 任务已受理
+          content:
+            application/json:
+              schema:
+                title: Task Submit Response
+                type: object
+                required:
+                  - code
+                  - message
+                  - data
+                properties:
+                  code:
+                    type: integer
+                    example: 200
+                    description: HTTP 状态码。
+                  message:
+                    type: string
+                    example: success
+                    description: 响应消息。
+                  data:
+                    title: Task Submit Data
+                    type: object
+                    required:
+                      - task_id
+                    properties:
+                      task_id:
+                        type: string
+                        example: img_task_01JEXAMPLE
+                        description: 用于查询任务状态的 APIPod 任务 ID。
+              example:
+                code: 200
+                message: success
+                data:
+                  task_id: img_task_01JEXAMPLE
+      x-codeSamples:
+        - lang: Shell
+          label: cURL
+          source: >-
+            curl https://api.apipod.ai/v1/images/generations \
+              -H "Authorization: Bearer $APIPOD_API_KEY" \
+              -H "Content-Type: application/json" \
+              -d '{
+              "model": "midjourney-v8.1",
+              "prompt": "Cantilevered smoked glass sanctuary hovering above alpine clouds at blue hour, crisp diagonal sunlight beam --ar 16:9",
+              "aspect_ratio": "16:9",
+              "resolution": "2K",
+              "size": "2048x1152",
+              "n": 1
+            }'
+        - lang: Python
+          label: Python
+          source: >-
+            import os
+
+            import requests
+
+
+            payload = {
+              "model": "midjourney-v8.1",
+              "prompt": "Cantilevered smoked glass sanctuary hovering above alpine clouds at blue hour, crisp diagonal sunlight beam --ar 16:9",
+              "aspect_ratio": "16:9",
+              "resolution": "2K",
+              "size": "2048x1152",
+              "n": 1
+            }
+
+
+            response = requests.post(
+                "https://api.apipod.ai/v1/images/generations",
+                headers={
+                    "Authorization": f"Bearer {os.environ['APIPOD_API_KEY']}",
+                    "Content-Type": "application/json",
+                },
+                json=payload,
+                timeout=60,
+            )
+
+            response.raise_for_status()
+
+            print(response.json())
+        - lang: Go
+          label: Go
+          source: >-
+            package main
+
+
+            import (
+                "bytes"
+                "encoding/json"
+                "fmt"
+                "net/http"
+                "os"
+            )
+
+
+            func main() {
+                payload := map[string]any{}
+                if err := json.Unmarshal([]byte(`{
+              "model": "midjourney-v8.1",
+              "prompt": "Cantilevered smoked glass sanctuary hovering above alpine clouds at blue hour, crisp diagonal sunlight beam --ar 16:9",
+              "aspect_ratio": "16:9",
+              "resolution": "2K",
+              "size": "2048x1152",
+              "n": 1
+            }`), &payload); err != nil {
+                    panic(err)
+                }
+                body, err := json.Marshal(payload)
+                if err != nil {
+                    panic(err)
+                }
+
+                req, err := http.NewRequest(http.MethodPost, "https://api.apipod.ai/v1/images/generations", bytes.NewReader(body))
+                if err != nil {
+                    panic(err)
+                }
+                req.Header.Set("Authorization", "Bearer "+os.Getenv("APIPOD_API_KEY"))
+                req.Header.Set("Content-Type", "application/json")
+
+                resp, err := http.DefaultClient.Do(req)
+                if err != nil {
+                    panic(err)
+                }
+                defer resp.Body.Close()
+                fmt.Println(resp.Status)
+            }
+        - lang: Rust
+          label: Rust
+          source: >-
+            use reqwest::Client;
+
+            use serde_json::json;
+
+            use std::env;
+
+
+            #[tokio::main]
+
+            async fn main() -> Result<(), Box<dyn std::error::Error>> {
+                let payload = json!({
+              "model": "midjourney-v8.1",
+              "prompt": "Cantilevered smoked glass sanctuary hovering above alpine clouds at blue hour, crisp diagonal sunlight beam --ar 16:9",
+              "aspect_ratio": "16:9",
+              "resolution": "2K",
+              "size": "2048x1152",
+              "n": 1
+            });
+                let response = Client::new()
+                    .post("https://api.apipod.ai/v1/images/generations")
+                    .bearer_auth(env::var("APIPOD_API_KEY")?)
+                    .json(&payload)
+                    .send()
+                    .await?
+                    .error_for_status()?;
+
+                println!("{}", response.text().await?);
+                Ok(())
+            }
+        - lang: JavaScript
+          label: JavaScript
+          source: >-
+            const response = await
+            fetch("https://api.apipod.ai/v1/images/generations", {
+              method: "POST",
+              headers: {
+                Authorization: `Bearer ${process.env.APIPOD_API_KEY}`,
+                "Content-Type": "application/json",
+              },
+              body: JSON.stringify(
+              {
+                "model": "midjourney-v8.1",
+                "prompt": "Cantilevered smoked glass sanctuary hovering above alpine clouds at blue hour, crisp diagonal sunlight beam --ar 16:9",
+                "aspect_ratio": "16:9",
+                "resolution": "2K",
+                "size": "2048x1152",
+                "n": 1
+              }
+              ),
+            });
+
+
+            if (!response.ok) {
+              throw new Error(`APIPod request failed: ${response.status} ${await response.text()}`);
+            }
+
+
+            console.log(await response.json());
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: APIPod API key
+      description: 在 Authorization 请求头中使用 Bearer 传入 APIPod API Key。

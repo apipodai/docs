@@ -53,6 +53,15 @@ const apiGroups = [
       { en: "GPT Image 2", zh: "GPT Image 2", icon: "wand-sparkles", prefix: "gpt-image-2/" },
       { en: "GPT Image 2.5", zh: "GPT Image 2.5", icon: "wand-sparkles", prefix: "gpt-image-2.5/" },
       { en: "GPT Image 2.6", zh: "GPT Image 2.6", icon: "wand-sparkles", prefix: "gpt-image-2.6/" },
+      {
+        en: "Midjourney",
+        zh: "Midjourney",
+        icon: "palette",
+        groups: [
+          { en: "Midjourney V8", zh: "Midjourney V8", slugs: ["midjourney/midjourney-v8.2", "midjourney/midjourney-v8.1"] },
+          { en: "Midjourney V7", zh: "Midjourney V7", slugs: ["midjourney/midjourney-v7"] },
+        ],
+      },
       { en: "Nano Banana", zh: "Nano Banana", icon: "banana", prefix: "nano-banana/" },
       {
         en: "Qwen Image",

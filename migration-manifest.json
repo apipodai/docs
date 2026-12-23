@@ -8504,6 +8504,60 @@
         "zh": "Seedance 2.6 Flash 折扣版全能参考：支持最多 10 图 / 5 视频 / 5 音频（合计 ≤20），480p/720p/1080p，按输出时长计费，带参考视频享更低折扣单价并按 Max(输入+输出, ceil(输出×5/3)) 结算。公开模型 ID 为 seedance-2.6-flash-saver-r2v；旧模型 ID seedance-2.6-flash-lite-r2v 仍保持透明自动兼容。"
       },
       "source": "localhost:8080/public/schemas/seedance-2.6-flash-saver-r2v"
+    },
+    {
+      "slug": "midjourney/midjourney-v7",
+      "kind": "api",
+      "legacy": "/midjourney/midjourney-v7",
+      "modelId": "midjourney-v7",
+      "method": "POST",
+      "path": "/v1/images/generations",
+      "schema": "api-reference/openapi/midjourney--midjourney-v7.yaml",
+      "source": "localhost:8080/public/schemas/midjourney-v7",
+      "titles": {
+        "en": "Midjourney V7",
+        "zh": "Midjourney V7"
+      },
+      "introduction": {
+        "en": "Midjourney V7 rebuilds aesthetic image synthesis with tactile photographic textures, natural hands and anatomy, 8192-char prompt precision (including native --ar flags), 8 aspect ratios up to 4096px, and up to 10 reference images. In APIPod, the public model ID is midjourney-v7. One model ID handles both text-to-image and multi-reference guided editing (n=1), billed transparently by actual token usage.",
+        "zh": "Midjourney V7 基于重构架构打造，大幅提升复杂长提示词遵循度、人体与手部比例准确度以及中画幅银盐材质表现。支持最长 8192 字符提示词（含 --ar 等原生指令）、8 种画幅比例（最长边不超过 4096px）与 1–10 张参考图引导生成。在 APIPod 中，公开模型 ID 为 midjourney-v7，单一模型同时支持文生图与多参考图编辑（固定 n=1），按实际 Token 用量透明计费。"
+      }
+    },
+    {
+      "slug": "midjourney/midjourney-v8.2",
+      "kind": "api",
+      "legacy": "/midjourney/midjourney-v8.2",
+      "modelId": "midjourney-v8.2",
+      "method": "POST",
+      "path": "/v1/images/generations",
+      "schema": "api-reference/openapi/midjourney--midjourney-v8.2.yaml",
+      "source": "localhost:8080/public/schemas/midjourney-v8.2",
+      "titles": {
+        "en": "Midjourney V8.2",
+        "zh": "Midjourney V8.2"
+      },
+      "introduction": {
+        "en": "Midjourney V8.2 is the latest flagship model on the rewritten V8 architecture (up to 5x faster than V7), featuring sharper aesthetic calibration, steadier --sref style consistency, and the upgraded reference Edit Model. Supports prompts up to 8192 characters, 8 aspect ratios up to 4096px, and 1-10 reference images (n=1). In APIPod, the public model ID is midjourney-v8.2, billed transparently by actual token usage.",
+        "zh": "Midjourney V8.2 是基于全新重写 V8 内核（较 V7 最高提速 5 倍）的最新默认旗舰版，具备更锐利独立的视觉美学、更稳定的 --sref 风格一致性以及升级版 Edit Model 参考图编辑能力。支持最长 8192 字符提示词、8 种画幅比例（最长边 ≤ 4096px）与 1–10 张参考图（固定 n=1）。在 APIPod 中，公开模型 ID 为 midjourney-v8.2，按实际 Token 用量透明计费。"
+      }
+    },
+    {
+      "slug": "midjourney/midjourney-v8.1",
+      "kind": "api",
+      "legacy": "/midjourney/midjourney-v8.1",
+      "modelId": "midjourney-v8.1",
+      "method": "POST",
+      "path": "/v1/images/generations",
+      "schema": "api-reference/openapi/midjourney--midjourney-v8.1.yaml",
+      "source": "localhost:8080/public/schemas/midjourney-v8.1",
+      "titles": {
+        "en": "Midjourney V8.1",
+        "zh": "Midjourney V8.1"
+      },
+      "introduction": {
+        "en": "Midjourney V8.1 runs on the rewritten V8 engine up to 5x faster than V7, balancing high throughput with classic Midjourney artistic flair. Supports prompts up to 8192 characters (including --ar flags), 8 aspect ratios up to 4096px, and 1-10 reference images (n=1). In APIPod, the public model ID is midjourney-v8.1, billed transparently by actual token usage.",
+        "zh": "Midjourney V8.1 基于全新重写 V8 高速引擎（较 V7 最高提速 5 倍），兼顾高响应速度与经典艺术表现力。支持最长 8192 字符提示词（含 --ar 指令）、8 种画幅比例（最长边 ≤ 4096px）与 1–10 张参考图引导生成（固定 n=1）。在 APIPod 中，公开模型 ID 为 midjourney-v8.1，按实际 Token 用量透明计费。"
+      }
     }
   ]
 }

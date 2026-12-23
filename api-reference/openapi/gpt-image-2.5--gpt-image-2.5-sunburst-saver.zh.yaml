@@ -2,7 +2,7 @@ openapi: 3.1.0
 info:
   title: GPT Image 2.5 Sunburst Saver API
   version: 1.0.0
-  description: GPT Image 2.5 Sunburst Saver 折扣版是 APIPod 面向低成本通道提供的 GPT Image 2.5
+  description: GPT Image 2.5 Sunburst 折扣版是 APIPod 面向低成本通道提供的 GPT Image 2.5
     Sunburst 路由版本，并非独立的 OpenAI 模型。沿用相同的生成与编辑参数契约，适合对成本敏感的反复打磨类创作。在 APIPod 中，公开模型
     ID 为 gpt-image-2.5-sunburst-saver，支持文生图、图片生成与编辑；接受文本、图片输入，并通过异步图片任务返回结果。
 servers:
@@ -12,7 +12,7 @@ paths:
   /v1/images/generations:
     post:
       summary: 创建生成任务
-      description: GPT Image 2.5 Sunburst Saver 折扣版是 APIPod 面向低成本通道提供的 GPT Image 2.5
+      description: GPT Image 2.5 Sunburst 折扣版是 APIPod 面向低成本通道提供的 GPT Image 2.5
         Sunburst 路由版本，并非独立的 OpenAI 模型。沿用相同的生成与编辑参数契约，适合对成本敏感的反复打磨类创作。在 APIPod
         中，公开模型 ID 为
         gpt-image-2.5-sunburst-saver，支持文生图、图片生成与编辑；接受文本、图片输入，并通过异步图片任务返回结果。

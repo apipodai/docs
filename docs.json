@@ -87,6 +87,25 @@
                     ]
                   },
                   {
+                    "group": "Midjourney",
+                    "icon": "palette",
+                    "pages": [
+                      {
+                        "group": "Midjourney V8",
+                        "pages": [
+                          "midjourney/midjourney-v8.2",
+                          "midjourney/midjourney-v8.1"
+                        ]
+                      },
+                      {
+                        "group": "Midjourney V7",
+                        "pages": [
+                          "midjourney/midjourney-v7"
+                        ]
+                      }
+                    ]
+                  },
+                  {
                     "group": "Nano Banana",
                     "icon": "banana",
                     "pages": [
@@ -265,22 +284,6 @@
                             ]
                           },
                           {
-                            "group": "Seedance 2.0 Saver",
-                            "pages": [
-                              "seedance/2-0-saver-text-to-video",
-                              "seedance/2-0-saver-image-to-video",
-                              "seedance/2-0-saver-reference-to-video"
-                            ]
-                          },
-                          {
-                            "group": "Seedance 2.0 Upscale",
-                            "pages": [
-                              "seedance/2-0-upscale-text-to-video",
-                              "seedance/2-0-upscale-image-to-video",
-                              "seedance/2-0-upscale-reference-to-video"
-                            ]
-                          },
-                          {
                             "group": "Seedance 2.0 Fast",
                             "pages": [
                               "seedance/2-0-fast-text-to-video",
@@ -289,43 +292,11 @@
                             ]
                           },
                           {
-                            "group": "Seedance 2.0 Fast Saver",
-                            "pages": [
-                              "seedance/2-0-fast-saver-text-to-video",
-                              "seedance/2-0-fast-saver-image-to-video",
-                              "seedance/2-0-fast-saver-reference-to-video"
-                            ]
-                          },
-                          {
-                            "group": "Seedance 2.0 Fast Upscale",
-                            "pages": [
-                              "seedance/2-0-fast-upscale-text-to-video",
-                              "seedance/2-0-fast-upscale-image-to-video",
-                              "seedance/2-0-fast-upscale-reference-to-video"
-                            ]
-                          },
-                          {
                             "group": "Seedance 2.0 Mini",
                             "pages": [
                               "seedance/2-0-mini-image-to-video",
                               "seedance/2-0-mini-reference-to-video",
                               "seedance/2-0-mini-text-to-video"
-                            ]
-                          },
-                          {
-                            "group": "Seedance 2.0 Mini Saver",
-                            "pages": [
-                              "seedance/2-0-mini-saver-text-to-video",
-                              "seedance/2-0-mini-saver-image-to-video",
-                              "seedance/2-0-mini-saver-reference-to-video"
-                            ]
-                          },
-                          {
-                            "group": "Seedance 2.0 Mini Upscale",
-                            "pages": [
-                              "seedance/2-0-mini-upscale-text-to-video",
-                              "seedance/2-0-mini-upscale-image-to-video",
-                              "seedance/2-0-mini-upscale-reference-to-video"
                             ]
                           },
                           {
@@ -353,21 +324,11 @@
                             ]
                           },
                           {
-                            "group": "Seedance 2.5 Saver",
+                            "group": "Seedance 2.5 Lite",
                             "pages": [
-                              "seedance/2-5-saver-text-to-video",
-                              "seedance/2-5-saver-image-to-video",
-                              "seedance/2-5-saver-reference-to-video",
-                              "seedance/2-5-saver-video-edit",
-                              "seedance/2-5-saver-video-extend"
-                            ]
-                          },
-                          {
-                            "group": "Seedance 2.5 Upscale",
-                            "pages": [
-                              "seedance/2-5-upscale-text-to-video",
-                              "seedance/2-5-upscale-image-to-video",
-                              "seedance/2-5-upscale-reference-to-video"
+                              "seedance/2-5-lite-text-to-video",
+                              "seedance/2-5-lite-image-to-video",
+                              "seedance/2-5-lite-reference-to-video"
                             ]
                           },
                           {
@@ -381,25 +342,17 @@
                             ]
                           },
                           {
-                            "group": "Seedance 2.5 Flash Saver",
+                            "group": "Seedance 2.5 Flash Lite",
                             "pages": [
-                              "seedance/2-5-flash-saver-text-to-video",
-                              "seedance/2-5-flash-saver-image-to-video",
-                              "seedance/2-5-flash-saver-reference-to-video"
+                              "seedance/2-5-flash-lite-text-to-video",
+                              "seedance/2-5-flash-lite-image-to-video",
+                              "seedance/2-5-flash-lite-reference-to-video",
+                              "seedance/2-5-flash-lite-video-edit",
+                              "seedance/2-5-flash-lite-video-extend"
                             ]
                           },
                           {
-                            "group": "Seedance 2.5 Flash Upscale",
-                            "pages": [
-                              "seedance/2-5-flash-upscale-text-to-video",
-                              "seedance/2-5-flash-upscale-image-to-video",
-                              "seedance/2-5-flash-upscale-reference-to-video",
-                              "seedance/2-5-flash-upscale-video-edit",
-                              "seedance/2-5-flash-upscale-video-extend"
-                            ]
-                          },
-                          {
-                            "group": "Seedance 2.5 X Special",
+                            "group": "Seedance 2.5 X",
                             "pages": [
                               "seedance/2-5-x-text-to-video",
                               "seedance/2-5-x-image-to-video",
@@ -411,32 +364,11 @@
                       {
                         "group": "Seedance 2.6",
                         "pages": [
-                          {
-                            "group": "Seedance 2.6",
-                            "pages": [
-                              "seedance/2-6-text-to-video",
-                              "seedance/2-6-image-to-video",
-                              "seedance/2-6-reference-to-video",
-                              "seedance/2-6-video-edit",
-                              "seedance/2-6-video-extend"
-                            ]
-                          },
-                          {
-                            "group": "Seedance 2.6 Saver",
-                            "pages": [
-                              "seedance/2-6-saver-text-to-video",
-                              "seedance/2-6-saver-image-to-video",
-                              "seedance/2-6-saver-reference-to-video"
-                            ]
-                          },
-                          {
-                            "group": "Seedance 2.6 Flash Saver",
-                            "pages": [
-                              "seedance/2-6-flash-saver-text-to-video",
-                              "seedance/2-6-flash-saver-image-to-video",
-                              "seedance/2-6-flash-saver-reference-to-video"
-                            ]
-                          }
+                          "seedance/2-6-text-to-video",
+                          "seedance/2-6-image-to-video",
+                          "seedance/2-6-reference-to-video",
+                          "seedance/2-6-video-edit",
+                          "seedance/2-6-video-extend"
                         ]
                       }
                     ]
@@ -635,11 +567,11 @@
                         ]
                       },
                       {
-                        "group": "HappyWan Saver",
+                        "group": "HappyWan Lite",
                         "pages": [
-                          "happywan/happywan-saver-t2v",
-                          "happywan/happywan-saver-i2v",
-                          "happywan/happywan-saver-r2v"
+                          "happywan-lite/happywan-lite-t2v",
+                          "happywan-lite/happywan-lite-i2v",
+                          "happywan-lite/happywan-lite-r2v"
                         ]
                       },
                       {
@@ -654,11 +586,11 @@
                         ]
                       },
                       {
-                        "group": "HappyWan Prime Saver",
+                        "group": "HappyWan Prime Lite",
                         "pages": [
-                          "happywan-prime/happywan-prime-saver-t2v",
-                          "happywan-prime/happywan-prime-saver-i2v",
-                          "happywan-prime/happywan-prime-saver-r2v"
+                          "happywan-prime-lite/happywan-prime-lite-t2v",
+                          "happywan-prime-lite/happywan-prime-lite-i2v",
+                          "happywan-prime-lite/happywan-prime-lite-r2v"
                         ]
                       }
                     ]
@@ -700,8 +632,8 @@
                       "kling-4.5/kling-4.5-preview-t2v",
                       "kling-4.5/kling-4.5-preview-i2v",
                       "kling-4.5/kling-4.5-preview-draft",
-                      "kling-4.5/kling-4.5-preview-saver-t2v",
-                      "kling-4.5/kling-4.5-preview-saver-i2v"
+                      "kling-4.5/kling-4.5-preview-lite-t2v",
+                      "kling-4.5/kling-4.5-preview-lite-i2v"
                     ]
                   },
                   {
@@ -834,6 +766,25 @@
                       "zh-CN/gpt-image-2.6/gpt-image-2.6-sunburst-hd",
                       "zh-CN/gpt-image-2.6/gpt-image-2.6-flare-saver",
                       "zh-CN/gpt-image-2.6/gpt-image-2.6-sunburst-saver"
+                    ]
+                  },
+                  {
+                    "group": "Midjourney",
+                    "icon": "palette",
+                    "pages": [
+                      {
+                        "group": "Midjourney V8",
+                        "pages": [
+                          "zh-CN/midjourney/midjourney-v8.2",
+                          "zh-CN/midjourney/midjourney-v8.1"
+                        ]
+                      },
+                      {
+                        "group": "Midjourney V7",
+                        "pages": [
+                          "zh-CN/midjourney/midjourney-v7"
+                        ]
+                      }
                     ]
                   },
                   {
@@ -1015,22 +966,6 @@
                             ]
                           },
                           {
-                            "group": "Seedance 2.0 折扣版",
-                            "pages": [
-                              "zh-CN/seedance/2-0-saver-text-to-video",
-                              "zh-CN/seedance/2-0-saver-image-to-video",
-                              "zh-CN/seedance/2-0-saver-reference-to-video"
-                            ]
-                          },
-                          {
-                            "group": "Seedance 2.0 超分版",
-                            "pages": [
-                              "zh-CN/seedance/2-0-upscale-text-to-video",
-                              "zh-CN/seedance/2-0-upscale-image-to-video",
-                              "zh-CN/seedance/2-0-upscale-reference-to-video"
-                            ]
-                          },
-                          {
                             "group": "Seedance 2.0 Fast",
                             "pages": [
                               "zh-CN/seedance/2-0-fast-text-to-video",
@@ -1039,43 +974,11 @@
                             ]
                           },
                           {
-                            "group": "Seedance 2.0 Fast 折扣版",
-                            "pages": [
-                              "zh-CN/seedance/2-0-fast-saver-text-to-video",
-                              "zh-CN/seedance/2-0-fast-saver-image-to-video",
-                              "zh-CN/seedance/2-0-fast-saver-reference-to-video"
-                            ]
-                          },
-                          {
-                            "group": "Seedance 2.0 Fast 超分版",
-                            "pages": [
-                              "zh-CN/seedance/2-0-fast-upscale-text-to-video",
-                              "zh-CN/seedance/2-0-fast-upscale-image-to-video",
-                              "zh-CN/seedance/2-0-fast-upscale-reference-to-video"
-                            ]
-                          },
-                          {
                             "group": "Seedance 2.0 Mini",
                             "pages": [
                               "zh-CN/seedance/2-0-mini-image-to-video",
                               "zh-CN/seedance/2-0-mini-reference-to-video",
                               "zh-CN/seedance/2-0-mini-text-to-video"
-                            ]
-                          },
-                          {
-                            "group": "Seedance 2.0 Mini 折扣版",
-                            "pages": [
-                              "zh-CN/seedance/2-0-mini-saver-text-to-video",
-                              "zh-CN/seedance/2-0-mini-saver-image-to-video",
-                              "zh-CN/seedance/2-0-mini-saver-reference-to-video"
-                            ]
-                          },
-                          {
-                            "group": "Seedance 2.0 Mini 超分版",
-                            "pages": [
-                              "zh-CN/seedance/2-0-mini-upscale-text-to-video",
-                              "zh-CN/seedance/2-0-mini-upscale-image-to-video",
-                              "zh-CN/seedance/2-0-mini-upscale-reference-to-video"
                             ]
                           },
                           {
@@ -1103,21 +1006,11 @@
                             ]
                           },
                           {
-                            "group": "Seedance 2.5 折扣版",
+                            "group": "Seedance 2.5 特价版",
                             "pages": [
-                              "zh-CN/seedance/2-5-saver-text-to-video",
-                              "zh-CN/seedance/2-5-saver-image-to-video",
-                              "zh-CN/seedance/2-5-saver-reference-to-video",
-                              "zh-CN/seedance/2-5-saver-video-edit",
-                              "zh-CN/seedance/2-5-saver-video-extend"
-                            ]
-                          },
-                          {
-                            "group": "Seedance 2.5 超分版",
-                            "pages": [
-                              "zh-CN/seedance/2-5-upscale-text-to-video",
-                              "zh-CN/seedance/2-5-upscale-image-to-video",
-                              "zh-CN/seedance/2-5-upscale-reference-to-video"
+                              "zh-CN/seedance/2-5-lite-text-to-video",
+                              "zh-CN/seedance/2-5-lite-image-to-video",
+                              "zh-CN/seedance/2-5-lite-reference-to-video"
                             ]
                           },
                           {
@@ -1131,25 +1024,17 @@
                             ]
                           },
                           {
-                            "group": "Seedance 2.5 Flash 折扣版",
+                            "group": "Seedance 2.5 Flash 特价版",
                             "pages": [
-                              "zh-CN/seedance/2-5-flash-saver-text-to-video",
-                              "zh-CN/seedance/2-5-flash-saver-image-to-video",
-                              "zh-CN/seedance/2-5-flash-saver-reference-to-video"
+                              "zh-CN/seedance/2-5-flash-lite-text-to-video",
+                              "zh-CN/seedance/2-5-flash-lite-image-to-video",
+                              "zh-CN/seedance/2-5-flash-lite-reference-to-video",
+                              "zh-CN/seedance/2-5-flash-lite-video-edit",
+                              "zh-CN/seedance/2-5-flash-lite-video-extend"
                             ]
                           },
                           {
-                            "group": "Seedance 2.5 Flash 超分版",
-                            "pages": [
-                              "zh-CN/seedance/2-5-flash-upscale-text-to-video",
-                              "zh-CN/seedance/2-5-flash-upscale-image-to-video",
-                              "zh-CN/seedance/2-5-flash-upscale-reference-to-video",
-                              "zh-CN/seedance/2-5-flash-upscale-video-edit",
-                              "zh-CN/seedance/2-5-flash-upscale-video-extend"
-                            ]
-                          },
-                          {
-                            "group": "Seedance 2.5 X 特价版",
+                            "group": "Seedance 2.5 X 低价版",
                             "pages": [
                               "zh-CN/seedance/2-5-x-text-to-video",
                               "zh-CN/seedance/2-5-x-image-to-video",
@@ -1161,32 +1046,11 @@
                       {
                         "group": "Seedance 2.6",
                         "pages": [
-                          {
-                            "group": "Seedance 2.6",
-                            "pages": [
-                              "zh-CN/seedance/2-6-text-to-video",
-                              "zh-CN/seedance/2-6-image-to-video",
-                              "zh-CN/seedance/2-6-reference-to-video",
-                              "zh-CN/seedance/2-6-video-edit",
-                              "zh-CN/seedance/2-6-video-extend"
-                            ]
-                          },
-                          {
-                            "group": "Seedance 2.6 折扣版",
-                            "pages": [
-                              "zh-CN/seedance/2-6-saver-text-to-video",
-                              "zh-CN/seedance/2-6-saver-image-to-video",
-                              "zh-CN/seedance/2-6-saver-reference-to-video"
-                            ]
-                          },
-                          {
-                            "group": "Seedance 2.6 Flash 折扣版",
-                            "pages": [
-                              "zh-CN/seedance/2-6-flash-saver-text-to-video",
-                              "zh-CN/seedance/2-6-flash-saver-image-to-video",
-                              "zh-CN/seedance/2-6-flash-saver-reference-to-video"
-                            ]
-                          }
+                          "zh-CN/seedance/2-6-text-to-video",
+                          "zh-CN/seedance/2-6-image-to-video",
+                          "zh-CN/seedance/2-6-reference-to-video",
+                          "zh-CN/seedance/2-6-video-edit",
+                          "zh-CN/seedance/2-6-video-extend"
                         ]
                       }
                     ]
@@ -1385,11 +1249,11 @@
                         ]
                       },
                       {
-                        "group": "HappyWan 折扣版",
+                        "group": "HappyWan 特价版",
                         "pages": [
-                          "zh-CN/happywan/happywan-saver-t2v",
-                          "zh-CN/happywan/happywan-saver-i2v",
-                          "zh-CN/happywan/happywan-saver-r2v"
+                          "zh-CN/happywan-lite/happywan-lite-t2v",
+                          "zh-CN/happywan-lite/happywan-lite-i2v",
+                          "zh-CN/happywan-lite/happywan-lite-r2v"
                         ]
                       },
                       {
@@ -1404,11 +1268,11 @@
                         ]
                       },
                       {
-                        "group": "HappyWan Prime 折扣版",
+                        "group": "HappyWan Prime 特价版",
                         "pages": [
-                          "zh-CN/happywan-prime/happywan-prime-saver-t2v",
-                          "zh-CN/happywan-prime/happywan-prime-saver-i2v",
-                          "zh-CN/happywan-prime/happywan-prime-saver-r2v"
+                          "zh-CN/happywan-prime-lite/happywan-prime-lite-t2v",
+                          "zh-CN/happywan-prime-lite/happywan-prime-lite-i2v",
+                          "zh-CN/happywan-prime-lite/happywan-prime-lite-r2v"
                         ]
                       }
                     ]
@@ -1450,8 +1314,8 @@
                       "zh-CN/kling-4.5/kling-4.5-preview-t2v",
                       "zh-CN/kling-4.5/kling-4.5-preview-i2v",
                       "zh-CN/kling-4.5/kling-4.5-preview-draft",
-                      "zh-CN/kling-4.5/kling-4.5-preview-saver-t2v",
-                      "zh-CN/kling-4.5/kling-4.5-preview-saver-i2v"
+                      "zh-CN/kling-4.5/kling-4.5-preview-lite-t2v",
+                      "zh-CN/kling-4.5/kling-4.5-preview-lite-i2v"
                     ]
                   },
                   {
@@ -1549,12 +1413,12 @@
       "api-reference/openapi/gpt-image-2--gpt-image-2.zh.yaml",
       "api-reference/openapi/gpt-image-2.5--gpt-image-2.5-flare.yaml",
       "api-reference/openapi/gpt-image-2.5--gpt-image-2.5-flare.zh.yaml",
-      "api-reference/openapi/gpt-image-2.5--gpt-image-2.5-flare-lite.yaml",
-      "api-reference/openapi/gpt-image-2.5--gpt-image-2.5-flare-lite.zh.yaml",
+      "api-reference/openapi/gpt-image-2.5--gpt-image-2.5-flare-saver.yaml",
+      "api-reference/openapi/gpt-image-2.5--gpt-image-2.5-flare-saver.zh.yaml",
       "api-reference/openapi/gpt-image-2.5--gpt-image-2.5-sunburst.yaml",
       "api-reference/openapi/gpt-image-2.5--gpt-image-2.5-sunburst.zh.yaml",
-      "api-reference/openapi/gpt-image-2.5--gpt-image-2.5-sunburst-lite.yaml",
-      "api-reference/openapi/gpt-image-2.5--gpt-image-2.5-sunburst-lite.zh.yaml",
+      "api-reference/openapi/gpt-image-2.5--gpt-image-2.5-sunburst-saver.yaml",
+      "api-reference/openapi/gpt-image-2.5--gpt-image-2.5-sunburst-saver.zh.yaml",
       "api-reference/openapi/gpt-image-2.6--gpt-image-2.6-flare.yaml",
       "api-reference/openapi/gpt-image-2.6--gpt-image-2.6-flare.zh.yaml",
       "api-reference/openapi/gpt-image-2.6--gpt-image-2.6-sunburst.yaml",
@@ -1563,12 +1427,12 @@
       "api-reference/openapi/gpt-image-2.6--gpt-image-2.6-flare-hd.zh.yaml",
       "api-reference/openapi/gpt-image-2.6--gpt-image-2.6-sunburst-hd.yaml",
       "api-reference/openapi/gpt-image-2.6--gpt-image-2.6-sunburst-hd.zh.yaml",
-      "api-reference/openapi/gpt-image-2.6--gpt-image-2.6-flare-lite.yaml",
-      "api-reference/openapi/gpt-image-2.6--gpt-image-2.6-flare-lite.zh.yaml",
-      "api-reference/openapi/gpt-image-2.6--gpt-image-2.6-sunburst-lite.yaml",
-      "api-reference/openapi/gpt-image-2.6--gpt-image-2.6-sunburst-lite.zh.yaml",
-      "api-reference/openapi/gpt-image-2--gpt-image-2-lite.yaml",
-      "api-reference/openapi/gpt-image-2--gpt-image-2-lite.zh.yaml",
+      "api-reference/openapi/gpt-image-2.6--gpt-image-2.6-flare-saver.yaml",
+      "api-reference/openapi/gpt-image-2.6--gpt-image-2.6-flare-saver.zh.yaml",
+      "api-reference/openapi/gpt-image-2.6--gpt-image-2.6-sunburst-saver.yaml",
+      "api-reference/openapi/gpt-image-2.6--gpt-image-2.6-sunburst-saver.zh.yaml",
+      "api-reference/openapi/gpt-image-2--gpt-image-2-saver.yaml",
+      "api-reference/openapi/gpt-image-2--gpt-image-2-saver.zh.yaml",
       "api-reference/openapi/gpt-image-2--gpt-image-2-1k.yaml",
       "api-reference/openapi/gpt-image-2--gpt-image-2-1k.zh.yaml",
       "api-reference/openapi/gpt-image-2--gpt-image-2-fast.yaml",
@@ -1769,24 +1633,6 @@
       "api-reference/openapi/seedance--2-0-mini-upscale-image-to-video.zh.yaml",
       "api-reference/openapi/seedance--2-0-mini-upscale-reference-to-video.yaml",
       "api-reference/openapi/seedance--2-0-mini-upscale-reference-to-video.zh.yaml",
-      "api-reference/openapi/seedance--2-0-saver-text-to-video.yaml",
-      "api-reference/openapi/seedance--2-0-saver-text-to-video.zh.yaml",
-      "api-reference/openapi/seedance--2-0-saver-image-to-video.yaml",
-      "api-reference/openapi/seedance--2-0-saver-image-to-video.zh.yaml",
-      "api-reference/openapi/seedance--2-0-saver-reference-to-video.yaml",
-      "api-reference/openapi/seedance--2-0-saver-reference-to-video.zh.yaml",
-      "api-reference/openapi/seedance--2-0-fast-saver-text-to-video.yaml",
-      "api-reference/openapi/seedance--2-0-fast-saver-text-to-video.zh.yaml",
-      "api-reference/openapi/seedance--2-0-fast-saver-image-to-video.yaml",
-      "api-reference/openapi/seedance--2-0-fast-saver-image-to-video.zh.yaml",
-      "api-reference/openapi/seedance--2-0-fast-saver-reference-to-video.yaml",
-      "api-reference/openapi/seedance--2-0-fast-saver-reference-to-video.zh.yaml",
-      "api-reference/openapi/seedance--2-0-mini-saver-text-to-video.yaml",
-      "api-reference/openapi/seedance--2-0-mini-saver-text-to-video.zh.yaml",
-      "api-reference/openapi/seedance--2-0-mini-saver-image-to-video.yaml",
-      "api-reference/openapi/seedance--2-0-mini-saver-image-to-video.zh.yaml",
-      "api-reference/openapi/seedance--2-0-mini-saver-reference-to-video.yaml",
-      "api-reference/openapi/seedance--2-0-mini-saver-reference-to-video.zh.yaml",
       "api-reference/openapi/seedance--2-5-text-to-video.yaml",
       "api-reference/openapi/seedance--2-5-text-to-video.zh.yaml",
       "api-reference/openapi/seedance--2-5-image-to-video.yaml",
@@ -1987,18 +1833,6 @@
       "api-reference/openapi/happywan-prime-lite--happywan-prime-lite-r2v.zh.yaml",
       "api-reference/openapi/happywan-prime-lite--happywan-prime-lite-t2v.yaml",
       "api-reference/openapi/happywan-prime-lite--happywan-prime-lite-t2v.zh.yaml",
-      "api-reference/openapi/happywan--happywan-saver-t2v.yaml",
-      "api-reference/openapi/happywan--happywan-saver-t2v.zh.yaml",
-      "api-reference/openapi/happywan--happywan-saver-i2v.yaml",
-      "api-reference/openapi/happywan--happywan-saver-i2v.zh.yaml",
-      "api-reference/openapi/happywan--happywan-saver-r2v.yaml",
-      "api-reference/openapi/happywan--happywan-saver-r2v.zh.yaml",
-      "api-reference/openapi/happywan-prime--happywan-prime-saver-t2v.yaml",
-      "api-reference/openapi/happywan-prime--happywan-prime-saver-t2v.zh.yaml",
-      "api-reference/openapi/happywan-prime--happywan-prime-saver-i2v.yaml",
-      "api-reference/openapi/happywan-prime--happywan-prime-saver-i2v.zh.yaml",
-      "api-reference/openapi/happywan-prime--happywan-prime-saver-r2v.yaml",
-      "api-reference/openapi/happywan-prime--happywan-prime-saver-r2v.zh.yaml",
       "api-reference/openapi/happywan-prime--happywan-prime.yaml",
       "api-reference/openapi/happywan-prime--happywan-prime.zh.yaml",
       "api-reference/openapi/happywan-prime--happywan-prime-edit.yaml",
@@ -2027,10 +1861,6 @@
       "api-reference/openapi/kling-4.5--kling-4.5-preview-lite-i2v.zh.yaml",
       "api-reference/openapi/kling-4.5--kling-4.5-preview-lite-t2v.yaml",
       "api-reference/openapi/kling-4.5--kling-4.5-preview-lite-t2v.zh.yaml",
-      "api-reference/openapi/kling-4.5--kling-4.5-preview-saver-i2v.yaml",
-      "api-reference/openapi/kling-4.5--kling-4.5-preview-saver-i2v.zh.yaml",
-      "api-reference/openapi/kling-4.5--kling-4.5-preview-saver-t2v.yaml",
-      "api-reference/openapi/kling-4.5--kling-4.5-preview-saver-t2v.zh.yaml",
       "api-reference/openapi/muse-video-2--muse-video-2-edit.yaml",
       "api-reference/openapi/muse-video-2--muse-video-2-edit.zh.yaml",
       "api-reference/openapi/muse-video-2--muse-video-2-extend.yaml",
@@ -2113,40 +1943,18 @@
       "api-reference/openapi/z-image--z-image-spicy.zh.yaml",
       "api-reference/openapi/z-image--z-image-spicy-pro.yaml",
       "api-reference/openapi/z-image--z-image-spicy-pro.zh.yaml",
+      "api-reference/openapi/midjourney--midjourney-v7.yaml",
+      "api-reference/openapi/midjourney--midjourney-v7.zh.yaml",
+      "api-reference/openapi/midjourney--midjourney-v8.2.yaml",
+      "api-reference/openapi/midjourney--midjourney-v8.2.zh.yaml",
+      "api-reference/openapi/midjourney--midjourney-v8.1.yaml",
+      "api-reference/openapi/midjourney--midjourney-v8.1.zh.yaml",
       "api-reference/openapi/happywan-spicy--happywan-spicy.yaml",
       "api-reference/openapi/happywan-spicy--happywan-spicy.zh.yaml",
       "api-reference/openapi/happywan-prime-spicy--happywan-prime-spicy.yaml",
       "api-reference/openapi/happywan-prime-spicy--happywan-prime-spicy.zh.yaml",
       "api-reference/openapi/wan--wan3-0-video-prime-pro-spicy.yaml",
-      "api-reference/openapi/wan--wan3-0-video-prime-pro-spicy.zh.yaml",
-      "api-reference/openapi/seedance--2-5-saver-text-to-video.yaml",
-      "api-reference/openapi/seedance--2-5-saver-text-to-video.zh.yaml",
-      "api-reference/openapi/seedance--2-5-saver-image-to-video.yaml",
-      "api-reference/openapi/seedance--2-5-saver-image-to-video.zh.yaml",
-      "api-reference/openapi/seedance--2-5-saver-reference-to-video.yaml",
-      "api-reference/openapi/seedance--2-5-saver-reference-to-video.zh.yaml",
-      "api-reference/openapi/seedance--2-5-saver-video-edit.yaml",
-      "api-reference/openapi/seedance--2-5-saver-video-edit.zh.yaml",
-      "api-reference/openapi/seedance--2-5-saver-video-extend.yaml",
-      "api-reference/openapi/seedance--2-5-saver-video-extend.zh.yaml",
-      "api-reference/openapi/seedance--2-5-flash-saver-text-to-video.yaml",
-      "api-reference/openapi/seedance--2-5-flash-saver-text-to-video.zh.yaml",
-      "api-reference/openapi/seedance--2-5-flash-saver-image-to-video.yaml",
-      "api-reference/openapi/seedance--2-5-flash-saver-image-to-video.zh.yaml",
-      "api-reference/openapi/seedance--2-5-flash-saver-reference-to-video.yaml",
-      "api-reference/openapi/seedance--2-5-flash-saver-reference-to-video.zh.yaml",
-      "api-reference/openapi/seedance--2-6-saver-text-to-video.yaml",
-      "api-reference/openapi/seedance--2-6-saver-text-to-video.zh.yaml",
-      "api-reference/openapi/seedance--2-6-saver-image-to-video.yaml",
-      "api-reference/openapi/seedance--2-6-saver-image-to-video.zh.yaml",
-      "api-reference/openapi/seedance--2-6-saver-reference-to-video.yaml",
-      "api-reference/openapi/seedance--2-6-saver-reference-to-video.zh.yaml",
-      "api-reference/openapi/seedance--2-6-flash-saver-text-to-video.yaml",
-      "api-reference/openapi/seedance--2-6-flash-saver-text-to-video.zh.yaml",
-      "api-reference/openapi/seedance--2-6-flash-saver-image-to-video.yaml",
-      "api-reference/openapi/seedance--2-6-flash-saver-image-to-video.zh.yaml",
-      "api-reference/openapi/seedance--2-6-flash-saver-reference-to-video.yaml",
-      "api-reference/openapi/seedance--2-6-flash-saver-reference-to-video.zh.yaml"
+      "api-reference/openapi/wan--wan3-0-video-prime-pro-spicy.zh.yaml"
     ],
     "playground": {
       "display": "interactive",
@@ -2426,6 +2234,135 @@
       "permanent": true
     },
     {
+      "source": "/seedance/2-0-lite-text-to-video",
+      "destination": "/seedance/2-0-upscale-text-to-video",
+      "permanent": true
+    },
+    {
+      "source": "/seedance/2-0-lite-image-to-video",
+      "destination": "/seedance/2-0-upscale-image-to-video",
+      "permanent": true
+    },
+    {
+      "source": "/seedance/2-0-lite-reference-to-video",
+      "destination": "/seedance/2-0-upscale-reference-to-video",
+      "permanent": true
+    },
+    {
+      "source": "/seedance/2-0-fast-lite-text-to-video",
+      "destination": "/seedance/2-0-fast-upscale-text-to-video",
+      "permanent": true
+    },
+    {
+      "source": "/seedance/2-0-fast-lite-image-to-video",
+      "destination": "/seedance/2-0-fast-upscale-image-to-video",
+      "permanent": true
+    },
+    {
+      "source": "/seedance/2-0-fast-lite-reference-to-video",
+      "destination": "/seedance/2-0-fast-upscale-reference-to-video",
+      "permanent": true
+    },
+    {
+      "source": "/seedance/2-0-mini-lite-text-to-video",
+      "destination": "/seedance/2-0-mini-upscale-text-to-video",
+      "permanent": true
+    },
+    {
+      "source": "/seedance/2-0-mini-lite-image-to-video",
+      "destination": "/seedance/2-0-mini-upscale-image-to-video",
+      "permanent": true
+    },
+    {
+      "source": "/seedance/2-0-mini-lite-reference-to-video",
+      "destination": "/seedance/2-0-mini-upscale-reference-to-video",
+      "permanent": true
+    },
+    {
+      "source": "/seedance/2-5-lite-text-to-video",
+      "destination": "/seedance/2-5-upscale-text-to-video",
+      "permanent": true
+    },
+    {
+      "source": "/seedance/2-5-lite-image-to-video",
+      "destination": "/seedance/2-5-upscale-image-to-video",
+      "permanent": true
+    },
+    {
+      "source": "/seedance/2-5-lite-reference-to-video",
+      "destination": "/seedance/2-5-upscale-reference-to-video",
+      "permanent": true
+    },
+    {
+      "source": "/seedance/2-5-flash-lite-image-to-video",
+      "destination": "/seedance/2-5-flash-upscale-image-to-video",
+      "permanent": true
+    },
+    {
+      "source": "/seedance/2-5-flash-lite-reference-to-video",
+      "destination": "/seedance/2-5-flash-upscale-reference-to-video",
+      "permanent": true
+    },
+    {
+      "source": "/seedance/2-5-flash-lite-text-to-video",
+      "destination": "/seedance/2-5-flash-upscale-text-to-video",
+      "permanent": true
+    },
+    {
+      "source": "/seedance/2-5-flash-lite-video-edit",
+      "destination": "/seedance/2-5-flash-upscale-video-edit",
+      "permanent": true
+    },
+    {
+      "source": "/seedance/2-5-flash-lite-video-extend",
+      "destination": "/seedance/2-5-flash-upscale-video-extend",
+      "permanent": true
+    },
+    {
+      "destination": "/seedance/2-5-saver-text-to-video",
+      "permanent": true
+    },
+    {
+      "destination": "/seedance/2-5-saver-image-to-video",
+      "permanent": true
+    },
+    {
+      "destination": "/seedance/2-5-saver-reference-to-video",
+      "permanent": true
+    },
+    {
+      "destination": "/seedance/2-5-saver-video-edit",
+      "permanent": true
+    },
+    {
+      "destination": "/seedance/2-5-saver-video-extend",
+      "permanent": true
+    },
+    {
+      "destination": "/seedance/2-6-saver-text-to-video",
+      "permanent": true
+    },
+    {
+      "destination": "/seedance/2-6-saver-image-to-video",
+      "permanent": true
+    },
+    {
+      "destination": "/seedance/2-6-saver-reference-to-video",
+      "permanent": true
+    },
+    {
+      "destination": "/seedance/2-6-flash-saver-text-to-video",
+      "permanent": true
+    },
+    {
+      "destination": "/seedance/2-6-flash-saver-image-to-video",
+      "permanent": true
+    },
+    {
+      "destination": "/seedance/2-6-flash-saver-reference-to-video",
+      "permanent": true
+    },
+    {
       "source": "/en/introduction",
       "destination": "/introduction",
       "permanent": true
@@ -2456,12 +2393,12 @@
       "permanent": true
     },
     {
-      "source": "/en/gpt-image-2.5/gpt-image-2.5-flare-lite",
+      "source": "/en/gpt-image-2.5/gpt-image-2.5-flare-saver",
       "destination": "/gpt-image-2.5/gpt-image-2.5-flare-saver",
       "permanent": true
     },
     {
-      "source": "/zh/gpt-image-2.5/gpt-image-2.5-flare-lite",
+      "source": "/zh/gpt-image-2.5/gpt-image-2.5-flare-saver",
       "destination": "/zh-CN/gpt-image-2.5/gpt-image-2.5-flare-saver",
       "permanent": true
     },
@@ -2476,12 +2413,12 @@
       "permanent": true
     },
     {
-      "source": "/en/gpt-image-2.5/gpt-image-2.5-sunburst-lite",
+      "source": "/en/gpt-image-2.5/gpt-image-2.5-sunburst-saver",
       "destination": "/gpt-image-2.5/gpt-image-2.5-sunburst-saver",
       "permanent": true
     },
     {
-      "source": "/zh/gpt-image-2.5/gpt-image-2.5-sunburst-lite",
+      "source": "/zh/gpt-image-2.5/gpt-image-2.5-sunburst-saver",
       "destination": "/zh-CN/gpt-image-2.5/gpt-image-2.5-sunburst-saver",
       "permanent": true
     },
@@ -2526,32 +2463,32 @@
       "permanent": true
     },
     {
-      "source": "/en/gpt-image-2.6/gpt-image-2.6-flare-lite",
+      "source": "/en/gpt-image-2.6/gpt-image-2.6-flare-saver",
       "destination": "/gpt-image-2.6/gpt-image-2.6-flare-saver",
       "permanent": true
     },
     {
-      "source": "/zh/gpt-image-2.6/gpt-image-2.6-flare-lite",
+      "source": "/zh/gpt-image-2.6/gpt-image-2.6-flare-saver",
       "destination": "/zh-CN/gpt-image-2.6/gpt-image-2.6-flare-saver",
       "permanent": true
     },
     {
-      "source": "/en/gpt-image-2.6/gpt-image-2.6-sunburst-lite",
+      "source": "/en/gpt-image-2.6/gpt-image-2.6-sunburst-saver",
       "destination": "/gpt-image-2.6/gpt-image-2.6-sunburst-saver",
       "permanent": true
     },
     {
-      "source": "/zh/gpt-image-2.6/gpt-image-2.6-sunburst-lite",
+      "source": "/zh/gpt-image-2.6/gpt-image-2.6-sunburst-saver",
       "destination": "/zh-CN/gpt-image-2.6/gpt-image-2.6-sunburst-saver",
       "permanent": true
     },
     {
-      "source": "/en/gpt-image-2/gpt-image-2-lite",
+      "source": "/en/gpt-image-2/gpt-image-2-saver",
       "destination": "/gpt-image-2/gpt-image-2-saver",
       "permanent": true
     },
     {
-      "source": "/zh/gpt-image-2/gpt-image-2-lite",
+      "source": "/zh/gpt-image-2/gpt-image-2-saver",
       "destination": "/zh-CN/gpt-image-2/gpt-image-2-saver",
       "permanent": true
     },
@@ -3466,92 +3403,92 @@
       "permanent": true
     },
     {
-      "source": "/en/seedance/2-0-lite-text-to-video",
+      "source": "/en/seedance/2-0-upscale-text-to-video",
       "destination": "/seedance/2-0-upscale-text-to-video",
       "permanent": true
     },
     {
-      "source": "/zh/seedance/2-0-lite-text-to-video",
+      "source": "/zh/seedance/2-0-upscale-text-to-video",
       "destination": "/zh-CN/seedance/2-0-upscale-text-to-video",
       "permanent": true
     },
     {
-      "source": "/en/seedance/2-0-lite-image-to-video",
+      "source": "/en/seedance/2-0-upscale-image-to-video",
       "destination": "/seedance/2-0-upscale-image-to-video",
       "permanent": true
     },
     {
-      "source": "/zh/seedance/2-0-lite-image-to-video",
+      "source": "/zh/seedance/2-0-upscale-image-to-video",
       "destination": "/zh-CN/seedance/2-0-upscale-image-to-video",
       "permanent": true
     },
     {
-      "source": "/en/seedance/2-0-lite-reference-to-video",
+      "source": "/en/seedance/2-0-upscale-reference-to-video",
       "destination": "/seedance/2-0-upscale-reference-to-video",
       "permanent": true
     },
     {
-      "source": "/zh/seedance/2-0-lite-reference-to-video",
+      "source": "/zh/seedance/2-0-upscale-reference-to-video",
       "destination": "/zh-CN/seedance/2-0-upscale-reference-to-video",
       "permanent": true
     },
     {
-      "source": "/en/seedance/2-0-fast-lite-text-to-video",
+      "source": "/en/seedance/2-0-fast-upscale-text-to-video",
       "destination": "/seedance/2-0-fast-upscale-text-to-video",
       "permanent": true
     },
     {
-      "source": "/zh/seedance/2-0-fast-lite-text-to-video",
+      "source": "/zh/seedance/2-0-fast-upscale-text-to-video",
       "destination": "/zh-CN/seedance/2-0-fast-upscale-text-to-video",
       "permanent": true
     },
     {
-      "source": "/en/seedance/2-0-fast-lite-image-to-video",
+      "source": "/en/seedance/2-0-fast-upscale-image-to-video",
       "destination": "/seedance/2-0-fast-upscale-image-to-video",
       "permanent": true
     },
     {
-      "source": "/zh/seedance/2-0-fast-lite-image-to-video",
+      "source": "/zh/seedance/2-0-fast-upscale-image-to-video",
       "destination": "/zh-CN/seedance/2-0-fast-upscale-image-to-video",
       "permanent": true
     },
     {
-      "source": "/en/seedance/2-0-fast-lite-reference-to-video",
+      "source": "/en/seedance/2-0-fast-upscale-reference-to-video",
       "destination": "/seedance/2-0-fast-upscale-reference-to-video",
       "permanent": true
     },
     {
-      "source": "/zh/seedance/2-0-fast-lite-reference-to-video",
+      "source": "/zh/seedance/2-0-fast-upscale-reference-to-video",
       "destination": "/zh-CN/seedance/2-0-fast-upscale-reference-to-video",
       "permanent": true
     },
     {
-      "source": "/en/seedance/2-0-mini-lite-text-to-video",
+      "source": "/en/seedance/2-0-mini-upscale-text-to-video",
       "destination": "/seedance/2-0-mini-upscale-text-to-video",
       "permanent": true
     },
     {
-      "source": "/zh/seedance/2-0-mini-lite-text-to-video",
+      "source": "/zh/seedance/2-0-mini-upscale-text-to-video",
       "destination": "/zh-CN/seedance/2-0-mini-upscale-text-to-video",
       "permanent": true
     },
     {
-      "source": "/en/seedance/2-0-mini-lite-image-to-video",
+      "source": "/en/seedance/2-0-mini-upscale-image-to-video",
       "destination": "/seedance/2-0-mini-upscale-image-to-video",
       "permanent": true
     },
     {
-      "source": "/zh/seedance/2-0-mini-lite-image-to-video",
+      "source": "/zh/seedance/2-0-mini-upscale-image-to-video",
       "destination": "/zh-CN/seedance/2-0-mini-upscale-image-to-video",
       "permanent": true
     },
     {
-      "source": "/en/seedance/2-0-mini-lite-reference-to-video",
+      "source": "/en/seedance/2-0-mini-upscale-reference-to-video",
       "destination": "/seedance/2-0-mini-upscale-reference-to-video",
       "permanent": true
     },
     {
-      "source": "/zh/seedance/2-0-mini-lite-reference-to-video",
+      "source": "/zh/seedance/2-0-mini-upscale-reference-to-video",
       "destination": "/zh-CN/seedance/2-0-mini-upscale-reference-to-video",
       "permanent": true
     },
@@ -3616,32 +3553,32 @@
       "permanent": true
     },
     {
-      "source": "/en/seedance/2-5-lite-text-to-video",
+      "source": "/en/seedance/2-5-upscale-text-to-video",
       "destination": "/seedance/2-5-upscale-text-to-video",
       "permanent": true
     },
     {
-      "source": "/zh/seedance/2-5-lite-text-to-video",
+      "source": "/zh/seedance/2-5-upscale-text-to-video",
       "destination": "/zh-CN/seedance/2-5-upscale-text-to-video",
       "permanent": true
     },
     {
-      "source": "/en/seedance/2-5-lite-image-to-video",
+      "source": "/en/seedance/2-5-upscale-image-to-video",
       "destination": "/seedance/2-5-upscale-image-to-video",
       "permanent": true
     },
     {
-      "source": "/zh/seedance/2-5-lite-image-to-video",
+      "source": "/zh/seedance/2-5-upscale-image-to-video",
       "destination": "/zh-CN/seedance/2-5-upscale-image-to-video",
       "permanent": true
     },
     {
-      "source": "/en/seedance/2-5-lite-reference-to-video",
+      "source": "/en/seedance/2-5-upscale-reference-to-video",
       "destination": "/seedance/2-5-upscale-reference-to-video",
       "permanent": true
     },
     {
-      "source": "/zh/seedance/2-5-lite-reference-to-video",
+      "source": "/zh/seedance/2-5-upscale-reference-to-video",
       "destination": "/zh-CN/seedance/2-5-upscale-reference-to-video",
       "permanent": true
     },
@@ -4497,62 +4434,62 @@
     },
     {
       "source": "/en/happywan-lite/happywan-lite-i2v",
-      "destination": "/happywan/happywan-saver-i2v",
+      "destination": "/happywan-lite/happywan-lite-i2v",
       "permanent": true
     },
     {
       "source": "/zh/happywan-lite/happywan-lite-i2v",
-      "destination": "/zh-CN/happywan/happywan-saver-i2v",
+      "destination": "/zh-CN/happywan-lite/happywan-lite-i2v",
       "permanent": true
     },
     {
       "source": "/en/happywan-lite/happywan-lite-r2v",
-      "destination": "/happywan/happywan-saver-r2v",
+      "destination": "/happywan-lite/happywan-lite-r2v",
       "permanent": true
     },
     {
       "source": "/zh/happywan-lite/happywan-lite-r2v",
-      "destination": "/zh-CN/happywan/happywan-saver-r2v",
+      "destination": "/zh-CN/happywan-lite/happywan-lite-r2v",
       "permanent": true
     },
     {
       "source": "/en/happywan-lite/happywan-lite-t2v",
-      "destination": "/happywan/happywan-saver-t2v",
+      "destination": "/happywan-lite/happywan-lite-t2v",
       "permanent": true
     },
     {
       "source": "/zh/happywan-lite/happywan-lite-t2v",
-      "destination": "/zh-CN/happywan/happywan-saver-t2v",
+      "destination": "/zh-CN/happywan-lite/happywan-lite-t2v",
       "permanent": true
     },
     {
       "source": "/en/happywan-prime-lite/happywan-prime-lite-i2v",
-      "destination": "/happywan-prime/happywan-prime-saver-i2v",
+      "destination": "/happywan-prime-lite/happywan-prime-lite-i2v",
       "permanent": true
     },
     {
       "source": "/zh/happywan-prime-lite/happywan-prime-lite-i2v",
-      "destination": "/zh-CN/happywan-prime/happywan-prime-saver-i2v",
+      "destination": "/zh-CN/happywan-prime-lite/happywan-prime-lite-i2v",
       "permanent": true
     },
     {
       "source": "/en/happywan-prime-lite/happywan-prime-lite-r2v",
-      "destination": "/happywan-prime/happywan-prime-saver-r2v",
+      "destination": "/happywan-prime-lite/happywan-prime-lite-r2v",
       "permanent": true
     },
     {
       "source": "/zh/happywan-prime-lite/happywan-prime-lite-r2v",
-      "destination": "/zh-CN/happywan-prime/happywan-prime-saver-r2v",
+      "destination": "/zh-CN/happywan-prime-lite/happywan-prime-lite-r2v",
       "permanent": true
     },
     {
       "source": "/en/happywan-prime-lite/happywan-prime-lite-t2v",
-      "destination": "/happywan-prime/happywan-prime-saver-t2v",
+      "destination": "/happywan-prime-lite/happywan-prime-lite-t2v",
       "permanent": true
     },
     {
       "source": "/zh/happywan-prime-lite/happywan-prime-lite-t2v",
-      "destination": "/zh-CN/happywan-prime/happywan-prime-saver-t2v",
+      "destination": "/zh-CN/happywan-prime-lite/happywan-prime-lite-t2v",
       "permanent": true
     },
     {
@@ -4677,62 +4614,22 @@
     },
     {
       "source": "/en/kling-4.5/kling-4.5-preview-lite-i2v",
-      "destination": "/kling-4.5/kling-4.5-preview-saver-i2v",
-      "permanent": true
-    },
-    {
-      "source": "/kling-4.5/kling-4.5-preview-lite-i2v",
-      "destination": "/kling-4.5/kling-4.5-preview-saver-i2v",
+      "destination": "/kling-4.5/kling-4.5-preview-lite-i2v",
       "permanent": true
     },
     {
       "source": "/zh/kling-4.5/kling-4.5-preview-lite-i2v",
-      "destination": "/zh-CN/kling-4.5/kling-4.5-preview-saver-i2v",
-      "permanent": true
-    },
-    {
-      "source": "/zh-CN/kling-4.5/kling-4.5-preview-lite-i2v",
-      "destination": "/zh-CN/kling-4.5/kling-4.5-preview-saver-i2v",
+      "destination": "/zh-CN/kling-4.5/kling-4.5-preview-lite-i2v",
       "permanent": true
     },
     {
       "source": "/en/kling-4.5/kling-4.5-preview-lite-t2v",
-      "destination": "/kling-4.5/kling-4.5-preview-saver-t2v",
-      "permanent": true
-    },
-    {
-      "source": "/kling-4.5/kling-4.5-preview-lite-t2v",
-      "destination": "/kling-4.5/kling-4.5-preview-saver-t2v",
+      "destination": "/kling-4.5/kling-4.5-preview-lite-t2v",
       "permanent": true
     },
     {
       "source": "/zh/kling-4.5/kling-4.5-preview-lite-t2v",
-      "destination": "/zh-CN/kling-4.5/kling-4.5-preview-saver-t2v",
-      "permanent": true
-    },
-    {
-      "source": "/zh-CN/kling-4.5/kling-4.5-preview-lite-t2v",
-      "destination": "/zh-CN/kling-4.5/kling-4.5-preview-saver-t2v",
-      "permanent": true
-    },
-    {
-      "source": "/en/kling-4.5/kling-4.5-preview-saver-i2v",
-      "destination": "/kling-4.5/kling-4.5-preview-saver-i2v",
-      "permanent": true
-    },
-    {
-      "source": "/zh/kling-4.5/kling-4.5-preview-saver-i2v",
-      "destination": "/zh-CN/kling-4.5/kling-4.5-preview-saver-i2v",
-      "permanent": true
-    },
-    {
-      "source": "/en/kling-4.5/kling-4.5-preview-saver-t2v",
-      "destination": "/kling-4.5/kling-4.5-preview-saver-t2v",
-      "permanent": true
-    },
-    {
-      "source": "/zh/kling-4.5/kling-4.5-preview-saver-t2v",
-      "destination": "/zh-CN/kling-4.5/kling-4.5-preview-saver-t2v",
+      "destination": "/zh-CN/kling-4.5/kling-4.5-preview-lite-t2v",
       "permanent": true
     },
     {
@@ -4856,52 +4753,52 @@
       "permanent": true
     },
     {
-      "source": "/en/seedance/2-5-flash-lite-image-to-video",
+      "source": "/en/seedance/2-5-flash-upscale-image-to-video",
       "destination": "/seedance/2-5-flash-upscale-image-to-video",
       "permanent": true
     },
     {
-      "source": "/zh/seedance/2-5-flash-lite-image-to-video",
+      "source": "/zh/seedance/2-5-flash-upscale-image-to-video",
       "destination": "/zh-CN/seedance/2-5-flash-upscale-image-to-video",
       "permanent": true
     },
     {
-      "source": "/en/seedance/2-5-flash-lite-reference-to-video",
+      "source": "/en/seedance/2-5-flash-upscale-reference-to-video",
       "destination": "/seedance/2-5-flash-upscale-reference-to-video",
       "permanent": true
     },
     {
-      "source": "/zh/seedance/2-5-flash-lite-reference-to-video",
+      "source": "/zh/seedance/2-5-flash-upscale-reference-to-video",
       "destination": "/zh-CN/seedance/2-5-flash-upscale-reference-to-video",
       "permanent": true
     },
     {
-      "source": "/en/seedance/2-5-flash-lite-text-to-video",
+      "source": "/en/seedance/2-5-flash-upscale-text-to-video",
       "destination": "/seedance/2-5-flash-upscale-text-to-video",
       "permanent": true
     },
     {
-      "source": "/zh/seedance/2-5-flash-lite-text-to-video",
+      "source": "/zh/seedance/2-5-flash-upscale-text-to-video",
       "destination": "/zh-CN/seedance/2-5-flash-upscale-text-to-video",
       "permanent": true
     },
     {
-      "source": "/en/seedance/2-5-flash-lite-video-edit",
+      "source": "/en/seedance/2-5-flash-upscale-video-edit",
       "destination": "/seedance/2-5-flash-upscale-video-edit",
       "permanent": true
     },
     {
-      "source": "/zh/seedance/2-5-flash-lite-video-edit",
+      "source": "/zh/seedance/2-5-flash-upscale-video-edit",
       "destination": "/zh-CN/seedance/2-5-flash-upscale-video-edit",
       "permanent": true
     },
     {
-      "source": "/en/seedance/2-5-flash-lite-video-extend",
+      "source": "/en/seedance/2-5-flash-upscale-video-extend",
       "destination": "/seedance/2-5-flash-upscale-video-extend",
       "permanent": true
     },
     {
-      "source": "/zh/seedance/2-5-flash-lite-video-extend",
+      "source": "/zh/seedance/2-5-flash-upscale-video-extend",
       "destination": "/zh-CN/seedance/2-5-flash-upscale-video-extend",
       "permanent": true
     },
@@ -5146,6 +5043,146 @@
       "permanent": true
     },
     {
+      "source": "/en/seedance/2-5-saver-text-to-video",
+      "destination": "/seedance/2-5-saver-text-to-video",
+      "permanent": true
+    },
+    {
+      "source": "/zh/seedance/2-5-saver-text-to-video",
+      "destination": "/zh-CN/seedance/2-5-saver-text-to-video",
+      "permanent": true
+    },
+    {
+      "source": "/en/seedance/2-5-saver-image-to-video",
+      "destination": "/seedance/2-5-saver-image-to-video",
+      "permanent": true
+    },
+    {
+      "source": "/zh/seedance/2-5-saver-image-to-video",
+      "destination": "/zh-CN/seedance/2-5-saver-image-to-video",
+      "permanent": true
+    },
+    {
+      "source": "/en/seedance/2-5-saver-reference-to-video",
+      "destination": "/seedance/2-5-saver-reference-to-video",
+      "permanent": true
+    },
+    {
+      "source": "/zh/seedance/2-5-saver-reference-to-video",
+      "destination": "/zh-CN/seedance/2-5-saver-reference-to-video",
+      "permanent": true
+    },
+    {
+      "source": "/en/seedance/2-5-saver-video-edit",
+      "destination": "/seedance/2-5-saver-video-edit",
+      "permanent": true
+    },
+    {
+      "source": "/zh/seedance/2-5-saver-video-edit",
+      "destination": "/zh-CN/seedance/2-5-saver-video-edit",
+      "permanent": true
+    },
+    {
+      "source": "/en/seedance/2-5-saver-video-extend",
+      "destination": "/seedance/2-5-saver-video-extend",
+      "permanent": true
+    },
+    {
+      "source": "/zh/seedance/2-5-saver-video-extend",
+      "destination": "/zh-CN/seedance/2-5-saver-video-extend",
+      "permanent": true
+    },
+    {
+      "source": "/en/seedance/2-6-saver-text-to-video",
+      "destination": "/seedance/2-6-saver-text-to-video",
+      "permanent": true
+    },
+    {
+      "source": "/zh/seedance/2-6-saver-text-to-video",
+      "destination": "/zh-CN/seedance/2-6-saver-text-to-video",
+      "permanent": true
+    },
+    {
+      "source": "/en/seedance/2-6-saver-image-to-video",
+      "destination": "/seedance/2-6-saver-image-to-video",
+      "permanent": true
+    },
+    {
+      "source": "/zh/seedance/2-6-saver-image-to-video",
+      "destination": "/zh-CN/seedance/2-6-saver-image-to-video",
+      "permanent": true
+    },
+    {
+      "source": "/en/seedance/2-6-saver-reference-to-video",
+      "destination": "/seedance/2-6-saver-reference-to-video",
+      "permanent": true
+    },
+    {
+      "source": "/zh/seedance/2-6-saver-reference-to-video",
+      "destination": "/zh-CN/seedance/2-6-saver-reference-to-video",
+      "permanent": true
+    },
+    {
+      "source": "/en/seedance/2-6-flash-saver-text-to-video",
+      "destination": "/seedance/2-6-flash-saver-text-to-video",
+      "permanent": true
+    },
+    {
+      "source": "/zh/seedance/2-6-flash-saver-text-to-video",
+      "destination": "/zh-CN/seedance/2-6-flash-saver-text-to-video",
+      "permanent": true
+    },
+    {
+      "source": "/en/seedance/2-6-flash-saver-image-to-video",
+      "destination": "/seedance/2-6-flash-saver-image-to-video",
+      "permanent": true
+    },
+    {
+      "source": "/zh/seedance/2-6-flash-saver-image-to-video",
+      "destination": "/zh-CN/seedance/2-6-flash-saver-image-to-video",
+      "permanent": true
+    },
+    {
+      "source": "/en/seedance/2-6-flash-saver-reference-to-video",
+      "destination": "/seedance/2-6-flash-saver-reference-to-video",
+      "permanent": true
+    },
+    {
+      "source": "/zh/seedance/2-6-flash-saver-reference-to-video",
+      "destination": "/zh-CN/seedance/2-6-flash-saver-reference-to-video",
+      "permanent": true
+    },
+    {
+      "source": "/en/midjourney/midjourney-v7",
+      "destination": "/midjourney/midjourney-v7",
+      "permanent": true
+    },
+    {
+      "source": "/zh/midjourney/midjourney-v7",
+      "destination": "/zh-CN/midjourney/midjourney-v7",
+      "permanent": true
+    },
+    {
+      "source": "/en/midjourney/midjourney-v8.2",
+      "destination": "/midjourney/midjourney-v8.2",
+      "permanent": true
+    },
+    {
+      "source": "/zh/midjourney/midjourney-v8.2",
+      "destination": "/zh-CN/midjourney/midjourney-v8.2",
+      "permanent": true
+    },
+    {
+      "source": "/en/midjourney/midjourney-v8.1",
+      "destination": "/midjourney/midjourney-v8.1",
+      "permanent": true
+    },
+    {
+      "source": "/zh/midjourney/midjourney-v8.1",
+      "destination": "/zh-CN/midjourney/midjourney-v8.1",
+      "permanent": true
+    },
+    {
       "source": "/en/happywan-spicy/happywan-spicy",
       "destination": "/happywan-spicy/happywan-spicy",
       "permanent": true
@@ -5354,832 +5391,6 @@
       "source": "/16809458d0",
       "destination": "/minimax-h3/minimax-h3-r2v",
       "permanent": true
-    },
-    {
-      "source": "/seedance/2-5-lite-text-to-video",
-      "destination": "/seedance/2-5-upscale-text-to-video",
-      "permanent": true
-    },
-    {
-      "source": "/zh-CN/seedance/2-5-lite-text-to-video",
-      "destination": "/zh-CN/seedance/2-5-upscale-text-to-video",
-      "permanent": true
-    },
-    {
-      "source": "/en/seedance/2-5-upscale-text-to-video",
-      "destination": "/seedance/2-5-upscale-text-to-video",
-      "permanent": true
-    },
-    {
-      "source": "/zh/seedance/2-5-upscale-text-to-video",
-      "destination": "/zh-CN/seedance/2-5-upscale-text-to-video",
-      "permanent": true
-    },
-    {
-      "source": "/seedance/2-5-lite-image-to-video",
-      "destination": "/seedance/2-5-upscale-image-to-video",
-      "permanent": true
-    },
-    {
-      "source": "/zh-CN/seedance/2-5-lite-image-to-video",
-      "destination": "/zh-CN/seedance/2-5-upscale-image-to-video",
-      "permanent": true
-    },
-    {
-      "source": "/en/seedance/2-5-upscale-image-to-video",
-      "destination": "/seedance/2-5-upscale-image-to-video",
-      "permanent": true
-    },
-    {
-      "source": "/zh/seedance/2-5-upscale-image-to-video",
-      "destination": "/zh-CN/seedance/2-5-upscale-image-to-video",
-      "permanent": true
-    },
-    {
-      "source": "/seedance/2-5-lite-reference-to-video",
-      "destination": "/seedance/2-5-upscale-reference-to-video",
-      "permanent": true
-    },
-    {
-      "source": "/zh-CN/seedance/2-5-lite-reference-to-video",
-      "destination": "/zh-CN/seedance/2-5-upscale-reference-to-video",
-      "permanent": true
-    },
-    {
-      "source": "/en/seedance/2-5-upscale-reference-to-video",
-      "destination": "/seedance/2-5-upscale-reference-to-video",
-      "permanent": true
-    },
-    {
-      "source": "/zh/seedance/2-5-upscale-reference-to-video",
-      "destination": "/zh-CN/seedance/2-5-upscale-reference-to-video",
-      "permanent": true
-    },
-    {
-      "source": "/seedance/2-5-flash-lite-text-to-video",
-      "destination": "/seedance/2-5-flash-upscale-text-to-video",
-      "permanent": true
-    },
-    {
-      "source": "/zh-CN/seedance/2-5-flash-lite-text-to-video",
-      "destination": "/zh-CN/seedance/2-5-flash-upscale-text-to-video",
-      "permanent": true
-    },
-    {
-      "source": "/en/seedance/2-5-flash-upscale-text-to-video",
-      "destination": "/seedance/2-5-flash-upscale-text-to-video",
-      "permanent": true
-    },
-    {
-      "source": "/zh/seedance/2-5-flash-upscale-text-to-video",
-      "destination": "/zh-CN/seedance/2-5-flash-upscale-text-to-video",
-      "permanent": true
-    },
-    {
-      "source": "/seedance/2-5-flash-lite-image-to-video",
-      "destination": "/seedance/2-5-flash-upscale-image-to-video",
-      "permanent": true
-    },
-    {
-      "source": "/zh-CN/seedance/2-5-flash-lite-image-to-video",
-      "destination": "/zh-CN/seedance/2-5-flash-upscale-image-to-video",
-      "permanent": true
-    },
-    {
-      "source": "/en/seedance/2-5-flash-upscale-image-to-video",
-      "destination": "/seedance/2-5-flash-upscale-image-to-video",
-      "permanent": true
-    },
-    {
-      "source": "/zh/seedance/2-5-flash-upscale-image-to-video",
-      "destination": "/zh-CN/seedance/2-5-flash-upscale-image-to-video",
-      "permanent": true
-    },
-    {
-      "source": "/seedance/2-5-flash-lite-reference-to-video",
-      "destination": "/seedance/2-5-flash-upscale-reference-to-video",
-      "permanent": true
-    },
-    {
-      "source": "/zh-CN/seedance/2-5-flash-lite-reference-to-video",
-      "destination": "/zh-CN/seedance/2-5-flash-upscale-reference-to-video",
-      "permanent": true
-    },
-    {
-      "source": "/en/seedance/2-5-flash-upscale-reference-to-video",
-      "destination": "/seedance/2-5-flash-upscale-reference-to-video",
-      "permanent": true
-    },
-    {
-      "source": "/zh/seedance/2-5-flash-upscale-reference-to-video",
-      "destination": "/zh-CN/seedance/2-5-flash-upscale-reference-to-video",
-      "permanent": true
-    },
-    {
-      "source": "/seedance/2-5-flash-lite-video-edit",
-      "destination": "/seedance/2-5-flash-upscale-video-edit",
-      "permanent": true
-    },
-    {
-      "source": "/zh-CN/seedance/2-5-flash-lite-video-edit",
-      "destination": "/zh-CN/seedance/2-5-flash-upscale-video-edit",
-      "permanent": true
-    },
-    {
-      "source": "/en/seedance/2-5-flash-upscale-video-edit",
-      "destination": "/seedance/2-5-flash-upscale-video-edit",
-      "permanent": true
-    },
-    {
-      "source": "/zh/seedance/2-5-flash-upscale-video-edit",
-      "destination": "/zh-CN/seedance/2-5-flash-upscale-video-edit",
-      "permanent": true
-    },
-    {
-      "source": "/seedance/2-5-flash-lite-video-extend",
-      "destination": "/seedance/2-5-flash-upscale-video-extend",
-      "permanent": true
-    },
-    {
-      "source": "/zh-CN/seedance/2-5-flash-lite-video-extend",
-      "destination": "/zh-CN/seedance/2-5-flash-upscale-video-extend",
-      "permanent": true
-    },
-    {
-      "source": "/en/seedance/2-5-flash-upscale-video-extend",
-      "destination": "/seedance/2-5-flash-upscale-video-extend",
-      "permanent": true
-    },
-    {
-      "source": "/zh/seedance/2-5-flash-upscale-video-extend",
-      "destination": "/zh-CN/seedance/2-5-flash-upscale-video-extend",
-      "permanent": true
-    },
-    {
-      "source": "/en/seedance/2-5-saver-text-to-video",
-      "destination": "/seedance/2-5-saver-text-to-video",
-      "permanent": true
-    },
-    {
-      "source": "/zh/seedance/2-5-saver-text-to-video",
-      "destination": "/zh-CN/seedance/2-5-saver-text-to-video",
-      "permanent": true
-    },
-    {
-      "source": "/en/seedance/2-5-saver-image-to-video",
-      "destination": "/seedance/2-5-saver-image-to-video",
-      "permanent": true
-    },
-    {
-      "source": "/zh/seedance/2-5-saver-image-to-video",
-      "destination": "/zh-CN/seedance/2-5-saver-image-to-video",
-      "permanent": true
-    },
-    {
-      "source": "/en/seedance/2-5-saver-reference-to-video",
-      "destination": "/seedance/2-5-saver-reference-to-video",
-      "permanent": true
-    },
-    {
-      "source": "/zh/seedance/2-5-saver-reference-to-video",
-      "destination": "/zh-CN/seedance/2-5-saver-reference-to-video",
-      "permanent": true
-    },
-    {
-      "source": "/en/seedance/2-5-saver-video-edit",
-      "destination": "/seedance/2-5-saver-video-edit",
-      "permanent": true
-    },
-    {
-      "source": "/zh/seedance/2-5-saver-video-edit",
-      "destination": "/zh-CN/seedance/2-5-saver-video-edit",
-      "permanent": true
-    },
-    {
-      "source": "/en/seedance/2-5-saver-video-extend",
-      "destination": "/seedance/2-5-saver-video-extend",
-      "permanent": true
-    },
-    {
-      "source": "/zh/seedance/2-5-saver-video-extend",
-      "destination": "/zh-CN/seedance/2-5-saver-video-extend",
-      "permanent": true
-    },
-    {
-      "source": "/en/seedance/2-6-saver-text-to-video",
-      "destination": "/seedance/2-6-saver-text-to-video",
-      "permanent": true
-    },
-    {
-      "source": "/zh/seedance/2-6-saver-text-to-video",
-      "destination": "/zh-CN/seedance/2-6-saver-text-to-video",
-      "permanent": true
-    },
-    {
-      "source": "/en/seedance/2-6-saver-image-to-video",
-      "destination": "/seedance/2-6-saver-image-to-video",
-      "permanent": true
-    },
-    {
-      "source": "/zh/seedance/2-6-saver-image-to-video",
-      "destination": "/zh-CN/seedance/2-6-saver-image-to-video",
-      "permanent": true
-    },
-    {
-      "source": "/en/seedance/2-6-saver-reference-to-video",
-      "destination": "/seedance/2-6-saver-reference-to-video",
-      "permanent": true
-    },
-    {
-      "source": "/zh/seedance/2-6-saver-reference-to-video",
-      "destination": "/zh-CN/seedance/2-6-saver-reference-to-video",
-      "permanent": true
-    },
-    {
-      "source": "/en/seedance/2-6-flash-saver-text-to-video",
-      "destination": "/seedance/2-6-flash-saver-text-to-video",
-      "permanent": true
-    },
-    {
-      "source": "/zh/seedance/2-6-flash-saver-text-to-video",
-      "destination": "/zh-CN/seedance/2-6-flash-saver-text-to-video",
-      "permanent": true
-    },
-    {
-      "source": "/en/seedance/2-6-flash-saver-image-to-video",
-      "destination": "/seedance/2-6-flash-saver-image-to-video",
-      "permanent": true
-    },
-    {
-      "source": "/zh/seedance/2-6-flash-saver-image-to-video",
-      "destination": "/zh-CN/seedance/2-6-flash-saver-image-to-video",
-      "permanent": true
-    },
-    {
-      "source": "/en/seedance/2-6-flash-saver-reference-to-video",
-      "destination": "/seedance/2-6-flash-saver-reference-to-video",
-      "permanent": true
-    },
-    {
-      "source": "/zh/seedance/2-6-flash-saver-reference-to-video",
-      "destination": "/zh-CN/seedance/2-6-flash-saver-reference-to-video",
-      "permanent": true
-    },
-    {
-      "source": "/seedance/2-6-lite-text-to-video",
-      "destination": "/seedance/2-6-saver-text-to-video",
-      "permanent": true
-    },
-    {
-      "source": "/zh-CN/seedance/2-6-lite-text-to-video",
-      "destination": "/zh-CN/seedance/2-6-saver-text-to-video",
-      "permanent": true
-    },
-    {
-      "source": "/en/seedance/2-6-lite-text-to-video",
-      "destination": "/seedance/2-6-saver-text-to-video",
-      "permanent": true
-    },
-    {
-      "source": "/zh/seedance/2-6-lite-text-to-video",
-      "destination": "/zh-CN/seedance/2-6-saver-text-to-video",
-      "permanent": true
-    },
-    {
-      "source": "/seedance/2-6-lite-image-to-video",
-      "destination": "/seedance/2-6-saver-image-to-video",
-      "permanent": true
-    },
-    {
-      "source": "/zh-CN/seedance/2-6-lite-image-to-video",
-      "destination": "/zh-CN/seedance/2-6-saver-image-to-video",
-      "permanent": true
-    },
-    {
-      "source": "/en/seedance/2-6-lite-image-to-video",
-      "destination": "/seedance/2-6-saver-image-to-video",
-      "permanent": true
-    },
-    {
-      "source": "/zh/seedance/2-6-lite-image-to-video",
-      "destination": "/zh-CN/seedance/2-6-saver-image-to-video",
-      "permanent": true
-    },
-    {
-      "source": "/seedance/2-6-lite-reference-to-video",
-      "destination": "/seedance/2-6-saver-reference-to-video",
-      "permanent": true
-    },
-    {
-      "source": "/zh-CN/seedance/2-6-lite-reference-to-video",
-      "destination": "/zh-CN/seedance/2-6-saver-reference-to-video",
-      "permanent": true
-    },
-    {
-      "source": "/en/seedance/2-6-lite-reference-to-video",
-      "destination": "/seedance/2-6-saver-reference-to-video",
-      "permanent": true
-    },
-    {
-      "source": "/zh/seedance/2-6-lite-reference-to-video",
-      "destination": "/zh-CN/seedance/2-6-saver-reference-to-video",
-      "permanent": true
-    },
-    {
-      "source": "/seedance/2-6-flash-lite-text-to-video",
-      "destination": "/seedance/2-6-flash-saver-text-to-video",
-      "permanent": true
-    },
-    {
-      "source": "/zh-CN/seedance/2-6-flash-lite-text-to-video",
-      "destination": "/zh-CN/seedance/2-6-flash-saver-text-to-video",
-      "permanent": true
-    },
-    {
-      "source": "/en/seedance/2-6-flash-lite-text-to-video",
-      "destination": "/seedance/2-6-flash-saver-text-to-video",
-      "permanent": true
-    },
-    {
-      "source": "/zh/seedance/2-6-flash-lite-text-to-video",
-      "destination": "/zh-CN/seedance/2-6-flash-saver-text-to-video",
-      "permanent": true
-    },
-    {
-      "source": "/seedance/2-6-flash-lite-image-to-video",
-      "destination": "/seedance/2-6-flash-saver-image-to-video",
-      "permanent": true
-    },
-    {
-      "source": "/zh-CN/seedance/2-6-flash-lite-image-to-video",
-      "destination": "/zh-CN/seedance/2-6-flash-saver-image-to-video",
-      "permanent": true
-    },
-    {
-      "source": "/en/seedance/2-6-flash-lite-image-to-video",
-      "destination": "/seedance/2-6-flash-saver-image-to-video",
-      "permanent": true
-    },
-    {
-      "source": "/zh/seedance/2-6-flash-lite-image-to-video",
-      "destination": "/zh-CN/seedance/2-6-flash-saver-image-to-video",
-      "permanent": true
-    },
-    {
-      "source": "/seedance/2-6-flash-lite-reference-to-video",
-      "destination": "/seedance/2-6-flash-saver-reference-to-video",
-      "permanent": true
-    },
-    {
-      "source": "/zh-CN/seedance/2-6-flash-lite-reference-to-video",
-      "destination": "/zh-CN/seedance/2-6-flash-saver-reference-to-video",
-      "permanent": true
-    },
-    {
-      "source": "/en/seedance/2-6-flash-lite-reference-to-video",
-      "destination": "/seedance/2-6-flash-saver-reference-to-video",
-      "permanent": true
-    },
-    {
-      "source": "/zh/seedance/2-6-flash-lite-reference-to-video",
-      "destination": "/zh-CN/seedance/2-6-flash-saver-reference-to-video",
-      "permanent": true
-    },
-    {
-      "source": "/en/seedance/2-5-flash-saver-text-to-video",
-      "destination": "/seedance/2-5-flash-saver-text-to-video",
-      "permanent": true
-    },
-    {
-      "source": "/zh/seedance/2-5-flash-saver-text-to-video",
-      "destination": "/zh-CN/seedance/2-5-flash-saver-text-to-video",
-      "permanent": true
-    },
-    {
-      "source": "/en/seedance/2-5-flash-saver-image-to-video",
-      "destination": "/seedance/2-5-flash-saver-image-to-video",
-      "permanent": true
-    },
-    {
-      "source": "/zh/seedance/2-5-flash-saver-image-to-video",
-      "destination": "/zh-CN/seedance/2-5-flash-saver-image-to-video",
-      "permanent": true
-    },
-    {
-      "source": "/en/seedance/2-5-flash-saver-reference-to-video",
-      "destination": "/seedance/2-5-flash-saver-reference-to-video",
-      "permanent": true
-    },
-    {
-      "source": "/zh/seedance/2-5-flash-saver-reference-to-video",
-      "destination": "/zh-CN/seedance/2-5-flash-saver-reference-to-video",
-      "permanent": true
-    },
-    {
-      "source": "/happywan-lite/happywan-lite-t2v",
-      "destination": "/happywan/happywan-saver-t2v"
-    },
-    {
-      "source": "/zh-CN/happywan-lite/happywan-lite-t2v",
-      "destination": "/zh-CN/happywan/happywan-saver-t2v"
-    },
-    {
-      "source": "/en/happywan/happywan-saver-t2v",
-      "destination": "/happywan/happywan-saver-t2v"
-    },
-    {
-      "source": "/zh/happywan/happywan-saver-t2v",
-      "destination": "/zh-CN/happywan/happywan-saver-t2v"
-    },
-    {
-      "source": "/happywan-lite/happywan-lite-i2v",
-      "destination": "/happywan/happywan-saver-i2v"
-    },
-    {
-      "source": "/zh-CN/happywan-lite/happywan-lite-i2v",
-      "destination": "/zh-CN/happywan/happywan-saver-i2v"
-    },
-    {
-      "source": "/en/happywan/happywan-saver-i2v",
-      "destination": "/happywan/happywan-saver-i2v"
-    },
-    {
-      "source": "/zh/happywan/happywan-saver-i2v",
-      "destination": "/zh-CN/happywan/happywan-saver-i2v"
-    },
-    {
-      "source": "/happywan-lite/happywan-lite-r2v",
-      "destination": "/happywan/happywan-saver-r2v"
-    },
-    {
-      "source": "/zh-CN/happywan-lite/happywan-lite-r2v",
-      "destination": "/zh-CN/happywan/happywan-saver-r2v"
-    },
-    {
-      "source": "/en/happywan/happywan-saver-r2v",
-      "destination": "/happywan/happywan-saver-r2v"
-    },
-    {
-      "source": "/zh/happywan/happywan-saver-r2v",
-      "destination": "/zh-CN/happywan/happywan-saver-r2v"
-    },
-    {
-      "source": "/happywan-prime-lite/happywan-prime-lite-t2v",
-      "destination": "/happywan-prime/happywan-prime-saver-t2v"
-    },
-    {
-      "source": "/zh-CN/happywan-prime-lite/happywan-prime-lite-t2v",
-      "destination": "/zh-CN/happywan-prime/happywan-prime-saver-t2v"
-    },
-    {
-      "source": "/en/happywan-prime/happywan-prime-saver-t2v",
-      "destination": "/happywan-prime/happywan-prime-saver-t2v"
-    },
-    {
-      "source": "/zh/happywan-prime/happywan-prime-saver-t2v",
-      "destination": "/zh-CN/happywan-prime/happywan-prime-saver-t2v"
-    },
-    {
-      "source": "/happywan-prime-lite/happywan-prime-lite-i2v",
-      "destination": "/happywan-prime/happywan-prime-saver-i2v"
-    },
-    {
-      "source": "/zh-CN/happywan-prime-lite/happywan-prime-lite-i2v",
-      "destination": "/zh-CN/happywan-prime/happywan-prime-saver-i2v"
-    },
-    {
-      "source": "/en/happywan-prime/happywan-prime-saver-i2v",
-      "destination": "/happywan-prime/happywan-prime-saver-i2v"
-    },
-    {
-      "source": "/zh/happywan-prime/happywan-prime-saver-i2v",
-      "destination": "/zh-CN/happywan-prime/happywan-prime-saver-i2v"
-    },
-    {
-      "source": "/happywan-prime-lite/happywan-prime-lite-r2v",
-      "destination": "/happywan-prime/happywan-prime-saver-r2v"
-    },
-    {
-      "source": "/zh-CN/happywan-prime-lite/happywan-prime-lite-r2v",
-      "destination": "/zh-CN/happywan-prime/happywan-prime-saver-r2v"
-    },
-    {
-      "source": "/en/happywan-prime/happywan-prime-saver-r2v",
-      "destination": "/happywan-prime/happywan-prime-saver-r2v"
-    },
-    {
-      "source": "/zh/happywan-prime/happywan-prime-saver-r2v",
-      "destination": "/zh-CN/happywan-prime/happywan-prime-saver-r2v"
-    },
-    {
-      "source": "/seedance/2-0-lite-text-to-video",
-      "destination": "/seedance/2-0-upscale-text-to-video",
-      "permanent": true
-    },
-    {
-      "source": "/zh-CN/seedance/2-0-lite-text-to-video",
-      "destination": "/zh-CN/seedance/2-0-upscale-text-to-video",
-      "permanent": true
-    },
-    {
-      "source": "/en/seedance/2-0-upscale-text-to-video",
-      "destination": "/seedance/2-0-upscale-text-to-video",
-      "permanent": true
-    },
-    {
-      "source": "/zh/seedance/2-0-upscale-text-to-video",
-      "destination": "/zh-CN/seedance/2-0-upscale-text-to-video",
-      "permanent": true
-    },
-    {
-      "source": "/seedance/2-0-lite-image-to-video",
-      "destination": "/seedance/2-0-upscale-image-to-video",
-      "permanent": true
-    },
-    {
-      "source": "/zh-CN/seedance/2-0-lite-image-to-video",
-      "destination": "/zh-CN/seedance/2-0-upscale-image-to-video",
-      "permanent": true
-    },
-    {
-      "source": "/en/seedance/2-0-upscale-image-to-video",
-      "destination": "/seedance/2-0-upscale-image-to-video",
-      "permanent": true
-    },
-    {
-      "source": "/zh/seedance/2-0-upscale-image-to-video",
-      "destination": "/zh-CN/seedance/2-0-upscale-image-to-video",
-      "permanent": true
-    },
-    {
-      "source": "/seedance/2-0-lite-reference-to-video",
-      "destination": "/seedance/2-0-upscale-reference-to-video",
-      "permanent": true
-    },
-    {
-      "source": "/zh-CN/seedance/2-0-lite-reference-to-video",
-      "destination": "/zh-CN/seedance/2-0-upscale-reference-to-video",
-      "permanent": true
-    },
-    {
-      "source": "/en/seedance/2-0-upscale-reference-to-video",
-      "destination": "/seedance/2-0-upscale-reference-to-video",
-      "permanent": true
-    },
-    {
-      "source": "/zh/seedance/2-0-upscale-reference-to-video",
-      "destination": "/zh-CN/seedance/2-0-upscale-reference-to-video",
-      "permanent": true
-    },
-    {
-      "source": "/seedance/2-0-fast-lite-text-to-video",
-      "destination": "/seedance/2-0-fast-upscale-text-to-video",
-      "permanent": true
-    },
-    {
-      "source": "/zh-CN/seedance/2-0-fast-lite-text-to-video",
-      "destination": "/zh-CN/seedance/2-0-fast-upscale-text-to-video",
-      "permanent": true
-    },
-    {
-      "source": "/en/seedance/2-0-fast-upscale-text-to-video",
-      "destination": "/seedance/2-0-fast-upscale-text-to-video",
-      "permanent": true
-    },
-    {
-      "source": "/zh/seedance/2-0-fast-upscale-text-to-video",
-      "destination": "/zh-CN/seedance/2-0-fast-upscale-text-to-video",
-      "permanent": true
-    },
-    {
-      "source": "/seedance/2-0-fast-lite-image-to-video",
-      "destination": "/seedance/2-0-fast-upscale-image-to-video",
-      "permanent": true
-    },
-    {
-      "source": "/zh-CN/seedance/2-0-fast-lite-image-to-video",
-      "destination": "/zh-CN/seedance/2-0-fast-upscale-image-to-video",
-      "permanent": true
-    },
-    {
-      "source": "/en/seedance/2-0-fast-upscale-image-to-video",
-      "destination": "/seedance/2-0-fast-upscale-image-to-video",
-      "permanent": true
-    },
-    {
-      "source": "/zh/seedance/2-0-fast-upscale-image-to-video",
-      "destination": "/zh-CN/seedance/2-0-fast-upscale-image-to-video",
-      "permanent": true
-    },
-    {
-      "source": "/seedance/2-0-fast-lite-reference-to-video",
-      "destination": "/seedance/2-0-fast-upscale-reference-to-video",
-      "permanent": true
-    },
-    {
-      "source": "/zh-CN/seedance/2-0-fast-lite-reference-to-video",
-      "destination": "/zh-CN/seedance/2-0-fast-upscale-reference-to-video",
-      "permanent": true
-    },
-    {
-      "source": "/en/seedance/2-0-fast-upscale-reference-to-video",
-      "destination": "/seedance/2-0-fast-upscale-reference-to-video",
-      "permanent": true
-    },
-    {
-      "source": "/zh/seedance/2-0-fast-upscale-reference-to-video",
-      "destination": "/zh-CN/seedance/2-0-fast-upscale-reference-to-video",
-      "permanent": true
-    },
-    {
-      "source": "/seedance/2-0-mini-lite-text-to-video",
-      "destination": "/seedance/2-0-mini-upscale-text-to-video",
-      "permanent": true
-    },
-    {
-      "source": "/zh-CN/seedance/2-0-mini-lite-text-to-video",
-      "destination": "/zh-CN/seedance/2-0-mini-upscale-text-to-video",
-      "permanent": true
-    },
-    {
-      "source": "/en/seedance/2-0-mini-upscale-text-to-video",
-      "destination": "/seedance/2-0-mini-upscale-text-to-video",
-      "permanent": true
-    },
-    {
-      "source": "/zh/seedance/2-0-mini-upscale-text-to-video",
-      "destination": "/zh-CN/seedance/2-0-mini-upscale-text-to-video",
-      "permanent": true
-    },
-    {
-      "source": "/seedance/2-0-mini-lite-image-to-video",
-      "destination": "/seedance/2-0-mini-upscale-image-to-video",
-      "permanent": true
-    },
-    {
-      "source": "/zh-CN/seedance/2-0-mini-lite-image-to-video",
-      "destination": "/zh-CN/seedance/2-0-mini-upscale-image-to-video",
-      "permanent": true
-    },
-    {
-      "source": "/en/seedance/2-0-mini-upscale-image-to-video",
-      "destination": "/seedance/2-0-mini-upscale-image-to-video",
-      "permanent": true
-    },
-    {
-      "source": "/zh/seedance/2-0-mini-upscale-image-to-video",
-      "destination": "/zh-CN/seedance/2-0-mini-upscale-image-to-video",
-      "permanent": true
-    },
-    {
-      "source": "/seedance/2-0-mini-lite-reference-to-video",
-      "destination": "/seedance/2-0-mini-upscale-reference-to-video",
-      "permanent": true
-    },
-    {
-      "source": "/zh-CN/seedance/2-0-mini-lite-reference-to-video",
-      "destination": "/zh-CN/seedance/2-0-mini-upscale-reference-to-video",
-      "permanent": true
-    },
-    {
-      "source": "/en/seedance/2-0-mini-upscale-reference-to-video",
-      "destination": "/seedance/2-0-mini-upscale-reference-to-video",
-      "permanent": true
-    },
-    {
-      "source": "/zh/seedance/2-0-mini-upscale-reference-to-video",
-      "destination": "/zh-CN/seedance/2-0-mini-upscale-reference-to-video",
-      "permanent": true
-    },
-    {
-      "source": "/en/seedance/2-0-saver-text-to-video",
-      "destination": "/seedance/2-0-saver-text-to-video",
-      "permanent": true
-    },
-    {
-      "source": "/zh/seedance/2-0-saver-text-to-video",
-      "destination": "/zh-CN/seedance/2-0-saver-text-to-video",
-      "permanent": true
-    },
-    {
-      "source": "/en/seedance/2-0-saver-image-to-video",
-      "destination": "/seedance/2-0-saver-image-to-video",
-      "permanent": true
-    },
-    {
-      "source": "/zh/seedance/2-0-saver-image-to-video",
-      "destination": "/zh-CN/seedance/2-0-saver-image-to-video",
-      "permanent": true
-    },
-    {
-      "source": "/en/seedance/2-0-saver-reference-to-video",
-      "destination": "/seedance/2-0-saver-reference-to-video",
-      "permanent": true
-    },
-    {
-      "source": "/zh/seedance/2-0-saver-reference-to-video",
-      "destination": "/zh-CN/seedance/2-0-saver-reference-to-video",
-      "permanent": true
-    },
-    {
-      "source": "/en/seedance/2-0-fast-saver-text-to-video",
-      "destination": "/seedance/2-0-fast-saver-text-to-video",
-      "permanent": true
-    },
-    {
-      "source": "/zh/seedance/2-0-fast-saver-text-to-video",
-      "destination": "/zh-CN/seedance/2-0-fast-saver-text-to-video",
-      "permanent": true
-    },
-    {
-      "source": "/en/seedance/2-0-fast-saver-image-to-video",
-      "destination": "/seedance/2-0-fast-saver-image-to-video",
-      "permanent": true
-    },
-    {
-      "source": "/zh/seedance/2-0-fast-saver-image-to-video",
-      "destination": "/zh-CN/seedance/2-0-fast-saver-image-to-video",
-      "permanent": true
-    },
-    {
-      "source": "/en/seedance/2-0-fast-saver-reference-to-video",
-      "destination": "/seedance/2-0-fast-saver-reference-to-video",
-      "permanent": true
-    },
-    {
-      "source": "/zh/seedance/2-0-fast-saver-reference-to-video",
-      "destination": "/zh-CN/seedance/2-0-fast-saver-reference-to-video",
-      "permanent": true
-    },
-    {
-      "source": "/en/seedance/2-0-mini-saver-text-to-video",
-      "destination": "/seedance/2-0-mini-saver-text-to-video",
-      "permanent": true
-    },
-    {
-      "source": "/zh/seedance/2-0-mini-saver-text-to-video",
-      "destination": "/zh-CN/seedance/2-0-mini-saver-text-to-video",
-      "permanent": true
-    },
-    {
-      "source": "/en/seedance/2-0-mini-saver-image-to-video",
-      "destination": "/seedance/2-0-mini-saver-image-to-video",
-      "permanent": true
-    },
-    {
-      "source": "/zh/seedance/2-0-mini-saver-image-to-video",
-      "destination": "/zh-CN/seedance/2-0-mini-saver-image-to-video",
-      "permanent": true
-    },
-    {
-      "source": "/en/seedance/2-0-mini-saver-reference-to-video",
-      "destination": "/seedance/2-0-mini-saver-reference-to-video",
-      "permanent": true
-    },
-    {
-      "source": "/zh/seedance/2-0-mini-saver-reference-to-video",
-      "destination": "/zh-CN/seedance/2-0-mini-saver-reference-to-video",
-      "permanent": true
-    },
-    {
-      "source": "/gpt-image-2/gpt-image-2-lite",
-      "destination": "/gpt-image-2/gpt-image-2-saver"
-    },
-    {
-      "source": "/zh-CN/gpt-image-2/gpt-image-2-lite",
-      "destination": "/zh-CN/gpt-image-2/gpt-image-2-saver"
-    },
-    {
-      "source": "/gpt-image-2.5/gpt-image-2.5-flare-lite",
-      "destination": "/gpt-image-2.5/gpt-image-2.5-flare-saver"
-    },
-    {
-      "source": "/zh-CN/gpt-image-2.5/gpt-image-2.5-flare-lite",
-      "destination": "/zh-CN/gpt-image-2.5/gpt-image-2.5-flare-saver"
-    },
-    {
-      "source": "/gpt-image-2.5/gpt-image-2.5-sunburst-lite",
-      "destination": "/gpt-image-2.5/gpt-image-2.5-sunburst-saver"
-    },
-    {
-      "source": "/zh-CN/gpt-image-2.5/gpt-image-2.5-sunburst-lite",
-      "destination": "/zh-CN/gpt-image-2.5/gpt-image-2.5-sunburst-saver"
-    },
-    {
-      "source": "/gpt-image-2.6/gpt-image-2.6-flare-lite",
-      "destination": "/gpt-image-2.6/gpt-image-2.6-flare-saver"
-    },
-    {
-      "source": "/zh-CN/gpt-image-2.6/gpt-image-2.6-flare-lite",
-      "destination": "/zh-CN/gpt-image-2.6/gpt-image-2.6-flare-saver"
-    },
-    {
-      "source": "/gpt-image-2.6/gpt-image-2.6-sunburst-lite",
-      "destination": "/gpt-image-2.6/gpt-image-2.6-sunburst-saver"
-    },
-    {
-      "source": "/zh-CN/gpt-image-2.6/gpt-image-2.6-sunburst-lite",
-      "destination": "/zh-CN/gpt-image-2.6/gpt-image-2.6-sunburst-saver"
     }
   ],
   "footer": {
