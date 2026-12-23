@@ -34,6 +34,8 @@ The same paths and authentication are served on both hosts. Choose `https://api-
 | `GET` | `/v1/images/status/{task_id}` | Read an image task owned by the authenticated account |
 | `POST` | `/v1/videos/generations` | Create an asynchronous video task |
 | `GET` | `/v1/videos/status/{task_id}` | Read a video task owned by the authenticated account |
+| `POST` | `/v1/audio/generations` | Create an asynchronous generative audio task |
+| `GET` | `/v1/audio/status/{task_id}` | Read an audio task owned by the authenticated account |
 | `POST` | `/openai/v1/images/generations` | Create an image and wait for the result (OpenAI-native, synchronous) |
 | `POST` | `/openai/v1/images/edits` | Edit an image and wait for the result (OpenAI-native, synchronous) |
 
@@ -65,7 +67,7 @@ Create and status endpoints use different `data` objects. Use the OpenAPI contra
 
 ## Idempotent media creation
 
-`Idempotency-Key` is optional but strongly recommended for `POST /v1/images/generations` and `POST /v1/videos/generations`.
+`Idempotency-Key` is optional but strongly recommended for `POST /v1/images/generations`, `POST /v1/videos/generations`, and `POST /v1/audio/generations`.
 
 - Maximum key length is 255 characters.
 - The key is scoped to the authenticated API key, HTTP method, and route.

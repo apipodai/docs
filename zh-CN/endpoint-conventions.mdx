@@ -34,6 +34,8 @@ https://api-sync.apipod.ai
 | `GET` | `/v1/images/status/{task_id}` | 查询当前认证账号拥有的图片任务 |
 | `POST` | `/v1/videos/generations` | 创建异步视频任务 |
 | `GET` | `/v1/videos/status/{task_id}` | 查询当前认证账号拥有的视频任务 |
+| `POST` | `/v1/audio/generations` | 创建异步生成式音频任务 |
+| `GET` | `/v1/audio/status/{task_id}` | 查询当前认证账号拥有的音频任务 |
 | `POST` | `/openai/v1/images/generations` | 同步生成图片并等待结果（OpenAI 原生格式） |
 | `POST` | `/openai/v1/images/edits` | 同步编辑图片并等待结果（OpenAI 原生格式） |
 
@@ -65,7 +67,7 @@ https://api-sync.apipod.ai
 
 ## 媒体创建幂等性
 
-`Idempotency-Key` 是 `POST /v1/images/generations` 和 `POST /v1/videos/generations` 的可选请求头，但生产环境强烈建议使用。
+`Idempotency-Key` 是 `POST /v1/images/generations`、`POST /v1/videos/generations` 和 `POST /v1/audio/generations` 的可选请求头，但生产环境强烈建议使用。
 
 - 最大长度为 255 个字符。
 - 幂等范围包含当前 API Key、HTTP 方法和路由。

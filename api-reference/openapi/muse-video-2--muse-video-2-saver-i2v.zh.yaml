@@ -1,28 +1,23 @@
 openapi: 3.1.0
 info:
-  title: Muse Video 2 Lite Image to Video API
+  title: Muse Video 2 Saver Image to Video API
   version: 1.0.0
-  description: Muse Video 2 Lite Image to Video animates a single opening frame or
-    interpolates first+last keyframes into 5-60s clips at 720p ($0.02/s) and
-    1080p ($0.03/s) with optional aspect_ratio override. In APIPod, the public
-    model ID is muse-video-2-lite-i2v. It supports image-to-video, accepts text
-    and image inputs, and returns results through asynchronous video tasks.
+  description: Muse Video 2 Saver 图生视频（muse-video-2-saver-i2v）支持 1 张首帧驱动或 2
+    张首尾帧插值过渡，提供 720p（$0.02/秒）与 1080p（$0.03/秒）、12 档时长（5–60 秒）输出，省略画幅时自动跟随首帧。在
+    APIPod 中，公开模型 ID 为 muse-video-2-saver-i2v，支持图生视频；接受文本、图片输入，并通过异步视频任务返回结果。
 servers:
   - url: https://api.apipod.ai
-    description: Production
+    description: 生产环境
 paths:
   /v1/videos/generations:
     post:
-      summary: Create Generation Task
-      description: Muse Video 2 Lite Image to Video animates a single opening frame or
-        interpolates first+last keyframes into 5-60s clips at 720p ($0.02/s) and
-        1080p ($0.03/s) with optional aspect_ratio override. In APIPod, the
-        public model ID is muse-video-2-lite-i2v. It supports image-to-video,
-        accepts text and image inputs, and returns results through asynchronous
-        video tasks.
-      operationId: create-muse-video-2-muse-video-2-lite-i2v
+      summary: 创建生成任务
+      description: Muse Video 2 Saver 图生视频（muse-video-2-saver-i2v）支持 1 张首帧驱动或 2
+        张首尾帧插值过渡，提供 720p（$0.02/秒）与 1080p（$0.03/秒）、12 档时长（5–60 秒）输出，省略画幅时自动跟随首帧。在
+        APIPod 中，公开模型 ID 为 muse-video-2-saver-i2v，支持图生视频；接受文本、图片输入，并通过异步视频任务返回结果。
+      operationId: create-muse-video-2-muse-video-2-saver-i2v
       tags:
-        - Muse Video 2 Lite Image to Video
+        - Muse Video 2 Saver Image to Video
       security:
         - bearerAuth: []
       requestBody:
@@ -34,27 +29,23 @@ paths:
                 or 2 first+last frames at 5-60s and 720p/1080p.
               properties:
                 model:
-                  description: Public APIPod model ID.
+                  description: APIPod 公开模型 ID。
                   title: Model ID
                   type: string
-                  const: muse-video-2-lite-i2v
+                  const: muse-video-2-saver-i2v
                 prompt:
-                  description: Describe the motion, camera movement, and transition from the
-                    starting frame.
-                  maxLength: 8000
-                  minLength: 1
+                  description: 生成或编辑指令。 最大字符串长度：8000。 最小字符串长度：1。
                   title: Prompt
                   type: string
                 image_urls:
-                  description: 1 image for first-frame animation, or 2 images for first+last frame
-                    transition (public HTTP/HTTPS URLs).
+                  description: 可公开访问的源图片或参考图 URL。
                   items:
                     type: string
                   title: First & Last Frame Image
                   type: array
                 duration:
                   default: 10
-                  description: Duration in seconds (5, 6, 7, 8, 9, 10, 15, 20, 30, 40, 50, or 60).
+                  description: 视频时长，单位为秒。
                   enum:
                     - 5
                     - 6
@@ -72,7 +63,7 @@ paths:
                   type: integer
                 resolution:
                   default: 720p
-                  description: Output video resolution.
+                  description: 输出分辨率档位。
                   enum:
                     - 720p
                     - 1080p
@@ -80,7 +71,7 @@ paths:
                   type: string
                 aspect_ratio:
                   default: ""
-                  description: Optional output aspect ratio; omit to follow the first frame.
+                  description: 输出宽高比。
                   enum:
                     - 16:9
                     - 9:16
@@ -91,10 +82,10 @@ paths:
                 - model
                 - prompt
                 - image_urls
-              title: Muse Video 2 Lite Image to Video
+              title: Muse Video 2 Saver Image to Video
               type: object
             example:
-              model: muse-video-2-lite-i2v
+              model: muse-video-2-saver-i2v
               prompt: Animate the subject with a slow camera push-in, natural motion, and soft
                 cinematic lighting.
               image_urls:
@@ -104,7 +95,7 @@ paths:
               aspect_ratio: 16:9
       responses:
         "200":
-          description: Task accepted
+          description: 任务已受理
           content:
             application/json:
               schema:
@@ -117,18 +108,21 @@ paths:
                   code:
                     example: 200
                     type: integer
+                    description: HTTP 状态码。
                   data:
                     properties:
                       task_id:
-                        description: Task ID
+                        description: 用于查询任务状态的 APIPod 任务 ID。
                         example: task-abc123
                         type: string
                     required:
                       - task_id
                     type: object
+                    description: 响应数据。
                   message:
                     example: success
                     type: string
+                    description: 响应消息。
                 required:
                   - code
                   - message
@@ -148,7 +142,7 @@ paths:
               -H "Authorization: Bearer $APIPOD_API_KEY" \
               -H "Content-Type: application/json" \
               -d '{
-              "model": "muse-video-2-lite-i2v",
+              "model": "muse-video-2-saver-i2v",
               "prompt": "Animate the subject with a slow camera push-in, natural motion, and soft cinematic lighting.",
               "image_urls": [
                 "https://cdn.example.com/reference-1.jpg"
@@ -166,7 +160,7 @@ paths:
 
 
             payload = {
-              "model": "muse-video-2-lite-i2v",
+              "model": "muse-video-2-saver-i2v",
               "prompt": "Animate the subject with a slow camera push-in, natural motion, and soft cinematic lighting.",
               "image_urls": [
                 "https://cdn.example.com/reference-1.jpg"
@@ -208,7 +202,7 @@ paths:
             func main() {
                 payload := map[string]any{}
                 if err := json.Unmarshal([]byte(`{
-              "model": "muse-video-2-lite-i2v",
+              "model": "muse-video-2-saver-i2v",
               "prompt": "Animate the subject with a slow camera push-in, natural motion, and soft cinematic lighting.",
               "image_urls": [
                 "https://cdn.example.com/reference-1.jpg"
@@ -252,7 +246,7 @@ paths:
 
             async fn main() -> Result<(), Box<dyn std::error::Error>> {
                 let payload = json!({
-              "model": "muse-video-2-lite-i2v",
+              "model": "muse-video-2-saver-i2v",
               "prompt": "Animate the subject with a slow camera push-in, natural motion, and soft cinematic lighting.",
               "image_urls": [
                 "https://cdn.example.com/reference-1.jpg"
@@ -284,7 +278,7 @@ paths:
               },
               body: JSON.stringify(
               {
-                "model": "muse-video-2-lite-i2v",
+                "model": "muse-video-2-saver-i2v",
                 "prompt": "Animate the subject with a slow camera push-in, natural motion, and soft cinematic lighting.",
                 "image_urls": [
                   "https://cdn.example.com/reference-1.jpg"
@@ -309,4 +303,4 @@ components:
       type: http
       scheme: bearer
       bearerFormat: APIPod API key
-      description: Use your APIPod API key as a Bearer token in the Authorization header.
+      description: 在 Authorization 请求头中使用 Bearer APIPod_API_KEY。

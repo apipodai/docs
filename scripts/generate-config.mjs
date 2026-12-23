@@ -226,12 +226,12 @@ const apiGroups = [
             ],
           },
           {
-            en: "Muse Video 2 Lite",
+            en: "Muse Video 2 Saver",
             zh: "Muse Video 2 特价版",
             slugs: [
-              "muse-video-2/muse-video-2-lite-t2v",
-              "muse-video-2/muse-video-2-lite-i2v",
-              "muse-video-2/muse-video-2-lite-r2v",
+              "muse-video-2/muse-video-2-saver-t2v",
+              "muse-video-2/muse-video-2-saver-i2v",
+              "muse-video-2/muse-video-2-saver-r2v",
             ],
           },
         ],
@@ -406,7 +406,25 @@ const apiGroups = [
       { en: "Motion Control", zh: "动作控制", icon: "move-3d", prefix: "motion-control/" },
     ],
   },
-  { en: "Tasks", zh: "任务", icon: "list-checks", slugs: ["query-image-task", "query-video-task"] },
+  {
+    en: "Audio",
+    zh: "音频",
+    icon: "audio-lines",
+    groups: [
+      {
+        en: "Seed Audio 1.5",
+        zh: "Seed Audio 1.5",
+        icon: "music",
+        slugs: [
+          "seed-audio-1.5/seed-audio-1.5-t2a",
+          "seed-audio-1.5/seed-audio-1.5-v2a",
+          "seed-audio-1.5/seed-audio-1.5-dubbing",
+          "seed-audio-1.5/seed-audio-1.5-separation",
+        ],
+      },
+    ],
+  },
+  { en: "Tasks", zh: "任务", icon: "list-checks", slugs: ["query-image-task", "query-video-task", "query-audio-task"] },
 ];
 
 const schemaRedirects = {

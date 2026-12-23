@@ -2,17 +2,17 @@
   "components": {
     "schemas": {
       "Input": {
-        "description": "Half-price Muse Video 2 Image-to-Video API supporting 1 first frame or 2 first+last frames at 5-60s and 720p/1080p.",
+        "description": "Half-price Muse Video 2 Text-to-Video API generating 5-60s clips at 720p or 1080p.",
         "properties": {
           "aspect_ratio": {
-            "default": "",
-            "description": "Optional output aspect ratio; omit to follow the first frame.",
+            "default": "16:9",
+            "description": "Output aspect ratio.",
             "enum": [
               "16:9",
               "9:16",
               "1:1"
             ],
-            "title": "Aspect Ratio",
+            "title": "aspect_ratio",
             "type": "string",
             "x-apipod-ui": {
               "component": "select"
@@ -35,21 +35,10 @@
               "50",
               "60"
             ],
-            "title": "Duration",
+            "title": "duration",
             "type": "integer",
             "x-apipod-ui": {
               "component": "select"
-            }
-          },
-          "image_urls": {
-            "description": "1 image for first-frame animation, or 2 images for first+last frame transition (public HTTP/HTTPS URLs).",
-            "items": {
-              "type": "string"
-            },
-            "title": "First & Last Frame Image",
-            "type": "array",
-            "x-apipod-ui": {
-              "component": "double-image"
             }
           },
           "model": {
@@ -62,11 +51,10 @@
             }
           },
           "prompt": {
-            "default": "",
-            "description": "Describe the motion, camera movement, and transition from the starting frame.",
+            "description": "Detailed video prompt describing subject, camera movement, lighting, and scene progression.",
             "maxLength": 8000,
             "minLength": 1,
-            "title": "Prompt",
+            "title": "prompt",
             "type": "string",
             "x-apipod-ui": {
               "component": "textarea"
@@ -79,7 +67,7 @@
               "720p",
               "1080p"
             ],
-            "title": "Resolution",
+            "title": "resolution",
             "type": "string",
             "x-apipod-ui": {
               "component": "select"
@@ -88,15 +76,13 @@
         },
         "required": [
           "model",
-          "prompt",
-          "image_urls"
+          "prompt"
         ],
-        "title": "Muse Video 2 Lite Image to Video",
+        "title": "Muse Video 2 Saver Text to Video",
         "type": "object",
         "x-apipod-order-properties": [
           "model",
           "prompt",
-          "image_urls",
           "duration",
           "resolution",
           "aspect_ratio"
@@ -192,12 +178,12 @@
     }
   },
   "info": {
-    "description": "Half-price Muse Video 2 Image-to-Video API supporting 1 first frame or 2 first+last frames at 5-60s and 720p/1080p.",
-    "title": "Muse Video 2 Lite Image to Video",
+    "description": "Half-price Muse Video 2 Text-to-Video API generating 5-60s clips at 720p ($0.02/s) or 1080p ($0.03/s).",
+    "title": "Muse Video 2 Saver Text to Video",
     "version": "1.0.0",
     "x-apipod-metadata": {
-      "category": "image_to_video",
-      "modelId": "muse-video-2-lite-i2v",
+      "category": "text_to_video",
+      "modelId": "muse-video-2-saver-t2v",
       "modelType": "video",
       "provider": "meta"
     }
@@ -284,7 +270,7 @@
             "httpAuth": []
           }
         ],
-        "summary": "Muse Video 2 Lite Image to Video Task Status",
+        "summary": "Muse Video 2 Saver Text to Video Task Status",
         "x-apipod-mode": "async-status"
       }
     }

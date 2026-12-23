@@ -2,7 +2,7 @@
   "components": {
     "schemas": {
       "Input": {
-        "description": "Half-price Muse Video 2 Text-to-Video API generating 5-60s clips at 720p or 1080p.",
+        "description": "Half-price Muse Video 2 Reference-to-Video API fusing up to 20 images, 5 videos, and 5 audios into 5-60s clips at 720p/1080p.",
         "properties": {
           "aspect_ratio": {
             "default": "16:9",
@@ -12,10 +12,22 @@
               "9:16",
               "1:1"
             ],
-            "title": "aspect_ratio",
+            "title": "Aspect Ratio",
             "type": "string",
             "x-apipod-ui": {
               "component": "select"
+            }
+          },
+          "audio_urls": {
+            "description": "Up to 5 public HTTP(S) reference audio URLs (requires at least 1 image or video).",
+            "items": {
+              "type": "string"
+            },
+            "title": "Reference Audios",
+            "type": "array",
+            "x-apipod-ui": {
+              "component": "audio-upload",
+              "maxCount": 5
             }
           },
           "duration": {
@@ -35,10 +47,22 @@
               "50",
               "60"
             ],
-            "title": "duration",
+            "title": "Duration",
             "type": "integer",
             "x-apipod-ui": {
               "component": "select"
+            }
+          },
+          "image_urls": {
+            "description": "Up to 20 public HTTP(S) reference image URLs.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Reference Images",
+            "type": "array",
+            "x-apipod-ui": {
+              "component": "image-upload",
+              "maxCount": 20
             }
           },
           "model": {
@@ -51,10 +75,12 @@
             }
           },
           "prompt": {
-            "description": "Detailed video prompt describing subject, camera movement, lighting, and scene progression.",
+            "default": "",
+            "description": "Prompt referencing your uploaded images, videos, and audio assets.",
+            "enum": [],
             "maxLength": 8000,
             "minLength": 1,
-            "title": "prompt",
+            "title": "Prompt",
             "type": "string",
             "x-apipod-ui": {
               "component": "textarea"
@@ -67,10 +93,22 @@
               "720p",
               "1080p"
             ],
-            "title": "resolution",
+            "title": "Resolution",
             "type": "string",
             "x-apipod-ui": {
               "component": "select"
+            }
+          },
+          "video_urls": {
+            "description": "Up to 5 public HTTP(S) reference video URLs (no extra input-video surcharge).",
+            "items": {
+              "type": "string"
+            },
+            "title": "Reference Videos",
+            "type": "array",
+            "x-apipod-ui": {
+              "component": "video-upload",
+              "maxCount": 5
             }
           }
         },
@@ -78,11 +116,14 @@
           "model",
           "prompt"
         ],
-        "title": "Muse Video 2 Lite Text to Video",
+        "title": "Muse Video 2 Saver Reference to Video",
         "type": "object",
         "x-apipod-order-properties": [
           "model",
           "prompt",
+          "image_urls",
+          "video_urls",
+          "audio_urls",
           "duration",
           "resolution",
           "aspect_ratio"
@@ -178,12 +219,12 @@
     }
   },
   "info": {
-    "description": "Half-price Muse Video 2 Text-to-Video API generating 5-60s clips at 720p ($0.02/s) or 1080p ($0.03/s).",
-    "title": "Muse Video 2 Lite Text to Video",
+    "description": "Half-price Muse Video 2 Reference-to-Video API fusing up to 20 images, 5 videos, and 5 audios into 5-60s clips at 720p/1080p.",
+    "title": "Muse Video 2 Saver Reference to Video",
     "version": "1.0.0",
     "x-apipod-metadata": {
-      "category": "text_to_video",
-      "modelId": "muse-video-2-lite-t2v",
+      "category": "reference_to_video",
+      "modelId": "muse-video-2-saver-r2v",
       "modelType": "video",
       "provider": "meta"
     }
@@ -270,7 +311,7 @@
             "httpAuth": []
           }
         ],
-        "summary": "Muse Video 2 Lite Text to Video Task Status",
+        "summary": "Muse Video 2 Saver Reference to Video Task Status",
         "x-apipod-mode": "async-status"
       }
     }

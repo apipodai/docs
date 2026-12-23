@@ -1,0 +1,150 @@
+openapi: 3.1.0
+info:
+  title: 查询音频任务 API
+  version: 1.0.0
+  description: 使用 task_id 查询异步生成式音频任务的状态、音频结果 URL、多轨层标签（tracks）与结算费用。
+servers:
+  - url: https://api.apipod.ai
+    description: 生产环境
+paths:
+  /v1/audio/status/{task_id}:
+    get:
+      summary: 查询音频生成任务
+      description: 根据创建接口返回的 task_id 读取当前账号下的异步音频任务状态与产物。
+      operationId: get-query-audio-task
+      tags:
+        - 音频任务
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: task_id
+          in: path
+          required: true
+          description: 创建接口返回的 APIPod 异步音频任务 ID。
+          schema:
+            type: string
+          example: aud_task_01JEXAMPLE
+      responses:
+        "200":
+          description: 音频任务状态响应
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - code
+                  - message
+                  - data
+                properties:
+                  code:
+                    type: integer
+                    const: 200
+                    description: HTTP 状态码。
+                  message:
+                    type: string
+                    const: success
+                    description: 响应状态消息。
+                  data:
+                    type: object
+                    required:
+                      - task_id
+                      - status
+                    description: 音频任务状态与产物详情。
+                    properties:
+                      task_id:
+                        type: string
+                        description: 公开的 APIPod 任务 ID。
+                      status:
+                        type: string
+                        enum:
+                          - pending
+                          - processing
+                          - completed
+                          - failed
+                          - cancelled
+                        description: 任务当前生命周期状态。
+                      progress:
+                        type: integer
+                        minimum: 0
+                        maximum: 100
+                        description: 任务完成百分比进度（0–100）。
+                      result:
+                        type: array
+                        description: 完成后返回的持久化音频 URL 列表。
+                        items:
+                          type: string
+                          description: 音频文件 URL。
+                      tracks:
+                        type: array
+                        description: 多轨音频（如音轨分离）按顺序对齐的分轨列表，与 result 一一对应。
+                        items:
+                          type: object
+                          required:
+                            - url
+                            - layer
+                          description: 单条分离音轨及其层标签。
+                          properties:
+                            url:
+                              type: string
+                              description: 该分轨的持久化音频 URL。
+                            layer:
+                              type: string
+                              description: 分轨层名称（如 speaker、sfx、bgm）。
+                      upstream_urls:
+                        type: array
+                        description: 直连交付渠道在后台完成托管存储转存后保留的原始上游 URL 列表。
+                        items:
+                          type: string
+                          description: 原始上游音频 URL。
+                      completed_at:
+                        type: integer
+                        description: 任务完成时间，Unix 秒级时间戳。
+                      error:
+                        type: string
+                        description: 任务失败时的客户端安全错误信息。
+                      usage:
+                        type: object
+                        required:
+                          - cost
+                        description: 任务完成并经 ffprobe 实测时长结算后的最终费用快照。
+                        properties:
+                          prompt_tokens:
+                            type: integer
+                            description: 输入 token 数（仅当上报时存在）。
+                          completion_tokens:
+                            type: integer
+                            description: 输出 token 数（仅当上报时存在）。
+                          total_tokens:
+                            type: integer
+                            description: 总 token 数（仅当上报时存在）。
+                          cost:
+                            type: number
+                            description: 最终结算扣费金额（美元）。
+              example:
+                code: 200
+                message: success
+                data:
+                  task_id: 8d3e42f1-b9c0-4a1e-8e2f-1d3c5b7a9f02
+                  status: completed
+                  progress: 100
+                  result:
+                    - https://s.apipod.ai/audio/stem-1.wav
+                    - https://s.apipod.ai/audio/stem-2.wav
+                    - https://s.apipod.ai/audio/stem-3.wav
+                  tracks:
+                    - url: https://s.apipod.ai/audio/stem-1.wav
+                      layer: speaker
+                    - url: https://s.apipod.ai/audio/stem-2.wav
+                      layer: sfx
+                    - url: https://s.apipod.ai/audio/stem-3.wav
+                      layer: bgm
+                  completed_at: 1786358400
+                  usage:
+                    cost: 0.02349
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: APIPod API key
+      description: 在 Authorization 请求头中使用 Bearer APIPOD_API_KEY。

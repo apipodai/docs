@@ -1,0 +1,243 @@
+openapi: 3.1.0
+info:
+  title: Seed Audio 1.5 Audio Separation API
+  version: 1.0.0
+  description: Seed Audio 1.5 Audio Separation isolates mixed MP3 or WAV audio (2
+    to 360 seconds) into clean dialogue (speaker), sound effect (sfx), and music
+    (bgm) stems, returning both flat result URLs and an aligned tracks array
+    with layer labels. In APIPod, the public model ID is
+    seed-audio-1.5-separation, billed at $0.00075 per second summed across all
+    returned output tracks.
+servers:
+  - url: https://api.apipod.ai
+    description: Production
+paths:
+  /v1/audio/generations:
+    post:
+      summary: Create Audio Generation Task
+      description: Seed Audio 1.5 Audio Separation isolates mixed MP3 or WAV audio (2
+        to 360 seconds) into clean dialogue (speaker), sound effect (sfx), and
+        music (bgm) stems, returning both flat result URLs and an aligned tracks
+        array with layer labels. In APIPod, the public model ID is
+        seed-audio-1.5-separation, billed at $0.00075 per second summed across
+        all returned output tracks.
+      operationId: create-seed-audio-1.5-seed-audio-1.5-separation
+      tags:
+        - Seed Audio 1.5 Audio Separation
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              title: Seed Audio 1.5 Audio Separation API
+              type: object
+              required:
+                - model
+                - audio_url
+              properties:
+                model:
+                  title: Model ID
+                  type: string
+                  const: seed-audio-1.5-separation
+                  description: Public APIPod model ID.
+                audio_url:
+                  title: Audio URL
+                  type: string
+                  format: uri
+                  minLength: 1
+                  description: Public MP3 or WAV audio URL to separate into stems (2-360s,
+                    <=50MB).
+                prompt:
+                  title: Separation Prompt
+                  type: string
+                  minLength: 1
+                  maxLength: 10000
+                  description: Optional extraction instruction (1-10000 characters, e.g. specify
+                    vocal, SFX, and BGM stems).
+                output_format:
+                  title: Output Format
+                  type: string
+                  default: mp3
+                  enum:
+                    - mp3
+                    - wav
+                  description: Output audio container format (mp3 or wav).
+                callback_url:
+                  title: Callback URL
+                  type: string
+                  format: uri
+                  description: Optional webhook URL notified when the task reaches a terminal
+                    state.
+            example:
+              model: seed-audio-1.5-separation
+              audio_url: https://example.com/mixed-track.mp3
+              output_format: wav
+      responses:
+        "200":
+          description: Task accepted
+          content:
+            application/json:
+              schema:
+                title: Task Submit Response
+                type: object
+                required:
+                  - code
+                  - message
+                  - data
+                properties:
+                  code:
+                    type: integer
+                    example: 200
+                    description: Status code.
+                  message:
+                    type: string
+                    example: success
+                    description: Response message.
+                  data:
+                    title: Task Submit Data
+                    type: object
+                    required:
+                      - task_id
+                    description: Submitted task metadata.
+                    properties:
+                      task_id:
+                        type: string
+                        example: aud_task_01JEXAMPLE
+                        description: APIPod task ID used to query audio generation status.
+              example:
+                code: 200
+                message: success
+                data:
+                  task_id: aud_task_01JEXAMPLE
+      x-codeSamples:
+        - lang: Shell
+          label: cURL
+          source: |-
+            curl https://api.apipod.ai/v1/audio/generations \
+              -H "Authorization: Bearer $APIPOD_API_KEY" \
+              -H "Content-Type: application/json" \
+              -d '{
+              "model": "seed-audio-1.5-separation",
+              "audio_url": "https://example.com/mixed-track.mp3",
+              "output_format": "wav"
+            }'
+        - lang: Python
+          label: Python
+          source: |-
+            import os
+            import requests
+
+            payload = {
+              "model": "seed-audio-1.5-separation",
+              "audio_url": "https://example.com/mixed-track.mp3",
+              "output_format": "wav"
+            }
+
+            response = requests.post(
+                "https://api.apipod.ai/v1/audio/generations",
+                headers={
+                    "Authorization": f"Bearer {os.environ['APIPOD_API_KEY']}",
+                    "Content-Type": "application/json",
+                },
+                json=payload,
+                timeout=60,
+            )
+            response.raise_for_status()
+            print(response.json())
+        - lang: Go
+          label: Go
+          source: >-
+            package main
+
+
+            import (
+                "bytes"
+                "encoding/json"
+                "fmt"
+                "net/http"
+                "os"
+            )
+
+
+            func main() {
+                payload := map[string]any{}
+                if err := json.Unmarshal([]byte(`{
+              "model": "seed-audio-1.5-separation",
+              "audio_url": "https://example.com/mixed-track.mp3",
+              "output_format": "wav"
+            }`), &payload); err != nil {
+                    panic(err)
+                }
+                body, err := json.Marshal(payload)
+                if err != nil {
+                    panic(err)
+                }
+                req, err := http.NewRequest(http.MethodPost, "https://api.apipod.ai/v1/audio/generations", bytes.NewReader(body))
+                if err != nil {
+                    panic(err)
+                }
+                req.Header.Set("Authorization", "Bearer "+os.Getenv("APIPOD_API_KEY"))
+                req.Header.Set("Content-Type", "application/json")
+                resp, err := http.DefaultClient.Do(req)
+                if err != nil {
+                    panic(err)
+                }
+                defer resp.Body.Close()
+                fmt.Println(resp.Status)
+            }
+        - lang: Rust
+          label: Rust
+          source: |-
+            use reqwest::Client;
+            use serde_json::json;
+            use std::env;
+
+            #[tokio::main]
+            async fn main() -> Result<(), Box<dyn std::error::Error>> {
+                let payload = json!({
+              "model": "seed-audio-1.5-separation",
+              "audio_url": "https://example.com/mixed-track.mp3",
+              "output_format": "wav"
+            });
+                let response = Client::new()
+                    .post("https://api.apipod.ai/v1/audio/generations")
+                    .bearer_auth(env::var("APIPOD_API_KEY")?)
+                    .json(&payload)
+                    .send()
+                    .await?
+                    .error_for_status()?;
+                println!("{}", response.text().await?);
+                Ok(())
+            }
+        - lang: JavaScript
+          label: JavaScript
+          source: >-
+            const response = await
+            fetch("https://api.apipod.ai/v1/audio/generations", {
+              method: "POST",
+              headers: {
+                Authorization: `Bearer ${process.env.APIPOD_API_KEY}`,
+                "Content-Type": "application/json",
+              },
+              body: JSON.stringify({
+              "model": "seed-audio-1.5-separation",
+              "audio_url": "https://example.com/mixed-track.mp3",
+              "output_format": "wav"
+            }),
+
+            });
+
+            if (!response.ok) {
+              throw new Error(`APIPod request failed: ${response.status} ${await response.text()}`);
+            }
+
+            console.log(await response.json());
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: APIPod API key
+      description: Use your APIPod API key as a Bearer token in the Authorization header.

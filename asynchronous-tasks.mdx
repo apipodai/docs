@@ -1,10 +1,10 @@
 ---
 title: "Asynchronous tasks"
-description: "Create, poll, and complete APIPod image and video tasks."
+description: "Create, poll, and complete APIPod image, video, and audio tasks."
 icon: "clock-3"
 ---
 
-APIPod image and video generation is asynchronous. A create request returns quickly with a public `task_id`; generation continues after that HTTP request finishes.
+APIPod image, video, and generative audio tasks are asynchronous. A create request returns quickly with a public `task_id`; generation continues after that HTTP request finishes.
 
 ```mermaid
 sequenceDiagram
@@ -45,7 +45,12 @@ curl "https://api.apipod.ai/v1/videos/status/$APIPOD_TASK_ID" \
   -H "Authorization: Bearer $APIPOD_API_KEY"
 ```
 
-Status queries are scoped to the authenticated account. A task from another account is not returned.
+```bash
+curl "https://api.apipod.ai/v1/audio/status/$APIPOD_TASK_ID" \
+  -H "Authorization: Bearer $APIPOD_API_KEY"
+```
+
+Status queries are scoped to the authenticated account. A task from another account is not returned. Multi-track audio tasks (such as `seed-audio-1.5-separation`) additionally include an aligned `tracks` array (`[{ "url": "...", "layer": "speaker" }]`) alongside `result`.
 
 ## Polling strategy
 

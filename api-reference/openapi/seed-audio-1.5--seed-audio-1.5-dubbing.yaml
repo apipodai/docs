@@ -1,0 +1,279 @@
+openapi: 3.1.0
+info:
+  title: Seed Audio 1.5 Video Dubbing API
+  version: 1.0.0
+  description: Seed Audio 1.5 Video Dubbing localizes spoken video dialogue across
+    30 target languages while preserving original vocal timbre, lip cadence,
+    sound effects, and background music. Requests accept only video_url,
+    target_language, and optional output_format/callback_url (prompt and
+    reference media fields must be omitted). In APIPod, the public model ID is
+    seed-audio-1.5-dubbing, billed transparently at $0.009 per output second.
+servers:
+  - url: https://api.apipod.ai
+    description: Production
+paths:
+  /v1/audio/generations:
+    post:
+      summary: Create Audio Generation Task
+      description: Seed Audio 1.5 Video Dubbing localizes spoken video dialogue across
+        30 target languages while preserving original vocal timbre, lip cadence,
+        sound effects, and background music. Requests accept only video_url,
+        target_language, and optional output_format/callback_url (prompt and
+        reference media fields must be omitted). In APIPod, the public model ID
+        is seed-audio-1.5-dubbing, billed transparently at $0.009 per output
+        second.
+      operationId: create-seed-audio-1.5-seed-audio-1.5-dubbing
+      tags:
+        - Seed Audio 1.5 Video Dubbing
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              title: Seed Audio 1.5 Video Dubbing API
+              type: object
+              required:
+                - model
+                - video_url
+                - target_language
+              properties:
+                model:
+                  title: Model ID
+                  type: string
+                  const: seed-audio-1.5-dubbing
+                  description: Public APIPod model ID.
+                video_url:
+                  title: Video URL
+                  type: string
+                  format: uri
+                  minLength: 1
+                  description: Public MP4 video URL containing spoken dialogue (4-360s, <=500MB).
+                target_language:
+                  title: Target Language
+                  type: string
+                  enum:
+                    - zh
+                    - en
+                    - ja
+                    - ko
+                    - de
+                    - fr
+                    - pt-BR
+                    - th
+                    - id
+                    - vi
+                    - ms
+                    - fil
+                    - it
+                    - ru
+                    - nl
+                    - pl
+                    - tr
+                    - sv
+                    - es-ES
+                    - es-MX
+                    - ar
+                    - pt-PT
+                    - fi
+                    - da
+                    - no
+                    - cs
+                    - hu
+                    - el
+                    - ro
+                    - hi
+                  description: Target dubbing language code (30 supported ISO/BCP-47 language
+                    codes).
+                output_format:
+                  title: Output Format
+                  type: string
+                  default: mp3
+                  enum:
+                    - mp3
+                    - wav
+                  description: Output audio container format (mp3 or wav).
+                callback_url:
+                  title: Callback URL
+                  type: string
+                  format: uri
+                  description: Optional webhook URL notified when the task reaches a terminal
+                    state.
+            example:
+              model: seed-audio-1.5-dubbing
+              video_url: https://example.com/interview-en.mp4
+              target_language: ja
+              output_format: mp3
+      responses:
+        "200":
+          description: Task accepted
+          content:
+            application/json:
+              schema:
+                title: Task Submit Response
+                type: object
+                required:
+                  - code
+                  - message
+                  - data
+                properties:
+                  code:
+                    type: integer
+                    example: 200
+                    description: Status code.
+                  message:
+                    type: string
+                    example: success
+                    description: Response message.
+                  data:
+                    title: Task Submit Data
+                    type: object
+                    required:
+                      - task_id
+                    description: Submitted task metadata.
+                    properties:
+                      task_id:
+                        type: string
+                        example: aud_task_01JEXAMPLE
+                        description: APIPod task ID used to query audio generation status.
+              example:
+                code: 200
+                message: success
+                data:
+                  task_id: aud_task_01JEXAMPLE
+      x-codeSamples:
+        - lang: Shell
+          label: cURL
+          source: |-
+            curl https://api.apipod.ai/v1/audio/generations \
+              -H "Authorization: Bearer $APIPOD_API_KEY" \
+              -H "Content-Type: application/json" \
+              -d '{
+              "model": "seed-audio-1.5-dubbing",
+              "video_url": "https://example.com/interview-en.mp4",
+              "target_language": "ja",
+              "output_format": "mp3"
+            }'
+        - lang: Python
+          label: Python
+          source: |-
+            import os
+            import requests
+
+            payload = {
+              "model": "seed-audio-1.5-dubbing",
+              "video_url": "https://example.com/interview-en.mp4",
+              "target_language": "ja",
+              "output_format": "mp3"
+            }
+
+            response = requests.post(
+                "https://api.apipod.ai/v1/audio/generations",
+                headers={
+                    "Authorization": f"Bearer {os.environ['APIPOD_API_KEY']}",
+                    "Content-Type": "application/json",
+                },
+                json=payload,
+                timeout=60,
+            )
+            response.raise_for_status()
+            print(response.json())
+        - lang: Go
+          label: Go
+          source: >-
+            package main
+
+
+            import (
+                "bytes"
+                "encoding/json"
+                "fmt"
+                "net/http"
+                "os"
+            )
+
+
+            func main() {
+                payload := map[string]any{}
+                if err := json.Unmarshal([]byte(`{
+              "model": "seed-audio-1.5-dubbing",
+              "video_url": "https://example.com/interview-en.mp4",
+              "target_language": "ja",
+              "output_format": "mp3"
+            }`), &payload); err != nil {
+                    panic(err)
+                }
+                body, err := json.Marshal(payload)
+                if err != nil {
+                    panic(err)
+                }
+                req, err := http.NewRequest(http.MethodPost, "https://api.apipod.ai/v1/audio/generations", bytes.NewReader(body))
+                if err != nil {
+                    panic(err)
+                }
+                req.Header.Set("Authorization", "Bearer "+os.Getenv("APIPOD_API_KEY"))
+                req.Header.Set("Content-Type", "application/json")
+                resp, err := http.DefaultClient.Do(req)
+                if err != nil {
+                    panic(err)
+                }
+                defer resp.Body.Close()
+                fmt.Println(resp.Status)
+            }
+        - lang: Rust
+          label: Rust
+          source: |-
+            use reqwest::Client;
+            use serde_json::json;
+            use std::env;
+
+            #[tokio::main]
+            async fn main() -> Result<(), Box<dyn std::error::Error>> {
+                let payload = json!({
+              "model": "seed-audio-1.5-dubbing",
+              "video_url": "https://example.com/interview-en.mp4",
+              "target_language": "ja",
+              "output_format": "mp3"
+            });
+                let response = Client::new()
+                    .post("https://api.apipod.ai/v1/audio/generations")
+                    .bearer_auth(env::var("APIPOD_API_KEY")?)
+                    .json(&payload)
+                    .send()
+                    .await?
+                    .error_for_status()?;
+                println!("{}", response.text().await?);
+                Ok(())
+            }
+        - lang: JavaScript
+          label: JavaScript
+          source: >-
+            const response = await
+            fetch("https://api.apipod.ai/v1/audio/generations", {
+              method: "POST",
+              headers: {
+                Authorization: `Bearer ${process.env.APIPOD_API_KEY}`,
+                "Content-Type": "application/json",
+              },
+              body: JSON.stringify({
+              "model": "seed-audio-1.5-dubbing",
+              "video_url": "https://example.com/interview-en.mp4",
+              "target_language": "ja",
+              "output_format": "mp3"
+            }),
+
+            });
+
+            if (!response.ok) {
+              throw new Error(`APIPod request failed: ${response.status} ${await response.text()}`);
+            }
+
+            console.log(await response.json());
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: APIPod API key
+      description: Use your APIPod API key as a Bearer token in the Authorization header.

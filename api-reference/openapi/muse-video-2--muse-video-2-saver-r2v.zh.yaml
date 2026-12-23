@@ -1,10 +1,11 @@
 openapi: 3.1.0
 info:
-  title: Muse Video 2 Lite Image to Video API
+  title: Muse Video 2 Saver Reference to Video API
   version: 1.0.0
-  description: Muse Video 2 Lite 图生视频（muse-video-2-lite-i2v）支持 1 张首帧驱动或 2
-    张首尾帧插值过渡，提供 720p（$0.02/秒）与 1080p（$0.03/秒）、12 档时长（5–60 秒）输出，省略画幅时自动跟随首帧。在
-    APIPod 中，公开模型 ID 为 muse-video-2-lite-i2v，支持图生视频；接受文本、图片输入，并通过异步视频任务返回结果。
+  description: Muse Video 2 Saver 全能参考视频（muse-video-2-saver-r2v）支持同时传入最多 20 张参考图、5
+    段参考视频与 5 段参考音频，以标准版 5 折单价输出 5–60 秒 720p（$0.02/秒）/
+    1080p（$0.03/秒）视频，仅按输出时长计费（参考视频不额外收费）。在 APIPod 中，公开模型 ID 为
+    muse-video-2-saver-r2v，支持参考生视频；接受文本、图片、视频、音频输入，并通过异步视频任务返回结果。
 servers:
   - url: https://api.apipod.ai
     description: 生产环境
@@ -12,12 +13,13 @@ paths:
   /v1/videos/generations:
     post:
       summary: 创建生成任务
-      description: Muse Video 2 Lite 图生视频（muse-video-2-lite-i2v）支持 1 张首帧驱动或 2
-        张首尾帧插值过渡，提供 720p（$0.02/秒）与 1080p（$0.03/秒）、12 档时长（5–60 秒）输出，省略画幅时自动跟随首帧。在
-        APIPod 中，公开模型 ID 为 muse-video-2-lite-i2v，支持图生视频；接受文本、图片输入，并通过异步视频任务返回结果。
-      operationId: create-muse-video-2-muse-video-2-lite-i2v
+      description: Muse Video 2 Saver 全能参考视频（muse-video-2-saver-r2v）支持同时传入最多 20 张参考图、5
+        段参考视频与 5 段参考音频，以标准版 5 折单价输出 5–60 秒 720p（$0.02/秒）/
+        1080p（$0.03/秒）视频，仅按输出时长计费（参考视频不额外收费）。在 APIPod 中，公开模型 ID 为
+        muse-video-2-saver-r2v，支持参考生视频；接受文本、图片、视频、音频输入，并通过异步视频任务返回结果。
+      operationId: create-muse-video-2-muse-video-2-saver-r2v
       tags:
-        - Muse Video 2 Lite Image to Video
+        - Muse Video 2 Saver Reference to Video
       security:
         - bearerAuth: []
       requestBody:
@@ -25,23 +27,36 @@ paths:
         content:
           application/json:
             schema:
-              description: Half-price Muse Video 2 Image-to-Video API supporting 1 first frame
-                or 2 first+last frames at 5-60s and 720p/1080p.
+              description: Half-price Muse Video 2 Reference-to-Video API fusing up to 20
+                images, 5 videos, and 5 audios into 5-60s clips at 720p/1080p.
               properties:
                 model:
                   description: APIPod 公开模型 ID。
                   title: Model ID
                   type: string
-                  const: muse-video-2-lite-i2v
+                  const: muse-video-2-saver-r2v
                 prompt:
                   description: 生成或编辑指令。 最大字符串长度：8000。 最小字符串长度：1。
+                  enum: []
                   title: Prompt
                   type: string
                 image_urls:
                   description: 可公开访问的源图片或参考图 URL。
                   items:
                     type: string
-                  title: First & Last Frame Image
+                  title: Reference Images
+                  type: array
+                video_urls:
+                  description: 可公开访问的参考视频 URL。
+                  items:
+                    type: string
+                  title: Reference Videos
+                  type: array
+                audio_urls:
+                  description: 可公开访问的参考音频 URL。
+                  items:
+                    type: string
+                  title: Reference Audios
                   type: array
                 duration:
                   default: 10
@@ -70,7 +85,7 @@ paths:
                   title: Resolution
                   type: string
                 aspect_ratio:
-                  default: ""
+                  default: 16:9
                   description: 输出宽高比。
                   enum:
                     - 16:9
@@ -81,15 +96,18 @@ paths:
               required:
                 - model
                 - prompt
-                - image_urls
-              title: Muse Video 2 Lite Image to Video
+              title: Muse Video 2 Saver Reference to Video
               type: object
             example:
-              model: muse-video-2-lite-i2v
-              prompt: Animate the subject with a slow camera push-in, natural motion, and soft
-                cinematic lighting.
+              model: muse-video-2-saver-r2v
+              prompt: A cinematic tracking shot through a rain-soaked neon street, realistic
+                motion, synchronized ambient sound.
               image_urls:
                 - https://cdn.example.com/reference-1.jpg
+              video_urls:
+                - https://cdn.example.com/reference.mp4
+              audio_urls:
+                - https://cdn.example.com/reference.mp3
               duration: 10
               resolution: 720p
               aspect_ratio: 16:9
@@ -142,10 +160,16 @@ paths:
               -H "Authorization: Bearer $APIPOD_API_KEY" \
               -H "Content-Type: application/json" \
               -d '{
-              "model": "muse-video-2-lite-i2v",
-              "prompt": "Animate the subject with a slow camera push-in, natural motion, and soft cinematic lighting.",
+              "model": "muse-video-2-saver-r2v",
+              "prompt": "A cinematic tracking shot through a rain-soaked neon street, realistic motion, synchronized ambient sound.",
               "image_urls": [
                 "https://cdn.example.com/reference-1.jpg"
+              ],
+              "video_urls": [
+                "https://cdn.example.com/reference.mp4"
+              ],
+              "audio_urls": [
+                "https://cdn.example.com/reference.mp3"
               ],
               "duration": 10,
               "resolution": "720p",
@@ -160,10 +184,16 @@ paths:
 
 
             payload = {
-              "model": "muse-video-2-lite-i2v",
-              "prompt": "Animate the subject with a slow camera push-in, natural motion, and soft cinematic lighting.",
+              "model": "muse-video-2-saver-r2v",
+              "prompt": "A cinematic tracking shot through a rain-soaked neon street, realistic motion, synchronized ambient sound.",
               "image_urls": [
                 "https://cdn.example.com/reference-1.jpg"
+              ],
+              "video_urls": [
+                "https://cdn.example.com/reference.mp4"
+              ],
+              "audio_urls": [
+                "https://cdn.example.com/reference.mp3"
               ],
               "duration": 10,
               "resolution": "720p",
@@ -202,10 +232,16 @@ paths:
             func main() {
                 payload := map[string]any{}
                 if err := json.Unmarshal([]byte(`{
-              "model": "muse-video-2-lite-i2v",
-              "prompt": "Animate the subject with a slow camera push-in, natural motion, and soft cinematic lighting.",
+              "model": "muse-video-2-saver-r2v",
+              "prompt": "A cinematic tracking shot through a rain-soaked neon street, realistic motion, synchronized ambient sound.",
               "image_urls": [
                 "https://cdn.example.com/reference-1.jpg"
+              ],
+              "video_urls": [
+                "https://cdn.example.com/reference.mp4"
+              ],
+              "audio_urls": [
+                "https://cdn.example.com/reference.mp3"
               ],
               "duration": 10,
               "resolution": "720p",
@@ -246,10 +282,16 @@ paths:
 
             async fn main() -> Result<(), Box<dyn std::error::Error>> {
                 let payload = json!({
-              "model": "muse-video-2-lite-i2v",
-              "prompt": "Animate the subject with a slow camera push-in, natural motion, and soft cinematic lighting.",
+              "model": "muse-video-2-saver-r2v",
+              "prompt": "A cinematic tracking shot through a rain-soaked neon street, realistic motion, synchronized ambient sound.",
               "image_urls": [
                 "https://cdn.example.com/reference-1.jpg"
+              ],
+              "video_urls": [
+                "https://cdn.example.com/reference.mp4"
+              ],
+              "audio_urls": [
+                "https://cdn.example.com/reference.mp3"
               ],
               "duration": 10,
               "resolution": "720p",
@@ -278,10 +320,16 @@ paths:
               },
               body: JSON.stringify(
               {
-                "model": "muse-video-2-lite-i2v",
-                "prompt": "Animate the subject with a slow camera push-in, natural motion, and soft cinematic lighting.",
+                "model": "muse-video-2-saver-r2v",
+                "prompt": "A cinematic tracking shot through a rain-soaked neon street, realistic motion, synchronized ambient sound.",
                 "image_urls": [
                   "https://cdn.example.com/reference-1.jpg"
+                ],
+                "video_urls": [
+                  "https://cdn.example.com/reference.mp4"
+                ],
+                "audio_urls": [
+                  "https://cdn.example.com/reference.mp3"
                 ],
                 "duration": 10,
                 "resolution": "720p",

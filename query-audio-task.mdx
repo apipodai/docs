@@ -1,0 +1,46 @@
+---
+title: "Query audio task"
+description: "Retrieve status, progress, audio URLs, stem layer labels, and settled usage for an asynchronous audio task by task_id."
+openapi: "api-reference/openapi/query-audio-task.yaml GET /v1/audio/status/{task_id}"
+---
+
+After creating a generative audio task with `POST /v1/audio/generations`, call this endpoint using the returned `task_id`. Poll with backoff until the task reaches a terminal state; for production workloads, prefer supplying `callback_url` on the create request.
+
+## Task statuses
+
+| `status` | Meaning | Recommended action |
+| --- | --- | --- |
+| `pending` | The task is queued. | Wait and poll again. |
+| `processing` | The provider is generating or APIPod is finalizing artifacts. | Wait and poll again. |
+| `completed` | The task completed; output URLs are in `data.result` (and `data.tracks` for stem separation). | Download or persist the outputs. |
+| `failed` | The task failed; precharged holds are automatically refunded. | Inspect `data.error` and request logs. |
+| `cancelled` | The task was cancelled. | Stop polling. |
+
+## Multi-track `tracks` alignment
+
+For stem separation models such as `seed-audio-1.5-separation`, `data` includes an aligned `tracks` array alongside `result`:
+
+```json
+{
+  "task_id": "8d3e42f1-b9c0-4a1e-8e2f-1d3c5b7a9f02",
+  "status": "completed",
+  "result": [
+    "https://s.apipod.ai/audio/stem-1.wav",
+    "https://s.apipod.ai/audio/stem-2.wav",
+    "https://s.apipod.ai/audio/stem-3.wav"
+  ],
+  "tracks": [
+    { "url": "https://s.apipod.ai/audio/stem-1.wav", "layer": "speaker" },
+    { "url": "https://s.apipod.ai/audio/stem-2.wav", "layer": "sfx" },
+    { "url": "https://s.apipod.ai/audio/stem-3.wav", "layer": "bgm" }
+  ],
+  "completed_at": 1786358400,
+  "usage": {
+    "cost": 0.02349
+  }
+}
+```
+
+## Usage and duration settlement
+
+When `status` is `completed`, `usage.cost` reports the final settled USD charge after APIPod measures actual output duration via `ffprobe` (for multi-stem separation, durations are summed across all returned tracks). Failed tasks release the precharge hold automatically and omit `usage`.

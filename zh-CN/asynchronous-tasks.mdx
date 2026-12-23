@@ -1,10 +1,10 @@
 ---
 title: "异步任务"
-description: "创建、轮询并完成 APIPod 图片和视频任务。"
+description: "创建、轮询并完成 APIPod 图片、视频和音频任务。"
 icon: "clock-3"
 ---
 
-APIPod 图片和视频生成采用异步模式。创建请求会快速返回公开 `task_id`，生成过程在该 HTTP 请求结束后继续执行。
+APIPod 图片、视频和生成式音频任务采用异步模式。创建请求会快速返回公开 `task_id`，生成过程在该 HTTP 请求结束后继续执行。
 
 ```mermaid
 sequenceDiagram
@@ -45,7 +45,12 @@ curl "https://api.apipod.ai/v1/videos/status/$APIPOD_TASK_ID" \
   -H "Authorization: Bearer $APIPOD_API_KEY"
 ```
 
-状态查询按认证账号隔离，不会返回其他账号拥有的任务。
+```bash
+curl "https://api.apipod.ai/v1/audio/status/$APIPOD_TASK_ID" \
+  -H "Authorization: Bearer $APIPOD_API_KEY"
+```
+
+状态查询按认证账号隔离，不会返回其他账号拥有的任务。音轨分离等多轨音频任务（如 `seed-audio-1.5-separation`）在完成时除 `result` 外还会附带按顺序对齐的 `tracks` 数组（`[{ "url": "...", "layer": "speaker" }]`）。
 
 ## 轮询策略
 

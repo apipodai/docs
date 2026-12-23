@@ -1,0 +1,256 @@
+openapi: 3.1.0
+info:
+  title: Seed Audio 1.5 文生音频 API
+  version: 1.0.0
+  description: Seed Audio 1.5 文生音频可在单次请求中合成最长 6 分钟的多角色引号对白、动作音效、环境底噪与背景配乐，并支持传入
+    1–6 段参考音频进行音色克隆或单张参考图引导（两者互斥）；提示词内必须包含双引号包裹的口播台词。在 APIPod 中，公开模型 ID 为
+    seed-audio-1.5-t2a，按实测输出时长 $0.00225/秒透明计费。
+servers:
+  - url: https://api.apipod.ai
+    description: 生产环境
+paths:
+  /v1/audio/generations:
+    post:
+      summary: 创建异步音频任务
+      description: Seed Audio 1.5 文生音频可在单次请求中合成最长 6 分钟的多角色引号对白、动作音效、环境底噪与背景配乐，并支持传入
+        1–6 段参考音频进行音色克隆或单张参考图引导（两者互斥）；提示词内必须包含双引号包裹的口播台词。在 APIPod 中，公开模型 ID 为
+        seed-audio-1.5-t2a，按实测输出时长 $0.00225/秒透明计费。
+      operationId: create-seed-audio-1.5-seed-audio-1.5-t2a
+      tags:
+        - Seed Audio 1.5 文生音频
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              title: Seed Audio 1.5 文生音频 API
+              type: object
+              required:
+                - model
+                - prompt
+              properties:
+                model:
+                  title: 模型 ID
+                  type: string
+                  const: seed-audio-1.5-t2a
+                  description: 公开的 APIPod 模型标识符。
+                prompt:
+                  title: 提示词
+                  type: string
+                  minLength: 1
+                  maxLength: 10000
+                  description: 音频剧本与场景提示词（1–10000 字符），必须包含用双引号包裹的口播台词（不支持纯音乐或纯音效无台词请求）。
+                reference_audio_urls:
+                  title: 参考音频 URL 列表
+                  type: array
+                  maxItems: 6
+                  description: 可选的 1 至 6 段公开 MP3/WAV 参考音频 URL（单段 2–30 秒、≤15MB，总时长 ≤180 秒，提示词内用
+                    @audio1..@audio6 引用），与 reference_image_url 互斥。
+                  items:
+                    type: string
+                    format: uri
+                    description: 公开可访问的 MP3 或 WAV 音频 URL。
+                reference_image_url:
+                  title: 参考图片 URL
+                  type: string
+                  format: uri
+                  description: 可选的公开场景参考图片 URL（≤10MB），与 reference_audio_urls 互斥。
+                output_format:
+                  title: 输出格式
+                  type: string
+                  default: mp3
+                  enum:
+                    - mp3
+                    - wav
+                  description: 输出音频封装格式（mp3 或 wav）。
+                callback_url:
+                  title: 回调 URL
+                  type: string
+                  format: uri
+                  description: 可选的终态 Webhook 回调地址（http 或 https）。
+            example:
+              model: seed-audio-1.5-t2a
+              prompt: >-
+                00:00-00:10 [Background] Quiet apartment at night, rain against
+                glass.
+
+                00:02-00:06 Woman (soft): "What are you doing here?"
+              output_format: mp3
+      responses:
+        "200":
+          description: 任务已受理
+          content:
+            application/json:
+              schema:
+                title: 任务提交响应
+                type: object
+                required:
+                  - code
+                  - message
+                  - data
+                properties:
+                  code:
+                    type: integer
+                    example: 200
+                    description: HTTP 状态码。
+                  message:
+                    type: string
+                    example: success
+                    description: 响应状态说明。
+                  data:
+                    title: 任务提交数据
+                    type: object
+                    required:
+                      - task_id
+                    description: 任务提交返回的数据对象。
+                    properties:
+                      task_id:
+                        type: string
+                        example: aud_task_01JEXAMPLE
+                        description: 用于调用 /v1/audio/status/{task_id} 查询进度的 APIPod 任务 ID。
+              example:
+                code: 200
+                message: success
+                data:
+                  task_id: aud_task_01JEXAMPLE
+      x-codeSamples:
+        - lang: Shell
+          label: cURL
+          source: >-
+            curl https://api.apipod.ai/v1/audio/generations \
+              -H "Authorization: Bearer $APIPOD_API_KEY" \
+              -H "Content-Type: application/json" \
+              -d '{
+              "model": "seed-audio-1.5-t2a",
+              "prompt": "00:00-00:10 [Background] Quiet apartment at night, rain against glass.\n00:02-00:06 Woman (soft): \"What are you doing here?\"",
+              "output_format": "mp3"
+            }'
+        - lang: Python
+          label: Python
+          source: >-
+            import os
+
+            import requests
+
+
+            payload = {
+              "model": "seed-audio-1.5-t2a",
+              "prompt": "00:00-00:10 [Background] Quiet apartment at night, rain against glass.\n00:02-00:06 Woman (soft): \"What are you doing here?\"",
+              "output_format": "mp3"
+            }
+
+
+            response = requests.post(
+                "https://api.apipod.ai/v1/audio/generations",
+                headers={
+                    "Authorization": f"Bearer {os.environ['APIPOD_API_KEY']}",
+                    "Content-Type": "application/json",
+                },
+                json=payload,
+                timeout=60,
+            )
+
+            response.raise_for_status()
+
+            print(response.json())
+        - lang: Go
+          label: Go
+          source: >-
+            package main
+
+
+            import (
+                "bytes"
+                "encoding/json"
+                "fmt"
+                "net/http"
+                "os"
+            )
+
+
+            func main() {
+                payload := map[string]any{}
+                if err := json.Unmarshal([]byte(`{
+              "model": "seed-audio-1.5-t2a",
+              "prompt": "00:00-00:10 [Background] Quiet apartment at night, rain against glass.\n00:02-00:06 Woman (soft): \"What are you doing here?\"",
+              "output_format": "mp3"
+            }`), &payload); err != nil {
+                    panic(err)
+                }
+                body, err := json.Marshal(payload)
+                if err != nil {
+                    panic(err)
+                }
+                req, err := http.NewRequest(http.MethodPost, "https://api.apipod.ai/v1/audio/generations", bytes.NewReader(body))
+                if err != nil {
+                    panic(err)
+                }
+                req.Header.Set("Authorization", "Bearer "+os.Getenv("APIPOD_API_KEY"))
+                req.Header.Set("Content-Type", "application/json")
+                resp, err := http.DefaultClient.Do(req)
+                if err != nil {
+                    panic(err)
+                }
+                defer resp.Body.Close()
+                fmt.Println(resp.Status)
+            }
+        - lang: Rust
+          label: Rust
+          source: >-
+            use reqwest::Client;
+
+            use serde_json::json;
+
+            use std::env;
+
+
+            #[tokio::main]
+
+            async fn main() -> Result<(), Box<dyn std::error::Error>> {
+                let payload = json!({
+              "model": "seed-audio-1.5-t2a",
+              "prompt": "00:00-00:10 [Background] Quiet apartment at night, rain against glass.\n00:02-00:06 Woman (soft): \"What are you doing here?\"",
+              "output_format": "mp3"
+            });
+                let response = Client::new()
+                    .post("https://api.apipod.ai/v1/audio/generations")
+                    .bearer_auth(env::var("APIPOD_API_KEY")?)
+                    .json(&payload)
+                    .send()
+                    .await?
+                    .error_for_status()?;
+                println!("{}", response.text().await?);
+                Ok(())
+            }
+        - lang: JavaScript
+          label: JavaScript
+          source: >-
+            const response = await
+            fetch("https://api.apipod.ai/v1/audio/generations", {
+              method: "POST",
+              headers: {
+                Authorization: `Bearer ${process.env.APIPOD_API_KEY}`,
+                "Content-Type": "application/json",
+              },
+              body: JSON.stringify({
+              "model": "seed-audio-1.5-t2a",
+              "prompt": "00:00-00:10 [Background] Quiet apartment at night, rain against glass.\n00:02-00:06 Woman (soft): \"What are you doing here?\"",
+              "output_format": "mp3"
+            }),
+
+            });
+
+            if (!response.ok) {
+              throw new Error(`APIPod request failed: ${response.status} ${await response.text()}`);
+            }
+
+            console.log(await response.json());
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: APIPod API key
+      description: 在 Authorization 请求头中使用 Bearer APIPOD_API_KEY。

@@ -453,11 +453,11 @@
                         ]
                       },
                       {
-                        "group": "Muse Video 2 Lite",
+                        "group": "Muse Video 2 Saver",
                         "pages": [
-                          "muse-video-2/muse-video-2-lite-t2v",
-                          "muse-video-2/muse-video-2-lite-i2v",
-                          "muse-video-2/muse-video-2-lite-r2v"
+                          "muse-video-2/muse-video-2-saver-t2v",
+                          "muse-video-2/muse-video-2-saver-i2v",
+                          "muse-video-2/muse-video-2-saver-r2v"
                         ]
                       }
                     ]
@@ -691,11 +691,28 @@
                 ]
               },
               {
+                "group": "Audio",
+                "icon": "audio-lines",
+                "pages": [
+                  {
+                    "group": "Seed Audio 1.5",
+                    "icon": "music",
+                    "pages": [
+                      "seed-audio-1.5/seed-audio-1.5-t2a",
+                      "seed-audio-1.5/seed-audio-1.5-v2a",
+                      "seed-audio-1.5/seed-audio-1.5-dubbing",
+                      "seed-audio-1.5/seed-audio-1.5-separation"
+                    ]
+                  }
+                ]
+              },
+              {
                 "group": "Tasks",
                 "icon": "list-checks",
                 "pages": [
                   "query-image-task",
-                  "query-video-task"
+                  "query-video-task",
+                  "query-audio-task"
                 ]
               }
             ]
@@ -1137,9 +1154,9 @@
                       {
                         "group": "Muse Video 2 特价版",
                         "pages": [
-                          "zh-CN/muse-video-2/muse-video-2-lite-t2v",
-                          "zh-CN/muse-video-2/muse-video-2-lite-i2v",
-                          "zh-CN/muse-video-2/muse-video-2-lite-r2v"
+                          "zh-CN/muse-video-2/muse-video-2-saver-t2v",
+                          "zh-CN/muse-video-2/muse-video-2-saver-i2v",
+                          "zh-CN/muse-video-2/muse-video-2-saver-r2v"
                         ]
                       }
                     ]
@@ -1373,11 +1390,28 @@
                 ]
               },
               {
+                "group": "音频",
+                "icon": "audio-lines",
+                "pages": [
+                  {
+                    "group": "Seed Audio 1.5",
+                    "icon": "music",
+                    "pages": [
+                      "zh-CN/seed-audio-1.5/seed-audio-1.5-t2a",
+                      "zh-CN/seed-audio-1.5/seed-audio-1.5-v2a",
+                      "zh-CN/seed-audio-1.5/seed-audio-1.5-dubbing",
+                      "zh-CN/seed-audio-1.5/seed-audio-1.5-separation"
+                    ]
+                  }
+                ]
+              },
+              {
                 "group": "任务",
                 "icon": "list-checks",
                 "pages": [
                   "zh-CN/query-image-task",
-                  "zh-CN/query-video-task"
+                  "zh-CN/query-video-task",
+                  "zh-CN/query-audio-task"
                 ]
               }
             ]
@@ -1871,12 +1905,12 @@
       "api-reference/openapi/muse-video-2--muse-video-2-r2v.zh.yaml",
       "api-reference/openapi/muse-video-2--muse-video-2-t2v.yaml",
       "api-reference/openapi/muse-video-2--muse-video-2-t2v.zh.yaml",
-      "api-reference/openapi/muse-video-2--muse-video-2-lite-t2v.yaml",
-      "api-reference/openapi/muse-video-2--muse-video-2-lite-t2v.zh.yaml",
-      "api-reference/openapi/muse-video-2--muse-video-2-lite-i2v.yaml",
-      "api-reference/openapi/muse-video-2--muse-video-2-lite-i2v.zh.yaml",
-      "api-reference/openapi/muse-video-2--muse-video-2-lite-r2v.yaml",
-      "api-reference/openapi/muse-video-2--muse-video-2-lite-r2v.zh.yaml",
+      "api-reference/openapi/muse-video-2--muse-video-2-saver-t2v.yaml",
+      "api-reference/openapi/muse-video-2--muse-video-2-saver-t2v.zh.yaml",
+      "api-reference/openapi/muse-video-2--muse-video-2-saver-i2v.yaml",
+      "api-reference/openapi/muse-video-2--muse-video-2-saver-i2v.zh.yaml",
+      "api-reference/openapi/muse-video-2--muse-video-2-saver-r2v.yaml",
+      "api-reference/openapi/muse-video-2--muse-video-2-saver-r2v.zh.yaml",
       "api-reference/openapi/pixverse-v7--pixverse-v7-i2v.yaml",
       "api-reference/openapi/pixverse-v7--pixverse-v7-i2v.zh.yaml",
       "api-reference/openapi/pixverse-v7--pixverse-v7-r2v.yaml",
@@ -1949,6 +1983,16 @@
       "api-reference/openapi/midjourney--midjourney-v8.2.zh.yaml",
       "api-reference/openapi/midjourney--midjourney-v8.1.yaml",
       "api-reference/openapi/midjourney--midjourney-v8.1.zh.yaml",
+      "api-reference/openapi/query-audio-task.yaml",
+      "api-reference/openapi/query-audio-task.zh.yaml",
+      "api-reference/openapi/seed-audio-1.5--seed-audio-1.5-t2a.yaml",
+      "api-reference/openapi/seed-audio-1.5--seed-audio-1.5-t2a.zh.yaml",
+      "api-reference/openapi/seed-audio-1.5--seed-audio-1.5-v2a.yaml",
+      "api-reference/openapi/seed-audio-1.5--seed-audio-1.5-v2a.zh.yaml",
+      "api-reference/openapi/seed-audio-1.5--seed-audio-1.5-dubbing.yaml",
+      "api-reference/openapi/seed-audio-1.5--seed-audio-1.5-dubbing.zh.yaml",
+      "api-reference/openapi/seed-audio-1.5--seed-audio-1.5-separation.yaml",
+      "api-reference/openapi/seed-audio-1.5--seed-audio-1.5-separation.zh.yaml",
       "api-reference/openapi/happywan-spicy--happywan-spicy.yaml",
       "api-reference/openapi/happywan-spicy--happywan-spicy.zh.yaml",
       "api-reference/openapi/happywan-prime-spicy--happywan-prime-spicy.yaml",
@@ -4683,33 +4727,33 @@
       "permanent": true
     },
     {
-      "source": "/en/muse-video-2/muse-video-2-lite-t2v",
-      "destination": "/muse-video-2/muse-video-2-lite-t2v",
+      "source": "/en/muse-video-2/muse-video-2-saver-t2v",
+      "destination": "/muse-video-2/muse-video-2-saver-t2v",
       "permanent": true
     },
     {
-      "source": "/zh/muse-video-2/muse-video-2-lite-t2v",
-      "destination": "/zh-CN/muse-video-2/muse-video-2-lite-t2v",
+      "source": "/zh/muse-video-2/muse-video-2-saver-t2v",
+      "destination": "/zh-CN/muse-video-2/muse-video-2-saver-t2v",
       "permanent": true
     },
     {
-      "source": "/en/muse-video-2/muse-video-2-lite-i2v",
-      "destination": "/muse-video-2/muse-video-2-lite-i2v",
+      "source": "/en/muse-video-2/muse-video-2-saver-i2v",
+      "destination": "/muse-video-2/muse-video-2-saver-i2v",
       "permanent": true
     },
     {
-      "source": "/zh/muse-video-2/muse-video-2-lite-i2v",
-      "destination": "/zh-CN/muse-video-2/muse-video-2-lite-i2v",
+      "source": "/zh/muse-video-2/muse-video-2-saver-i2v",
+      "destination": "/zh-CN/muse-video-2/muse-video-2-saver-i2v",
       "permanent": true
     },
     {
-      "source": "/en/muse-video-2/muse-video-2-lite-r2v",
-      "destination": "/muse-video-2/muse-video-2-lite-r2v",
+      "source": "/en/muse-video-2/muse-video-2-saver-r2v",
+      "destination": "/muse-video-2/muse-video-2-saver-r2v",
       "permanent": true
     },
     {
-      "source": "/zh/muse-video-2/muse-video-2-lite-r2v",
-      "destination": "/zh-CN/muse-video-2/muse-video-2-lite-r2v",
+      "source": "/zh/muse-video-2/muse-video-2-saver-r2v",
+      "destination": "/zh-CN/muse-video-2/muse-video-2-saver-r2v",
       "permanent": true
     },
     {
@@ -5180,6 +5224,56 @@
     {
       "source": "/zh/midjourney/midjourney-v8.1",
       "destination": "/zh-CN/midjourney/midjourney-v8.1",
+      "permanent": true
+    },
+    {
+      "source": "/en/query-audio-task",
+      "destination": "/query-audio-task",
+      "permanent": true
+    },
+    {
+      "source": "/zh/query-audio-task",
+      "destination": "/zh-CN/query-audio-task",
+      "permanent": true
+    },
+    {
+      "source": "/en/seed-audio-1.5/seed-audio-1.5-t2a",
+      "destination": "/seed-audio-1.5/seed-audio-1.5-t2a",
+      "permanent": true
+    },
+    {
+      "source": "/zh/seed-audio-1.5/seed-audio-1.5-t2a",
+      "destination": "/zh-CN/seed-audio-1.5/seed-audio-1.5-t2a",
+      "permanent": true
+    },
+    {
+      "source": "/en/seed-audio-1.5/seed-audio-1.5-v2a",
+      "destination": "/seed-audio-1.5/seed-audio-1.5-v2a",
+      "permanent": true
+    },
+    {
+      "source": "/zh/seed-audio-1.5/seed-audio-1.5-v2a",
+      "destination": "/zh-CN/seed-audio-1.5/seed-audio-1.5-v2a",
+      "permanent": true
+    },
+    {
+      "source": "/en/seed-audio-1.5/seed-audio-1.5-dubbing",
+      "destination": "/seed-audio-1.5/seed-audio-1.5-dubbing",
+      "permanent": true
+    },
+    {
+      "source": "/zh/seed-audio-1.5/seed-audio-1.5-dubbing",
+      "destination": "/zh-CN/seed-audio-1.5/seed-audio-1.5-dubbing",
+      "permanent": true
+    },
+    {
+      "source": "/en/seed-audio-1.5/seed-audio-1.5-separation",
+      "destination": "/seed-audio-1.5/seed-audio-1.5-separation",
+      "permanent": true
+    },
+    {
+      "source": "/zh/seed-audio-1.5/seed-audio-1.5-separation",
+      "destination": "/zh-CN/seed-audio-1.5/seed-audio-1.5-separation",
       "permanent": true
     },
     {

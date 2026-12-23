@@ -1,24 +1,29 @@
 openapi: 3.1.0
 info:
-  title: Muse Video 2 Lite Text to Video API
+  title: Muse Video 2 Saver Reference to Video API
   version: 1.0.0
-  description: Muse Video 2 Lite 文生视频（muse-video-2-lite-t2v）以标准版 5 折起提供最高 60 秒
-    720p/1080p 视频生成，覆盖 12 档离散时长（5–10、15、20、30、40、50、60 秒）与 3 种画幅（16:9 / 9:16 /
-    1:1）。在 APIPod 中，公开模型 ID 为 muse-video-2-lite-t2v，支持文生视频；接受文本输入，并通过异步视频任务返回结果。
+  description: Muse Video 2 Saver Reference to Video combines up to 20 reference
+    images, 5 reference videos, and 5 reference audios into 5-60s clips at 720p
+    ($0.02/s) or 1080p ($0.03/s), billed strictly on output seconds. In APIPod,
+    the public model ID is muse-video-2-saver-r2v. It supports
+    reference-to-video, accepts text, image, video and audio inputs, and returns
+    results through asynchronous video tasks.
 servers:
   - url: https://api.apipod.ai
-    description: 生产环境
+    description: Production
 paths:
   /v1/videos/generations:
     post:
-      summary: 创建生成任务
-      description: Muse Video 2 Lite 文生视频（muse-video-2-lite-t2v）以标准版 5 折起提供最高 60 秒
-        720p/1080p 视频生成，覆盖 12 档离散时长（5–10、15、20、30、40、50、60 秒）与 3 种画幅（16:9 / 9:16
-        / 1:1）。在 APIPod 中，公开模型 ID 为
-        muse-video-2-lite-t2v，支持文生视频；接受文本输入，并通过异步视频任务返回结果。
-      operationId: create-muse-video-2-muse-video-2-lite-t2v
+      summary: Create Generation Task
+      description: Muse Video 2 Saver Reference to Video combines up to 20 reference
+        images, 5 reference videos, and 5 reference audios into 5-60s clips at
+        720p ($0.02/s) or 1080p ($0.03/s), billed strictly on output seconds. In
+        APIPod, the public model ID is muse-video-2-saver-r2v. It supports
+        reference-to-video, accepts text, image, video and audio inputs, and
+        returns results through asynchronous video tasks.
+      operationId: create-muse-video-2-muse-video-2-saver-r2v
       tags:
-        - Muse Video 2 Lite Text to Video
+        - Muse Video 2 Saver Reference to Video
       security:
         - bearerAuth: []
       requestBody:
@@ -26,21 +31,44 @@ paths:
         content:
           application/json:
             schema:
-              description: Half-price Muse Video 2 Text-to-Video API generating 5-60s clips at
-                720p or 1080p.
+              description: Half-price Muse Video 2 Reference-to-Video API fusing up to 20
+                images, 5 videos, and 5 audios into 5-60s clips at 720p/1080p.
               properties:
                 model:
-                  description: APIPod 公开模型 ID。
+                  description: Public APIPod model ID.
                   title: Model ID
                   type: string
-                  const: muse-video-2-lite-t2v
+                  const: muse-video-2-saver-r2v
                 prompt:
-                  description: 生成或编辑指令。 最大字符串长度：8000。 最小字符串长度：1。
-                  title: prompt
+                  description: Prompt referencing your uploaded images, videos, and audio assets.
+                  enum: []
+                  maxLength: 8000
+                  minLength: 1
+                  title: Prompt
                   type: string
+                image_urls:
+                  description: Up to 20 public HTTP(S) reference image URLs.
+                  items:
+                    type: string
+                  title: Reference Images
+                  type: array
+                video_urls:
+                  description: Up to 5 public HTTP(S) reference video URLs (no extra input-video
+                    surcharge).
+                  items:
+                    type: string
+                  title: Reference Videos
+                  type: array
+                audio_urls:
+                  description: Up to 5 public HTTP(S) reference audio URLs (requires at least 1
+                    image or video).
+                  items:
+                    type: string
+                  title: Reference Audios
+                  type: array
                 duration:
                   default: 10
-                  description: 视频时长，单位为秒。
+                  description: Duration in seconds (5, 6, 7, 8, 9, 10, 15, 20, 30, 40, 50, or 60).
                   enum:
                     - 5
                     - 6
@@ -54,40 +82,46 @@ paths:
                     - 40
                     - 50
                     - 60
-                  title: duration
+                  title: Duration
                   type: integer
                 resolution:
                   default: 720p
-                  description: 输出分辨率档位。
+                  description: Output video resolution.
                   enum:
                     - 720p
                     - 1080p
-                  title: resolution
+                  title: Resolution
                   type: string
                 aspect_ratio:
                   default: 16:9
-                  description: 输出宽高比。
+                  description: Output aspect ratio.
                   enum:
                     - 16:9
                     - 9:16
                     - 1:1
-                  title: aspect_ratio
+                  title: Aspect Ratio
                   type: string
               required:
                 - model
                 - prompt
-              title: Muse Video 2 Lite Text to Video
+              title: Muse Video 2 Saver Reference to Video
               type: object
             example:
-              model: muse-video-2-lite-t2v
+              model: muse-video-2-saver-r2v
               prompt: A cinematic tracking shot through a rain-soaked neon street, realistic
                 motion, synchronized ambient sound.
+              image_urls:
+                - https://cdn.example.com/reference-1.jpg
+              video_urls:
+                - https://cdn.example.com/reference.mp4
+              audio_urls:
+                - https://cdn.example.com/reference.mp3
               duration: 10
               resolution: 720p
               aspect_ratio: 16:9
       responses:
         "200":
-          description: 任务已受理
+          description: Task accepted
           content:
             application/json:
               schema:
@@ -100,21 +134,18 @@ paths:
                   code:
                     example: 200
                     type: integer
-                    description: HTTP 状态码。
                   data:
                     properties:
                       task_id:
-                        description: 用于查询任务状态的 APIPod 任务 ID。
+                        description: Task ID
                         example: task-abc123
                         type: string
                     required:
                       - task_id
                     type: object
-                    description: 响应数据。
                   message:
                     example: success
                     type: string
-                    description: 响应消息。
                 required:
                   - code
                   - message
@@ -134,8 +165,17 @@ paths:
               -H "Authorization: Bearer $APIPOD_API_KEY" \
               -H "Content-Type: application/json" \
               -d '{
-              "model": "muse-video-2-lite-t2v",
+              "model": "muse-video-2-saver-r2v",
               "prompt": "A cinematic tracking shot through a rain-soaked neon street, realistic motion, synchronized ambient sound.",
+              "image_urls": [
+                "https://cdn.example.com/reference-1.jpg"
+              ],
+              "video_urls": [
+                "https://cdn.example.com/reference.mp4"
+              ],
+              "audio_urls": [
+                "https://cdn.example.com/reference.mp3"
+              ],
               "duration": 10,
               "resolution": "720p",
               "aspect_ratio": "16:9"
@@ -149,8 +189,17 @@ paths:
 
 
             payload = {
-              "model": "muse-video-2-lite-t2v",
+              "model": "muse-video-2-saver-r2v",
               "prompt": "A cinematic tracking shot through a rain-soaked neon street, realistic motion, synchronized ambient sound.",
+              "image_urls": [
+                "https://cdn.example.com/reference-1.jpg"
+              ],
+              "video_urls": [
+                "https://cdn.example.com/reference.mp4"
+              ],
+              "audio_urls": [
+                "https://cdn.example.com/reference.mp3"
+              ],
               "duration": 10,
               "resolution": "720p",
               "aspect_ratio": "16:9"
@@ -188,8 +237,17 @@ paths:
             func main() {
                 payload := map[string]any{}
                 if err := json.Unmarshal([]byte(`{
-              "model": "muse-video-2-lite-t2v",
+              "model": "muse-video-2-saver-r2v",
               "prompt": "A cinematic tracking shot through a rain-soaked neon street, realistic motion, synchronized ambient sound.",
+              "image_urls": [
+                "https://cdn.example.com/reference-1.jpg"
+              ],
+              "video_urls": [
+                "https://cdn.example.com/reference.mp4"
+              ],
+              "audio_urls": [
+                "https://cdn.example.com/reference.mp3"
+              ],
               "duration": 10,
               "resolution": "720p",
               "aspect_ratio": "16:9"
@@ -229,8 +287,17 @@ paths:
 
             async fn main() -> Result<(), Box<dyn std::error::Error>> {
                 let payload = json!({
-              "model": "muse-video-2-lite-t2v",
+              "model": "muse-video-2-saver-r2v",
               "prompt": "A cinematic tracking shot through a rain-soaked neon street, realistic motion, synchronized ambient sound.",
+              "image_urls": [
+                "https://cdn.example.com/reference-1.jpg"
+              ],
+              "video_urls": [
+                "https://cdn.example.com/reference.mp4"
+              ],
+              "audio_urls": [
+                "https://cdn.example.com/reference.mp3"
+              ],
               "duration": 10,
               "resolution": "720p",
               "aspect_ratio": "16:9"
@@ -258,8 +325,17 @@ paths:
               },
               body: JSON.stringify(
               {
-                "model": "muse-video-2-lite-t2v",
+                "model": "muse-video-2-saver-r2v",
                 "prompt": "A cinematic tracking shot through a rain-soaked neon street, realistic motion, synchronized ambient sound.",
+                "image_urls": [
+                  "https://cdn.example.com/reference-1.jpg"
+                ],
+                "video_urls": [
+                  "https://cdn.example.com/reference.mp4"
+                ],
+                "audio_urls": [
+                  "https://cdn.example.com/reference.mp3"
+                ],
                 "duration": 10,
                 "resolution": "720p",
                 "aspect_ratio": "16:9"
@@ -280,4 +356,4 @@ components:
       type: http
       scheme: bearer
       bearerFormat: APIPod API key
-      description: 在 Authorization 请求头中使用 Bearer APIPod_API_KEY。
+      description: Use your APIPod API key as a Bearer token in the Authorization header.

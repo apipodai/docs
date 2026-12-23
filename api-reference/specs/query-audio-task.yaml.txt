@@ -1,0 +1,216 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Query Audio Task API",
+    "version": "1.0.0",
+    "description": "Query status, output audio URLs, multi-stem track layer labels, and settled usage for an asynchronous audio task."
+  },
+  "servers": [
+    {
+      "url": "https://api.apipod.ai",
+      "description": "Production"
+    }
+  ],
+  "paths": {
+    "/v1/audio/status/{task_id}": {
+      "get": {
+        "summary": "Get Audio Generation Task",
+        "description": "Retrieve status and deliverable audio URLs for an asynchronous audio task owned by the authenticated account.",
+        "operationId": "get-query-audio-task",
+        "tags": [
+          "Audio tasks"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "task_id",
+            "in": "path",
+            "required": true,
+            "description": "APIPod asynchronous audio task ID returned by POST /v1/audio/generations.",
+            "schema": {
+              "type": "string"
+            },
+            "example": "aud_task_01JEXAMPLE"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Audio task status",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "code",
+                    "message",
+                    "data"
+                  ],
+                  "properties": {
+                    "code": {
+                      "type": "integer",
+                      "const": 200,
+                      "description": "HTTP status code."
+                    },
+                    "message": {
+                      "type": "string",
+                      "const": "success",
+                      "description": "Response message."
+                    },
+                    "data": {
+                      "type": "object",
+                      "required": [
+                        "task_id",
+                        "status"
+                      ],
+                      "description": "Audio task status payload.",
+                      "properties": {
+                        "task_id": {
+                          "type": "string",
+                          "description": "Public APIPod task ID."
+                        },
+                        "status": {
+                          "type": "string",
+                          "enum": [
+                            "pending",
+                            "processing",
+                            "completed",
+                            "failed",
+                            "cancelled"
+                          ],
+                          "description": "Public task status."
+                        },
+                        "progress": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 100,
+                          "description": "Completion progress percentage when available."
+                        },
+                        "result": {
+                          "type": "array",
+                          "description": "Generated audio URLs returned upon completion.",
+                          "items": {
+                            "type": "string",
+                            "description": "Deliverable audio file URL."
+                          }
+                        },
+                        "tracks": {
+                          "type": "array",
+                          "description": "Aligned per-stem metadata returned for multi-track outputs such as stem separation.",
+                          "items": {
+                            "type": "object",
+                            "required": [
+                              "url",
+                              "layer"
+                            ],
+                            "description": "Single audio stem entry with its layer name.",
+                            "properties": {
+                              "url": {
+                                "type": "string",
+                                "description": "Deliverable URL for this stem."
+                              },
+                              "layer": {
+                                "type": "string",
+                                "description": "Detected stem layer label (such as speaker, sfx, or bgm)."
+                              }
+                            }
+                          }
+                        },
+                        "upstream_urls": {
+                          "type": "array",
+                          "description": "Original upstream URLs preserved after background mirroring when different from result.",
+                          "items": {
+                            "type": "string",
+                            "description": "Original upstream audio URL."
+                          }
+                        },
+                        "completed_at": {
+                          "type": "integer",
+                          "description": "Unix completion timestamp in seconds."
+                        },
+                        "error": {
+                          "type": "string",
+                          "description": "Client-safe error message when status is failed."
+                        },
+                        "usage": {
+                          "type": "object",
+                          "required": [
+                            "cost"
+                          ],
+                          "description": "Final usage snapshot present when status is completed.",
+                          "properties": {
+                            "prompt_tokens": {
+                              "type": "integer",
+                              "description": "Prompt token count when reported."
+                            },
+                            "completion_tokens": {
+                              "type": "integer",
+                              "description": "Completion token count when reported."
+                            },
+                            "total_tokens": {
+                              "type": "integer",
+                              "description": "Total token count when reported."
+                            },
+                            "cost": {
+                              "type": "number",
+                              "description": "Final settled amount charged in USD."
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                "example": {
+                  "code": 200,
+                  "message": "success",
+                  "data": {
+                    "task_id": "8d3e42f1-b9c0-4a1e-8e2f-1d3c5b7a9f02",
+                    "status": "completed",
+                    "progress": 100,
+                    "result": [
+                      "https://s.apipod.ai/audio/stem-1.wav",
+                      "https://s.apipod.ai/audio/stem-2.wav",
+                      "https://s.apipod.ai/audio/stem-3.wav"
+                    ],
+                    "tracks": [
+                      {
+                        "url": "https://s.apipod.ai/audio/stem-1.wav",
+                        "layer": "speaker"
+                      },
+                      {
+                        "url": "https://s.apipod.ai/audio/stem-2.wav",
+                        "layer": "sfx"
+                      },
+                      {
+                        "url": "https://s.apipod.ai/audio/stem-3.wav",
+                        "layer": "bgm"
+                      }
+                    ],
+                    "completed_at": 1786358400,
+                    "usage": {
+                      "cost": 0.02349
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "APIPod API key",
+        "description": "Use your APIPod API key as a Bearer token in the Authorization header."
+      }
+    }
+  }
+}

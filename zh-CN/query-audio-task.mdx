@@ -1,0 +1,46 @@
+---
+title: "查询音频任务"
+description: "使用 task_id 查询异步生成式音频任务的状态、进度、产物 URL、分轨层标签与结算费用。"
+openapi: "api-reference/openapi/query-audio-task.zh.yaml GET /v1/audio/status/{task_id}"
+---
+
+通过 `POST /v1/audio/generations` 创建异步音频任务后，使用返回的 `task_id` 调用本接口。按合理退避间隔轮询直至进入终态；生产环境建议在创建请求中传入 `callback_url`。
+
+## 任务状态
+
+| `status` | 含义 | 建议动作 |
+| --- | --- | --- |
+| `pending` | 任务正在排队。 | 继续等待后再次轮询。 |
+| `processing` | 提供商正在生成或服务端正在转存产物。 | 继续等待后再次轮询。 |
+| `completed` | 任务完成，产物位于 `data.result`（分轨模型同时返回 `data.tracks`）。 | 读取并持久化音频 URL。 |
+| `failed` | 任务失败，预扣余额已自动退回。 | 检查 `data.error` 与请求日志。 |
+| `cancelled` | 任务已取消。 | 停止轮询。 |
+
+## 多轨分离 `tracks` 标签对齐
+
+对于音轨分离模型（如 `seed-audio-1.5-separation`），完成时 `data` 除扁平的 `result` 数组外还会返回顺序严格对齐的 `tracks` 数组：
+
+```json
+{
+  "task_id": "8d3e42f1-b9c0-4a1e-8e2f-1d3c5b7a9f02",
+  "status": "completed",
+  "result": [
+    "https://s.apipod.ai/audio/stem-1.wav",
+    "https://s.apipod.ai/audio/stem-2.wav",
+    "https://s.apipod.ai/audio/stem-3.wav"
+  ],
+  "tracks": [
+    { "url": "https://s.apipod.ai/audio/stem-1.wav", "layer": "speaker" },
+    { "url": "https://s.apipod.ai/audio/stem-2.wav", "layer": "sfx" },
+    { "url": "https://s.apipod.ai/audio/stem-3.wav", "layer": "bgm" }
+  ],
+  "completed_at": 1786358400,
+  "usage": {
+    "cost": 0.02349
+  }
+}
+```
+
+## 用量与实测时长结算
+
+`status` 为 `completed` 时，`usage.cost` 返回经服务端 `ffprobe` 实测真实输出秒数多退少补结算后的最终美元扣费（多轨分离按所有返回分轨的时长总和计算）。处于非终态或 `failed` 时不返回 `usage`。
