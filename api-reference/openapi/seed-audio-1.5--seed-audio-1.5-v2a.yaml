@@ -3,10 +3,11 @@ info:
   title: Seed Audio 1.5 Video to Audio API
   version: 1.0.0
   description: Seed Audio 1.5 Video to Audio generates frame-synchronized spoken
-    dialogue, foley, room tone, and musical score for public MP4 footage (4 to
-    360 seconds, 480p to 1080p) with optional voice cloning references. Prompts
-    must include quoted spoken dialogue. In APIPod, the public model ID is
-    seed-audio-1.5-v2a, billed transparently at $0.0135 per output second.
+    dialogue, foley, room tone, and musical score for a public MP4 video via
+    video_url (4 to 360 seconds, 480p to 1080p) with optional voice cloning
+    references via audio_urls (1 to 6 clips). Prompts must include quoted spoken
+    dialogue. In APIPod, the public model ID is seed-audio-1.5-v2a, billed
+    transparently at $0.0135 per output second.
 servers:
   - url: https://api.apipod.ai
     description: Production
@@ -15,11 +16,11 @@ paths:
     post:
       summary: Create Audio Generation Task
       description: Seed Audio 1.5 Video to Audio generates frame-synchronized spoken
-        dialogue, foley, room tone, and musical score for public MP4 footage (4
-        to 360 seconds, 480p to 1080p) with optional voice cloning references.
-        Prompts must include quoted spoken dialogue. In APIPod, the public model
-        ID is seed-audio-1.5-v2a, billed transparently at $0.0135 per output
-        second.
+        dialogue, foley, room tone, and musical score for a public MP4 video via
+        video_url (4 to 360 seconds, 480p to 1080p) with optional voice cloning
+        references via audio_urls (1 to 6 clips). Prompts must include quoted
+        spoken dialogue. In APIPod, the public model ID is seed-audio-1.5-v2a,
+        billed transparently at $0.0135 per output second.
       operationId: create-seed-audio-1.5-seed-audio-1.5-v2a
       tags:
         - Seed Audio 1.5 Video to Audio
@@ -55,7 +56,7 @@ paths:
                   maxLength: 10000
                   description: Scoring and dialogue script (1-10000 characters). Must include
                     exact spoken dialogue inside quotation marks.
-                reference_audio_urls:
+                audio_urls:
                   title: Reference Audio URLs
                   type: array
                   maxItems: 6

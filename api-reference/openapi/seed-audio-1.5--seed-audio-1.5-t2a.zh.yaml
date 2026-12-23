@@ -2,9 +2,9 @@ openapi: 3.1.0
 info:
   title: Seed Audio 1.5 文生音频 API
   version: 1.0.0
-  description: Seed Audio 1.5 文生音频可在单次请求中合成最长 6 分钟的多角色引号对白、动作音效、环境底噪与背景配乐，并支持传入
-    1–6 段参考音频进行音色克隆或单张参考图引导（两者互斥）；提示词内必须包含双引号包裹的口播台词。在 APIPod 中，公开模型 ID 为
-    seed-audio-1.5-t2a，按实测输出时长 $0.00225/秒透明计费。
+  description: Seed Audio 1.5 文生音频可在单次请求中合成最长 6 分钟的多角色引号对白、动作音效、环境底噪与背景配乐，支持通过
+    audio_urls 传入 1–6 段参考音频进行音色克隆，或通过 image_urls 传入 1 张场景参考图（两者互斥）；提示词内必须包含双引号包裹的口播台词。在
+    APIPod 中，公开模型 ID 为 seed-audio-1.5-t2a，按实测输出时长 $0.00225/秒透明计费。
 servers:
   - url: https://api.apipod.ai
     description: 生产环境
@@ -12,9 +12,9 @@ paths:
   /v1/audio/generations:
     post:
       summary: 创建异步音频任务
-      description: Seed Audio 1.5 文生音频可在单次请求中合成最长 6 分钟的多角色引号对白、动作音效、环境底噪与背景配乐，并支持传入
-        1–6 段参考音频进行音色克隆或单张参考图引导（两者互斥）；提示词内必须包含双引号包裹的口播台词。在 APIPod 中，公开模型 ID 为
-        seed-audio-1.5-t2a，按实测输出时长 $0.00225/秒透明计费。
+      description: Seed Audio 1.5 文生音频可在单次请求中合成最长 6 分钟的多角色引号对白、动作音效、环境底噪与背景配乐，支持通过
+        audio_urls 传入 1–6 段参考音频进行音色克隆，或通过 image_urls 传入 1 张场景参考图（两者互斥）；提示词内必须包含双引号包裹的口播台词。在
+        APIPod 中，公开模型 ID 为 seed-audio-1.5-t2a，按实测输出时长 $0.00225/秒透明计费。
       operationId: create-seed-audio-1.5-seed-audio-1.5-t2a
       tags:
         - Seed Audio 1.5 文生音频
@@ -42,21 +42,25 @@ paths:
                   minLength: 1
                   maxLength: 10000
                   description: 音频剧本与场景提示词（1–10000 字符），必须包含用双引号包裹的口播台词（不支持纯音乐或纯音效无台词请求）。
-                reference_audio_urls:
+                audio_urls:
                   title: 参考音频 URL 列表
                   type: array
                   maxItems: 6
                   description: 可选的 1 至 6 段公开 MP3/WAV 参考音频 URL（单段 2–30 秒、≤15MB，总时长 ≤180 秒，提示词内用
-                    @audio1..@audio6 引用），与 reference_image_url 互斥。
+                    @audio1..@audio6 引用），与 image_urls 互斥。
                   items:
                     type: string
                     format: uri
                     description: 公开可访问的 MP3 或 WAV 音频 URL。
-                reference_image_url:
-                  title: 参考图片 URL
-                  type: string
-                  format: uri
-                  description: 可选的公开场景参考图片 URL（≤10MB），与 reference_audio_urls 互斥。
+                image_urls:
+                  title: 参考图片 URL 列表
+                  type: array
+                  maxItems: 1
+                  description: 可选的场景参考图片 URL 列表（当前支持 1 张公开图片，≤10MB），与 audio_urls 互斥。
+                  items:
+                    type: string
+                    format: uri
+                    description: 公开可访问的场景参考图片 URL。
                 output_format:
                   title: 输出格式
                   type: string

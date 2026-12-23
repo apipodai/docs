@@ -43,4 +43,4 @@ For stem separation models such as `seed-audio-1.5-separation`, `data` includes 
 
 ## Usage and duration settlement
 
-When `status` is `completed`, `usage.cost` reports the final settled USD charge after APIPod measures actual output duration via `ffprobe` (for multi-stem separation, durations are summed across all returned tracks). Failed tasks release the precharge hold automatically and omit `usage`.
+At submission, APIPod places a precharge hold based on estimated duration (`60s` = `$0.135` default hold for `seed-audio-1.5-t2a`; probed source video duration with a `60s` fallback for `seed-audio-1.5-v2a` and `seed-audio-1.5-dubbing`; probed source audio duration × 3 stems with a `90s` fallback for `seed-audio-1.5-separation`). When `status` is `completed`, `usage.cost` reports the final settled USD charge after APIPod measures actual output duration via `ffprobe` (automatically refunding any excess hold or charging the difference; for multi-stem separation, durations are summed across all returned tracks). Failed tasks release the precharge hold automatically and omit `usage`.

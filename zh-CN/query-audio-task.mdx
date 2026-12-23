@@ -43,4 +43,4 @@ openapi: "api-reference/openapi/query-audio-task.zh.yaml GET /v1/audio/status/{t
 
 ## 用量与实测时长结算
 
-`status` 为 `completed` 时，`usage.cost` 返回经服务端 `ffprobe` 实测真实输出秒数多退少补结算后的最终美元扣费（多轨分离按所有返回分轨的时长总和计算）。处于非终态或 `failed` 时不返回 `usage`。
+任务提交时服务端会先按预估时长进行余额预扣（`seed-audio-1.5-t2a` 默认按 `60s` = `$0.135` 预扣；`seed-audio-1.5-v2a` 与 `seed-audio-1.5-dubbing` 按源视频探测时长预扣、探测失败兜底 `60s`；`seed-audio-1.5-separation` 按源音频探测时长 × 3 轨预扣、探测失败兜底 `90s`）。`status` 为 `completed` 时，`usage.cost` 返回经服务端 `ffprobe` 实测真实输出秒数多退少补结算后的最终美元扣费（多轨分离按所有返回分轨的时长总和计算）。处于非终态或 `failed` 时自动全额退还预扣余额且不返回 `usage`。
