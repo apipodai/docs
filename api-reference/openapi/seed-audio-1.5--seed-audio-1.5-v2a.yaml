@@ -7,7 +7,7 @@ info:
     video_url (4 to 360 seconds, 480p to 1080p) with optional voice cloning
     references via audio_urls (1 to 6 clips). Prompts must include quoted spoken
     dialogue. In APIPod, the public model ID is seed-audio-1.5-v2a, billed
-    transparently at $0.0135 per output second.
+    transparently at $0.015 per output second.
 servers:
   - url: https://api.apipod.ai
     description: Production
@@ -20,7 +20,7 @@ paths:
         video_url (4 to 360 seconds, 480p to 1080p) with optional voice cloning
         references via audio_urls (1 to 6 clips). Prompts must include quoted
         spoken dialogue. In APIPod, the public model ID is seed-audio-1.5-v2a,
-        billed transparently at $0.0135 per output second.
+        billed transparently at $0.015 per output second.
       operationId: create-seed-audio-1.5-seed-audio-1.5-v2a
       tags:
         - Seed Audio 1.5 Video to Audio

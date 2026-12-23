@@ -3,7 +3,7 @@
   "info": {
     "title": "Seed Audio 1.5 Video Dubbing API",
     "version": "1.0.0",
-    "description": "Seed Audio 1.5 Video Dubbing localizes spoken video dialogue across 30 target languages while preserving original vocal timbre, lip cadence, sound effects, and background music. Requests accept only video_url, target_language, and optional output_format/callback_url (prompt, audio_urls, image_urls, and audio_url must be omitted). In APIPod, the public model ID is seed-audio-1.5-dubbing, billed transparently at $0.009 per output second."
+    "description": "Seed Audio 1.5 Video Dubbing localizes spoken video dialogue across 30 target languages while preserving original vocal timbre, lip cadence, sound effects, and background music. Requests accept only video_url, target_language, and optional output_format/callback_url (prompt, audio_urls, image_urls, and audio_url must be omitted). In APIPod, the public model ID is seed-audio-1.5-dubbing, billed transparently at $0.01 per output second."
   },
   "servers": [
     {
@@ -15,7 +15,7 @@
     "/v1/audio/generations": {
       "post": {
         "summary": "Create Audio Generation Task",
-        "description": "Seed Audio 1.5 Video Dubbing localizes spoken video dialogue across 30 target languages while preserving original vocal timbre, lip cadence, sound effects, and background music. Requests accept only video_url, target_language, and optional output_format/callback_url (prompt, audio_urls, image_urls, and audio_url must be omitted). In APIPod, the public model ID is seed-audio-1.5-dubbing, billed transparently at $0.009 per output second.",
+        "description": "Seed Audio 1.5 Video Dubbing localizes spoken video dialogue across 30 target languages while preserving original vocal timbre, lip cadence, sound effects, and background music. Requests accept only video_url, target_language, and optional output_format/callback_url (prompt, audio_urls, image_urls, and audio_url must be omitted). In APIPod, the public model ID is seed-audio-1.5-dubbing, billed transparently at $0.01 per output second.",
         "operationId": "create-seed-audio-1.5-seed-audio-1.5-dubbing",
         "tags": [
           "Seed Audio 1.5 Video Dubbing"

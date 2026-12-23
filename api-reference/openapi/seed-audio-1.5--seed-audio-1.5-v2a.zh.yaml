@@ -5,7 +5,7 @@ info:
   description: Seed Audio 1.5 视频配声通过 video_url 为 4–360 秒公开 MP4
     视频（480p–1080p）合成画面同步的对白、拟音、环境声与配乐，并支持通过 audio_urls 传入 1–6
     段参考音频克隆音色；提示词必须包含双引号包裹的口播台词。在 APIPod 中，公开模型 ID 为 seed-audio-1.5-v2a，按实测输出时长
-    $0.0135/秒透明计费。
+    $0.015/秒透明计费。
 servers:
   - url: https://api.apipod.ai
     description: 生产环境
@@ -16,7 +16,7 @@ paths:
       description: Seed Audio 1.5 视频配声通过 video_url 为 4–360 秒公开 MP4
         视频（480p–1080p）合成画面同步的对白、拟音、环境声与配乐，并支持通过 audio_urls 传入 1–6
         段参考音频克隆音色；提示词必须包含双引号包裹的口播台词。在 APIPod 中，公开模型 ID 为
-        seed-audio-1.5-v2a，按实测输出时长 $0.0135/秒透明计费。
+        seed-audio-1.5-v2a，按实测输出时长 $0.015/秒透明计费。
       operationId: create-seed-audio-1.5-seed-audio-1.5-v2a
       tags:
         - Seed Audio 1.5 视频配声

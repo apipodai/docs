@@ -5,7 +5,7 @@ info:
   description: Seed Audio 1.5 音轨分离可将 2–360 秒的 MP3 或 WAV
     混合音频分离为纯净人声（speaker）、场景音效（sfx）与背景配乐（bgm）分轨，在状态查询与回调中同时返回 result 数组与按顺序对齐的
     tracks[{url, layer}]。在 APIPod 中，公开模型 ID 为
-    seed-audio-1.5-separation，按所有返回输出分轨的实测秒数总和 × $0.00075/秒透明计费。
+    seed-audio-1.5-separation，按所有返回输出分轨的实测秒数总和 × $0.0008/秒透明计费。
 servers:
   - url: https://api.apipod.ai
     description: 生产环境
@@ -16,7 +16,7 @@ paths:
       description: Seed Audio 1.5 音轨分离可将 2–360 秒的 MP3 或 WAV
         混合音频分离为纯净人声（speaker）、场景音效（sfx）与背景配乐（bgm）分轨，在状态查询与回调中同时返回 result
         数组与按顺序对齐的 tracks[{url, layer}]。在 APIPod 中，公开模型 ID 为
-        seed-audio-1.5-separation，按所有返回输出分轨的实测秒数总和 × $0.00075/秒透明计费。
+        seed-audio-1.5-separation，按所有返回输出分轨的实测秒数总和 × $0.0008/秒透明计费。
       operationId: create-seed-audio-1.5-seed-audio-1.5-separation
       tags:
         - Seed Audio 1.5 音轨分离

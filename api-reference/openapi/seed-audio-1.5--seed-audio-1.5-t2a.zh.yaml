@@ -4,7 +4,7 @@ info:
   version: 1.0.0
   description: Seed Audio 1.5 文生音频可在单次请求中合成最长 6 分钟的多角色引号对白、动作音效、环境底噪与背景配乐，支持通过
     audio_urls 传入 1–6 段参考音频进行音色克隆，或通过 image_urls 传入 1 张场景参考图（两者互斥）；提示词内必须包含双引号包裹的口播台词。在
-    APIPod 中，公开模型 ID 为 seed-audio-1.5-t2a，按实测输出时长 $0.00225/秒透明计费。
+    APIPod 中，公开模型 ID 为 seed-audio-1.5-t2a，按实测输出时长 $0.0025/秒透明计费。
 servers:
   - url: https://api.apipod.ai
     description: 生产环境
@@ -14,7 +14,7 @@ paths:
       summary: 创建异步音频任务
       description: Seed Audio 1.5 文生音频可在单次请求中合成最长 6 分钟的多角色引号对白、动作音效、环境底噪与背景配乐，支持通过
         audio_urls 传入 1–6 段参考音频进行音色克隆，或通过 image_urls 传入 1 张场景参考图（两者互斥）；提示词内必须包含双引号包裹的口播台词。在
-        APIPod 中，公开模型 ID 为 seed-audio-1.5-t2a，按实测输出时长 $0.00225/秒透明计费。
+        APIPod 中，公开模型 ID 为 seed-audio-1.5-t2a，按实测输出时长 $0.0025/秒透明计费。
       operationId: create-seed-audio-1.5-seed-audio-1.5-t2a
       tags:
         - Seed Audio 1.5 文生音频

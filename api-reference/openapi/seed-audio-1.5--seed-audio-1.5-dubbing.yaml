@@ -7,7 +7,7 @@ info:
     sound effects, and background music. Requests accept only video_url,
     target_language, and optional output_format/callback_url (prompt,
     audio_urls, image_urls, and audio_url must be omitted). In APIPod, the
-    public model ID is seed-audio-1.5-dubbing, billed transparently at $0.009
+    public model ID is seed-audio-1.5-dubbing, billed transparently at $0.01
     per output second.
 servers:
   - url: https://api.apipod.ai
@@ -22,7 +22,7 @@ paths:
         target_language, and optional output_format/callback_url (prompt,
         audio_urls, image_urls, and audio_url must be omitted). In APIPod, the
         public model ID is seed-audio-1.5-dubbing, billed transparently at
-        $0.009 per output second.
+        $0.01 per output second.
       operationId: create-seed-audio-1.5-seed-audio-1.5-dubbing
       tags:
         - Seed Audio 1.5 Video Dubbing

@@ -3,7 +3,7 @@
   "info": {
     "title": "Seed Audio 1.5 Audio Separation API",
     "version": "1.0.0",
-    "description": "Seed Audio 1.5 Audio Separation isolates mixed MP3 or WAV audio (2 to 360 seconds) into clean dialogue (speaker), sound effect (sfx), and music (bgm) stems, returning both flat result URLs and an aligned tracks array with layer labels. In APIPod, the public model ID is seed-audio-1.5-separation, billed at $0.00075 per second summed across all returned output tracks."
+    "description": "Seed Audio 1.5 Audio Separation isolates mixed MP3 or WAV audio (2 to 360 seconds) into clean dialogue (speaker), sound effect (sfx), and music (bgm) stems, returning both flat result URLs and an aligned tracks array with layer labels. In APIPod, the public model ID is seed-audio-1.5-separation, billed at $0.0008 per second summed across all returned output tracks."
   },
   "servers": [
     {
@@ -15,7 +15,7 @@
     "/v1/audio/generations": {
       "post": {
         "summary": "Create Audio Generation Task",
-        "description": "Seed Audio 1.5 Audio Separation isolates mixed MP3 or WAV audio (2 to 360 seconds) into clean dialogue (speaker), sound effect (sfx), and music (bgm) stems, returning both flat result URLs and an aligned tracks array with layer labels. In APIPod, the public model ID is seed-audio-1.5-separation, billed at $0.00075 per second summed across all returned output tracks.",
+        "description": "Seed Audio 1.5 Audio Separation isolates mixed MP3 or WAV audio (2 to 360 seconds) into clean dialogue (speaker), sound effect (sfx), and music (bgm) stems, returning both flat result URLs and an aligned tracks array with layer labels. In APIPod, the public model ID is seed-audio-1.5-separation, billed at $0.0008 per second summed across all returned output tracks.",
         "operationId": "create-seed-audio-1.5-seed-audio-1.5-separation",
         "tags": [
           "Seed Audio 1.5 Audio Separation"

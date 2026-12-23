@@ -5,7 +5,7 @@ info:
   description: Seed Audio 1.5 视频配音支持将公开 MP4 视频中的人声对白译制为 30
     种目标语言，并保留原说话人音色、节奏、音效与背景配乐；请求仅接受 video_url、target_language 与可选
     output_format/callback_url（禁止携带 prompt、audio_urls、image_urls 或 audio_url）。在 APIPod 中，公开模型 ID 为
-    seed-audio-1.5-dubbing，按实测输出时长 $0.009/秒透明计费。
+    seed-audio-1.5-dubbing，按实测输出时长 $0.01/秒透明计费。
 servers:
   - url: https://api.apipod.ai
     description: 生产环境
@@ -16,7 +16,7 @@ paths:
       description: Seed Audio 1.5 视频配音支持将公开 MP4 视频中的人声对白译制为 30
         种目标语言，并保留原说话人音色、节奏、音效与背景配乐；请求仅接受 video_url、target_language 与可选
         output_format/callback_url（禁止携带 prompt、audio_urls、image_urls 或 audio_url）。在 APIPod 中，公开模型 ID 为
-        seed-audio-1.5-dubbing，按实测输出时长 $0.009/秒透明计费。
+        seed-audio-1.5-dubbing，按实测输出时长 $0.01/秒透明计费。
       operationId: create-seed-audio-1.5-seed-audio-1.5-dubbing
       tags:
         - Seed Audio 1.5 视频配音

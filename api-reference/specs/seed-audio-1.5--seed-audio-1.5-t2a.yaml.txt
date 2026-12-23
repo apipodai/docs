@@ -3,7 +3,7 @@
   "info": {
     "title": "Seed Audio 1.5 Text to Audio API",
     "version": "1.0.0",
-    "description": "Seed Audio 1.5 Text to Audio synthesizes multi-speaker dialogue, sound effects, room ambience, and musical underscore up to 6 minutes in a single pass, with optional voice cloning via audio_urls (1 to 6 reference clips) or 1 scene reference image via image_urls (mutually exclusive). Prompts must include spoken dialogue inside quotation marks. In APIPod, the public model ID is seed-audio-1.5-t2a, billed transparently at $0.00225 per output second."
+    "description": "Seed Audio 1.5 Text to Audio synthesizes multi-speaker dialogue, sound effects, room ambience, and musical underscore up to 6 minutes in a single pass, with optional voice cloning via audio_urls (1 to 6 reference clips) or 1 scene reference image via image_urls (mutually exclusive). Prompts must include spoken dialogue inside quotation marks. In APIPod, the public model ID is seed-audio-1.5-t2a, billed transparently at $0.0025 per output second."
   },
   "servers": [
     {
@@ -15,7 +15,7 @@
     "/v1/audio/generations": {
       "post": {
         "summary": "Create Audio Generation Task",
-        "description": "Seed Audio 1.5 Text to Audio synthesizes multi-speaker dialogue, sound effects, room ambience, and musical underscore up to 6 minutes in a single pass, with optional voice cloning via audio_urls (1 to 6 reference clips) or 1 scene reference image via image_urls (mutually exclusive). Prompts must include spoken dialogue inside quotation marks. In APIPod, the public model ID is seed-audio-1.5-t2a, billed transparently at $0.00225 per output second.",
+        "description": "Seed Audio 1.5 Text to Audio synthesizes multi-speaker dialogue, sound effects, room ambience, and musical underscore up to 6 minutes in a single pass, with optional voice cloning via audio_urls (1 to 6 reference clips) or 1 scene reference image via image_urls (mutually exclusive). Prompts must include spoken dialogue inside quotation marks. In APIPod, the public model ID is seed-audio-1.5-t2a, billed transparently at $0.0025 per output second.",
         "operationId": "create-seed-audio-1.5-seed-audio-1.5-t2a",
         "tags": [
           "Seed Audio 1.5 Text to Audio"

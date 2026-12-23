@@ -145,7 +145,7 @@ paths:
                       layer: bgm
                   completed_at: 1786358400
                   usage:
-                    cost: 0.02349
+                    cost: 0.02506
 components:
   securitySchemes:
     bearerAuth:

@@ -6,7 +6,7 @@ info:
     to 360 seconds) into clean dialogue (speaker), sound effect (sfx), and music
     (bgm) stems, returning both flat result URLs and an aligned tracks array
     with layer labels. In APIPod, the public model ID is
-    seed-audio-1.5-separation, billed at $0.00075 per second summed across all
+    seed-audio-1.5-separation, billed at $0.0008 per second summed across all
     returned output tracks.
 servers:
   - url: https://api.apipod.ai
@@ -19,7 +19,7 @@ paths:
         to 360 seconds) into clean dialogue (speaker), sound effect (sfx), and
         music (bgm) stems, returning both flat result URLs and an aligned tracks
         array with layer labels. In APIPod, the public model ID is
-        seed-audio-1.5-separation, billed at $0.00075 per second summed across
+        seed-audio-1.5-separation, billed at $0.0008 per second summed across
         all returned output tracks.
       operationId: create-seed-audio-1.5-seed-audio-1.5-separation
       tags:

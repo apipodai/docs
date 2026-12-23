@@ -7,7 +7,7 @@ info:
     single pass, with optional voice cloning via audio_urls (1 to 6 reference
     clips) or 1 scene reference image via image_urls (mutually exclusive).
     Prompts must include spoken dialogue inside quotation marks. In APIPod, the
-    public model ID is seed-audio-1.5-t2a, billed transparently at $0.00225 per
+    public model ID is seed-audio-1.5-t2a, billed transparently at $0.0025 per
     output second.
 servers:
   - url: https://api.apipod.ai
@@ -22,7 +22,7 @@ paths:
         reference clips) or 1 scene reference image via image_urls (mutually
         exclusive). Prompts must include spoken dialogue inside quotation marks.
         In APIPod, the public model ID is seed-audio-1.5-t2a, billed
-        transparently at $0.00225 per output second.
+        transparently at $0.0025 per output second.
       operationId: create-seed-audio-1.5-seed-audio-1.5-t2a
       tags:
         - Seed Audio 1.5 Text to Audio
