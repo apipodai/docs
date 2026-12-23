@@ -59,7 +59,7 @@
                     "icon": "wand-sparkles",
                     "pages": [
                       "gpt-image-2/gpt-image-2",
-                      "gpt-image-2/gpt-image-2-lite",
+                      "gpt-image-2/gpt-image-2-saver",
                       "gpt-image-2/gpt-image-2-1k",
                       "gpt-image-2/gpt-image-2-fast"
                     ]
@@ -69,9 +69,9 @@
                     "icon": "wand-sparkles",
                     "pages": [
                       "gpt-image-2.5/gpt-image-2.5-flare",
-                      "gpt-image-2.5/gpt-image-2.5-flare-lite",
+                      "gpt-image-2.5/gpt-image-2.5-flare-saver",
                       "gpt-image-2.5/gpt-image-2.5-sunburst",
-                      "gpt-image-2.5/gpt-image-2.5-sunburst-lite"
+                      "gpt-image-2.5/gpt-image-2.5-sunburst-saver"
                     ]
                   },
                   {
@@ -82,8 +82,8 @@
                       "gpt-image-2.6/gpt-image-2.6-sunburst",
                       "gpt-image-2.6/gpt-image-2.6-flare-hd",
                       "gpt-image-2.6/gpt-image-2.6-sunburst-hd",
-                      "gpt-image-2.6/gpt-image-2.6-flare-lite",
-                      "gpt-image-2.6/gpt-image-2.6-sunburst-lite"
+                      "gpt-image-2.6/gpt-image-2.6-flare-saver",
+                      "gpt-image-2.6/gpt-image-2.6-sunburst-saver"
                     ]
                   },
                   {
@@ -809,7 +809,7 @@
                     "icon": "wand-sparkles",
                     "pages": [
                       "zh-CN/gpt-image-2/gpt-image-2",
-                      "zh-CN/gpt-image-2/gpt-image-2-lite",
+                      "zh-CN/gpt-image-2/gpt-image-2-saver",
                       "zh-CN/gpt-image-2/gpt-image-2-1k",
                       "zh-CN/gpt-image-2/gpt-image-2-fast"
                     ]
@@ -819,9 +819,9 @@
                     "icon": "wand-sparkles",
                     "pages": [
                       "zh-CN/gpt-image-2.5/gpt-image-2.5-flare",
-                      "zh-CN/gpt-image-2.5/gpt-image-2.5-flare-lite",
+                      "zh-CN/gpt-image-2.5/gpt-image-2.5-flare-saver",
                       "zh-CN/gpt-image-2.5/gpt-image-2.5-sunburst",
-                      "zh-CN/gpt-image-2.5/gpt-image-2.5-sunburst-lite"
+                      "zh-CN/gpt-image-2.5/gpt-image-2.5-sunburst-saver"
                     ]
                   },
                   {
@@ -832,8 +832,8 @@
                       "zh-CN/gpt-image-2.6/gpt-image-2.6-sunburst",
                       "zh-CN/gpt-image-2.6/gpt-image-2.6-flare-hd",
                       "zh-CN/gpt-image-2.6/gpt-image-2.6-sunburst-hd",
-                      "zh-CN/gpt-image-2.6/gpt-image-2.6-flare-lite",
-                      "zh-CN/gpt-image-2.6/gpt-image-2.6-sunburst-lite"
+                      "zh-CN/gpt-image-2.6/gpt-image-2.6-flare-saver",
+                      "zh-CN/gpt-image-2.6/gpt-image-2.6-sunburst-saver"
                     ]
                   },
                   {
@@ -2457,12 +2457,12 @@
     },
     {
       "source": "/en/gpt-image-2.5/gpt-image-2.5-flare-lite",
-      "destination": "/gpt-image-2.5/gpt-image-2.5-flare-lite",
+      "destination": "/gpt-image-2.5/gpt-image-2.5-flare-saver",
       "permanent": true
     },
     {
       "source": "/zh/gpt-image-2.5/gpt-image-2.5-flare-lite",
-      "destination": "/zh-CN/gpt-image-2.5/gpt-image-2.5-flare-lite",
+      "destination": "/zh-CN/gpt-image-2.5/gpt-image-2.5-flare-saver",
       "permanent": true
     },
     {
@@ -2477,12 +2477,12 @@
     },
     {
       "source": "/en/gpt-image-2.5/gpt-image-2.5-sunburst-lite",
-      "destination": "/gpt-image-2.5/gpt-image-2.5-sunburst-lite",
+      "destination": "/gpt-image-2.5/gpt-image-2.5-sunburst-saver",
       "permanent": true
     },
     {
       "source": "/zh/gpt-image-2.5/gpt-image-2.5-sunburst-lite",
-      "destination": "/zh-CN/gpt-image-2.5/gpt-image-2.5-sunburst-lite",
+      "destination": "/zh-CN/gpt-image-2.5/gpt-image-2.5-sunburst-saver",
       "permanent": true
     },
     {
@@ -2527,32 +2527,32 @@
     },
     {
       "source": "/en/gpt-image-2.6/gpt-image-2.6-flare-lite",
-      "destination": "/gpt-image-2.6/gpt-image-2.6-flare-lite",
+      "destination": "/gpt-image-2.6/gpt-image-2.6-flare-saver",
       "permanent": true
     },
     {
       "source": "/zh/gpt-image-2.6/gpt-image-2.6-flare-lite",
-      "destination": "/zh-CN/gpt-image-2.6/gpt-image-2.6-flare-lite",
+      "destination": "/zh-CN/gpt-image-2.6/gpt-image-2.6-flare-saver",
       "permanent": true
     },
     {
       "source": "/en/gpt-image-2.6/gpt-image-2.6-sunburst-lite",
-      "destination": "/gpt-image-2.6/gpt-image-2.6-sunburst-lite",
+      "destination": "/gpt-image-2.6/gpt-image-2.6-sunburst-saver",
       "permanent": true
     },
     {
       "source": "/zh/gpt-image-2.6/gpt-image-2.6-sunburst-lite",
-      "destination": "/zh-CN/gpt-image-2.6/gpt-image-2.6-sunburst-lite",
+      "destination": "/zh-CN/gpt-image-2.6/gpt-image-2.6-sunburst-saver",
       "permanent": true
     },
     {
       "source": "/en/gpt-image-2/gpt-image-2-lite",
-      "destination": "/gpt-image-2/gpt-image-2-lite",
+      "destination": "/gpt-image-2/gpt-image-2-saver",
       "permanent": true
     },
     {
       "source": "/zh/gpt-image-2/gpt-image-2-lite",
-      "destination": "/zh-CN/gpt-image-2/gpt-image-2-lite",
+      "destination": "/zh-CN/gpt-image-2/gpt-image-2-saver",
       "permanent": true
     },
     {
@@ -5337,7 +5337,7 @@
     },
     {
       "source": "/16724960d0",
-      "destination": "/gpt-image-2/gpt-image-2-lite",
+      "destination": "/gpt-image-2/gpt-image-2-saver",
       "permanent": true
     },
     {
@@ -6140,6 +6140,46 @@
       "source": "/zh/seedance/2-0-mini-saver-reference-to-video",
       "destination": "/zh-CN/seedance/2-0-mini-saver-reference-to-video",
       "permanent": true
+    },
+    {
+      "source": "/gpt-image-2/gpt-image-2-lite",
+      "destination": "/gpt-image-2/gpt-image-2-saver"
+    },
+    {
+      "source": "/zh-CN/gpt-image-2/gpt-image-2-lite",
+      "destination": "/zh-CN/gpt-image-2/gpt-image-2-saver"
+    },
+    {
+      "source": "/gpt-image-2.5/gpt-image-2.5-flare-lite",
+      "destination": "/gpt-image-2.5/gpt-image-2.5-flare-saver"
+    },
+    {
+      "source": "/zh-CN/gpt-image-2.5/gpt-image-2.5-flare-lite",
+      "destination": "/zh-CN/gpt-image-2.5/gpt-image-2.5-flare-saver"
+    },
+    {
+      "source": "/gpt-image-2.5/gpt-image-2.5-sunburst-lite",
+      "destination": "/gpt-image-2.5/gpt-image-2.5-sunburst-saver"
+    },
+    {
+      "source": "/zh-CN/gpt-image-2.5/gpt-image-2.5-sunburst-lite",
+      "destination": "/zh-CN/gpt-image-2.5/gpt-image-2.5-sunburst-saver"
+    },
+    {
+      "source": "/gpt-image-2.6/gpt-image-2.6-flare-lite",
+      "destination": "/gpt-image-2.6/gpt-image-2.6-flare-saver"
+    },
+    {
+      "source": "/zh-CN/gpt-image-2.6/gpt-image-2.6-flare-lite",
+      "destination": "/zh-CN/gpt-image-2.6/gpt-image-2.6-flare-saver"
+    },
+    {
+      "source": "/gpt-image-2.6/gpt-image-2.6-sunburst-lite",
+      "destination": "/gpt-image-2.6/gpt-image-2.6-sunburst-saver"
+    },
+    {
+      "source": "/zh-CN/gpt-image-2.6/gpt-image-2.6-sunburst-lite",
+      "destination": "/zh-CN/gpt-image-2.6/gpt-image-2.6-sunburst-saver"
     }
   ],
   "footer": {

@@ -133,7 +133,7 @@
           "model",
           "prompt"
         ],
-        "title": "GPT Image 2.5 Sunburst Lite",
+        "title": "GPT Image 2.5 Sunburst Saver",
         "type": "object",
         "x-apipod-order-properties": [
           "model",
@@ -285,11 +285,11 @@
   },
   "info": {
     "description": "",
-    "title": "GPT Image 2.5 Sunburst Lite",
+    "title": "GPT Image 2.5 Sunburst Saver",
     "version": "1.0.0",
     "x-apipod-metadata": {
       "category": "",
-      "modelId": "gpt-image-2.5-sunburst-lite",
+      "modelId": "gpt-image-2.5-sunburst-saver",
       "modelType": "image",
       "provider": "openai"
     }
@@ -424,7 +424,7 @@
             "apiKeyAuth": []
           }
         ],
-        "summary": "GPT Image 2.5 Sunburst Lite Task Status",
+        "summary": "GPT Image 2.5 Sunburst Saver Task Status",
         "x-apipod-mode": "async-status"
       }
     }

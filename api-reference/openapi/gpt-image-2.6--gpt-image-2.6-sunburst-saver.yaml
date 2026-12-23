@@ -1,25 +1,35 @@
 openapi: 3.1.0
 info:
-  title: GPT Image 2.6 Sunburst Lite API
+  title: GPT Image 2.6 Sunburst Saver API
   version: 1.0.0
-  description: GPT Image 2.6 Sunburst 低价版是 APIPod 基于 Azure、Adobe 等渠道提供的 GPT Image
-    2.6 Sunburst 版本，并非独立的 OpenAI 模型。沿用相同的生成与编辑参数契约，适合对成本敏感的反复打磨类创作。支持
-    PNG、JPEG、WebP 与循环 GIF 输出，不支持 SVG。在 APIPod 中，公开模型 ID 为
-    gpt-image-2.6-sunburst-lite，支持文生图、图片生成与编辑；接受文本、图片输入，并通过异步图片任务返回结果。
+  description: The low-cost version of GPT Image 2.6 Sunburst is the GPT Image 2.6
+    Sunburst version provided by APIPod through channels such as Azure and
+    Adobe, and it is not an independent OpenAI model. It adopts the same
+    generation and editing parameter contract, suitable for cost-sensitive
+    iterative creative refinement. It supports output in PNG, JPEG, WebP and
+    animated GIF formats, but does not support SVG. In APIPod, the public model
+    ID is gpt-image-2.6-sunburst-saver. It supports text-to-image and image
+    generation and editing, accepts text and image inputs, and returns results
+    through asynchronous image tasks.
 servers:
   - url: https://api.apipod.ai
-    description: 生产环境
+    description: Production
 paths:
   /v1/images/generations:
     post:
-      summary: 创建生成任务
-      description: GPT Image 2.6 Sunburst 低价版是 APIPod 基于 Azure、Adobe 等渠道提供的 GPT Image
-        2.6 Sunburst 版本，并非独立的 OpenAI 模型。沿用相同的生成与编辑参数契约，适合对成本敏感的反复打磨类创作。支持
-        PNG、JPEG、WebP 与循环 GIF 输出，不支持 SVG。在 APIPod 中，公开模型 ID 为
-        gpt-image-2.6-sunburst-lite，支持文生图、图片生成与编辑；接受文本、图片输入，并通过异步图片任务返回结果。
-      operationId: create-gpt-image-2.6-gpt-image-2.6-sunburst-lite
+      summary: Create Generation Task
+      description: The low-cost version of GPT Image 2.6 Sunburst is the GPT Image 2.6
+        Sunburst version provided by APIPod through channels such as Azure and
+        Adobe, and it is not an independent OpenAI model. It adopts the same
+        generation and editing parameter contract, suitable for cost-sensitive
+        iterative creative refinement. It supports output in PNG, JPEG, WebP and
+        animated GIF formats, but does not support SVG. In APIPod, the public
+        model ID is gpt-image-2.6-sunburst-saver. It supports text-to-image and
+        image generation and editing, accepts text and image inputs, and returns
+        results through asynchronous image tasks.
+      operationId: create-gpt-image-2.6-gpt-image-2.6-sunburst-saver
       tags:
-        - GPT Image 2.6 Sunburst Lite
+        - GPT Image 2.6 Sunburst Saver
       security:
         - bearerAuth: []
       requestBody:
@@ -30,16 +40,20 @@ paths:
               description: ""
               properties:
                 model:
-                  description: APIPod 公开模型 ID。
+                  description: Public APIPod model ID (legacy alias gpt-image-2.6-sunburst-lite remains supported).
                   title: Model ID
                   type: string
-                  const: gpt-image-2.6-sunburst-lite
+                  const: gpt-image-2.6-sunburst-saver
                 prompt:
-                  description: 生成或编辑指令。 最大字符串长度：20000。 最小字符串长度：1。
+                  description: "Content to generate or modify: subject, scene, composition, style,
+                    lighting, and parts that must remain unchanged. "
+                  maxLength: 20000
+                  minLength: 1
                   title: Prompt
                   type: string
                 image_urls:
-                  description: 可公开访问的源图片或参考图 URL。
+                  description: "Up to 16 publicly accessible HTTP(S) reference image links. After
+                    inputting, it enters edit mode. "
                   enum: []
                   title: Image Urls
                   type: array
@@ -47,7 +61,9 @@ paths:
                     type: string
                 output_format:
                   default: png
-                  description: 输出图片格式。
+                  description: Output format. gif is only available for text-to-image and does not
+                    support output_compression or transparent backgrounds; svg
+                    is not available on GPT Image 2.6 Saver.
                   enum:
                     - png
                     - jpeg
@@ -57,7 +73,8 @@ paths:
                   type: string
                 background:
                   default: auto
-                  description: 背景处理模式。
+                  description: "Background for image generation: transparent requires PNG or WebP
+                    output format."
                   enum:
                     - auto
                     - opaque
@@ -66,7 +83,9 @@ paths:
                   type: string
                 complexity:
                   default: high
-                  description: 独立于图片质量，默认值为 high，不产生额外费用，也不增加图片 token 消耗，主要用于控制生成画面的复杂程度。
+                  description: Independent of image quality, defaults to high, with no additional
+                    fees and no increase in image token consumption. It mainly
+                    controls the complexity of generated images.
                   enum:
                     - low
                     - medium
@@ -75,7 +94,8 @@ paths:
                   type: string
                 quality:
                   default: auto
-                  description: 输出质量或图片分辨率档位。
+                  description: Image generation quality. The higher the quality, the more Tokens
+                    are consumed for output, and the higher the cost.
                   enum:
                     - auto
                     - low
@@ -87,7 +107,7 @@ paths:
                   type: string
                 aspect_ratio:
                   default: auto
-                  description: 输出宽高比。
+                  description: "Aspect ratio of the output image. "
                   enum:
                     - auto
                     - 1:1
@@ -109,7 +129,9 @@ paths:
                   type: string
                 resolution:
                   default: 1K
-                  description: 输出分辨率档位。
+                  description: The resolution of the generated image works together with the
+                    output aspect ratio. This field is ignored when exact pixel
+                    values are passed using size.
                   enum:
                     - 1K
                     - 2K
@@ -119,26 +141,29 @@ paths:
                 frame_count:
                   default: 9
                   description: Number of frames. auto value is 9,this parameter is supported only
-                    when the output format is GIF. 最小值：2。 最大值：64。
+                    when the output format is GIF.
+                  maximum: 64
+                  minimum: 2
                   title: Frame Count
                   type: integer
                 frame_duration_ms:
                   default: 200
-                  description: >-
+                  description: >
                     Duration of each frame in milliseconds. default is 200ms,
                     you can also pass any integer from 20 to 2000; values are
                     rounded to a multiple of 10 ms. This parameter is supported
                     only when the output format is GIF.
-                     最小值：20。 最大值：2000。
+                  maximum: 2000
+                  minimum: 20
                   title: Frame Duration Ms
                   type: integer
               required:
                 - model
                 - prompt
-              title: GPT Image 2.6 Flare Lite
+              title: GPT Image 2.6 Flare Saver
               type: object
             example:
-              model: gpt-image-2.6-sunburst-lite
+              model: gpt-image-2.6-sunburst-saver
               prompt: A premium product photograph on a dark studio set, precise typography,
                 soft rim lighting, highly detailed.
               quality: auto
@@ -146,7 +171,7 @@ paths:
               resolution: 1K
       responses:
         "200":
-          description: 任务已受理
+          description: Task accepted
           content:
             application/json:
               schema:
@@ -158,14 +183,14 @@ paths:
                   message: success
                 properties:
                   code:
-                    description: HTTP 状态码。
+                    description: ""
                     example: 200
                     type: integer
                   data:
-                    description: 响应数据。
+                    description: Data content for task submission
                     properties:
                       task_id:
-                        description: 用于查询任务状态的 APIPod 任务 ID。
+                        description: generatation task id
                         example: ea481e2e-4900-4f68-bf6b-f32416ff10b3
                         type: string
                     required:
@@ -173,7 +198,7 @@ paths:
                     title: Task Submit Data
                     type: object
                   message:
-                    description: 响应消息。
+                    description: ""
                     example: success
                     type: string
                 required:
@@ -195,7 +220,7 @@ paths:
               -H "Authorization: Bearer $APIPOD_API_KEY" \
               -H "Content-Type: application/json" \
               -d '{
-              "model": "gpt-image-2.6-sunburst-lite",
+              "model": "gpt-image-2.6-sunburst-saver",
               "prompt": "A premium product photograph on a dark studio set, precise typography, soft rim lighting, highly detailed.",
               "quality": "auto",
               "aspect_ratio": "auto",
@@ -210,7 +235,7 @@ paths:
 
 
             payload = {
-              "model": "gpt-image-2.6-sunburst-lite",
+              "model": "gpt-image-2.6-sunburst-saver",
               "prompt": "A premium product photograph on a dark studio set, precise typography, soft rim lighting, highly detailed.",
               "quality": "auto",
               "aspect_ratio": "auto",
@@ -249,7 +274,7 @@ paths:
             func main() {
                 payload := map[string]any{}
                 if err := json.Unmarshal([]byte(`{
-              "model": "gpt-image-2.6-sunburst-lite",
+              "model": "gpt-image-2.6-sunburst-saver",
               "prompt": "A premium product photograph on a dark studio set, precise typography, soft rim lighting, highly detailed.",
               "quality": "auto",
               "aspect_ratio": "auto",
@@ -290,7 +315,7 @@ paths:
 
             async fn main() -> Result<(), Box<dyn std::error::Error>> {
                 let payload = json!({
-              "model": "gpt-image-2.6-sunburst-lite",
+              "model": "gpt-image-2.6-sunburst-saver",
               "prompt": "A premium product photograph on a dark studio set, precise typography, soft rim lighting, highly detailed.",
               "quality": "auto",
               "aspect_ratio": "auto",
@@ -319,7 +344,7 @@ paths:
               },
               body: JSON.stringify(
               {
-                "model": "gpt-image-2.6-sunburst-lite",
+                "model": "gpt-image-2.6-sunburst-saver",
                 "prompt": "A premium product photograph on a dark studio set, precise typography, soft rim lighting, highly detailed.",
                 "quality": "auto",
                 "aspect_ratio": "auto",
@@ -341,4 +366,4 @@ components:
       type: http
       scheme: bearer
       bearerFormat: APIPod API key
-      description: 在 Authorization 请求头中使用 Bearer APIPod_API_KEY。
+      description: Use your APIPod API key as a Bearer token in the Authorization header.

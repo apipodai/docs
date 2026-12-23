@@ -1,31 +1,23 @@
 openapi: 3.1.0
 info:
-  title: GPT Image 2.5 Flare Lite API
+  title: GPT Image 2 Saver API
   version: 1.0.0
-  description: GPT Image 2.5 Flare Lite is APIPod's cost-oriented routing variant
-    for GPT Image 2.5 Flare rather than a separate OpenAI model. It uses the
-    shared generation and editing contract with lower-cost configured channels,
-    suited to high-volume batch generation on a budget. In APIPod, the public
-    model ID is gpt-image-2.5-flare-lite. It supports text-to-image and image
-    generation and editing, accepts text and image inputs, and returns results
-    through asynchronous image tasks.
+  description: GPT Image 2 Saver 是 APIPod 面向低成本通道提供的 GPT Image 2 路由版本，并非独立的 OpenAI
+    模型；它沿用统一的图片生成与编辑契约。在 APIPod 中，公开模型 ID 为
+    gpt-image-2-saver，支持文生图、图片生成与编辑；接受文本、图片输入，并通过异步图片任务返回结果。
 servers:
   - url: https://api.apipod.ai
-    description: Production
+    description: 生产环境
 paths:
   /v1/images/generations:
     post:
-      summary: Create Generation Task
-      description: GPT Image 2.5 Flare Lite is APIPod's cost-oriented routing variant
-        for GPT Image 2.5 Flare rather than a separate OpenAI model. It uses the
-        shared generation and editing contract with lower-cost configured
-        channels, suited to high-volume batch generation on a budget. In APIPod,
-        the public model ID is gpt-image-2.5-flare-lite. It supports
-        text-to-image and image generation and editing, accepts text and image
-        inputs, and returns results through asynchronous image tasks.
-      operationId: create-gpt-image-2.5-gpt-image-2.5-flare-lite
+      summary: 创建生成任务
+      description: GPT Image 2 Saver 是 APIPod 面向低成本通道提供的 GPT Image 2 路由版本，并非独立的 OpenAI
+        模型；它沿用统一的图片生成与编辑契约。在 APIPod 中，公开模型 ID 为
+        gpt-image-2-saver，支持文生图、图片生成与编辑；接受文本、图片输入，并通过异步图片任务返回结果。
+      operationId: create-gpt-image-2-gpt-image-2-saver
       tags:
-        - GPT Image 2.5 Flare Lite
+        - GPT Image 2 Saver
       security:
         - bearerAuth: []
       requestBody:
@@ -36,54 +28,34 @@ paths:
               description: ""
               properties:
                 model:
-                  description: Public APIPod model ID.
+                  description: APIPod 公开模型 ID（兼容旧模型 ID：gpt-image-2-lite）。
                   title: Model ID
                   type: string
-                  const: gpt-image-2.5-flare-lite
+                  const: gpt-image-2-saver
                 prompt:
-                  description: Used to describe the generated images.
+                  description: 生成或编辑指令。 最大字符串长度：32000。 最小字符串长度：null。
                   enum: []
-                  maxLength: 32000
-                  minLength: null
                   title: Prompt
                   type: string
                 image_urls:
-                  description: ""
+                  description: 参考图片。
                   enum: []
                   title: Image Urls
                   type: array
                   items:
                     type: string
-                background:
-                  default: auto
-                  description: Background mode of the generated image. transparent renders an
-                    alpha-channel PNG and requires quality to be medium or high.
+                resolution:
+                  default: 1K
+                  description: 输出分辨率档位。 最大字符串长度：null。 最小字符串长度：null。
                   enum:
-                    - auto
-                    - opaque
-                    - transparent
-                  maxLength: null
-                  minLength: null
-                  title: Background
-                  type: string
-                quality:
-                  default: auto
-                  description: Output quality tier. xhigh and max are GPT Image 2.5-only tiers.
-                    Must be at least medium when background is transparent.
-                  enum:
-                    - auto
-                    - low
-                    - medium
-                    - high
-                    - xhigh
-                    - max
-                  maxLength: null
-                  minLength: null
-                  title: Quality
+                    - 1K
+                    - 2K
+                    - 4K
+                  title: Resolution
                   type: string
                 aspect_ratio:
                   default: auto
-                  description: This parameter defines the aspect ratio of the image.
+                  description: 输出宽高比。 最大字符串长度：null。 最小字符串长度：null。
                   enum:
                     - auto
                     - 1:1
@@ -96,36 +68,22 @@ paths:
                     - 9:16
                     - 16:9
                     - 21:9
-                  maxLength: null
-                  minLength: null
                   title: Aspect Ratio
-                  type: string
-                resolution:
-                  default: 1K
-                  description: The resolution of the generated images.
-                  enum:
-                    - 1K
-                    - 2K
-                    - 4K
-                  maxLength: null
-                  minLength: null
-                  title: Resolution
                   type: string
               required:
                 - model
                 - prompt
-              title: GPT Image 2.5 Flare Lite
+              title: GPT Image 2 Saver
               type: object
             example:
-              model: gpt-image-2.5-flare-lite
+              model: gpt-image-2-saver
               prompt: A premium product photograph on a dark studio set, precise typography,
                 soft rim lighting, highly detailed.
-              quality: auto
-              aspect_ratio: auto
               resolution: 1K
+              aspect_ratio: auto
       responses:
         "200":
-          description: Task accepted
+          description: 任务已受理
           content:
             application/json:
               schema:
@@ -137,14 +95,14 @@ paths:
                   message: success
                 properties:
                   code:
-                    description: ""
+                    description: HTTP 状态码。
                     example: 200
                     type: integer
                   data:
-                    description: Data content for task submission
+                    description: 响应数据。
                     properties:
                       task_id:
-                        description: generatation task id
+                        description: 用于查询任务状态的 APIPod 任务 ID。
                         example: ea481e2e-4900-4f68-bf6b-f32416ff10b3
                         type: string
                     required:
@@ -152,7 +110,7 @@ paths:
                     title: Task Submit Data
                     type: object
                   message:
-                    description: ""
+                    description: 响应消息。
                     example: success
                     type: string
                 required:
@@ -174,11 +132,10 @@ paths:
               -H "Authorization: Bearer $APIPOD_API_KEY" \
               -H "Content-Type: application/json" \
               -d '{
-              "model": "gpt-image-2.5-flare-lite",
+              "model": "gpt-image-2-saver",
               "prompt": "A premium product photograph on a dark studio set, precise typography, soft rim lighting, highly detailed.",
-              "quality": "auto",
-              "aspect_ratio": "auto",
-              "resolution": "1K"
+              "resolution": "1K",
+              "aspect_ratio": "auto"
             }'
         - lang: Python
           label: Python
@@ -189,11 +146,10 @@ paths:
 
 
             payload = {
-              "model": "gpt-image-2.5-flare-lite",
+              "model": "gpt-image-2-saver",
               "prompt": "A premium product photograph on a dark studio set, precise typography, soft rim lighting, highly detailed.",
-              "quality": "auto",
-              "aspect_ratio": "auto",
-              "resolution": "1K"
+              "resolution": "1K",
+              "aspect_ratio": "auto"
             }
 
 
@@ -228,11 +184,10 @@ paths:
             func main() {
                 payload := map[string]any{}
                 if err := json.Unmarshal([]byte(`{
-              "model": "gpt-image-2.5-flare-lite",
+              "model": "gpt-image-2-saver",
               "prompt": "A premium product photograph on a dark studio set, precise typography, soft rim lighting, highly detailed.",
-              "quality": "auto",
-              "aspect_ratio": "auto",
-              "resolution": "1K"
+              "resolution": "1K",
+              "aspect_ratio": "auto"
             }`), &payload); err != nil {
                     panic(err)
                 }
@@ -269,11 +224,10 @@ paths:
 
             async fn main() -> Result<(), Box<dyn std::error::Error>> {
                 let payload = json!({
-              "model": "gpt-image-2.5-flare-lite",
+              "model": "gpt-image-2-saver",
               "prompt": "A premium product photograph on a dark studio set, precise typography, soft rim lighting, highly detailed.",
-              "quality": "auto",
-              "aspect_ratio": "auto",
-              "resolution": "1K"
+              "resolution": "1K",
+              "aspect_ratio": "auto"
             });
                 let response = Client::new()
                     .post("https://api.apipod.ai/v1/images/generations")
@@ -298,11 +252,10 @@ paths:
               },
               body: JSON.stringify(
               {
-                "model": "gpt-image-2.5-flare-lite",
+                "model": "gpt-image-2-saver",
                 "prompt": "A premium product photograph on a dark studio set, precise typography, soft rim lighting, highly detailed.",
-                "quality": "auto",
-                "aspect_ratio": "auto",
-                "resolution": "1K"
+                "resolution": "1K",
+                "aspect_ratio": "auto"
               }
               ),
             });
@@ -320,4 +273,4 @@ components:
       type: http
       scheme: bearer
       bearerFormat: APIPod API key
-      description: Use your APIPod API key as a Bearer token in the Authorization header.
+      description: 在 Authorization 请求头中使用 Bearer APIPod_API_KEY。

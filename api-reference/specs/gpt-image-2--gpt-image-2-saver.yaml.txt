@@ -6,107 +6,49 @@
         "properties": {
           "aspect_ratio": {
             "default": "auto",
-            "description": "Aspect ratio of the output image. ",
+            "description": "",
             "enum": [
               "auto",
               "1:1",
-              "1:2",
-              "1:3",
-              "2:1",
               "2:3",
-              "3:1",
               "3:2",
               "3:4",
               "4:3",
               "4:5",
               "5:4",
-              "16:9",
               "9:16",
-              "21:9",
-              "9:21"
+              "16:9",
+              "21:9"
             ],
+            "maxLength": null,
+            "minLength": null,
             "title": "Aspect Ratio",
             "type": "string",
             "x-apipod-ui": {
-              "component": "select"
-            }
-          },
-          "background": {
-            "default": "auto",
-            "description": "Background for image generation: transparent requires PNG or WebP output format.",
-            "enum": [
-              "auto",
-              "opaque",
-              "transparent"
-            ],
-            "title": "Background",
-            "type": "string",
-            "x-apipod-logic": [
-              {
-                "action": "disableOption",
-                "neq": "png",
-                "targetOption": "transparent",
-                "when": "output_format"
+              "component": "button-group",
+              "labels": {
+                "1": "[object Object]",
+                "2": "[object Object]",
+                "3": "[object Object]",
+                "4": "[object Object]",
+                "5": "[object Object]",
+                "9": "[object Object]",
+                "16": "[object Object]",
+                "21": "[object Object]",
+                "16:": "[object Object]",
+                "1:": "[object Object]",
+                "21:": "[object Object]",
+                "2:": "[object Object]",
+                "3:": "[object Object]",
+                "4:": "[object Object]",
+                "5:": "[object Object]",
+                "9:": "[object Object]",
+                "9:1": "[object Object]"
               }
-            ],
-            "x-apipod-ui": {
-              "component": "button-group"
-            }
-          },
-          "complexity": {
-            "default": "high",
-            "description": "Independent of image quality, defaults to high, with no additional fees and no increase in image token consumption. It mainly controls the complexity of generated images.",
-            "enum": [
-              "low",
-              "medium",
-              "high"
-            ],
-            "title": "Complexity",
-            "type": "string",
-            "x-apipod-ui": {
-              "component": "button-group"
-            }
-          },
-          "frame_count": {
-            "default": 9,
-            "description": "Number of frames. auto value is 9,this parameter is supported only when the output format is GIF.",
-            "maximum": 64,
-            "minimum": 2,
-            "title": "Frame Count",
-            "type": "integer",
-            "x-apipod-logic": [
-              {
-                "action": "hide",
-                "neq": "gif",
-                "targetOption": "",
-                "when": "output_format"
-              }
-            ],
-            "x-apipod-ui": {
-              "component": "number-input"
-            }
-          },
-          "frame_duration_ms": {
-            "default": 200,
-            "description": "Duration of each frame in milliseconds. default is 200ms, you can also pass any integer from 20 to 2000; values are rounded to a multiple of 10 ms. This parameter is supported only when the output format is GIF.\n",
-            "maximum": 2000,
-            "minimum": 20,
-            "title": "Frame Duration Ms",
-            "type": "integer",
-            "x-apipod-logic": [
-              {
-                "action": "hide",
-                "neq": "gif",
-                "targetOption": "",
-                "when": "output_format"
-              }
-            ],
-            "x-apipod-ui": {
-              "component": "number-input"
             }
           },
           "image_urls": {
-            "description": "Up to 16 publicly accessible HTTP(S) reference image links. After inputting, it enters edit mode. ",
+            "description": "Reference images.",
             "enum": [],
             "title": "Image Urls",
             "type": "array",
@@ -124,57 +66,28 @@
               "value": "{modelId}"
             }
           },
-          "output_format": {
-            "default": "png",
-            "description": "Output format. gif is only available for text-to-image and does not support output_compression or transparent backgrounds; svg is not available on GPT Image 2.6 Lite.",
-            "enum": [
-              "png",
-              "jpeg",
-              "webp",
-              "gif"
-            ],
-            "title": "Output Format",
-            "type": "string",
-            "x-apipod-ui": {
-              "component": "button-group"
-            }
-          },
           "prompt": {
-            "default": "",
-            "description": "Content to generate or modify: subject, scene, composition, style, lighting, and parts that must remain unchanged. ",
-            "maxLength": 20000,
-            "minLength": 1,
+            "default": "充满活力的特写编辑肖像，模特眼神犀利，头戴雕塑感帽子(有一个 APIPod.ai 的 LOGO 在帽子上)，色彩拼接丰富，眼部焦点锐利，景深较浅，具有Vogue杂志封面的美学风格，采用中画幅拍摄，工作室灯光效果强烈。",
+            "description": "A text description of the desired image(s).",
+            "enum": [],
+            "maxLength": 32000,
+            "minLength": null,
             "title": "Prompt",
             "type": "string",
             "x-apipod-ui": {
               "component": "textarea"
             }
           },
-          "quality": {
-            "default": "auto",
-            "description": "Image generation quality. The higher the quality, the more Tokens are consumed for output, and the higher the cost.",
-            "enum": [
-              "auto",
-              "low",
-              "medium",
-              "high",
-              "xhigh",
-              "max"
-            ],
-            "title": "Quality",
-            "type": "string",
-            "x-apipod-ui": {
-              "component": "button-group"
-            }
-          },
           "resolution": {
             "default": "1K",
-            "description": "The resolution of the generated image works together with the output aspect ratio. This field is ignored when exact pixel values are passed using size.",
+            "description": "The resolution of the generated images.",
             "enum": [
               "1K",
               "2K",
               "4K"
             ],
+            "maxLength": null,
+            "minLength": null,
             "title": "Resolution",
             "type": "string",
             "x-apipod-ui": {
@@ -186,66 +99,22 @@
           "model",
           "prompt"
         ],
-        "title": "GPT Image 2.6 Flare Lite",
+        "title": "GPT Image 2 Saver",
         "type": "object",
-        "x-apipod-examples": [
-          {
-            "id": "ex_c917e283",
-            "name": "Straight-on editorial architectural photo at blue hour of a quie",
-            "output": {
-              "media": [
-                "https://s.apipod.ai/images/2026/11/06/4dbd510a-b353-4ab3-9a80-54e27885ec10.png"
-              ]
-            },
-            "values": {
-              "aspect_ratio": "16:9",
-              "background": "auto",
-              "complexity": "high",
-              "output_format": "png",
-              "prompt": "Editorial architectural photograph of a contemporary neighborhood storefront at blue hour, glowing warmly against the dusk. Above the entrance, a warm-white neon sign in flowing hand-bent cursive reads exactly \"APIPod.ai\", the only text in the scene. Large windows reveal a cozy, lived-in interior: wood shelves styled with books and ceramics, lush trailing plants, and soft pendant lighting. Potted plants and a bicycle rest by the entrance, and golden light spills across the wet pavement in gentle reflections. Straight-on composition, realistic materials, quiet street with no people.",
-              "quality": "auto",
-              "resolution": "1K"
-            }
-          },
-          {
-            "id": "ex_26392f5a",
-            "name": "animate butterfly",
-            "output": {
-              "media": [
-                "https://s.apipod.ai/images/2026/11/10/30f30e76-ad45-45a2-a885-555a6317afa2.gif"
-              ]
-            },
-            "values": {
-              "aspect_ratio": "16:9",
-              "background": "auto",
-              "complexity": "high",
-              "frame_count": 9,
-              "frame_duration_ms": 180,
-              "image_urls": [],
-              "output_format": "gif",
-              "prompt": "A yellow swallowtail butterfly on a pink cosmos flower slowly opens and closes its wings",
-              "quality": "max",
-              "resolution": "1K"
-            }
-          }
-        ],
         "x-apipod-order-properties": [
           "model",
           "prompt",
           "image_urls",
-          "output_format",
-          "background",
-          "complexity",
-          "quality",
-          "aspect_ratio",
           "resolution",
-          "frame_count",
-          "frame_duration_ms"
+          "aspect_ratio"
         ]
       },
       "Output": {
         "x-apipod-display": {
           "component": "image",
+          "previewMedia": [
+            "https://s.apipod.ai/images/2026/07/28/d839d675-9e1e-4370-96ae-55f695b91d7f.png"
+          ],
           "streaming": false
         }
       },
@@ -380,11 +249,11 @@
   },
   "info": {
     "description": "",
-    "title": "GPT Image 2.6 Flare Lite",
+    "title": "GPT Image 2 Saver",
     "version": "1.0.0",
     "x-apipod-metadata": {
       "category": "",
-      "modelId": "gpt-image-2.6-flare-lite",
+      "modelId": "gpt-image-2-saver",
       "modelType": "image",
       "provider": "openai"
     }
@@ -519,7 +388,7 @@
             "apiKeyAuth": []
           }
         ],
-        "summary": "GPT Image 2.6 Flare Lite Task Status",
+        "summary": "GPT Image 2 Saver Task Status",
         "x-apipod-mode": "async-status"
       }
     }

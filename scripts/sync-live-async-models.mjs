@@ -259,9 +259,9 @@ const descriptionOverrides = {
     en: "GPT Image 2 Fast is APIPod's latency-oriented routing variant for GPT Image 2 rather than a separate OpenAI model. It keeps the shared generation and editing request shape while favoring faster configured channels.",
     zh: "GPT Image 2 Fast 是 APIPod 面向低延迟通道提供的 GPT Image 2 路由版本，并非独立的 OpenAI 模型；它沿用统一的图片生成与编辑请求结构。",
   },
-  "gpt-image-2-lite": {
-    en: "GPT Image 2 Lite is APIPod's cost-oriented routing variant for GPT Image 2 rather than a separate OpenAI model. It uses the shared generation and editing contract with lower-cost configured channels.",
-    zh: "GPT Image 2 Lite 是 APIPod 面向低成本通道提供的 GPT Image 2 路由版本，并非独立的 OpenAI 模型；它沿用统一的图片生成与编辑契约。",
+  "gpt-image-2-saver": {
+    en: "GPT Image 2 Saver is APIPod's cost-oriented routing variant for GPT Image 2 rather than a separate OpenAI model. It uses the shared generation and editing contract with lower-cost configured channels.",
+    zh: "GPT Image 2 Saver 是 APIPod 面向低成本通道提供的 GPT Image 2 路由版本，并非独立的 OpenAI 模型；它沿用统一的图片生成与编辑契约。",
   },
   "gpt-image-2-1k": {
     en: "GPT Image 2 1K is a special-offer, low-price GPT Image 2 model dedicated to 1K resolution. It is ultra-fast and ultra-cheap but slightly less stable, making it ideal for quick previews and testing; it is not recommended for production use.",
@@ -271,17 +271,17 @@ const descriptionOverrides = {
     en: "GPT Image 2.5 Flare is the speed-focused tier of OpenAI's GPT Image 2.5 image generation and editing family, exposed through APIPod's official-route public ID. It sharpens detail, lighting and texture over GPT Image 2 and supports the extra xhigh/max fidelity tiers, making it the default choice for high-volume generation and creator content.",
     zh: "GPT Image 2.5 Flare 是 OpenAI GPT Image 2.5 系列中注重速度的档位，通过 APIPod 官方转发通道提供。相比 2.0 细节更锐利、光影更自然、纹理更丰富，并新增 xhigh / max 保真档，是高并发出图与创作者内容的默认选择。",
   },
-  "gpt-image-2.5-flare-lite": {
-    en: "GPT Image 2.5 Flare Lite is APIPod's cost-oriented routing variant for GPT Image 2.5 Flare rather than a separate OpenAI model. It uses the shared generation and editing contract with lower-cost configured channels, suited to high-volume batch generation on a budget.",
-    zh: "GPT Image 2.5 Flare 轻量版是 APIPod 面向低成本通道提供的 GPT Image 2.5 Flare 路由版本，并非独立的 OpenAI 模型。沿用相同的生成与编辑参数契约，适合对成本敏感的高并发批量出图。",
+  "gpt-image-2.5-flare-saver": {
+    en: "GPT Image 2.5 Flare Saver is APIPod's cost-oriented routing variant for GPT Image 2.5 Flare rather than a separate OpenAI model. It uses the shared generation and editing contract with lower-cost configured channels, suited to high-volume batch generation on a budget.",
+    zh: "GPT Image 2.5 Flare Saver 折扣版是 APIPod 面向低成本通道提供的 GPT Image 2.5 Flare 路由版本，并非独立的 OpenAI 模型。沿用相同的生成与编辑参数契约，适合对成本敏感的高并发批量出图。",
   },
   "gpt-image-2.5-sunburst": {
     en: "GPT Image 2.5 Sunburst is the precision tier of OpenAI's GPT Image 2.5 image generation and editing family, exposed through APIPod's official-route public ID. It builds on Flare with tighter editing accuracy and multi-round controllability, suited to production-ready campaign key visuals and polished product imagery.",
     zh: "GPT Image 2.5 Sunburst 是 OpenAI GPT Image 2.5 系列中注重精度的档位，通过 APIPod 官方转发通道提供。在 Flare 之上强化编辑精度与多轮可控性——只改指定区域、多轮编辑不走样，适合营销主视觉与精修商品图。",
   },
-  "gpt-image-2.5-sunburst-lite": {
-    en: "GPT Image 2.5 Sunburst Lite is APIPod's cost-oriented routing variant for GPT Image 2.5 Sunburst rather than a separate OpenAI model. It uses the shared generation and editing contract with lower-cost configured channels, suited to iterative creative work on a budget.",
-    zh: "GPT Image 2.5 Sunburst 轻量版是 APIPod 面向低成本通道提供的 GPT Image 2.5 Sunburst 路由版本，并非独立的 OpenAI 模型。沿用相同的生成与编辑参数契约，适合对成本敏感的反复打磨类创作。",
+  "gpt-image-2.5-sunburst-saver": {
+    en: "GPT Image 2.5 Sunburst Saver is APIPod's cost-oriented routing variant for GPT Image 2.5 Sunburst rather than a separate OpenAI model. It uses the shared generation and editing contract with lower-cost configured channels, suited to iterative creative work on a budget.",
+    zh: "GPT Image 2.5 Sunburst Saver 折扣版是 APIPod 面向低成本通道提供的 GPT Image 2.5 Sunburst 路由版本，并非独立的 OpenAI 模型。沿用相同的生成与编辑参数契约，适合对成本敏感的反复打磨类创作。",
   },
   "gemini-omni-t2v": {
     en: "Gemini Omni T2V is APIPod's text-to-video routing mode for the configured Gemini Omni channel. It uses text instructions to create video without requiring reference media.",

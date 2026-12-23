@@ -1,14 +1,13 @@
 openapi: 3.1.0
 info:
-  title: GPT Image 2.5 Sunburst Lite API
+  title: GPT Image 2 Saver API
   version: 1.0.0
-  description: GPT Image 2.5 Sunburst Lite is APIPod's cost-oriented routing
-    variant for GPT Image 2.5 Sunburst rather than a separate OpenAI model. It
-    uses the shared generation and editing contract with lower-cost configured
-    channels, suited to iterative creative work on a budget. In APIPod, the
-    public model ID is gpt-image-2.5-sunburst-lite. It supports text-to-image
-    and image generation and editing, accepts text and image inputs, and returns
-    results through asynchronous image tasks.
+  description: GPT Image 2 Saver is APIPod's cost-oriented routing variant for GPT
+    Image 2 rather than a separate OpenAI model. It uses the shared generation
+    and editing contract with lower-cost configured channels. In APIPod, the
+    public model ID is gpt-image-2-saver. It supports text-to-image and image
+    generation and editing, accepts text and image inputs, and returns results
+    through asynchronous image tasks.
 servers:
   - url: https://api.apipod.ai
     description: Production
@@ -16,16 +15,15 @@ paths:
   /v1/images/generations:
     post:
       summary: Create Generation Task
-      description: GPT Image 2.5 Sunburst Lite is APIPod's cost-oriented routing
-        variant for GPT Image 2.5 Sunburst rather than a separate OpenAI model.
-        It uses the shared generation and editing contract with lower-cost
-        configured channels, suited to iterative creative work on a budget. In
-        APIPod, the public model ID is gpt-image-2.5-sunburst-lite. It supports
+      description: GPT Image 2 Saver is APIPod's cost-oriented routing variant for GPT
+        Image 2 rather than a separate OpenAI model. It uses the shared
+        generation and editing contract with lower-cost configured channels. In
+        APIPod, the public model ID is gpt-image-2-saver. It supports
         text-to-image and image generation and editing, accepts text and image
         inputs, and returns results through asynchronous image tasks.
-      operationId: create-gpt-image-2.5-gpt-image-2.5-sunburst-lite
+      operationId: create-gpt-image-2-gpt-image-2-saver
       tags:
-        - GPT Image 2.5 Sunburst Lite
+        - GPT Image 2 Saver
       security:
         - bearerAuth: []
       requestBody:
@@ -36,54 +34,38 @@ paths:
               description: ""
               properties:
                 model:
-                  description: Public APIPod model ID.
+                  description: Public APIPod model ID (legacy alias gpt-image-2-lite remains supported).
                   title: Model ID
                   type: string
-                  const: gpt-image-2.5-sunburst-lite
+                  const: gpt-image-2-saver
                 prompt:
-                  description: Used to describe the generated images.
+                  description: A text description of the desired image(s).
                   enum: []
                   maxLength: 32000
                   minLength: null
                   title: Prompt
                   type: string
                 image_urls:
-                  description: ""
+                  description: Reference images.
                   enum: []
                   title: Image Urls
                   type: array
                   items:
                     type: string
-                background:
-                  default: auto
-                  description: Background mode of the generated image. transparent renders an
-                    alpha-channel PNG and requires quality to be medium or high.
+                resolution:
+                  default: 1K
+                  description: The resolution of the generated images.
                   enum:
-                    - auto
-                    - opaque
-                    - transparent
+                    - 1K
+                    - 2K
+                    - 4K
                   maxLength: null
                   minLength: null
-                  title: Background
-                  type: string
-                quality:
-                  default: auto
-                  description: Output quality tier. xhigh and max are GPT Image 2.5-only tiers.
-                    Must be at least medium when background is transparent.
-                  enum:
-                    - auto
-                    - low
-                    - medium
-                    - high
-                    - xhigh
-                    - max
-                  maxLength: null
-                  minLength: null
-                  title: Quality
+                  title: Resolution
                   type: string
                 aspect_ratio:
                   default: auto
-                  description: This parameter defines the aspect ratio of the image.
+                  description: ""
                   enum:
                     - auto
                     - 1:1
@@ -100,29 +82,17 @@ paths:
                   minLength: null
                   title: Aspect Ratio
                   type: string
-                resolution:
-                  default: 1K
-                  description: The resolution of the generated images.
-                  enum:
-                    - 1K
-                    - 2K
-                    - 4K
-                  maxLength: null
-                  minLength: null
-                  title: Resolution
-                  type: string
               required:
                 - model
                 - prompt
-              title: GPT Image 2.5 Sunburst Lite
+              title: GPT Image 2 Saver
               type: object
             example:
-              model: gpt-image-2.5-sunburst-lite
+              model: gpt-image-2-saver
               prompt: A premium product photograph on a dark studio set, precise typography,
                 soft rim lighting, highly detailed.
-              quality: auto
-              aspect_ratio: auto
               resolution: 1K
+              aspect_ratio: auto
       responses:
         "200":
           description: Task accepted
@@ -174,11 +144,10 @@ paths:
               -H "Authorization: Bearer $APIPOD_API_KEY" \
               -H "Content-Type: application/json" \
               -d '{
-              "model": "gpt-image-2.5-sunburst-lite",
+              "model": "gpt-image-2-saver",
               "prompt": "A premium product photograph on a dark studio set, precise typography, soft rim lighting, highly detailed.",
-              "quality": "auto",
-              "aspect_ratio": "auto",
-              "resolution": "1K"
+              "resolution": "1K",
+              "aspect_ratio": "auto"
             }'
         - lang: Python
           label: Python
@@ -189,11 +158,10 @@ paths:
 
 
             payload = {
-              "model": "gpt-image-2.5-sunburst-lite",
+              "model": "gpt-image-2-saver",
               "prompt": "A premium product photograph on a dark studio set, precise typography, soft rim lighting, highly detailed.",
-              "quality": "auto",
-              "aspect_ratio": "auto",
-              "resolution": "1K"
+              "resolution": "1K",
+              "aspect_ratio": "auto"
             }
 
 
@@ -228,11 +196,10 @@ paths:
             func main() {
                 payload := map[string]any{}
                 if err := json.Unmarshal([]byte(`{
-              "model": "gpt-image-2.5-sunburst-lite",
+              "model": "gpt-image-2-saver",
               "prompt": "A premium product photograph on a dark studio set, precise typography, soft rim lighting, highly detailed.",
-              "quality": "auto",
-              "aspect_ratio": "auto",
-              "resolution": "1K"
+              "resolution": "1K",
+              "aspect_ratio": "auto"
             }`), &payload); err != nil {
                     panic(err)
                 }
@@ -269,11 +236,10 @@ paths:
 
             async fn main() -> Result<(), Box<dyn std::error::Error>> {
                 let payload = json!({
-              "model": "gpt-image-2.5-sunburst-lite",
+              "model": "gpt-image-2-saver",
               "prompt": "A premium product photograph on a dark studio set, precise typography, soft rim lighting, highly detailed.",
-              "quality": "auto",
-              "aspect_ratio": "auto",
-              "resolution": "1K"
+              "resolution": "1K",
+              "aspect_ratio": "auto"
             });
                 let response = Client::new()
                     .post("https://api.apipod.ai/v1/images/generations")
@@ -298,11 +264,10 @@ paths:
               },
               body: JSON.stringify(
               {
-                "model": "gpt-image-2.5-sunburst-lite",
+                "model": "gpt-image-2-saver",
                 "prompt": "A premium product photograph on a dark studio set, precise typography, soft rim lighting, highly detailed.",
-                "quality": "auto",
-                "aspect_ratio": "auto",
-                "resolution": "1K"
+                "resolution": "1K",
+                "aspect_ratio": "auto"
               }
               ),
             });

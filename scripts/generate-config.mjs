@@ -433,7 +433,7 @@ const schemaRedirects = {
   "/15748545d0": "/gemini-omni/gemini-omni-r2v",
   "/15748551d0": "/gemini-omni/gemini-omni-extend",
   "/16626823d0": "/grok-imagine-1-5/grok-imagine-1-5-fast",
-  "/16724960d0": "/gpt-image-2/gpt-image-2-lite",
+  "/16724960d0": "/gpt-image-2/gpt-image-2-saver",
   "/16809455d0": "/minimax-h3/minimax-h3-t2v",
   "/16809456d0": "/minimax-h3/minimax-h3-i2v",
   "/16809458d0": "/minimax-h3/minimax-h3-r2v"

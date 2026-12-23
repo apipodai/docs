@@ -16,7 +16,7 @@
     "/kling-4.0/kling-4.0-r2v",
     "/2065583m0",
     "/gpt-image-2/gpt-image-2",
-    "/gpt-image-2/gpt-image-2-lite",
+    "/gpt-image-2/gpt-image-2-saver",
     "/gpt-image-2/gpt-image-2-1k",
     "/gpt-image-2/gpt-image-2-fast",
     "/gpt-image-2/gpt-image-2-edit",
@@ -244,11 +244,11 @@
       "source": "localhost:8080/public/schemas/gpt-image-2.5-flare"
     },
     {
-      "slug": "gpt-image-2.5/gpt-image-2.5-flare-lite",
+      "slug": "gpt-image-2.5/gpt-image-2.5-flare-saver",
       "title": "GPT Image 2.5 Flare Lite",
-      "legacy": "/gpt-image-2.5/gpt-image-2.5-flare-lite",
+      "legacy": "/gpt-image-2.5/gpt-image-2.5-flare-saver",
       "schema": true,
-      "modelId": "gpt-image-2.5-flare-lite",
+      "modelId": "gpt-image-2.5-flare-saver",
       "classifications": [
         "text_to_image",
         "image_to_image"
@@ -272,7 +272,7 @@
         "en": "GPT Image 2.5 Flare Lite is APIPod's cost-oriented routing variant for GPT Image 2.5 Flare rather than a separate OpenAI model. It uses the shared generation and editing contract with lower-cost configured channels, suited to high-volume batch generation on a budget. In APIPod, the public model ID is gpt-image-2.5-flare-lite. It supports text-to-image and image generation and editing, accepts text and image inputs, and returns results through asynchronous image tasks.",
         "zh": "GPT Image 2.5 Flare 轻量版是 APIPod 面向低成本通道提供的 GPT Image 2.5 Flare 路由版本，并非独立的 OpenAI 模型。沿用相同的生成与编辑参数契约，适合对成本敏感的高并发批量出图。在 APIPod 中，公开模型 ID 为 gpt-image-2.5-flare-lite，支持文生图、图片生成与编辑；接受文本、图片输入，并通过异步图片任务返回结果。"
       },
-      "source": "localhost:8080/public/schemas/gpt-image-2.5-flare-lite"
+      "source": "localhost:8080/public/schemas/gpt-image-2.5-flare-saver"
     },
     {
       "slug": "gpt-image-2.5/gpt-image-2.5-sunburst",
@@ -306,11 +306,11 @@
       "source": "localhost:8080/public/schemas/gpt-image-2.5-sunburst"
     },
     {
-      "slug": "gpt-image-2.5/gpt-image-2.5-sunburst-lite",
+      "slug": "gpt-image-2.5/gpt-image-2.5-sunburst-saver",
       "title": "GPT Image 2.5 Sunburst Lite",
-      "legacy": "/gpt-image-2.5/gpt-image-2.5-sunburst-lite",
+      "legacy": "/gpt-image-2.5/gpt-image-2.5-sunburst-saver",
       "schema": true,
-      "modelId": "gpt-image-2.5-sunburst-lite",
+      "modelId": "gpt-image-2.5-sunburst-saver",
       "classifications": [
         "text_to_image",
         "image_to_image"
@@ -334,7 +334,7 @@
         "en": "GPT Image 2.5 Sunburst Lite is APIPod's cost-oriented routing variant for GPT Image 2.5 Sunburst rather than a separate OpenAI model. It uses the shared generation and editing contract with lower-cost configured channels, suited to iterative creative work on a budget. In APIPod, the public model ID is gpt-image-2.5-sunburst-lite. It supports text-to-image and image generation and editing, accepts text and image inputs, and returns results through asynchronous image tasks.",
         "zh": "GPT Image 2.5 Sunburst 轻量版是 APIPod 面向低成本通道提供的 GPT Image 2.5 Sunburst 路由版本，并非独立的 OpenAI 模型。沿用相同的生成与编辑参数契约，适合对成本敏感的反复打磨类创作。在 APIPod 中，公开模型 ID 为 gpt-image-2.5-sunburst-lite，支持文生图、图片生成与编辑；接受文本、图片输入，并通过异步图片任务返回结果。"
       },
-      "source": "localhost:8080/public/schemas/gpt-image-2.5-sunburst-lite"
+      "source": "localhost:8080/public/schemas/gpt-image-2.5-sunburst-saver"
     },
     {
       "slug": "gpt-image-2.6/gpt-image-2.6-flare",
@@ -461,11 +461,11 @@
       "source": "localhost:8080/public/schemas/gpt-image-2.6-sunburst-hd"
     },
     {
-      "slug": "gpt-image-2.6/gpt-image-2.6-flare-lite",
+      "slug": "gpt-image-2.6/gpt-image-2.6-flare-saver",
       "title": "GPT Image 2.6 Flare Lite",
-      "legacy": "/gpt-image-2.6/gpt-image-2.6-flare-lite",
+      "legacy": "/gpt-image-2.6/gpt-image-2.6-flare-saver",
       "schema": true,
-      "modelId": "gpt-image-2.6-flare-lite",
+      "modelId": "gpt-image-2.6-flare-saver",
       "classifications": [
         "text_to_image",
         "image_to_image"
@@ -489,14 +489,14 @@
         "en": "GPT Image 2.6 Flare Lite Low-Cost Version is a routed version of GPT Image 2.6 Flare provided by APIPod through channels such as Azure and Adobe. It is not a standalone OpenAI model. It adopts the same generation and editing parameter contract, suitable for cost-sensitive high-concurrency bulk image generation. It supports output in PNG, JPEG, WebP and animated GIF formats, but does not support SVG. In APIPod, the public model ID is gpt-image-2.6-flare-lite. It supports text-to-image and image generation and editing, accepts text and image inputs, and returns results through asynchronous image tasks.",
         "zh": "GPT Image 2.6 Flare Lite 低价版是 APIPod 基于 Azure、Adobe 等渠道提供的 GPT Image 2.6 Flare 路由版本，并非独立的 OpenAI 模型。沿用相同的生成与编辑参数契约，适合对成本敏感的高并发批量出图。支持 PNG、JPEG、WebP 与循环 GIF 输出，不支持 SVG。在 APIPod 中，公开模型 ID 为 gpt-image-2.6-flare-lite，支持文生图、图片生成与编辑；接受文本、图片输入，并通过异步图片任务返回结果。"
       },
-      "source": "localhost:8080/public/schemas/gpt-image-2.6-flare-lite"
+      "source": "localhost:8080/public/schemas/gpt-image-2.6-flare-saver"
     },
     {
-      "slug": "gpt-image-2.6/gpt-image-2.6-sunburst-lite",
+      "slug": "gpt-image-2.6/gpt-image-2.6-sunburst-saver",
       "title": "GPT Image 2.6 Sunburst Lite",
-      "legacy": "/gpt-image-2.6/gpt-image-2.6-sunburst-lite",
+      "legacy": "/gpt-image-2.6/gpt-image-2.6-sunburst-saver",
       "schema": true,
-      "modelId": "gpt-image-2.6-sunburst-lite",
+      "modelId": "gpt-image-2.6-sunburst-saver",
       "classifications": [
         "text_to_image",
         "image_to_image"
@@ -520,14 +520,14 @@
         "en": "The low-cost version of GPT Image 2.6 Sunburst is the GPT Image 2.6 Sunburst version provided by APIPod through channels such as Azure and Adobe, and it is not an independent OpenAI model. It adopts the same generation and editing parameter contract, suitable for cost-sensitive iterative creative refinement. It supports output in PNG, JPEG, WebP and animated GIF formats, but does not support SVG. In APIPod, the public model ID is gpt-image-2.6-sunburst-lite. It supports text-to-image and image generation and editing, accepts text and image inputs, and returns results through asynchronous image tasks.",
         "zh": "GPT Image 2.6 Sunburst 低价版是 APIPod 基于 Azure、Adobe 等渠道提供的 GPT Image 2.6 Sunburst 版本，并非独立的 OpenAI 模型。沿用相同的生成与编辑参数契约，适合对成本敏感的反复打磨类创作。支持 PNG、JPEG、WebP 与循环 GIF 输出，不支持 SVG。在 APIPod 中，公开模型 ID 为 gpt-image-2.6-sunburst-lite，支持文生图、图片生成与编辑；接受文本、图片输入，并通过异步图片任务返回结果。"
       },
-      "source": "localhost:8080/public/schemas/gpt-image-2.6-sunburst-lite"
+      "source": "localhost:8080/public/schemas/gpt-image-2.6-sunburst-saver"
     },
     {
-      "slug": "gpt-image-2/gpt-image-2-lite",
+      "slug": "gpt-image-2/gpt-image-2-saver",
       "title": "GPT Image 2 Lite",
-      "legacy": "/gpt-image-2/gpt-image-2-lite",
+      "legacy": "/gpt-image-2/gpt-image-2-saver",
       "schema": true,
-      "modelId": "gpt-image-2-lite",
+      "modelId": "gpt-image-2-saver",
       "classifications": [
         "text_to_image",
         "image_to_image"
@@ -551,7 +551,7 @@
         "en": "GPT Image 2 Lite is APIPod's cost-oriented routing variant for GPT Image 2 rather than a separate OpenAI model. It uses the shared generation and editing contract with lower-cost configured channels. In APIPod, the public model ID is gpt-image-2-lite. It supports text-to-image and image generation and editing, accepts text and image inputs, and returns results through asynchronous image tasks.",
         "zh": "GPT Image 2 Lite 是 APIPod 面向低成本通道提供的 GPT Image 2 路由版本，并非独立的 OpenAI 模型；它沿用统一的图片生成与编辑契约。在 APIPod 中，公开模型 ID 为 gpt-image-2-lite，支持文生图、图片生成与编辑；接受文本、图片输入，并通过异步图片任务返回结果。"
       },
-      "source": "localhost:8080/public/schemas/gpt-image-2-lite"
+      "source": "localhost:8080/public/schemas/gpt-image-2-saver"
     },
     {
       "slug": "gpt-image-2/gpt-image-2-1k",

@@ -1,11 +1,11 @@
 openapi: 3.1.0
 info:
-  title: GPT Image 2.6 Flare Lite API
+  title: GPT Image 2.6 Sunburst Saver API
   version: 1.0.0
-  description: GPT Image 2.6 Flare Lite 低价版是 APIPod 基于 Azure、Adobe 等渠道提供的 GPT
-    Image 2.6 Flare 路由版本，并非独立的 OpenAI 模型。沿用相同的生成与编辑参数契约，适合对成本敏感的高并发批量出图。支持
+  description: GPT Image 2.6 Sunburst Saver 折扣版是 APIPod 基于 Azure、Adobe 等渠道提供的 GPT Image
+    2.6 Sunburst 版本，并非独立的 OpenAI 模型。沿用相同的生成与编辑参数契约，适合对成本敏感的反复打磨类创作。支持
     PNG、JPEG、WebP 与循环 GIF 输出，不支持 SVG。在 APIPod 中，公开模型 ID 为
-    gpt-image-2.6-flare-lite，支持文生图、图片生成与编辑；接受文本、图片输入，并通过异步图片任务返回结果。
+    gpt-image-2.6-sunburst-saver，支持文生图、图片生成与编辑；接受文本、图片输入，并通过异步图片任务返回结果。
 servers:
   - url: https://api.apipod.ai
     description: 生产环境
@@ -13,13 +13,13 @@ paths:
   /v1/images/generations:
     post:
       summary: 创建生成任务
-      description: GPT Image 2.6 Flare Lite 低价版是 APIPod 基于 Azure、Adobe 等渠道提供的 GPT
-        Image 2.6 Flare 路由版本，并非独立的 OpenAI 模型。沿用相同的生成与编辑参数契约，适合对成本敏感的高并发批量出图。支持
+      description: GPT Image 2.6 Sunburst Saver 折扣版是 APIPod 基于 Azure、Adobe 等渠道提供的 GPT Image
+        2.6 Sunburst 版本，并非独立的 OpenAI 模型。沿用相同的生成与编辑参数契约，适合对成本敏感的反复打磨类创作。支持
         PNG、JPEG、WebP 与循环 GIF 输出，不支持 SVG。在 APIPod 中，公开模型 ID 为
-        gpt-image-2.6-flare-lite，支持文生图、图片生成与编辑；接受文本、图片输入，并通过异步图片任务返回结果。
-      operationId: create-gpt-image-2.6-gpt-image-2.6-flare-lite
+        gpt-image-2.6-sunburst-saver，支持文生图、图片生成与编辑；接受文本、图片输入，并通过异步图片任务返回结果。
+      operationId: create-gpt-image-2.6-gpt-image-2.6-sunburst-saver
       tags:
-        - GPT Image 2.6 Flare Lite
+        - GPT Image 2.6 Sunburst Saver
       security:
         - bearerAuth: []
       requestBody:
@@ -30,10 +30,10 @@ paths:
               description: ""
               properties:
                 model:
-                  description: APIPod 公开模型 ID。
+                  description: APIPod 公开模型 ID（兼容旧模型 ID：gpt-image-2.6-sunburst-lite）。
                   title: Model ID
                   type: string
-                  const: gpt-image-2.6-flare-lite
+                  const: gpt-image-2.6-sunburst-saver
                 prompt:
                   description: 生成或编辑指令。 最大字符串长度：20000。 最小字符串长度：1。
                   title: Prompt
@@ -135,10 +135,10 @@ paths:
               required:
                 - model
                 - prompt
-              title: GPT Image 2.6 Flare Lite
+              title: GPT Image 2.6 Flare Saver
               type: object
             example:
-              model: gpt-image-2.6-flare-lite
+              model: gpt-image-2.6-sunburst-saver
               prompt: A premium product photograph on a dark studio set, precise typography,
                 soft rim lighting, highly detailed.
               quality: auto
@@ -195,7 +195,7 @@ paths:
               -H "Authorization: Bearer $APIPOD_API_KEY" \
               -H "Content-Type: application/json" \
               -d '{
-              "model": "gpt-image-2.6-flare-lite",
+              "model": "gpt-image-2.6-sunburst-saver",
               "prompt": "A premium product photograph on a dark studio set, precise typography, soft rim lighting, highly detailed.",
               "quality": "auto",
               "aspect_ratio": "auto",
@@ -210,7 +210,7 @@ paths:
 
 
             payload = {
-              "model": "gpt-image-2.6-flare-lite",
+              "model": "gpt-image-2.6-sunburst-saver",
               "prompt": "A premium product photograph on a dark studio set, precise typography, soft rim lighting, highly detailed.",
               "quality": "auto",
               "aspect_ratio": "auto",
@@ -249,7 +249,7 @@ paths:
             func main() {
                 payload := map[string]any{}
                 if err := json.Unmarshal([]byte(`{
-              "model": "gpt-image-2.6-flare-lite",
+              "model": "gpt-image-2.6-sunburst-saver",
               "prompt": "A premium product photograph on a dark studio set, precise typography, soft rim lighting, highly detailed.",
               "quality": "auto",
               "aspect_ratio": "auto",
@@ -290,7 +290,7 @@ paths:
 
             async fn main() -> Result<(), Box<dyn std::error::Error>> {
                 let payload = json!({
-              "model": "gpt-image-2.6-flare-lite",
+              "model": "gpt-image-2.6-sunburst-saver",
               "prompt": "A premium product photograph on a dark studio set, precise typography, soft rim lighting, highly detailed.",
               "quality": "auto",
               "aspect_ratio": "auto",
@@ -319,7 +319,7 @@ paths:
               },
               body: JSON.stringify(
               {
-                "model": "gpt-image-2.6-flare-lite",
+                "model": "gpt-image-2.6-sunburst-saver",
                 "prompt": "A premium product photograph on a dark studio set, precise typography, soft rim lighting, highly detailed.",
                 "quality": "auto",
                 "aspect_ratio": "auto",
