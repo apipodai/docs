@@ -129,6 +129,7 @@ function modelSlug(modelID) {
   if (modelID.startsWith("magi-2-")) return `magi-2/${modelID}`;
   if (modelID.startsWith("muse-video-2-")) return `muse-video-2/${modelID}`;
   if (modelID.startsWith("pixverse-v7-")) return `pixverse-v7/${modelID}`;
+  if (modelID.startsWith("video-upscaler-")) return `video-upscaler/${modelID}`;
   if (modelID.startsWith("happywan-prime-lite-")) return `happywan-prime-lite/${modelID}`;
   if (modelID === "happywan-prime-spicy") return "happywan-prime-spicy/happywan-prime-spicy";
   if (modelID === "happywan-prime" || modelID.startsWith("happywan-prime-")) return `happywan-prime/${modelID}`;

@@ -404,6 +404,15 @@ const apiGroups = [
       },
       { en: "Kling Motion Control", zh: "Kling 动作控制", icon: "person-standing", prefix: "kling/" },
       { en: "Motion Control", zh: "动作控制", icon: "move-3d", prefix: "motion-control/" },
+      {
+        en: "Video Upscaler",
+        zh: "Video Upscaler 视频超分",
+        icon: "wand-sparkles",
+        slugs: [
+          "video-upscaler/video-upscaler-lite",
+          "video-upscaler/video-upscaler-pro",
+        ],
+      },
     ],
   },
   {

@@ -25,6 +25,7 @@ const sources = {
   minimax: ["MiniMax H3 video generation documentation", "https://platform.minimax.io/docs/guides/video-generation"],
   kling: ["Kling AI model documentation", "https://app.klingai.com/global/dev/document-api"],
   motionControl: ["APIPod motion control model contract", "https://docs.apipod.ai/models"],
+  apipod: ["APIPod Video Upscaler model series", "https://www.apipod.ai/models/video-upscaler"],
 };
 
 function profile(page) {
@@ -40,6 +41,7 @@ function profile(page) {
       xai: sources.grok,
       minimax: sources.minimax,
       kling: sources.kling,
+      apipod: sources.apipod,
     };
     return {
       source: providerSources[page.modelInfo?.providerId] || sources.motionControl,
@@ -223,6 +225,7 @@ function exampleValue(name, schema, page) {
   if (name === "resolution") return slug.includes("minimax") ? "2K" : slug.includes("4k") ? "4k" : schema.default || schema.enum?.find((v) => /720|2K/i.test(String(v))) || schema.enum?.[0] || "720p";
   if (name === "quality") return schema.default || schema.enum?.find((v) => /2K|auto/i.test(String(v))) || schema.enum?.[0];
   if (name === "aspect_ratio") return schema.default === "adaptive" ? "adaptive" : schema.enum?.includes("16:9") ? "16:9" : schema.default || schema.enum?.[0];
+  if (name === "fps" && slug.startsWith("video-upscaler/")) return 60;
   if (name === "size") return schema.default || "2K";
   if (name === "n") return 1;
   if (schema.enum?.length) return schema.enum[0];
@@ -249,6 +252,12 @@ function requestExample(schema, spec, page) {
     important.add("file_urls");
   }
   if (slug.startsWith("kling/") || slug.startsWith("motion-control/")) important.add("video_url");
+  if (slug.startsWith("video-upscaler/")) {
+    important.add("video_url");
+    important.add("preset");
+    important.add("fps");
+    important.add("keep_original_sound");
+  }
   if (slug.endsWith("gemini-omni-extend")) important.add("video_url");
   if (slug.endsWith("minimax-h3-r2v") || slug.includes("reference-to-video") || /r2v/.test(modelID)) {
     important.add("video_urls");
@@ -293,7 +302,15 @@ const fieldDescriptions = {
   index: ["Result index within the source task.", "源任务结果中的索引。"],
   mode: ["Generation mode.", "生成模式。"],
   character_orientation: ["Character orientation source.", "人物朝向参考来源。"],
-  keep_original_sound: ["Keep the original reference-video audio.", "保留参考视频的原始音频。"],
+  keep_original_sound: ["Keep the original reference-video audio.", "保留源视频的原始音频。"],
+  preset: [
+    "Enhancement preset tuned for AI-generated clips (aigc), live-action camera footage (general), or 2D animation (anime).",
+    "画质增强风格预设：aigc（默认，AI 生成视频）、general（实拍视频）或 anime（2D 动漫）。",
+  ],
+  fps: [
+    "Optional target frame rate via optical-flow interpolation (30 or 60). Omit to preserve original FPS; 60 applies a 1.5x billing multiplier.",
+    "可选目标帧率（30 或 60 光流插帧）；省略时保持原帧率，选择 60 时按 1.5 倍费率计费。",
+  ],
   color_palette: ["Optional target color palette.", "可选目标色板。"],
   enable_safety_checker: [
     "Enable APIPod content moderation for request inputs (default: false for non-restricted API requests; also accepts alias safety_checker). Set to true to enable input moderation. Restricted regions always enforce moderation and return HTTP 403 if set to false. Upstream provider safety checks are unaffected.",
@@ -471,6 +488,16 @@ const zhDescriptionTranslations = {
   "Optional audio clip (>=2s, max 15 MB) pinned as output soundtrack. Cannot be combined with reference audio_urls.": "可选音频片段（>=2 秒，最大 15 MB），作为输出视频的固定配乐，不能与参考音频 audio_urls 同时使用。",
   "Optional audio clip (>=2s, max 15 MB) pinned as the output soundtrack. Requires duration >= 2s.": "可选音频片段（>=2 秒，最大 15 MB），作为输出视频的固定配乐，要求 duration >= 2 秒。",
   "Configurable visual reasoning depth before rendering.": "可配置的渲染前视觉推理深度。",
+  "Public HTTP/HTTPS MP4 or MOV video URL to upscale (1-60 seconds, <=200MB).": "待超分的公网 HTTP/HTTPS MP4 或 MOV 视频 URL（时长 1–60 秒，大小 <=200MB）。",
+  "Target short-edge output resolution (preserves source aspect ratio without cropping).": "目标输出短边分辨率档位（自动锁定源视频长宽比，不裁切不变形）。",
+  "Super-resolution model preset tuned for AI-generated clips (aigc), real camera footage (general), or 2D animation (anime).": "超分模型风格预设：面向 AI 生成短片（aigc，默认）、真实摄影机实拍（general）或二维动漫（anime）专项调校。",
+  "Optional target frame rate via RIFE v4.25 optical-flow interpolation. Omit to preserve original FPS; 60fps applies a 1.5x billing multiplier.": "基于 RIFE v4.25 光流插帧的可选目标帧率。不传默认保持源帧率；设为 60fps 时按当前分辨率单价的 1.5 倍计费。",
+  "Preserve and remux the source audio track when present (default true).": "当源视频包含音轨时是否无损保留并回混原声（默认 true）。",
+  "Fast GPU video super-resolution up to 2K (720p $0.004/s, 1080p $0.006/s, 2K $0.010/s) with AIGC, live-action, and anime presets plus optional RIFE 60fps optical-flow interpolation.": "高速 GPU 视频超分辨率增强，最高输出 2K（720p $0.004/秒、1080p $0.006/秒、2K $0.010/秒），提供 AIGC、实拍与动漫三大预设，可选 RIFE 60fps 光流插帧（1.5x 倍率）。",
+  "One-step diffusion temporal video super-resolution powered by FlashVSR+ and 6-block Anime RRDB up to 2K (720p $0.018/s, 1080p $0.030/s, 2K $0.050/s) with optional RIFE 60fps optical-flow interpolation (1.5x).": "基于 FlashVSR+ 一步时序扩散与 6-block 动漫 RRDB 的高精视频超分辨率增强，最高输出 2K（720p $0.018/秒、1080p $0.030/秒、2K $0.050/秒），可选 RIFE 60fps 光流插帧（1.5x 倍率）。",
+  "Standard response for task submission": "异步任务提交标准响应。",
+  "Data content for task submission": "任务提交响应数据。",
+  "generation task id": "用于查询任务状态的 APIPod 任务 ID。",
   "Standalone voice references used only for this task. Up to 3 items. Mention them in the prompt as @name. Audio bound on a subject via voice_url is separate and does not count toward this quota.": "仅用于本次任务的独立音色参考，最多 3 项，在提示词中用 @name 引用。通过 voice_url 绑定在主体上的音频独立计算，不占用此配额。",
 };
 
@@ -480,6 +507,9 @@ function localizedSchema(schema, language, context = "request") {
 
   const visit = (node) => {
     if (!node || typeof node !== "object") return;
+    if (typeof node.description === "string" && zhDescriptionTranslations[node.description]) {
+      node.description = zhDescriptionTranslations[node.description];
+    }
     for (const [name, property] of Object.entries(node.properties || {})) {
       if (context === "response" && name === "task_id") {
         property.description = "用于查询任务状态的 APIPod 任务 ID。";
@@ -849,7 +879,8 @@ function queryPage(page, language, sections = "") {
   return `---\ntitle: ${JSON.stringify(zh ? `查询${media}任务` : `Query ${media} task`)}\ndescription: ${JSON.stringify(zh ? `使用 task_id 查询异步${media}生成任务的状态、进度、结果和错误信息。` : `Retrieve status, progress, results, and errors for an asynchronous ${media} generation task by task_id.`)}\n---\n\n${zh ? `创建${media}任务后，使用响应中的 \`task_id\` 调用本接口。任务完成前可以按合理间隔轮询；生产环境优先在创建请求中设置 \`callback_url\`。` : `After creating a ${media} task, call this endpoint with the returned \`task_id\`. Poll at a reasonable interval until the task reaches a terminal state; for production workloads, prefer \`callback_url\` on the create request.`}\n\n## ${zh ? "任务状态" : "Task statuses"}\n\n| \`status\` | ${zh ? "含义" : "Meaning"} | ${zh ? "建议动作" : "Recommended action"} |\n| --- | --- | --- |\n| \`pending\` | ${zh ? "任务正在排队。" : "The task is queued."} | ${zh ? "继续等待或轮询。" : "Wait and poll again."} |\n| \`processing\` | ${zh ? "提供商正在生成。" : "The provider is generating the result."} | ${zh ? "继续等待或轮询。" : "Wait and poll again."} |\n| \`completed\` | ${zh ? "任务完成，结果位于 \`data.result\`。" : "The task completed; outputs are in \`data.result\`."} | ${zh ? "下载并持久化结果。" : "Download and persist the outputs."} |\n| \`failed\` | ${zh ? "任务失败。" : "The task failed."} | ${zh ? "检查错误字段和请求日志。" : "Inspect the error fields and request log."} |\n| \`cancelled\` | ${zh ? "任务已取消。" : "The task was cancelled."} | ${zh ? "停止轮询。" : "Stop polling."} |\n${sections ? `\n${sections}\n` : ""}`;
 }
 
-for (const page of manifest.pages.filter((item) => item.slug.startsWith("query-"))) {
+const targetQueryPages = syncOnlyPrefixes.length ? [] : manifest.pages.filter((item) => item.slug.startsWith("query-"));
+for (const page of targetQueryPages) {
   const spec = await readSourceSpec(page.slug);
   const found = operation(spec);
   const mintlifySpecName = `${page.slug}.yaml`;
@@ -867,5 +898,5 @@ for (const page of manifest.pages.filter((item) => item.slug.startsWith("query-"
 }
 
 const modelPageCount = targetModelPages.length;
-const taskPageCount = manifest.pages.filter((item) => item.slug.startsWith("query-")).length;
+const taskPageCount = targetQueryPages.length;
 console.log(`Enhanced ${modelPageCount} model pages and ${taskPageCount} task-query pages with localized English and Simplified Chinese OpenAPI sources.`);

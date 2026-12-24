@@ -1,0 +1,389 @@
+{
+  "components": {
+    "schemas": {
+      "Input": {
+        "description": "Fast GPU video super-resolution up to 2K (720p $0.004/s, 1080p $0.006/s, 2K $0.010/s) with AIGC, live-action, and anime presets plus optional RIFE 60fps optical-flow interpolation.",
+        "properties": {
+          "fps": {
+            "description": "Optional target frame rate via RIFE v4.25 optical-flow interpolation. Omit to preserve original FPS; 60fps applies a 1.5x billing multiplier.",
+            "enum": [
+              "30",
+              "60"
+            ],
+            "title": "Frame Rate (Optional)",
+            "type": "integer",
+            "x-apipod-ui": {
+              "component": "select",
+              "labels": {
+                "30": "30 fps",
+                "60": "60 fps (RIFE Optical-Flow, 1.5x)"
+              }
+            }
+          },
+          "keep_original_sound": {
+            "default": true,
+            "description": "Preserve and remux the source audio track when present (default true).",
+            "enum": [],
+            "title": "Keep Original Sound",
+            "type": "boolean",
+            "x-apipod-ui": {
+              "component": "switch"
+            }
+          },
+          "model": {
+            "description": "模型标识符",
+            "title": "Model ID",
+            "type": "string",
+            "x-apipod-ui": {
+              "component": "hidden",
+              "value": "{modelId}"
+            }
+          },
+          "preset": {
+            "default": "aigc",
+            "description": "Super-resolution model preset tuned for AI-generated clips (aigc), real camera footage (general), or 2D animation (anime).",
+            "enum": [
+              "aigc",
+              "general",
+              "anime"
+            ],
+            "title": "Enhancement Preset",
+            "type": "string",
+            "x-apipod-ui": {
+              "component": "select",
+              "labels": {
+                "aigc": "AIGC (AI Generated Video)",
+                "anime": "Anime / 2D Animation",
+                "general": "General (Live-Action Footage)"
+              }
+            }
+          },
+          "resolution": {
+            "default": "1080p",
+            "description": "Target short-edge output resolution (preserves source aspect ratio without cropping).",
+            "enum": [
+              "720p",
+              "1080p",
+              "2k"
+            ],
+            "title": "Target Resolution",
+            "type": "string",
+            "x-apipod-ui": {
+              "component": "select",
+              "labels": {
+                "1080p": "1080p (Full HD)",
+                "2k": "2K (1440p QHD)",
+                "720p": "720p (HD)"
+              }
+            }
+          },
+          "video_url": {
+            "description": "Public HTTP/HTTPS MP4 or MOV video URL to upscale (1-60 seconds, <=200MB).",
+            "enum": [],
+            "minLength": 1,
+            "title": "Source Video",
+            "type": "string",
+            "x-apipod-ui": {
+              "component": "video-input",
+              "maxDuration": 60,
+              "maxSize": 209715200,
+              "overwriteDuration": false,
+              "videoAcceptTypes": ".mp4,.mov"
+            }
+          }
+        },
+        "required": [
+          "model",
+          "video_url"
+        ],
+        "title": "Video Upscaler Lite",
+        "type": "object",
+        "x-apipod-order-properties": [
+          "model",
+          "video_url",
+          "fps",
+          "preset",
+          "resolution",
+          "keep_original_sound"
+        ]
+      },
+      "Output": {
+        "x-apipod-display": {
+          "component": "video",
+          "streaming": false
+        }
+      },
+      "SubmitResponse": {
+        "description": "Standard response for task submission",
+        "example": {
+          "code": 200,
+          "data": {
+            "task_id": "video-task-abc123"
+          },
+          "message": "success"
+        },
+        "properties": {
+          "code": {
+            "description": "",
+            "example": 200,
+            "type": "integer"
+          },
+          "data": {
+            "description": "Data content for task submission",
+            "properties": {
+              "task_id": {
+                "description": "generation task id",
+                "example": "video-task-abc123",
+                "type": "string"
+              }
+            },
+            "required": [
+              "task_id"
+            ],
+            "title": "Task Submit Data",
+            "type": "object"
+          },
+          "message": {
+            "description": "",
+            "example": "success",
+            "type": "string"
+          }
+        },
+        "required": [
+          "code",
+          "message",
+          "data"
+        ],
+        "title": "Task Submit Response",
+        "type": "object"
+      },
+      "TaskStatusResponse": {
+        "description": "Standard response for task status polling",
+        "example": {
+          "code": 200,
+          "data": {
+            "completed_at": 1764559663,
+            "result": [
+              "https://s.apipod.ai/videos/2026/12/24/xxx.mp4"
+            ],
+            "status": "completed",
+            "task_id": "video-task-abc123"
+          },
+          "message": "success"
+        },
+        "properties": {
+          "code": {
+            "description": "",
+            "example": 200,
+            "type": "integer"
+          },
+          "data": {
+            "description": "Data content for task status",
+            "properties": {
+              "completed_at": {
+                "description": "completed timestamp",
+                "example": 1764559663,
+                "type": "integer"
+              },
+              "result": {
+                "description": "upscaled video url list",
+                "items": {
+                  "example": "https://s.apipod.ai/videos/2026/12/24/xxx.mp4",
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "status": {
+                "description": "task status",
+                "enum": [
+                  "pending",
+                  "processing",
+                  "completed",
+                  "failed"
+                ],
+                "example": "completed",
+                "type": "string"
+              },
+              "task_id": {
+                "description": "generation task id",
+                "example": "video-task-abc123",
+                "type": "string"
+              }
+            },
+            "required": [
+              "task_id",
+              "status"
+            ],
+            "title": "Task Status Data",
+            "type": "object"
+          },
+          "message": {
+            "description": "",
+            "example": "success",
+            "type": "string"
+          }
+        },
+        "required": [
+          "code",
+          "message",
+          "data"
+        ],
+        "title": "Task Status Response",
+        "type": "object"
+      }
+    },
+    "securitySchemes": {
+      "apiKeyAuth": {
+        "description": "APIPod API Key",
+        "in": "header",
+        "name": "Authorization",
+        "type": "apiKey"
+      }
+    }
+  },
+  "info": {
+    "description": "Fast GPU video super-resolution up to 2K (720p $0.004/s, 1080p $0.006/s, 2K $0.010/s) with AIGC, live-action, and anime presets plus optional RIFE 60fps optical-flow interpolation.",
+    "title": "Video Upscaler Lite",
+    "version": "1.0.0",
+    "x-apipod-metadata": {
+      "category": "video_to_video",
+      "modelId": "video-upscaler-lite",
+      "modelType": "video",
+      "provider": "apipod"
+    }
+  },
+  "openapi": "3.0.4",
+  "paths": {
+    "/v1/videos/generations": {
+      "post": {
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Input"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SubmitResponse"
+                }
+              }
+            },
+            "description": "Success"
+          }
+        },
+        "security": [
+          {
+            "apiKeyAuth": []
+          }
+        ],
+        "summary": "video API",
+        "x-apipod-async": {
+          "polling": {
+            "completedValues": [
+              "completed"
+            ],
+            "failedValues": [
+              "failed",
+              "error"
+            ],
+            "interval": 3000,
+            "maxAttempts": 900,
+            "outputField": "data.result",
+            "statusField": "data.status"
+          },
+          "statusMethod": "GET",
+          "statusPath": "/v1/videos/status/{task_id}",
+          "statusResponseFields": [
+            {
+              "description": "generation task id",
+              "example": "video-task-abc123",
+              "name": "task_id",
+              "required": true,
+              "type": "string"
+            },
+            {
+              "description": "task status",
+              "enumValues": [
+                "pending",
+                "processing",
+                "completed",
+                "failed"
+              ],
+              "example": "completed",
+              "name": "status",
+              "required": true,
+              "type": "string"
+            },
+            {
+              "description": "upscaled video url list",
+              "items": {
+                "example": "https://s.apipod.ai/videos/2026/12/24/xxx.mp4",
+                "name": "url",
+                "type": "string"
+              },
+              "name": "result",
+              "type": "array"
+            },
+            {
+              "description": "completed timestamp",
+              "example": 1764559663,
+              "name": "completed_at",
+              "type": "integer"
+            }
+          ],
+          "submitResponseFields": [
+            {
+              "description": "generation task id",
+              "example": "video-task-abc123",
+              "name": "task_id",
+              "required": true,
+              "type": "string"
+            }
+          ],
+          "taskIdField": "data.task_id"
+        },
+        "x-apipod-mode": "async"
+      }
+    },
+    "/v1/videos/status/{task_id}": {
+      "get": {
+        "parameters": [
+          {
+            "in": "path",
+            "name": "task_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TaskStatusResponse"
+                }
+              }
+            },
+            "description": "Task status"
+          }
+        },
+        "security": [
+          {
+            "apiKeyAuth": []
+          }
+        ],
+        "summary": "Video Upscaler Lite Task Status",
+        "x-apipod-mode": "async-status"
+      }
+    }
+  }
+}

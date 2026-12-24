@@ -1,6 +1,6 @@
 {
   "source": "https://docs.apipod.ai",
-  "generatedAt": "2026-12-20T07:04:14.963Z",
+  "generatedAt": "2026-12-24T08:58:58.720Z",
   "sitemapCount": 93,
   "sourcePaths": [
     "/kling-3.0/kling-3.0-t2v",
@@ -97,7 +97,7 @@
     "/16809456d0",
     "/16809458d0"
   ],
-  "publicPageCount": 287,
+  "publicPageCount": 289,
   "schemaOnlyCount": 36,
   "schemaPaths": [
     "/14024404d0",
@@ -8635,6 +8635,64 @@
       "introduction": {
         "en": "Seed Audio 1.5 Audio Separation isolates a mixed MP3 or WAV audio file via audio_url (2 to 360 seconds) into clean dialogue (speaker), sound effect (sfx), and music (bgm) stems, returning both flat result URLs and an aligned tracks array with layer labels. In APIPod, the public model ID is seed-audio-1.5-separation, billed at $0.0008 per second summed across all returned output tracks.",
         "zh": "Seed Audio 1.5 音轨分离通过 audio_url 将 2–360 秒的 MP3 或 WAV 混合音频分离为纯净人声（speaker）、场景音效（sfx）与背景配乐（bgm）分轨，在状态查询与回调中同时返回 result 数组与按顺序对齐的 tracks[{url, layer}]。在 APIPod 中，公开模型 ID 为 seed-audio-1.5-separation，按所有返回输出分轨的实测秒数总和 × $0.0008/秒透明计费。"
+      }
+    },
+    {
+      "slug": "video-upscaler/video-upscaler-lite",
+      "title": "Video Upscaler Lite",
+      "legacy": "/video-upscaler/video-upscaler-lite",
+      "schema": true,
+      "modelId": "video-upscaler-lite",
+      "classifications": [
+        "video_to_video"
+      ],
+      "source": "localhost:8080/public/schemas/video-upscaler-lite",
+      "modelInfo": {
+        "providerId": "apipod",
+        "inputTypes": [
+          "video"
+        ],
+        "outputTypes": [
+          "video"
+        ],
+        "lifecycle": "ga",
+        "displayName": {
+          "en": "Video Upscaler Lite",
+          "zh": "Video Upscaler Lite 极速视频超分"
+        }
+      },
+      "introduction": {
+        "en": "Video Upscaler Lite delivers low-latency, high-sharpness GPU super-resolution up to 2K (1440p) with dedicated weights for AI-generated video (aigc), camera footage (general), and 2D anime (anime), plus optional RIFE v4.25 30/60fps frame interpolation and lossless audio remuxing. In APIPod, the public model ID is video-upscaler-lite. It supports video-to-video, accepts video inputs, and returns results through asynchronous video tasks.",
+        "zh": "Video Upscaler Lite（video-upscaler-lite）针对 AIGC 生成视频、通用实拍与 2D 动漫分别自动调度最优超分权重，支持 720p（$0.004/秒）、1080p（$0.006/秒）、2K（$0.010/秒）三档输出及可选 60fps RIFE 光流插帧（1.5x 倍率），最低消费 $0.012。在 APIPod 中，公开模型 ID 为 video-upscaler-lite，支持视频到视频；接受视频输入，并通过异步视频任务返回结果。"
+      }
+    },
+    {
+      "slug": "video-upscaler/video-upscaler-pro",
+      "title": "Video Upscaler Pro",
+      "legacy": "/video-upscaler/video-upscaler-pro",
+      "schema": true,
+      "modelId": "video-upscaler-pro",
+      "classifications": [
+        "video_to_video"
+      ],
+      "source": "localhost:8080/public/schemas/video-upscaler-pro",
+      "modelInfo": {
+        "providerId": "apipod",
+        "inputTypes": [
+          "video"
+        ],
+        "outputTypes": [
+          "video"
+        ],
+        "lifecycle": "ga",
+        "displayName": {
+          "en": "Video Upscaler Pro",
+          "zh": "Video Upscaler Pro 时序精修超分"
+        }
+      },
+      "introduction": {
+        "en": "Video Upscaler Pro runs FlashVSR+ one-step temporal diffusion (with block-sparse attention and color correction) for AIGC and live-action footage plus a 6-block RRDB anime specialist for 2D cel animation, outputting flicker-free 720p ($0.018/s), 1080p ($0.030/s), or 2K ($0.050/s) video with optional RIFE 60fps interpolation (1.5x, min charge $0.054). In APIPod, the public model ID is video-upscaler-pro. It supports video-to-video, accepts video inputs, and returns results through asynchronous video tasks.",
+        "zh": "Video Upscaler Pro（video-upscaler-pro）为 AIGC 与实拍视频启用一步时序扩散管线（含色彩校正与分段流式解码），为 2D 动漫启用 6-block 高精 RRDB 模型，支持 720p（$0.018/秒）、1080p（$0.030/秒）、2K（$0.050/秒）及 RIFE 60fps 光流插帧（1.5x 倍率），最低消费 $0.054。在 APIPod 中，公开模型 ID 为 video-upscaler-pro，支持视频到视频；接受视频输入，并通过异步视频任务返回结果。"
       }
     }
   ]
