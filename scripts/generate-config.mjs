@@ -404,15 +404,6 @@ const apiGroups = [
       },
       { en: "Kling Motion Control", zh: "Kling 动作控制", icon: "person-standing", prefix: "kling/" },
       { en: "Motion Control", zh: "动作控制", icon: "move-3d", prefix: "motion-control/" },
-      {
-        en: "Video Upscaler",
-        zh: "Video Upscaler 视频超分",
-        icon: "wand-sparkles",
-        slugs: [
-          "video-upscaler/video-upscaler-lite",
-          "video-upscaler/video-upscaler-pro",
-        ],
-      },
     ],
   },
   {
@@ -429,6 +420,22 @@ const apiGroups = [
           "seed-audio-1.5/seed-audio-1.5-v2a",
           "seed-audio-1.5/seed-audio-1.5-dubbing",
           "seed-audio-1.5/seed-audio-1.5-separation",
+        ],
+      },
+    ],
+  },
+  {
+    en: "Tools",
+    zh: "工具",
+    icon: "wrench",
+    groups: [
+      {
+        en: "Video Upscaler",
+        zh: "Video Upscaler 视频超分",
+        icon: "wand-sparkles",
+        slugs: [
+          "video-upscaler/video-upscaler-lite",
+          "video-upscaler/video-upscaler-pro",
         ],
       },
     ],

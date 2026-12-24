@@ -687,14 +687,6 @@
                     "pages": [
                       "motion-control/motion-control-m1"
                     ]
-                  },
-                  {
-                    "group": "Video Upscaler",
-                    "icon": "wand-sparkles",
-                    "pages": [
-                      "video-upscaler/video-upscaler-lite",
-                      "video-upscaler/video-upscaler-pro"
-                    ]
                   }
                 ]
               },
@@ -710,6 +702,20 @@
                       "seed-audio-1.5/seed-audio-1.5-v2a",
                       "seed-audio-1.5/seed-audio-1.5-dubbing",
                       "seed-audio-1.5/seed-audio-1.5-separation"
+                    ]
+                  }
+                ]
+              },
+              {
+                "group": "Tools",
+                "icon": "wrench",
+                "pages": [
+                  {
+                    "group": "Video Upscaler",
+                    "icon": "wand-sparkles",
+                    "pages": [
+                      "video-upscaler/video-upscaler-lite",
+                      "video-upscaler/video-upscaler-pro"
                     ]
                   }
                 ]
@@ -1394,14 +1400,6 @@
                     "pages": [
                       "zh-CN/motion-control/motion-control-m1"
                     ]
-                  },
-                  {
-                    "group": "Video Upscaler 视频超分",
-                    "icon": "wand-sparkles",
-                    "pages": [
-                      "zh-CN/video-upscaler/video-upscaler-lite",
-                      "zh-CN/video-upscaler/video-upscaler-pro"
-                    ]
                   }
                 ]
               },
@@ -1417,6 +1415,20 @@
                       "zh-CN/seed-audio-1.5/seed-audio-1.5-v2a",
                       "zh-CN/seed-audio-1.5/seed-audio-1.5-dubbing",
                       "zh-CN/seed-audio-1.5/seed-audio-1.5-separation"
+                    ]
+                  }
+                ]
+              },
+              {
+                "group": "工具",
+                "icon": "wrench",
+                "pages": [
+                  {
+                    "group": "Video Upscaler 视频超分",
+                    "icon": "wand-sparkles",
+                    "pages": [
+                      "zh-CN/video-upscaler/video-upscaler-lite",
+                      "zh-CN/video-upscaler/video-upscaler-pro"
                     ]
                   }
                 ]
