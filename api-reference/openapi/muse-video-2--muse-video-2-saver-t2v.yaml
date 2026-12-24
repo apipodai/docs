@@ -2,12 +2,12 @@ openapi: 3.1.0
 info:
   title: Muse Video 2 Saver Text to Video API
   version: 1.0.0
-  description: Muse Video 2 Saver Text to Video delivers half-price Muse Video 2
-    generation across 12 discrete durations (5-10s, 15s, 20s, 30s, 40s, 50s,
-    60s) at 720p ($0.02/s) and 1080p ($0.03/s) across 3 aspect ratios (16:9,
-    9:16, 1:1). In APIPod, the public model ID is muse-video-2-saver-t2v. It
-    supports text-to-video, accepts text inputs, and returns results through
-    asynchronous video tasks.
+  description: Muse Video 2 Saver Text to Video delivers half-price 720p ($0.02/s)
+    Muse Video 2 generation with native synchronized audio across 4-30s
+    continuous durations and 6 aspect ratios (21:9, 16:9, 4:3, 1:1, 3:4, 9:16).
+    In APIPod, the public model ID is muse-video-2-saver-t2v. It supports
+    text-to-video, accepts text inputs, and returns results through asynchronous
+    video tasks.
 servers:
   - url: https://api.apipod.ai
     description: Production
@@ -15,10 +15,10 @@ paths:
   /v1/videos/generations:
     post:
       summary: Create Generation Task
-      description: Muse Video 2 Saver Text to Video delivers half-price Muse Video 2
-        generation across 12 discrete durations (5-10s, 15s, 20s, 30s, 40s, 50s,
-        60s) at 720p ($0.02/s) and 1080p ($0.03/s) across 3 aspect ratios (16:9,
-        9:16, 1:1). In APIPod, the public model ID is muse-video-2-saver-t2v. It
+      description: Muse Video 2 Saver Text to Video delivers half-price 720p ($0.02/s)
+        Muse Video 2 generation with native synchronized audio across 4-30s
+        continuous durations and 6 aspect ratios (21:9, 16:9, 4:3, 1:1, 3:4,
+        9:16). In APIPod, the public model ID is muse-video-2-saver-t2v. It
         supports text-to-video, accepts text inputs, and returns results through
         asynchronous video tasks.
       operationId: create-muse-video-2-muse-video-2-saver-t2v
@@ -31,8 +31,8 @@ paths:
         content:
           application/json:
             schema:
-              description: Half-price Muse Video 2 Text-to-Video API generating 5-60s clips at
-                720p or 1080p.
+              description: Half-price Muse Video 2 Text-to-Video API generating 4-30s 720p
+                clips with native synchronized audio.
               properties:
                 model:
                   description: Public APIPod model ID.
@@ -48,37 +48,28 @@ paths:
                   type: string
                 duration:
                   default: 10
-                  description: Duration in seconds (5, 6, 7, 8, 9, 10, 15, 20, 30, 40, 50, or 60).
-                  enum:
-                    - 5
-                    - 6
-                    - 7
-                    - 8
-                    - 9
-                    - 10
-                    - 15
-                    - 20
-                    - 30
-                    - 40
-                    - 50
-                    - 60
+                  description: Output video duration in seconds (4-30, default 10).
+                  maximum: 30
+                  minimum: 4
                   title: duration
                   type: integer
                 resolution:
                   default: 720p
-                  description: Output video resolution.
+                  description: Output video resolution (720p with native synchronized audio).
                   enum:
                     - 720p
-                    - 1080p
                   title: resolution
                   type: string
                 aspect_ratio:
                   default: 16:9
                   description: Output aspect ratio.
                   enum:
+                    - 21:9
                     - 16:9
-                    - 9:16
+                    - 4:3
                     - 1:1
+                    - 3:4
+                    - 9:16
                   title: aspect_ratio
                   type: string
               required:

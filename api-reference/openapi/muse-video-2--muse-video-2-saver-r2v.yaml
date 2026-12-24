@@ -3,11 +3,12 @@ info:
   title: Muse Video 2 Saver Reference to Video API
   version: 1.0.0
   description: Muse Video 2 Saver Reference to Video combines up to 20 reference
-    images, 5 reference videos, and 5 reference audios into 5-60s clips at 720p
-    ($0.02/s) or 1080p ($0.03/s), billed strictly on output seconds. In APIPod,
-    the public model ID is muse-video-2-saver-r2v. It supports
-    reference-to-video, accepts text, image, video and audio inputs, and returns
-    results through asynchronous video tasks.
+    images, 5 reference videos, and 5 reference audios into 4-30s 720p ($0.02/s)
+    clips with native synchronized audio, billed strictly on output seconds with
+    zero reference-video surcharge. In APIPod, the public model ID is
+    muse-video-2-saver-r2v. It supports reference-to-video, accepts text, image,
+    video and audio inputs, and returns results through asynchronous video
+    tasks.
 servers:
   - url: https://api.apipod.ai
     description: Production
@@ -16,9 +17,10 @@ paths:
     post:
       summary: Create Generation Task
       description: Muse Video 2 Saver Reference to Video combines up to 20 reference
-        images, 5 reference videos, and 5 reference audios into 5-60s clips at
-        720p ($0.02/s) or 1080p ($0.03/s), billed strictly on output seconds. In
-        APIPod, the public model ID is muse-video-2-saver-r2v. It supports
+        images, 5 reference videos, and 5 reference audios into 4-30s 720p
+        ($0.02/s) clips with native synchronized audio, billed strictly on
+        output seconds with zero reference-video surcharge. In APIPod, the
+        public model ID is muse-video-2-saver-r2v. It supports
         reference-to-video, accepts text, image, video and audio inputs, and
         returns results through asynchronous video tasks.
       operationId: create-muse-video-2-muse-video-2-saver-r2v
@@ -32,7 +34,8 @@ paths:
           application/json:
             schema:
               description: Half-price Muse Video 2 Reference-to-Video API fusing up to 20
-                images, 5 videos, and 5 audios into 5-60s clips at 720p/1080p.
+                images, 5 videos, and 5 audios into 4-30s 720p clips with native
+                synchronized audio.
               properties:
                 model:
                   description: Public APIPod model ID.
@@ -68,37 +71,28 @@ paths:
                   type: array
                 duration:
                   default: 10
-                  description: Duration in seconds (5, 6, 7, 8, 9, 10, 15, 20, 30, 40, 50, or 60).
-                  enum:
-                    - 5
-                    - 6
-                    - 7
-                    - 8
-                    - 9
-                    - 10
-                    - 15
-                    - 20
-                    - 30
-                    - 40
-                    - 50
-                    - 60
+                  description: Output video duration in seconds (4-30, default 10).
+                  maximum: 30
+                  minimum: 4
                   title: Duration
                   type: integer
                 resolution:
                   default: 720p
-                  description: Output video resolution.
+                  description: Output video resolution (720p with native synchronized audio).
                   enum:
                     - 720p
-                    - 1080p
                   title: Resolution
                   type: string
                 aspect_ratio:
                   default: 16:9
                   description: Output aspect ratio.
                   enum:
+                    - 21:9
                     - 16:9
-                    - 9:16
+                    - 4:3
                     - 1:1
+                    - 3:4
+                    - 9:16
                   title: Aspect Ratio
                   type: string
               required:

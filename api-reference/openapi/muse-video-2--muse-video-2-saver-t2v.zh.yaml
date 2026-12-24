@@ -2,9 +2,9 @@ openapi: 3.1.0
 info:
   title: Muse Video 2 Saver Text to Video API
   version: 1.0.0
-  description: Muse Video 2 Saver 文生视频（muse-video-2-saver-t2v）以标准版 5 折起提供最高 60 秒
-    720p/1080p 视频生成，覆盖 12 档离散时长（5–10、15、20、30、40、50、60 秒）与 3 种画幅（16:9 / 9:16 /
-    1:1）。在 APIPod 中，公开模型 ID 为 muse-video-2-saver-t2v，支持文生视频；接受文本输入，并通过异步视频任务返回结果。
+  description: Muse Video 2 Saver 文生视频（muse-video-2-saver-t2v）以标准版 5 折（$0.02/秒）提供
+    4–30 秒 720p 原生有声视频生成，支持 6 种画幅（21:9 / 16:9 / 4:3 / 1:1 / 3:4 / 9:16）。在 APIPod
+    中，公开模型 ID 为 muse-video-2-saver-t2v，支持文生视频；接受文本输入，并通过异步视频任务返回结果。
 servers:
   - url: https://api.apipod.ai
     description: 生产环境
@@ -12,10 +12,9 @@ paths:
   /v1/videos/generations:
     post:
       summary: 创建生成任务
-      description: Muse Video 2 Saver 文生视频（muse-video-2-saver-t2v）以标准版 5 折起提供最高 60 秒
-        720p/1080p 视频生成，覆盖 12 档离散时长（5–10、15、20、30、40、50、60 秒）与 3 种画幅（16:9 / 9:16
-        / 1:1）。在 APIPod 中，公开模型 ID 为
-        muse-video-2-saver-t2v，支持文生视频；接受文本输入，并通过异步视频任务返回结果。
+      description: Muse Video 2 Saver 文生视频（muse-video-2-saver-t2v）以标准版 5 折（$0.02/秒）提供
+        4–30 秒 720p 原生有声视频生成，支持 6 种画幅（21:9 / 16:9 / 4:3 / 1:1 / 3:4 / 9:16）。在
+        APIPod 中，公开模型 ID 为 muse-video-2-saver-t2v，支持文生视频；接受文本输入，并通过异步视频任务返回结果。
       operationId: create-muse-video-2-muse-video-2-saver-t2v
       tags:
         - Muse Video 2 Saver Text to Video
@@ -26,8 +25,8 @@ paths:
         content:
           application/json:
             schema:
-              description: Half-price Muse Video 2 Text-to-Video API generating 5-60s clips at
-                720p or 1080p.
+              description: Half-price Muse Video 2 Text-to-Video API generating 4-30s 720p
+                clips with native synchronized audio.
               properties:
                 model:
                   description: APIPod 公开模型 ID。
@@ -40,37 +39,28 @@ paths:
                   type: string
                 duration:
                   default: 10
-                  description: 视频时长，单位为秒。
-                  enum:
-                    - 5
-                    - 6
-                    - 7
-                    - 8
-                    - 9
-                    - 10
-                    - 15
-                    - 20
-                    - 30
-                    - 40
-                    - 50
-                    - 60
+                  description: 视频时长（4–30 秒连续整数，默认 10 秒）。
+                  maximum: 30
+                  minimum: 4
                   title: duration
                   type: integer
                 resolution:
                   default: 720p
-                  description: 输出分辨率档位。
+                  description: 输出分辨率（固定 720p，原生有声）。
                   enum:
                     - 720p
-                    - 1080p
                   title: resolution
                   type: string
                 aspect_ratio:
                   default: 16:9
                   description: 输出宽高比。
                   enum:
+                    - 21:9
                     - 16:9
-                    - 9:16
+                    - 4:3
                     - 1:1
+                    - 3:4
+                    - 9:16
                   title: aspect_ratio
                   type: string
               required:
