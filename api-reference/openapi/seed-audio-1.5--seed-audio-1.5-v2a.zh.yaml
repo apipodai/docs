@@ -1,8 +1,8 @@
 openapi: 3.1.0
 info:
-  title: Seed Audio 1.5 视频配声 API
+  title: Seed Audio 1.5 视频生音频 API
   version: 1.0.0
-  description: Seed Audio 1.5 视频配声通过 video_url 为 4–360 秒公开 MP4
+  description: Seed Audio 1.5 视频生音频通过 video_url 为 4–360 秒公开 MP4
     视频（480p–1080p）合成画面同步的对白、拟音、环境声与配乐，并支持通过 audio_urls 传入 1–6
     段参考音频克隆音色；提示词必须包含双引号包裹的口播台词。在 APIPod 中，公开模型 ID 为 seed-audio-1.5-v2a，按实测输出时长
     $0.015/秒透明计费。
@@ -13,13 +13,13 @@ paths:
   /v1/audio/generations:
     post:
       summary: 创建异步音频任务
-      description: Seed Audio 1.5 视频配声通过 video_url 为 4–360 秒公开 MP4
+      description: Seed Audio 1.5 视频生音频通过 video_url 为 4–360 秒公开 MP4
         视频（480p–1080p）合成画面同步的对白、拟音、环境声与配乐，并支持通过 audio_urls 传入 1–6
         段参考音频克隆音色；提示词必须包含双引号包裹的口播台词。在 APIPod 中，公开模型 ID 为
         seed-audio-1.5-v2a，按实测输出时长 $0.015/秒透明计费。
       operationId: create-seed-audio-1.5-seed-audio-1.5-v2a
       tags:
-        - Seed Audio 1.5 视频配声
+        - Seed Audio 1.5 视频生音频
       security:
         - bearerAuth: []
       requestBody:
@@ -27,7 +27,7 @@ paths:
         content:
           application/json:
             schema:
-              title: Seed Audio 1.5 视频配声 API
+              title: Seed Audio 1.5 视频生音频 API
               type: object
               required:
                 - model
@@ -44,13 +44,13 @@ paths:
                   type: string
                   format: uri
                   minLength: 1
-                  description: 待配声的公开 MP4 视频 URL（时长 4–360 秒，480p–1080p，≤500MB）。
+                  description: 待生成音轨的公开 MP4 视频 URL（时长 4–360 秒，480p–1080p，≤500MB）。
                 prompt:
                   title: 提示词
                   type: string
                   minLength: 1
                   maxLength: 10000
-                  description: 配声提示词（1–10000 字符），必须包含用双引号包裹的口播台词。
+                  description: 视频生音频提示词（1–10000 字符），必须包含用双引号包裹的口播台词。
                 audio_urls:
                   title: 参考音频 URL 列表
                   type: array

@@ -1,9 +1,9 @@
 openapi: 3.1.0
 info:
-  title: Seed Audio 1.5 视频配音 API
+  title: Seed Audio 1.5 视频翻译 API
   version: 1.0.0
-  description: Seed Audio 1.5 视频配音支持将公开 MP4 视频中的人声对白译制为 30
-    种目标语言，并保留原说话人音色、节奏、音效与背景配乐；请求仅接受 video_url、target_language 与可选
+  description: Seed Audio 1.5 视频翻译支持将公开 MP4 视频中的人声对白翻译为 30
+    种目标语言并输出音频轨（MP3/WAV），保留原说话人音色、节奏、音效与背景配乐；请求仅接受 video_url、target_language 与可选
     output_format/callback_url（禁止携带 prompt、audio_urls、image_urls 或 audio_url）。在 APIPod 中，公开模型 ID 为
     seed-audio-1.5-dubbing，按实测输出时长 $0.01/秒透明计费。
 servers:
@@ -13,13 +13,13 @@ paths:
   /v1/audio/generations:
     post:
       summary: 创建异步音频任务
-      description: Seed Audio 1.5 视频配音支持将公开 MP4 视频中的人声对白译制为 30
-        种目标语言，并保留原说话人音色、节奏、音效与背景配乐；请求仅接受 video_url、target_language 与可选
+      description: Seed Audio 1.5 视频翻译支持将公开 MP4 视频中的人声对白翻译为 30
+        种目标语言并输出音频轨（MP3/WAV），保留原说话人音色、节奏、音效与背景配乐；请求仅接受 video_url、target_language 与可选
         output_format/callback_url（禁止携带 prompt、audio_urls、image_urls 或 audio_url）。在 APIPod 中，公开模型 ID 为
         seed-audio-1.5-dubbing，按实测输出时长 $0.01/秒透明计费。
       operationId: create-seed-audio-1.5-seed-audio-1.5-dubbing
       tags:
-        - Seed Audio 1.5 视频配音
+        - Seed Audio 1.5 视频翻译
       security:
         - bearerAuth: []
       requestBody:
@@ -27,7 +27,7 @@ paths:
         content:
           application/json:
             schema:
-              title: Seed Audio 1.5 视频配音 API
+              title: Seed Audio 1.5 视频翻译 API
               type: object
               required:
                 - model
@@ -79,7 +79,7 @@ paths:
                     - el
                     - ro
                     - hi
-                  description: 目标译制语言代码（支持 30 种 ISO/BCP-47 语言代码，例如 en、zh、ja、es-ES）。
+                  description: 目标翻译语言代码（支持 30 种 ISO/BCP-47 语言代码，例如 en、zh、ja、es-ES）。
                 output_format:
                   title: 输出格式
                   type: string

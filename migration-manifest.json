@@ -8594,11 +8594,11 @@
       "source": "localhost:8080/public/schemas/seed-audio-1.5-v2a",
       "titles": {
         "en": "Seed Audio 1.5 Video to Audio",
-        "zh": "Seed Audio 1.5 视频配声"
+        "zh": "Seed Audio 1.5 视频生音频"
       },
       "introduction": {
         "en": "Seed Audio 1.5 Video to Audio generates frame-synchronized spoken dialogue, foley, room tone, and musical score for a public MP4 video via video_url (4 to 360 seconds, 480p to 1080p) with optional voice cloning references via audio_urls (1 to 6 clips). Prompts must include quoted spoken dialogue. In APIPod, the public model ID is seed-audio-1.5-v2a, billed transparently at $0.015 per output second.",
-        "zh": "Seed Audio 1.5 视频配声通过 video_url 为 4–360 秒公开 MP4 视频（480p–1080p）合成画面同步的对白、拟音、环境声与配乐，并支持通过 audio_urls 传入 1–6 段参考音频克隆音色；提示词必须包含双引号包裹的口播台词。在 APIPod 中，公开模型 ID 为 seed-audio-1.5-v2a，按实测输出时长 $0.015/秒透明计费。"
+        "zh": "Seed Audio 1.5 视频生音频通过 video_url 为 4–360 秒公开 MP4 视频（480p–1080p）合成画面同步的对白、拟音、环境声与配乐，并支持通过 audio_urls 传入 1–6 段参考音频克隆音色；提示词必须包含双引号包裹的口播台词。在 APIPod 中，公开模型 ID 为 seed-audio-1.5-v2a，按实测输出时长 $0.015/秒透明计费。"
       }
     },
     {
@@ -8612,11 +8612,11 @@
       "source": "localhost:8080/public/schemas/seed-audio-1.5-dubbing",
       "titles": {
         "en": "Seed Audio 1.5 Video Dubbing",
-        "zh": "Seed Audio 1.5 视频配音"
+        "zh": "Seed Audio 1.5 视频翻译"
       },
       "introduction": {
         "en": "Seed Audio 1.5 Video Dubbing localizes spoken video dialogue across 30 target languages while preserving original vocal timbre, lip cadence, sound effects, and background music. Requests accept only video_url, target_language, and optional output_format/callback_url (prompt, audio_urls, image_urls, and audio_url must be omitted). In APIPod, the public model ID is seed-audio-1.5-dubbing, billed transparently at $0.01 per output second.",
-        "zh": "Seed Audio 1.5 视频配音支持将公开 MP4 视频中的人声对白译制为 30 种目标语言，并保留原说话人音色、节奏、音效与背景配乐；请求仅接受 video_url、target_language 与可选 output_format/callback_url（禁止携带 prompt、audio_urls、image_urls 或 audio_url）。在 APIPod 中，公开模型 ID 为 seed-audio-1.5-dubbing，按实测输出时长 $0.01/秒透明计费。"
+        "zh": "Seed Audio 1.5 视频翻译支持将公开 MP4 视频中的人声对白翻译为 30 种目标语言并输出音频轨（MP3/WAV），保留原说话人音色、节奏、音效与背景配乐；请求仅接受 video_url、target_language 与可选 output_format/callback_url（禁止携带 prompt、audio_urls、image_urls 或 audio_url）。在 APIPod 中，公开模型 ID 为 seed-audio-1.5-dubbing，按实测输出时长 $0.01/秒透明计费。"
       }
     },
     {
