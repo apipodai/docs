@@ -189,16 +189,6 @@ const apiGroups = [
         ],
       },
       {
-        en: "Genjutsu",
-        zh: "Genjutsu",
-        icon: "wand-sparkles",
-        slugs: [
-          "genjutsu/genjutsu-1-0-motion-transfer",
-          "genjutsu/genjutsu-1-0-object-swap",
-          "genjutsu/genjutsu-light-1-0-object-swap",
-        ],
-      },
-      {
         en: "HeyGen Avatar",
         zh: "HeyGen Avatar",
         icon: "user-round",
@@ -402,8 +392,6 @@ const apiGroups = [
           },
         ],
       },
-      { en: "Kling Motion Control", zh: "Kling 动作控制", icon: "person-standing", prefix: "kling/" },
-      { en: "Motion Control", zh: "动作控制", icon: "move-3d", prefix: "motion-control/" },
     ],
   },
   {
@@ -431,13 +419,25 @@ const apiGroups = [
     groups: [
       {
         en: "Video Upscaler",
-        zh: "Video Upscaler 视频超分",
+        zh: "视频超分",
         icon: "wand-sparkles",
         slugs: [
           "video-upscaler/video-upscaler-lite",
           "video-upscaler/video-upscaler-pro",
         ],
       },
+      {
+        en: "Genjutsu",
+        zh: "Genjutsu",
+        icon: "wand-sparkles",
+        slugs: [
+          "genjutsu/genjutsu-1-0-motion-transfer",
+          "genjutsu/genjutsu-1-0-object-swap",
+          "genjutsu/genjutsu-light-1-0-object-swap",
+        ],
+      },
+      { en: "Kling Motion Control", zh: "Kling 动作控制", icon: "person-standing", prefix: "kling/" },
+      { en: "Motion Control", zh: "动作控制", icon: "move-3d", prefix: "motion-control/" },
     ],
   },
   { en: "Tasks", zh: "任务", icon: "list-checks", slugs: ["query-image-task", "query-video-task", "query-audio-task"] },

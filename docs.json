@@ -420,15 +420,6 @@
                     ]
                   },
                   {
-                    "group": "Genjutsu",
-                    "icon": "wand-sparkles",
-                    "pages": [
-                      "genjutsu/genjutsu-1-0-motion-transfer",
-                      "genjutsu/genjutsu-1-0-object-swap",
-                      "genjutsu/genjutsu-light-1-0-object-swap"
-                    ]
-                  },
-                  {
                     "group": "HeyGen Avatar",
                     "icon": "user-round",
                     "pages": [
@@ -673,20 +664,6 @@
                         ]
                       }
                     ]
-                  },
-                  {
-                    "group": "Kling Motion Control",
-                    "icon": "person-standing",
-                    "pages": [
-                      "kling/kling-2-6-motion-control"
-                    ]
-                  },
-                  {
-                    "group": "Motion Control",
-                    "icon": "move-3d",
-                    "pages": [
-                      "motion-control/motion-control-m1"
-                    ]
                   }
                 ]
               },
@@ -716,6 +693,29 @@
                     "pages": [
                       "video-upscaler/video-upscaler-lite",
                       "video-upscaler/video-upscaler-pro"
+                    ]
+                  },
+                  {
+                    "group": "Genjutsu",
+                    "icon": "wand-sparkles",
+                    "pages": [
+                      "genjutsu/genjutsu-1-0-motion-transfer",
+                      "genjutsu/genjutsu-1-0-object-swap",
+                      "genjutsu/genjutsu-light-1-0-object-swap"
+                    ]
+                  },
+                  {
+                    "group": "Kling Motion Control",
+                    "icon": "person-standing",
+                    "pages": [
+                      "kling/kling-2-6-motion-control"
+                    ]
+                  },
+                  {
+                    "group": "Motion Control",
+                    "icon": "move-3d",
+                    "pages": [
+                      "motion-control/motion-control-m1"
                     ]
                   }
                 ]
@@ -1133,15 +1133,6 @@
                     ]
                   },
                   {
-                    "group": "Genjutsu",
-                    "icon": "wand-sparkles",
-                    "pages": [
-                      "zh-CN/genjutsu/genjutsu-1-0-motion-transfer",
-                      "zh-CN/genjutsu/genjutsu-1-0-object-swap",
-                      "zh-CN/genjutsu/genjutsu-light-1-0-object-swap"
-                    ]
-                  },
-                  {
                     "group": "HeyGen Avatar",
                     "icon": "user-round",
                     "pages": [
@@ -1386,20 +1377,6 @@
                         ]
                       }
                     ]
-                  },
-                  {
-                    "group": "Kling 动作控制",
-                    "icon": "person-standing",
-                    "pages": [
-                      "zh-CN/kling/kling-2-6-motion-control"
-                    ]
-                  },
-                  {
-                    "group": "动作控制",
-                    "icon": "move-3d",
-                    "pages": [
-                      "zh-CN/motion-control/motion-control-m1"
-                    ]
                   }
                 ]
               },
@@ -1424,11 +1401,34 @@
                 "icon": "wrench",
                 "pages": [
                   {
-                    "group": "Video Upscaler 视频超分",
+                    "group": "视频超分",
                     "icon": "wand-sparkles",
                     "pages": [
                       "zh-CN/video-upscaler/video-upscaler-lite",
                       "zh-CN/video-upscaler/video-upscaler-pro"
+                    ]
+                  },
+                  {
+                    "group": "Genjutsu",
+                    "icon": "wand-sparkles",
+                    "pages": [
+                      "zh-CN/genjutsu/genjutsu-1-0-motion-transfer",
+                      "zh-CN/genjutsu/genjutsu-1-0-object-swap",
+                      "zh-CN/genjutsu/genjutsu-light-1-0-object-swap"
+                    ]
+                  },
+                  {
+                    "group": "Kling 动作控制",
+                    "icon": "person-standing",
+                    "pages": [
+                      "zh-CN/kling/kling-2-6-motion-control"
+                    ]
+                  },
+                  {
+                    "group": "动作控制",
+                    "icon": "move-3d",
+                    "pages": [
+                      "zh-CN/motion-control/motion-control-m1"
                     ]
                   }
                 ]
