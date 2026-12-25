@@ -1,0 +1,63 @@
+---
+title: "Muse Video Extend (Legacy · Routed to v2)"
+description: "Muse Video v1 has been retired. Requests to muse-video-extend are automatically routed to Muse Video 2 Extend (4–30s new footage, 720p native audio, $0.04/s). Please migrate to muse-video-2-extend."
+openapi: "api-reference/openapi/muse-video--muse-video-extend.yaml POST /v1/videos/generations"
+---
+
+<Warning title="Muse Video v1 Retired — Automatically Routed to Muse Video 2 Extend">
+Muse Video v1 has been retired. Requests sent to `muse-video-extend` are **automatically routed to Muse Video 2 Extend** and billed at the v2 standard linear rate of **$0.04/second** of newly generated footage (source video is not charged).
+
+Parameters now follow the [**`muse-video-2-extend`**](../muse-video-2/muse-video-2-extend) contract: explicit `duration` of **4–30 seconds** (default `10`), fixed **720p** with native synchronized audio, `aspect_ratio: "auto"` (preserving source framing), and optional supplementary `image_urls` / `audio_urls` (up to 20 total assets).
+
+Please migrate as soon as possible to [**`muse-video-2-extend`**](../muse-video-2/muse-video-2-extend) (**$0.04/s**).
+</Warning>
+
+`muse-video-extend` now runs on the **Muse Video 2 Extend** engine, seamlessly continuing a source video from its final frame for 4–30 new seconds while preserving character identity, lighting, framing, and native audio.
+
+## Model at a glance
+
+| | |
+| --- | --- |
+| Legacy model ID | `muse-video-extend` (auto-routed to Muse Video 2 Extend) |
+| Recommended replacement | [`muse-video-2-extend`](../muse-video-2/muse-video-2-extend) ($0.04/s) |
+| Input | text (1–8,000 chars) + 1 source video (plus optional up to 19 images / 5 audios, total ≤ 20) |
+| Output | 720p MP4 video (new extension clip only) with native synchronized audio |
+| Duration | 4–30 seconds continuous integer (default `10`, controls newly generated length) |
+| Resolution | `720p` |
+| Aspect ratio | `auto` (automatically follows the source video) |
+| Billing | `$0.04/s` (newly generated output duration only) |
+
+## Parameters
+
+| Parameter | Type | Default | Notes |
+| --- | --- | --- | --- |
+| `prompt` | string | — | Required, 1–8,000 characters. Describe what happens next. |
+| `video_urls` | string[] | — | Required (or `video_url`). Exactly 1 public HTTP(S) source video URL. |
+| `image_urls` | string[] | — | Optional. Up to 19 supplementary reference images (total assets ≤ 20). |
+| `audio_urls` | string[] | — | Optional. Up to 5 supplementary reference audios (total assets ≤ 20). |
+| `duration` | integer | `10` | Newly generated extension length in seconds (`4–30`). |
+| `aspect_ratio` | string | `auto` | Fixed to `auto` (or omit) to preserve source framing. |
+| `resolution` | string | `720p` | Fixed `720p`. |
+| `callback_url` | string | — | Optional webhook URL for async completion callbacks. |
+
+## Workflow
+
+```bash
+curl https://api.apipod.ai/v1/videos/generations \
+  -H "Authorization: Bearer $APIPOD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "muse-video-extend",
+    "prompt": "The character opens the wooden door and steps out into the sunlit courtyard as wind chimes ring softly",
+    "video_urls": [
+      "https://cdn.example.com/source-clip.mp4"
+    ],
+    "duration": 10,
+    "resolution": "720p",
+    "aspect_ratio": "auto"
+  }'
+```
+
+## Pricing
+
+Billed linearly at **$0.04/second** of newly generated footage (`duration × $0.04`, matching [`muse-video-2-extend`](../muse-video-2/muse-video-2-extend)). The input source video is not billed.

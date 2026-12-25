@@ -1,10 +1,10 @@
 openapi: 3.1.0
 info:
-  title: MU Video Text to Video API
+  title: Muse Video Text to Video（已下线 · 路由至第二代）API
   version: 1.0.0
-  description: Muse Video 文生视频版本模型，支持原生同步生成音频（人物台词、环境声），仅支持 720P，时长 5 / 10 / 20 /
-    30 秒或 40 / 50 / 60 秒，横屏 16:9、竖屏 9:16、方形 1:1、4:3、3:4。在 APIPod 中，公开模型 ID 为
-    muse-video-t2v，支持文生视频；接受文本输入，并通过异步视频任务返回结果。
+  description: Muse Video 第一代已下线。当前 muse-video-t2v 请求已自动路由至 Muse Video 2 Saver 渠道（4-30
+    秒 720p 原生有声，$0.02/秒线性计费），旧版 style_preset 参数已废弃（历史预设兼容忽略）。请尽快迁移至 muse-video-2-saver-t2v（$0.02/秒）或标准版
+    muse-video-2-t2v（$0.04/秒）。
 servers:
   - url: https://api.apipod.ai
     description: 生产环境
@@ -12,12 +12,12 @@ paths:
   /v1/videos/generations:
     post:
       summary: 创建生成任务
-      description: Muse Video 文生视频版本模型，支持原生同步生成音频（人物台词、环境声），仅支持 720P，时长 5 / 10 / 20 /
-        30 秒或 40 / 50 / 60 秒，横屏 16:9、竖屏 9:16、方形 1:1、4:3、3:4。在 APIPod 中，公开模型 ID 为
-        muse-video-t2v，支持文生视频；接受文本输入，并通过异步视频任务返回结果。
+      description: Muse Video 第一代已下线。当前 muse-video-t2v 请求已自动路由至 Muse Video 2 Saver
+        渠道（4-30 秒 720p 原生有声，$0.02/秒线性计费），旧版 style_preset 参数已废弃（历史预设兼容忽略）。请尽快迁移至 muse-video-2-saver-t2v（$0.02/秒）或标准版
+        muse-video-2-t2v（$0.04/秒）。
       operationId: create-muse-video-muse-video-t2v
       tags:
-        - MU Video Text to Video
+        - Muse Video Text to Video
       security:
         - bearerAuth: []
       requestBody:
@@ -25,7 +25,9 @@ paths:
         content:
           application/json:
             schema:
-              description: ""
+              description: Muse Video 第一代已下线。当前 muse-video-t2v 请求已自动路由至 Muse Video
+                2 Saver 渠道（4-30 秒 720p 原生有声，$0.02/秒线性计费），旧版 style_preset 参数已废弃（历史预设兼容忽略）。请尽快迁移至
+                muse-video-2-saver-t2v（$0.02/秒）或标准版 muse-video-2-t2v（$0.04/秒）。
               properties:
                 model:
                   description: APIPod 公开模型 ID。
@@ -33,90 +35,77 @@ paths:
                   type: string
                   const: muse-video-t2v
                 prompt:
-                  description: 生成或编辑指令。 最大字符串长度：4000。 最小字符串长度：1。
-                  title: Prompt
+                  description: 生成或编辑指令。 最大字符串长度：8000。 最小字符串长度：1。
+                  title: prompt
                   type: string
                 duration:
-                  default: 5
-                  description: 视频时长，单位为秒。
-                  enum:
-                    - 5
-                    - 10
-                    - 20
-                    - 30
-                    - 40
-                    - 50
-                    - 60
-                  title: Duration
+                  default: 10
+                  description: 视频时长（4–30 秒连续整数，默认 10 秒）。
+                  maximum: 30
+                  minimum: 4
+                  title: duration
                   type: integer
                 resolution:
                   default: 720p
-                  description: 输出分辨率档位。
+                  description: 输出分辨率（固定 720p，原生有声）。
                   enum:
                     - 720p
-                  title: Resolution
+                  title: resolution
                   type: string
                 aspect_ratio:
-                  default: 16:9
+                  default: 969
                   description: 输出宽高比。
                   enum:
-                    - 16:9
-                    - 9:16
-                    - 1:1
-                    - 4:3
-                    - 3:4
-                  title: Aspect Ratio
+                    - 1269
+                    - 969
+                    - 243
+                    - 61
+                    - 184
+                    - 556
+                  title: aspect_ratio
                   type: string
-                generate_audio:
-                  default: true
-                  description: 为视频生成同步音频。
-                  title: Generate Audio
-                  type: boolean
               required:
                 - model
                 - prompt
-              title: Muse Video T2V
+              title: Muse Video Text to Video
               type: object
             example:
               model: muse-video-t2v
-              prompt: A cinematic tracking shot through a rain-soaked neon street, realistic
-                motion, synchronized ambient sound.
-              duration: 5
+              prompt: A cinematic tracking shot through a rain-soaked neon street,
+                realistic motion, synchronized ambient sound.
+              duration: 10
               resolution: 720p
-              aspect_ratio: 16:9
-              generate_audio: true
+              aspect_ratio: 969
       responses:
-        "200":
+        '200':
           description: 任务已受理
           content:
             application/json:
               schema:
-                description: Standard response for task submission
                 example:
                   code: 200
                   data:
-                    task_id: video-task-abc123
+                    task_id: task-abc123
                   message: success
                 properties:
                   code:
-                    description: HTTP 状态码。
                     example: 200
                     type: integer
+                    description: HTTP 状态码。
                   data:
-                    description: 响应数据。
                     properties:
                       task_id:
                         description: 用于查询任务状态的 APIPod 任务 ID。
-                        example: video-task-abc123
+                        example: task-abc123
                         type: string
                     required:
                       - task_id
-                    title: Task Submit Data
                     type: object
+                    description: 响应数据。
                   message:
-                    description: 响应消息。
                     example: success
                     type: string
+                    description: 响应消息。
                 required:
                   - code
                   - message
@@ -131,35 +120,30 @@ paths:
       x-codeSamples:
         - lang: Shell
           label: cURL
-          source: >-
+          source: |-
             curl https://api.apipod.ai/v1/videos/generations \
               -H "Authorization: Bearer $APIPOD_API_KEY" \
               -H "Content-Type: application/json" \
               -d '{
               "model": "muse-video-t2v",
               "prompt": "A cinematic tracking shot through a rain-soaked neon street, realistic motion, synchronized ambient sound.",
-              "duration": 5,
+              "duration": 10,
               "resolution": "720p",
-              "aspect_ratio": "16:9",
-              "generate_audio": true
+              "aspect_ratio": "16:9"
             }'
         - lang: Python
           label: Python
-          source: >-
+          source: |-
             import os
-
             import requests
-
 
             payload = {
               "model": "muse-video-t2v",
               "prompt": "A cinematic tracking shot through a rain-soaked neon street, realistic motion, synchronized ambient sound.",
-              "duration": 5,
+              "duration": 10,
               "resolution": "720p",
-              "aspect_ratio": "16:9",
-              "generate_audio": True
+              "aspect_ratio": "16:9"
             }
-
 
             response = requests.post(
                 "https://api.apipod.ai/v1/videos/generations",
@@ -170,15 +154,12 @@ paths:
                 json=payload,
                 timeout=60,
             )
-
             response.raise_for_status()
-
             print(response.json())
         - lang: Go
           label: Go
-          source: >-
+          source: |-
             package main
-
 
             import (
                 "bytes"
@@ -188,16 +169,14 @@ paths:
                 "os"
             )
 
-
             func main() {
                 payload := map[string]any{}
                 if err := json.Unmarshal([]byte(`{
               "model": "muse-video-t2v",
               "prompt": "A cinematic tracking shot through a rain-soaked neon street, realistic motion, synchronized ambient sound.",
-              "duration": 5,
+              "duration": 10,
               "resolution": "720p",
-              "aspect_ratio": "16:9",
-              "generate_audio": true
+              "aspect_ratio": "16:9"
             }`), &payload); err != nil {
                     panic(err)
                 }
@@ -222,24 +201,19 @@ paths:
             }
         - lang: Rust
           label: Rust
-          source: >-
+          source: |-
             use reqwest::Client;
-
             use serde_json::json;
-
             use std::env;
 
-
             #[tokio::main]
-
             async fn main() -> Result<(), Box<dyn std::error::Error>> {
                 let payload = json!({
               "model": "muse-video-t2v",
               "prompt": "A cinematic tracking shot through a rain-soaked neon street, realistic motion, synchronized ambient sound.",
-              "duration": 5,
+              "duration": 10,
               "resolution": "720p",
-              "aspect_ratio": "16:9",
-              "generate_audio": true
+              "aspect_ratio": "16:9"
             });
                 let response = Client::new()
                     .post("https://api.apipod.ai/v1/videos/generations")
@@ -254,9 +228,8 @@ paths:
             }
         - lang: JavaScript
           label: JavaScript
-          source: >-
-            const response = await
-            fetch("https://api.apipod.ai/v1/videos/generations", {
+          source: |-
+            const response = await fetch("https://api.apipod.ai/v1/videos/generations", {
               method: "POST",
               headers: {
                 Authorization: `Bearer ${process.env.APIPOD_API_KEY}`,
@@ -266,19 +239,16 @@ paths:
               {
                 "model": "muse-video-t2v",
                 "prompt": "A cinematic tracking shot through a rain-soaked neon street, realistic motion, synchronized ambient sound.",
-                "duration": 5,
+                "duration": 10,
                 "resolution": "720p",
-                "aspect_ratio": "16:9",
-                "generate_audio": true
+                "aspect_ratio": "16:9"
               }
               ),
             });
 
-
             if (!response.ok) {
               throw new Error(`APIPod request failed: ${response.status} ${await response.text()}`);
             }
-
 
             console.log(await response.json());
 components:

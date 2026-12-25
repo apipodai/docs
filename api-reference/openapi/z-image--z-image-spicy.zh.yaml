@@ -3,7 +3,7 @@ info:
   title: Z-Image Spicy API
   version: 1.0.0
   description: Z-Image Spicy 是阿里通义开源 Z-Image（6B
-    S3-DiT）文生图模型的审核宽松变体，面向成人向创作。256-1536px 出图，默认开启智能提示词改写，支持可复现种子。在 APIPod
+    S3-DiT）文生图模型的审核宽松变体，面向成人向创作。256-1536px 出图，支持可复现种子。在 APIPod
     中，公开模型 ID 为 z-image-spicy，支持文生图；接受文本输入，并通过异步图片任务返回结果。
 servers:
   - url: https://api.apipod.ai
@@ -13,7 +13,7 @@ paths:
     post:
       summary: 创建生成任务
       description: Z-Image Spicy 是阿里通义开源 Z-Image（6B
-        S3-DiT）文生图模型的审核宽松变体，面向成人向创作。256-1536px 出图，默认开启智能提示词改写，支持可复现种子。在 APIPod
+        S3-DiT）文生图模型的审核宽松变体，面向成人向创作。256-1536px 出图，支持可复现种子。在 APIPod
         中，公开模型 ID 为 z-image-spicy，支持文生图；接受文本输入，并通过异步图片任务返回结果。
       operationId: create-z-image-z-image-spicy
       tags:
@@ -50,12 +50,6 @@ paths:
                     - 9:16
                   title: Aspect Ratio
                   type: string
-                prompt_extend:
-                  default: true
-                  description: 是否启用智能提示词改写。
-                  enum: []
-                  title: Prompt Extend
-                  type: boolean
                 seed:
                   default: 0
                   description: 用于复现结果的随机种子。 最小值：0。 最大值：2147483647。

@@ -1,0 +1,63 @@
+---
+title: "Muse Video Extend（已下线 · 路由至第二代）"
+description: "Muse Video 第一代已下线，当前 muse-video-extend 请求已自动路由至 Muse Video 2 Extend 渠道（4-30 秒新增续写，720p 原生有声，$0.04/秒）。请尽快迁移至 muse-video-2-extend。"
+openapi: "api-reference/openapi/muse-video--muse-video-extend.zh.yaml POST /v1/videos/generations"
+---
+
+<Warning title="Muse Video 第一代已下线 — 已自动路由至 Muse Video 2 Extend">
+**Muse Video 第一代（v1）已正式下线。** 当前对 `muse-video-extend` 的 API 请求已**自动路由至 Muse Video 2 Extend 第二代渠道**，并同步按第二代标准价格线性计费（**$0.04/秒**，仅按新增续写秒数计费，源视频不额外收费）。
+
+接口参数已全面对齐 [**`muse-video-2-extend`**](../muse-video-2/muse-video-2-extend) 规范：支持显式传入 `duration` 控制新增续写时长（**4–30 秒连续整数**，默认 `10` 秒）、固定 **720p** 原生始终有声、画幅固定 `auto`（自动沿用源视频），并可附加参考图与参考音频（总计 ≤ 20）。
+
+请开发者尽快切换至 [**`muse-video-2-extend`**](../muse-video-2/muse-video-2-extend)（**$0.04/秒**）。
+</Warning>
+
+`muse-video-extend` 当前底层由 **Muse Video 2 Extend** 引擎承接，从源视频尾帧无缝续写 4–30 秒全新片段，保持角色、光影、画幅与原生声音连贯一致。
+
+## 模型速览
+
+| | |
+| --- | --- |
+| 旧公开模型 ID | `muse-video-extend`（已自动路由至 Muse Video 2 Extend） |
+| 推荐迁移目标 | [`muse-video-2-extend`](../muse-video-2/muse-video-2-extend)（$0.04/秒） |
+| 输入 | 文本（1–8000 字符）+ 1 段源视频（可选附加最多 19 图 / 5 音频，总计 ≤ 20） |
+| 输出 | 720p 原生同步音画续写片段（仅返回新增部分） |
+| 时长 | 4–30 秒连续整数（默认 `10` 秒，控制新增片段时长） |
+| 清晰度 | `720p` |
+| 画幅 | `auto`（自动沿用源视频画幅） |
+| 计费 | `$0.04/秒`（仅按新增续写时长线性计费） |
+
+## 参数
+
+| 参数 | 类型 | 默认值 | 说明 |
+| --- | --- | --- | --- |
+| `prompt` | string | — | 必填，1–8000 个字符，描述续写剧情与动作。 |
+| `video_urls` | string[] | — | 必填（或传 `video_url`），恰好 1 个公网 HTTP(S) 源视频 URL。 |
+| `image_urls` | string[] | — | 可选，最多 19 张补充参考图（素材总计 ≤ 20）。 |
+| `audio_urls` | string[] | — | 可选，最多 5 段补充参考音频（素材总计 ≤ 20）。 |
+| `duration` | integer | `10` | 新增续写时长（4–30 秒连续整数）。 |
+| `aspect_ratio` | string | `auto` | 固定为 `auto`（或省略），自动沿用源视频画幅。 |
+| `resolution` | string | `720p` | 固定 `720p`。 |
+| `callback_url` | string | — | 可选，异步任务完成回调地址。 |
+
+## 调用流程
+
+```bash
+curl https://api.apipod.ai/v1/videos/generations \
+  -H "Authorization: Bearer $APIPOD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "muse-video-extend",
+    "prompt": "角色推开木门走向阳光庭院，风铃轻响，镜头平稳跟拍",
+    "video_urls": [
+      "https://cdn.example.com/source-clip.mp4"
+    ],
+    "duration": 10,
+    "resolution": "720p",
+    "aspect_ratio": "auto"
+  }'
+```
+
+## 费用
+
+按新增续写时长线性计费：**$0.04/秒**（与 [`muse-video-2-extend`](../muse-video-2/muse-video-2-extend) 一致），输入源视频不额外收费。

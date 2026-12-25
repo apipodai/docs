@@ -5013,7 +5013,7 @@
     },
     {
       "slug": "muse-video/muse-video-t2v",
-      "title": "MU Video Text to Video",
+      "title": "Muse Video Text to Video (Legacy)",
       "legacy": "/muse-video/muse-video-t2v",
       "schema": true,
       "modelId": "muse-video-t2v",
@@ -5028,21 +5028,21 @@
         "outputTypes": [
           "video"
         ],
-        "lifecycle": "ga",
+        "lifecycle": "deprecated",
         "displayName": {
-          "en": "Muse Video Text to Video",
-          "zh": "Muse Video 文生视频"
+          "en": "Muse Video Text to Video (Legacy)",
+          "zh": "Muse Video 文生视频（已下线）"
         }
       },
       "introduction": {
-        "en": "Muse Video text-to-video model supports native simultaneous audio generation (character dialogue and ambient sounds). It only supports 720P resolution, with durations of 5 / 10 / 20 / 30 seconds or 40 / 50 / 60 seconds. Available aspect ratios include landscape 16:9, portrait 9:16, square 1:1, 4:3 and 3:4. In APIPod, the public model ID is muse-video-t2v. It supports text-to-video, accepts text inputs, and returns results through asynchronous video tasks.",
-        "zh": "Muse Video 文生视频版本模型，支持原生同步生成音频（人物台词、环境声），仅支持 720P，时长 5 / 10 / 20 / 30 秒或 40 / 50 / 60 秒，横屏 16:9、竖屏 9:16、方形 1:1、4:3、3:4。在 APIPod 中，公开模型 ID 为 muse-video-t2v，支持文生视频；接受文本输入，并通过异步视频任务返回结果。"
+        "en": "Retired legacy ID auto-routed to Muse Video 2 Saver ($0.02/s). Supports 720p native audio generation, 4-30s continuous duration (default 10s), and 6 aspect ratios (16:9, 9:16, 1:1, 4:3, 3:4, 21:9). Deprecated style_preset is compatibly ignored. Please migrate to muse-video-2-saver-t2v or muse-video-2-t2v.",
+        "zh": "Muse Video 第一代已下线，muse-video-t2v 已自动路由至 Muse Video 2 Saver 渠道并同步按 $0.02/秒计费。支持 720p 原生有声、4–30 秒连续时长（默认 10 秒）与 6 种画幅（16:9 / 9:16 / 1:1 / 4:3 / 3:4 / 21:9），旧参数 style_preset 已废弃并兼容忽略。请尽快迁移至 muse-video-2-saver-t2v 或 muse-video-2-t2v。"
       },
       "source": "localhost:8080/public/schemas/muse-video-t2v"
     },
     {
       "slug": "muse-video/muse-video-i2v",
-      "title": "MU Video Image to Video",
+      "title": "Muse Video Image to Video (Legacy)",
       "legacy": "/muse-video/muse-video-i2v",
       "schema": true,
       "modelId": "muse-video-i2v",
@@ -5058,21 +5058,21 @@
         "outputTypes": [
           "video"
         ],
-        "lifecycle": "ga",
+        "lifecycle": "deprecated",
         "displayName": {
-          "en": "Muse Video Image to Video",
-          "zh": "Muse Video 首尾帧"
+          "en": "Muse Video Image to Video (Legacy)",
+          "zh": "Muse Video 图生视频（已下线）"
         }
       },
       "introduction": {
-        "en": "Muse Video Image-to-Video model supports video generation from the first frame or both the first and last frames, with native synchronized audio generation (character dialogue, ambient sounds). It only outputs 720P resolution. Available durations are 5 / 10 / 20 / 30 seconds or 40 / 50 / 60 seconds. Aspect ratios include landscape 16:9, portrait 9:16, square 1:1, 4:3 and 3:4. In APIPod, the public model ID is muse-video-i2v. It supports image-to-video, accepts text and image inputs, and returns results through asynchronous video tasks.",
-        "zh": "Muse Video 图生视频版本模型，支持首帧或者首尾帧生视频，原生同步生成音频（人物台词、环境声），仅 720P，时长 5 / 10 / 20 / 30 秒或 40 / 50 / 60 秒，横屏 16:9、竖屏 9:16、方形 1:1、4:3、3:4。在 APIPod 中，公开模型 ID 为 muse-video-i2v，支持图生视频；接受文本、图片输入，并通过异步视频任务返回结果。"
+        "en": "Retired legacy ID auto-routed to Muse Video 2 Saver ($0.02/s). Animates a single opening frame (or legacy first+last keyframes) into 4-30s 720p clips with native audio across 6 aspect ratios. Deprecated style_preset is compatibly ignored. Please migrate to muse-video-2-saver-i2v or muse-video-2-i2v.",
+        "zh": "Muse Video 第一代已下线，muse-video-i2v 已自动路由至 Muse Video 2 Saver 渠道并同步按 $0.02/秒计费。支持单张首帧（兼容历史首尾双帧）生成 4–30 秒 720p 原生有声视频与 6 种画幅，旧参数 style_preset 已废弃并兼容忽略。请尽快迁移至 muse-video-2-saver-i2v 或 muse-video-2-i2v。"
       },
       "source": "localhost:8080/public/schemas/muse-video-i2v"
     },
     {
       "slug": "muse-video/muse-video-r2v",
-      "title": "MU Video Reference to Video",
+      "title": "Muse Video Reference to Video (Legacy)",
       "legacy": "/muse-video/muse-video-r2v",
       "schema": true,
       "modelId": "muse-video-r2v",
@@ -5083,22 +5083,56 @@
         "providerId": "meta",
         "inputTypes": [
           "text",
-          "image"
+          "image",
+          "video",
+          "audio"
         ],
         "outputTypes": [
           "video"
         ],
-        "lifecycle": "ga",
+        "lifecycle": "deprecated",
         "displayName": {
-          "en": "Muse Video Reference to Video",
-          "zh": "Muse Video 参考生视频"
+          "en": "Muse Video Reference to Video (Legacy)",
+          "zh": "Muse Video 全能参考生视频（已下线）"
         }
       },
       "introduction": {
-        "en": "The Muse Video reference-to-video model supports native simultaneous audio generation (character lines and ambient sounds). It allows uploading up to 4 reference images (characters/objects/scenes) for fusion generation. It only supports 720P resolution. Available durations include 5/10/20/30 seconds or 40/50/60 seconds. Supported aspect ratios are landscape 16:9, portrait 9:16, square 1:1, 4:3 and 3:4. The actual duration of the final video may differ slightly from the selected duration (occasionally shorter or longer). In APIPod, the public model ID is muse-video-r2v. It supports reference-to-video, accepts text and image inputs, and returns results through asynchronous video tasks.",
-        "zh": "Muse Video 参考生视频版本模型，支持原生同步生成音频（人物台词、环境声），支持上传最多 4 张参考图片（人物 / 物品 / 场景）融合生成，仅支持 720P，时长 5 / 10 / 20 / 30 秒或 40 / 50 / 60 秒，横屏 16:9、竖屏 9:16、方形 1:1、4:3、3:4。成片实际时长可能与所选时长有误差（偶尔偏短或偏长）。在 APIPod 中，公开模型 ID 为 muse-video-r2v，支持参考生视频；接受文本、图片输入，并通过异步视频任务返回结果。"
+        "en": "Retired legacy ID auto-routed to Muse Video 2 Saver ($0.02/s). Combines up to 20 reference images, 5 reference videos, and 5 reference audios into 4-30s 720p clips with native audio, billed strictly on output seconds. Deprecated style_preset is compatibly ignored. Please migrate to muse-video-2-saver-r2v or muse-video-2-r2v.",
+        "zh": "Muse Video 第一代已下线，muse-video-r2v 已自动路由至 Muse Video 2 Saver 渠道并同步按 $0.02/秒仅计输出时长（参考视频不额外收费）。支持最多 20 张参考图、5 段参考视频与 5 段参考音频融合生成 4–30 秒 720p 原生有声视频，旧参数 style_preset 已废弃并兼容忽略。请尽快迁移至 muse-video-2-saver-r2v 或 muse-video-2-r2v。"
       },
       "source": "localhost:8080/public/schemas/muse-video-r2v"
+    },
+    {
+      "slug": "muse-video/muse-video-extend",
+      "title": "Muse Video Extend (Legacy)",
+      "legacy": "/muse-video/muse-video-extend",
+      "schema": true,
+      "modelId": "muse-video-extend",
+      "classifications": [
+        "video_to_video"
+      ],
+      "modelInfo": {
+        "providerId": "meta",
+        "inputTypes": [
+          "text",
+          "image",
+          "video",
+          "audio"
+        ],
+        "outputTypes": [
+          "video"
+        ],
+        "lifecycle": "deprecated",
+        "displayName": {
+          "en": "Muse Video Extend (Legacy)",
+          "zh": "Muse Video 视频续写（已下线）"
+        }
+      },
+      "introduction": {
+        "en": "Retired legacy ID auto-routed to Muse Video 2 Extend ($0.04/s). Extends 1 source video from its final frame by 4-30 newly generated seconds at 720p with native audio and auto aspect ratio, optionally guided by up to 19 reference images and 5 audios (total media <= 20). Please migrate to muse-video-2-extend.",
+        "zh": "Muse Video 第一代已下线，muse-video-extend 已自动路由至 Muse Video 2 Extend 渠道并同步按 $0.04/秒仅计新增续写时长。支持从 1 段源视频尾帧无缝续写 4–30 秒 720p 原生有声视频（画幅固定 auto），可选附带最多 19 张参考图与 5 段音频（素材总数 ≤20）。请尽快迁移至 muse-video-2-extend。"
+      },
+      "source": "localhost:8080/public/schemas/muse-video-extend"
     },
     {
       "slug": "gemini-omni-flash-1.2/gemini-omni-flash-1.2-edit",

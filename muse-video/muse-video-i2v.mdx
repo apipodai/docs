@@ -1,57 +1,54 @@
 ---
-title: "MU Video Image to Video"
-description: "Muse Video Image-to-Video model supports video generation from the first frame or both the first and last frames, with native synchronized audio generation..."
+title: "Muse Video Image to Video (Legacy · Routed to v2)"
+description: "Muse Video v1 has been retired. Requests to muse-video-i2v are automatically routed to Muse Video 2 Saver (4–30s 720p native audio, $0.02/s). Please migrate to muse-video-2-saver-i2v or muse-video-2-i2v."
 openapi: "api-reference/openapi/muse-video--muse-video-i2v.yaml POST /v1/videos/generations"
 ---
 
-`muse-video-i2v` animates a still image. Pass one image and it becomes the first frame; pass a second image and Muse Video interpolates a shot from the first frame to that last frame, giving you exact control over where the motion begins and ends.
+<Warning title="Muse Video v1 Retired — Automatically Routed to Muse Video 2">
+Muse Video v1 has been retired. Requests sent to `muse-video-i2v` are **automatically routed to Muse Video 2** (Saver tier) and billed at the v2 Saver linear rate of **$0.02/second** of output video.
+
+Parameters now follow the **Muse Video 2** contract: single opening first frame (`image_urls` / `first_frame_image`), continuous `duration` of **4–30 seconds** (default `10`; 40/50/60s are no longer supported), fixed **720p** with always-on native audio, and 6 aspect ratios (`21:9`, `16:9`, `4:3`, `1:1`, `3:4`, `9:16`; omit to follow the first frame). The legacy `style_preset` parameter is deprecated and safely ignored.
+
+Please migrate as soon as possible to [**`muse-video-2-saver-i2v`**](../muse-video-2/muse-video-2-saver-i2v) (**$0.02/s**, Saver tier) or standard [**`muse-video-2-i2v`**](../muse-video-2/muse-video-2-i2v) (**$0.04/s**).
+</Warning>
+
+`muse-video-i2v` now runs on the **Muse Video 2** image-to-video engine, animating a single opening frame into a 4–30 second 720p clip with native synchronized voice and ambient sound.
 
 ## Model at a glance
 
 | | |
 | --- | --- |
-| Public model ID | `muse-video-i2v` |
-| Input | text + image (1-2) |
-| Output | video with audio |
-| Duration | 5, 10, 20, 30, 40, 50 or 60 seconds (default 5) |
-| Resolution | 720p |
-| Aspect ratio | `16:9`, `9:16`, `1:1`, `4:3`, `3:4` (default `16:9`) |
-| Billing | per second of output |
+| Legacy model ID | `muse-video-i2v` (auto-routed to Muse Video 2 Saver) |
+| Recommended replacements | [`muse-video-2-saver-i2v`](../muse-video-2/muse-video-2-saver-i2v) ($0.02/s) · [`muse-video-2-i2v`](../muse-video-2/muse-video-2-i2v) ($0.04/s) |
+| Input | text (1–8,000 chars) + 1 opening frame image |
+| Output | 720p MP4 video with native synchronized audio |
+| Duration | 4–30 seconds continuous integer (default `10`) |
+| Resolution | `720p` |
+| Aspect ratio | `21:9`, `16:9`, `4:3`, `1:1`, `3:4`, `9:16` (optional; omit to follow the first frame) |
+| Billing | `$0.02/s` (linear per output second) |
 
 ## Parameters
 
 | Parameter | Type | Default | Notes |
 | --- | --- | --- | --- |
-| `prompt` | string | — | Required, up to 4000 characters. Describe the motion, not the still. |
-| `first_frame_image` | string | — | Required. Public URL of the first frame. |
-| `image_urls` | string[] | — | Optional. Pass a second URL to use it as the last frame. |
-| `duration` | integer | `5` | Must be one of 5, 10, 20, 30, 40, 50, 60. |
-| `aspect_ratio` | string | `16:9` | Output framing. It does not have to match the source image. |
-| `resolution` | string | `720p` | 720p is the only supported tier. |
-| `style_preset` | string | `none` | Same seven presets as text-to-video. |
-| `generate_audio` | boolean | `true` | Set `false` to mute voices. |
+| `prompt` | string | — | Required, 1–8,000 characters. Describe camera movement, motion, and sound. |
+| `image_urls` | string[] | — | Required (or pass `first_frame_image` / `image_url`). 1 public HTTP(S) URL for the opening first frame. |
+| `duration` | integer | `10` | Continuous integer from `4` to `30`. Values outside 4–30 (including legacy `40`/`50`/`60`) return HTTP `400`. |
+| `aspect_ratio` | string | *(follow frame)* | Optional. One of `21:9`, `16:9`, `4:3`, `1:1`, `3:4`, `9:16`. |
+| `resolution` | string | `720p` | Fixed `720p` (`720P` normalized to `720p`). |
+| `callback_url` | string | — | Optional webhook URL for async completion callbacks. |
 
-Reference images supplied through `reference_images` are rejected here — that alias belongs to [`muse-video-r2v`](./muse-video-r2v), which treats every image as a subject reference rather than a frame.
+### Deprecated v1 parameters & legacy compatibility
 
-## First frame only vs. first and last
-
-| You send | Upstream mode | What you get |
-| --- | --- | --- |
-| 1 image | `first-frame` | Motion continues naturally from the still. |
-| 2 images | `first-last` | A controlled transition from the first image to the second. |
-
-First-to-last is the reliable way to land on an exact composition. Describe the journey in the prompt rather than both endpoints — the model already knows the endpoints.
-
-```
-Camera pushes slowly through drifting fog toward the lighthouse,
-the beam sweeping across frame, cool blue hour light
-```
+- `style_preset`: Deprecated. Legacy preset values (`none`, `cinematic_realistic`, `2d_anime`, `3d_xianxia`, `american_comic`, `cyberpunk_neon`, `ecommerce_ugc`) are ignored with a warning log; express styling in `prompt` instead.
+- `generate_audio`: Muse Video 2 always generates native synchronized audio; passing `false` returns HTTP `400`.
+- `last_frame_image` / 2-image first+last input: Muse Video 2 standard/Saver I2V is single-frame driven. Legacy 2-frame calls to `muse-video-i2v` remain routed to compatible fallback channels when available, but new integrations should switch to single-frame I2V or use `muse-video-2-saver-r2v` / `muse-video-2-r2v` for multi-image control.
 
 ## Workflow
 
-1. `POST /v1/videos/generations` with `first_frame_image` (and optionally a second entry in `image_urls`).
+1. `POST /v1/videos/generations` with `image_urls` (or `first_frame_image`) and `prompt`.
 2. Read `data.task_id`.
-3. Poll `GET /v1/videos/status/{task_id}` until `completed`.
+3. Poll `GET /v1/videos/status/{task_id}` until `status` is `completed`.
 4. Download from `data.result`.
 
 ```bash
@@ -60,19 +57,16 @@ curl https://api.apipod.ai/v1/videos/generations \
   -H "Content-Type: application/json" \
   -d '{
     "model": "muse-video-i2v",
-    "prompt": "Camera pushes slowly through drifting fog toward the lighthouse",
-    "first_frame_image": "https://cdn.example.com/lighthouse.jpg",
-    "duration": 5,
+    "prompt": "Camera pushes slowly through drifting fog toward the lighthouse, beam sweeping across frame, cool blue hour light",
+    "image_urls": [
+      "https://cdn.example.com/lighthouse.jpg"
+    ],
+    "duration": 10,
+    "resolution": "720p",
     "aspect_ratio": "16:9"
   }'
 ```
 
-## Image requirements
+## Pricing
 
-- Use plain, public HTTPS URLs. Signed links that expire, hotlink-protected hosts, and URLs that require a login all fail at submission.
-- Portrait, product and landscape photos all work; keep the subject unobstructed in the first frame.
-- For real-person portraits, prefer wide, well-lit shots — extreme close-ups give the model very little to animate.
-
-## Cost
-
-Billing is per output second and, unlike reference-to-video, the frames you supply do not add to the bill: `duration × per-second price`.
+Billed linearly at **$0.02/second** of output video (`duration × $0.02`, matching [`muse-video-2-saver-i2v`](../muse-video-2/muse-video-2-saver-i2v)). Input images incur no extra charge.

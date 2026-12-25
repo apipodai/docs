@@ -4,11 +4,10 @@ info:
   version: 1.0.0
   description: Z-Image Spicy on APIPod is the relaxed-moderation variant of
     Alibaba Tongyi's open-source Z-Image (6B S3-DiT) text-to-image model. It
-    generates 256-1536px images with intelligent prompt rewriting enabled by
-    default and reproducible seeds, on a route built for mature-theme creative
-    work. In APIPod, the public model ID is z-image-spicy. It supports
-    text-to-image, accepts text inputs, and returns results through asynchronous
-    image tasks.
+    generates 256-1536px images with reproducible seeds, on a route built for
+    mature-theme creative work. In APIPod, the public model ID is z-image-spicy.
+    It supports text-to-image, accepts text inputs, and returns results through
+    asynchronous image tasks.
 servers:
   - url: https://api.apipod.ai
     description: Production
@@ -18,10 +17,9 @@ paths:
       summary: Create Generation Task
       description: Z-Image Spicy on APIPod is the relaxed-moderation variant of
         Alibaba Tongyi's open-source Z-Image (6B S3-DiT) text-to-image model. It
-        generates 256-1536px images with intelligent prompt rewriting enabled by
-        default and reproducible seeds, on a route built for mature-theme
-        creative work. In APIPod, the public model ID is z-image-spicy. It
-        supports text-to-image, accepts text inputs, and returns results through
+        generates 256-1536px images with reproducible seeds, on a route built for
+        mature-theme creative work. In APIPod, the public model ID is z-image-spicy.
+        It supports text-to-image, accepts text inputs, and returns results through
         asynchronous image tasks.
       operationId: create-z-image-z-image-spicy
       tags:
@@ -60,12 +58,6 @@ paths:
                     - 9:16
                   title: Aspect Ratio
                   type: string
-                prompt_extend:
-                  default: true
-                  description: Rewrite and expand the prompt before generation.
-                  enum: []
-                  title: Prompt Extend
-                  type: boolean
                 seed:
                   default: 0
                   description: Random seed (0-2147483647); 0 or null for random.

@@ -54,16 +54,6 @@
               "component": "textarea"
             }
           },
-          "prompt_extend": {
-            "default": true,
-            "description": "Rewrite and expand the prompt before generation.",
-            "enum": [],
-            "title": "Prompt Extend",
-            "type": "boolean",
-            "x-apipod-ui": {
-              "component": "switch"
-            }
-          },
           "seed": {
             "default": "0",
             "description": "Random seed (0-2147483647); 0 or null for random.",
@@ -95,7 +85,6 @@
             "values": {
               "aspect_ratio": "16:9",
               "prompt": "(杰作:1.2), (动漫风格:1.4), 1位美丽的亚洲女人，大于 18 岁, 波浪长发, 富有表现力的眼睛, (穿着可爱的内衣:1.2), 坐在床上, (私密卧室, 柔和美学:1.1), 鲜艳的色彩, 赛璐珞渲染风格, 干净的线条, 高质量插画, 柔光照明, (可爱的氛围:1.1), 细节丰富的背景, 梦幻般的氛围, 发光特效。",
-              "prompt_extend": true,
               "seed": 0
             }
           }
@@ -104,7 +93,6 @@
           "model",
           "prompt",
           "aspect_ratio",
-          "prompt_extend",
           "seed",
           "enable_safety_checker"
         ]

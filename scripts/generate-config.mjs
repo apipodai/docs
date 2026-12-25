@@ -9,8 +9,16 @@ const manifest = JSON.parse(await fs.readFile(path.join(root, "migration-manifes
 const brandColors = { primary: "#7F22FE", light: "#A684FF", dark: "#7008E7" };
 // 不进侧边导航的地区受限 spicy 直链文档页（未录入 migration-manifest.json 时自动补齐 OpenAPI 与多语言重定向）。
 const directOnlySlugs = [
-  "happywan-spicy/happywan-spicy",
-  "happywan-prime-spicy/happywan-prime-spicy",
+  "happywan-spicy/happywan-spicy-t2v",
+  "happywan-spicy/happywan-spicy-i2v",
+  "happywan-spicy/happywan-spicy-r2v",
+  "happywan-spicy/happywan-spicy-edit",
+  "happywan-spicy/happywan-spicy-extend",
+  "happywan-prime-spicy/happywan-prime-spicy-t2v",
+  "happywan-prime-spicy/happywan-prime-spicy-i2v",
+  "happywan-prime-spicy/happywan-prime-spicy-r2v",
+  "happywan-prime-spicy/happywan-prime-spicy-edit",
+  "happywan-prime-spicy/happywan-prime-spicy-extend",
   "happywan-lite/happywan-lite",
   "happywan-prime-lite/happywan-prime-lite",
   "wan/wan3-0-prime-pro-spicy-t2v",
@@ -227,10 +235,15 @@ const apiGroups = [
         ],
       },
       {
-        en: "MU Video",
-        zh: "MU Video",
+        en: "Muse Video (Legacy)",
+        zh: "Muse Video（已下线 · 路由至 v2）",
         icon: "sparkles",
-        slugs: ["muse-video/muse-video-t2v", "muse-video/muse-video-i2v", "muse-video/muse-video-r2v"],
+        slugs: [
+          "muse-video/muse-video-t2v",
+          "muse-video/muse-video-i2v",
+          "muse-video/muse-video-r2v",
+          "muse-video/muse-video-extend",
+        ],
       },
       {
         en: "PixVerse V7",

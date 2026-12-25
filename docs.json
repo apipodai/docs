@@ -454,12 +454,13 @@
                     ]
                   },
                   {
-                    "group": "MU Video",
+                    "group": "Muse Video (Legacy)",
                     "icon": "sparkles",
                     "pages": [
                       "muse-video/muse-video-t2v",
                       "muse-video/muse-video-i2v",
-                      "muse-video/muse-video-r2v"
+                      "muse-video/muse-video-r2v",
+                      "muse-video/muse-video-extend"
                     ]
                   },
                   {
@@ -1167,12 +1168,13 @@
                     ]
                   },
                   {
-                    "group": "MU Video",
+                    "group": "Muse Video（已下线 · 路由至 v2）",
                     "icon": "sparkles",
                     "pages": [
                       "zh-CN/muse-video/muse-video-t2v",
                       "zh-CN/muse-video/muse-video-i2v",
-                      "zh-CN/muse-video/muse-video-r2v"
+                      "zh-CN/muse-video/muse-video-r2v",
+                      "zh-CN/muse-video/muse-video-extend"
                     ]
                   },
                   {
@@ -1795,6 +1797,8 @@
       "api-reference/openapi/muse-video--muse-video-i2v.zh.yaml",
       "api-reference/openapi/muse-video--muse-video-r2v.yaml",
       "api-reference/openapi/muse-video--muse-video-r2v.zh.yaml",
+      "api-reference/openapi/muse-video--muse-video-extend.yaml",
+      "api-reference/openapi/muse-video--muse-video-extend.zh.yaml",
       "api-reference/openapi/gemini-omni-flash-1.2--gemini-omni-flash-1.2-edit.yaml",
       "api-reference/openapi/gemini-omni-flash-1.2--gemini-omni-flash-1.2-edit.zh.yaml",
       "api-reference/openapi/gemini-omni-flash-1.2--gemini-omni-flash-1.2-extend.yaml",
@@ -2025,10 +2029,26 @@
       "api-reference/openapi/video-upscaler--video-upscaler-lite.zh.yaml",
       "api-reference/openapi/video-upscaler--video-upscaler-pro.yaml",
       "api-reference/openapi/video-upscaler--video-upscaler-pro.zh.yaml",
-      "api-reference/openapi/happywan-spicy--happywan-spicy.yaml",
-      "api-reference/openapi/happywan-spicy--happywan-spicy.zh.yaml",
-      "api-reference/openapi/happywan-prime-spicy--happywan-prime-spicy.yaml",
-      "api-reference/openapi/happywan-prime-spicy--happywan-prime-spicy.zh.yaml",
+      "api-reference/openapi/happywan-spicy--happywan-spicy-t2v.yaml",
+      "api-reference/openapi/happywan-spicy--happywan-spicy-t2v.zh.yaml",
+      "api-reference/openapi/happywan-spicy--happywan-spicy-i2v.yaml",
+      "api-reference/openapi/happywan-spicy--happywan-spicy-i2v.zh.yaml",
+      "api-reference/openapi/happywan-spicy--happywan-spicy-r2v.yaml",
+      "api-reference/openapi/happywan-spicy--happywan-spicy-r2v.zh.yaml",
+      "api-reference/openapi/happywan-spicy--happywan-spicy-edit.yaml",
+      "api-reference/openapi/happywan-spicy--happywan-spicy-edit.zh.yaml",
+      "api-reference/openapi/happywan-spicy--happywan-spicy-extend.yaml",
+      "api-reference/openapi/happywan-spicy--happywan-spicy-extend.zh.yaml",
+      "api-reference/openapi/happywan-prime-spicy--happywan-prime-spicy-t2v.yaml",
+      "api-reference/openapi/happywan-prime-spicy--happywan-prime-spicy-t2v.zh.yaml",
+      "api-reference/openapi/happywan-prime-spicy--happywan-prime-spicy-i2v.yaml",
+      "api-reference/openapi/happywan-prime-spicy--happywan-prime-spicy-i2v.zh.yaml",
+      "api-reference/openapi/happywan-prime-spicy--happywan-prime-spicy-r2v.yaml",
+      "api-reference/openapi/happywan-prime-spicy--happywan-prime-spicy-r2v.zh.yaml",
+      "api-reference/openapi/happywan-prime-spicy--happywan-prime-spicy-edit.yaml",
+      "api-reference/openapi/happywan-prime-spicy--happywan-prime-spicy-edit.zh.yaml",
+      "api-reference/openapi/happywan-prime-spicy--happywan-prime-spicy-extend.yaml",
+      "api-reference/openapi/happywan-prime-spicy--happywan-prime-spicy-extend.zh.yaml",
       "api-reference/openapi/wan--wan3-0-video-prime-pro-spicy.yaml",
       "api-reference/openapi/wan--wan3-0-video-prime-pro-spicy.zh.yaml"
     ],
@@ -4085,6 +4105,16 @@
       "permanent": true
     },
     {
+      "source": "/en/muse-video/muse-video-extend",
+      "destination": "/muse-video/muse-video-extend",
+      "permanent": true
+    },
+    {
+      "source": "/zh/muse-video/muse-video-extend",
+      "destination": "/zh-CN/muse-video/muse-video-extend",
+      "permanent": true
+    },
+    {
       "source": "/en/gemini-omni-flash-1.2/gemini-omni-flash-1.2-edit",
       "destination": "/gemini-omni-flash-1.2/gemini-omni-flash-1.2-edit",
       "permanent": true
@@ -5345,23 +5375,103 @@
       "permanent": true
     },
     {
-      "source": "/en/happywan-spicy/happywan-spicy",
-      "destination": "/happywan-spicy/happywan-spicy",
+      "source": "/en/happywan-spicy/happywan-spicy-t2v",
+      "destination": "/happywan-spicy/happywan-spicy-t2v",
       "permanent": true
     },
     {
-      "source": "/zh/happywan-spicy/happywan-spicy",
-      "destination": "/zh-CN/happywan-spicy/happywan-spicy",
+      "source": "/zh/happywan-spicy/happywan-spicy-t2v",
+      "destination": "/zh-CN/happywan-spicy/happywan-spicy-t2v",
       "permanent": true
     },
     {
-      "source": "/en/happywan-prime-spicy/happywan-prime-spicy",
-      "destination": "/happywan-prime-spicy/happywan-prime-spicy",
+      "source": "/en/happywan-spicy/happywan-spicy-i2v",
+      "destination": "/happywan-spicy/happywan-spicy-i2v",
       "permanent": true
     },
     {
-      "source": "/zh/happywan-prime-spicy/happywan-prime-spicy",
-      "destination": "/zh-CN/happywan-prime-spicy/happywan-prime-spicy",
+      "source": "/zh/happywan-spicy/happywan-spicy-i2v",
+      "destination": "/zh-CN/happywan-spicy/happywan-spicy-i2v",
+      "permanent": true
+    },
+    {
+      "source": "/en/happywan-spicy/happywan-spicy-r2v",
+      "destination": "/happywan-spicy/happywan-spicy-r2v",
+      "permanent": true
+    },
+    {
+      "source": "/zh/happywan-spicy/happywan-spicy-r2v",
+      "destination": "/zh-CN/happywan-spicy/happywan-spicy-r2v",
+      "permanent": true
+    },
+    {
+      "source": "/en/happywan-spicy/happywan-spicy-edit",
+      "destination": "/happywan-spicy/happywan-spicy-edit",
+      "permanent": true
+    },
+    {
+      "source": "/zh/happywan-spicy/happywan-spicy-edit",
+      "destination": "/zh-CN/happywan-spicy/happywan-spicy-edit",
+      "permanent": true
+    },
+    {
+      "source": "/en/happywan-spicy/happywan-spicy-extend",
+      "destination": "/happywan-spicy/happywan-spicy-extend",
+      "permanent": true
+    },
+    {
+      "source": "/zh/happywan-spicy/happywan-spicy-extend",
+      "destination": "/zh-CN/happywan-spicy/happywan-spicy-extend",
+      "permanent": true
+    },
+    {
+      "source": "/en/happywan-prime-spicy/happywan-prime-spicy-t2v",
+      "destination": "/happywan-prime-spicy/happywan-prime-spicy-t2v",
+      "permanent": true
+    },
+    {
+      "source": "/zh/happywan-prime-spicy/happywan-prime-spicy-t2v",
+      "destination": "/zh-CN/happywan-prime-spicy/happywan-prime-spicy-t2v",
+      "permanent": true
+    },
+    {
+      "source": "/en/happywan-prime-spicy/happywan-prime-spicy-i2v",
+      "destination": "/happywan-prime-spicy/happywan-prime-spicy-i2v",
+      "permanent": true
+    },
+    {
+      "source": "/zh/happywan-prime-spicy/happywan-prime-spicy-i2v",
+      "destination": "/zh-CN/happywan-prime-spicy/happywan-prime-spicy-i2v",
+      "permanent": true
+    },
+    {
+      "source": "/en/happywan-prime-spicy/happywan-prime-spicy-r2v",
+      "destination": "/happywan-prime-spicy/happywan-prime-spicy-r2v",
+      "permanent": true
+    },
+    {
+      "source": "/zh/happywan-prime-spicy/happywan-prime-spicy-r2v",
+      "destination": "/zh-CN/happywan-prime-spicy/happywan-prime-spicy-r2v",
+      "permanent": true
+    },
+    {
+      "source": "/en/happywan-prime-spicy/happywan-prime-spicy-edit",
+      "destination": "/happywan-prime-spicy/happywan-prime-spicy-edit",
+      "permanent": true
+    },
+    {
+      "source": "/zh/happywan-prime-spicy/happywan-prime-spicy-edit",
+      "destination": "/zh-CN/happywan-prime-spicy/happywan-prime-spicy-edit",
+      "permanent": true
+    },
+    {
+      "source": "/en/happywan-prime-spicy/happywan-prime-spicy-extend",
+      "destination": "/happywan-prime-spicy/happywan-prime-spicy-extend",
+      "permanent": true
+    },
+    {
+      "source": "/zh/happywan-prime-spicy/happywan-prime-spicy-extend",
+      "destination": "/zh-CN/happywan-prime-spicy/happywan-prime-spicy-extend",
       "permanent": true
     },
     {

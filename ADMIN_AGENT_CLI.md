@@ -61,6 +61,17 @@ apipod-admin models list --classification video --fields id,model_id,display_nam
 apipod-admin channels list --provider openai --fields id,name,adapter_type,enabled,health_status
 apipod-admin feedback list --status pending
 
+# 风控指挥中心只读排查与关联足迹猎手
+apipod-admin risk overview --pretty
+apipod-admin risk queue --state all_flagged --min-score 60 --page-size 20
+apipod-admin risk user 42 --pretty
+apipod-admin risk events --user-id 42 --category behavior --page-size 20
+apipod-admin risk assessments --risk-level high --min-score 60 --page-size 20
+apipod-admin risk batches --status completed --page-size 10
+apipod-admin risk batch 1 --pretty
+apipod-admin risk footprints --entity-kind relay_ua_ip --shared-only true --page-size 20
+apipod-admin risk settings --pretty
+
 # 通用只读逃生舱（覆盖任意 /admin/* GET 接口）
 apipod-admin api GET /admin/settings/user-security
 ```
@@ -72,6 +83,12 @@ apipod-admin api GET /admin/settings/user-security
 apipod-admin propose PUT /admin/users/42/balance \
   --reason "补偿任务 #9981 超时误扣费用" \
   --data '{"amount":5,"reason":"compensation"}'
+
+# 也可通过风控专用快捷子命令提交分析或管控处置提案
+apipod-admin risk analyze --user 42 --note "核查异常高燃尽速率" --reason "触发单用户深度风控研判"
+apipod-admin risk analyze --preset new_recharged_24h --limit 50 --reason "巡检近24h新充值用户团伙聚类"
+apipod-admin risk enforce --user 42 --action throttle --reason "疑似跨国中转池软熔断待审"
+apipod-admin risk enforce --users 42,43 --action suspend_and_refund --reason "确认黑卡团伙封号并退回剩余可退余额"
 
 # 2. 人类管理员打开返回链接 /admin/agent-cli?proposal=<id> 审核并点击「批准并执行」
 

@@ -1,61 +1,55 @@
 ---
-title: "MU Video Reference to Video"
-description: "The Muse Video reference-to-video model supports native simultaneous audio generation (character lines and ambient sounds)."
+title: "Muse Video Reference to Video (Legacy · Routed to v2)"
+description: "Muse Video v1 has been retired. Requests to muse-video-r2v are automatically routed to Muse Video 2 Saver (up to 20 images, 5 videos, 5 audios, 4–30s 720p native audio, $0.02/s). Please migrate to muse-video-2-saver-r2v or muse-video-2-r2v."
 openapi: "api-reference/openapi/muse-video--muse-video-r2v.yaml POST /v1/videos/generations"
 ---
 
-`muse-video-r2v` generates a clip that stays faithful to the things you care about. Instead of pinning a single frame, you hand Muse Video one to four reference images — a character, a product, a location — and it composes the shot around them, holding identity and material detail across the whole clip.
+<Warning title="Muse Video v1 Retired — Automatically Routed to Muse Video 2">
+Muse Video v1 has been retired. Requests sent to `muse-video-r2v` are **automatically routed to Muse Video 2** (Saver tier) and billed at the v2 Saver linear rate of **$0.02/second** of output video (zero reference-video surcharge).
+
+Capabilities and parameters now match **Muse Video 2 Saver R2V**: up to **20 images + 5 videos + 5 audios** (30 total, requiring at least 1 image or video), continuous `duration` of **4–30 seconds** (default `10`; 40/50/60s are no longer supported), fixed **720p** with always-on native audio, and 6 aspect ratios. The legacy `style_preset` field is deprecated and safely ignored.
+
+Please migrate as soon as possible to [**`muse-video-2-saver-r2v`**](../muse-video-2/muse-video-2-saver-r2v) (**$0.02/s**, Saver tier) or standard [**`muse-video-2-r2v`**](../muse-video-2/muse-video-2-r2v) (**$0.04/s**).
+</Warning>
+
+`muse-video-r2v` now runs on the **Muse Video 2** multimodal reference engine, fusing reference images, videos, and audio tracks into a 4–30 second 720p video with synchronized native audio.
 
 ## Model at a glance
 
 | | |
 | --- | --- |
-| Public model ID | `muse-video-r2v` |
-| Input | text + image (1-4) |
-| Output | video with audio |
-| Duration | 5, 10, 20, 30, 40, 50 or 60 seconds (default 5) |
-| Resolution | 720p |
-| Aspect ratio | `16:9`, `9:16`, `1:1`, `4:3`, `3:4` (default `16:9`) |
-| Billing | per second of output |
+| Legacy model ID | `muse-video-r2v` (auto-routed to Muse Video 2 Saver) |
+| Recommended replacements | [`muse-video-2-saver-r2v`](../muse-video-2/muse-video-2-saver-r2v) ($0.02/s) · [`muse-video-2-r2v`](../muse-video-2/muse-video-2-r2v) ($0.04/s) |
+| Input | text (1–8,000 chars) + up to 20 images, 5 videos, 5 audios (total ≤ 30; at least 1 image or video) |
+| Output | 720p MP4 video with native synchronized audio |
+| Duration | 4–30 seconds continuous integer (default `10`) |
+| Resolution | `720p` |
+| Aspect ratio | `21:9`, `16:9`, `4:3`, `1:1`, `3:4`, `9:16` (default `16:9`) |
+| Billing | `$0.02/s` (output duration only; zero reference-video surcharge) |
 
 ## Parameters
 
 | Parameter | Type | Default | Notes |
 | --- | --- | --- | --- |
-| `prompt` | string | — | Required, up to 4000 characters. Describe the action, not the references. |
-| `image_urls` | string[] | — | Required, 1-4 public image URLs. |
-| `duration` | integer | `5` | Must be one of 5, 10, 20, 30, 40, 50, 60. |
-| `aspect_ratio` | string | `16:9` | Output framing, independent of the reference images. |
-| `resolution` | string | `720p` | 720p is the only supported tier. |
-| `style_preset` | string | `none` | Same seven presets as text-to-video. |
-| `generate_audio` | boolean | `true` | Set `false` to mute voices. |
+| `prompt` | string | — | Required, 1–8,000 characters. |
+| `image_urls` | string[] | — | Up to 20 public HTTP(S) reference image URLs. |
+| `video_urls` | string[] | — | Up to 5 public HTTP(S) reference video URLs (no extra billing surcharge). |
+| `audio_urls` | string[] | — | Up to 5 public HTTP(S) reference audio URLs (must be paired with at least 1 image or video). |
+| `duration` | integer | `10` | Continuous integer from `4` to `30`. Values outside 4–30 (including legacy `40`/`50`/`60`) return HTTP `400`. |
+| `aspect_ratio` | string | `16:9` | One of `21:9`, `16:9`, `4:3`, `1:1`, `3:4`, `9:16`. |
+| `resolution` | string | `720p` | Fixed `720p` (`720P` normalized to `720p`). |
+| `callback_url` | string | — | Optional webhook URL for async completion callbacks. |
 
-## What each reference does
+### Deprecated v1 parameters
 
-| References | Best for |
-| --- | --- |
-| 1 image | A single hero subject — one character or one product, in a new scene. |
-| 2-3 images | Subject plus environment, so the model doesn't invent a backdrop. |
-| 4 images | Multi-angle subject consistency, e.g. four sides of a product or a character sheet. |
-
-Keep each reference focused on one thing. A photo that contains two competing subjects will pull the generated clip toward both.
-
-## Prompting
-
-Describe what happens, not what the subject looks like — the references already carry appearance. Naming the shot and the motion is usually enough.
-
-```
-The character walks through a rain-soaked night market, neon reflections
-on wet asphalt, camera tracks at shoulder height, shallow focus
-```
-
-If a reference is a product, state the action rather than the object: "a hand lifts the bottle", not "a white glass bottle". Adjectives about the reference tend to be reapplied as style changes.
+- `style_preset`: Deprecated. Legacy preset values (`none`, `cinematic_realistic`, `2d_anime`, `3d_xianxia`, `american_comic`, `cyberpunk_neon`, `ecommerce_ugc`) are ignored with a warning log; remove this field when migrating.
+- `generate_audio`: Muse Video 2 always generates native synchronized audio; passing `false` returns HTTP `400`.
 
 ## Workflow
 
-1. `POST /v1/videos/generations` with `image_urls` and a prompt.
+1. `POST /v1/videos/generations` with `image_urls` / `video_urls` / `audio_urls` and `prompt`.
 2. Read `data.task_id`.
-3. Poll `GET /v1/videos/status/{task_id}` until `completed`.
+3. Poll `GET /v1/videos/status/{task_id}` until `status` is `completed`.
 4. Download from `data.result`.
 
 ```bash
@@ -64,20 +58,17 @@ curl https://api.apipod.ai/v1/videos/generations \
   -H "Content-Type: application/json" \
   -d '{
     "model": "muse-video-r2v",
-    "prompt": "The character walks through a rain-soaked night market, camera tracks at shoulder height",
+    "prompt": "The character from the first image walks through the rain-soaked night market from the second image, shoulder-height tracking shot, shallow depth of field",
     "image_urls": [
       "https://cdn.example.com/character-front.jpg",
       "https://cdn.example.com/night-market.jpg"
     ],
     "duration": 10,
-    "aspect_ratio": "9:16",
-    "style_preset": "cyberpunk_neon"
+    "resolution": "720p",
+    "aspect_ratio": "9:16"
   }'
 ```
 
-## Reference requirements
+## Pricing
 
-- Public HTTPS URLs only — expiring signed links and login-gated hosts fail at submission.
-- Use one image per subject. Character sheets, product cutouts and location plates all work well.
-- Real-person references should be well lit and front-facing; extreme crops lose identity detail.
-- Reference images do not add to the bill on this model: billing is `duration × per-second price`.
+Billed linearly at **$0.02/second** of output video (`duration × $0.02`, matching [`muse-video-2-saver-r2v`](../muse-video-2/muse-video-2-saver-r2v)). Reference images, videos, and audio incur no additional surcharge.

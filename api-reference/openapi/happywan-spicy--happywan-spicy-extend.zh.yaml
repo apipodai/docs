@@ -1,0 +1,190 @@
+openapi: 3.1.0
+info:
+  title: HappyWan Spicy Video Extend API
+  version: 1.0.0
+  description: 支持对既有视频向前、向后或双向延长，最长 45 秒，保持原画面比例（adaptive）与音画连贯性。在 APIPod 中，公开模型 ID 为 happywan-spicy-extend，支持视频到视频；接受文本、图片、视频、音频输入，并通过异步视频任务返回结果。（审核宽松
+    18+ 专线，仅接受参考视频，不对中国大陆、香港或澳门开放。）
+servers:
+- url: https://api.apipod.ai
+  description: 生产环境
+paths:
+  /v1/videos/generations:
+    post:
+      summary: 创建生成任务
+      description: 支持对既有视频向前、向后或双向延长，最长 45 秒，保持原画面比例（adaptive）与音画连贯性。在 APIPod 中，公开模型 ID 为 happywan-spicy-extend，支持视频到视频；接受文本、图片、视频、音频输入，并通过异步视频任务返回结果。（审核宽松
+        18+ 专线，仅接受参考视频，不对中国大陆、香港或澳门开放。）
+      operationId: create-happywan-spicy-happywan-spicy-extend
+      tags:
+      - HappyWan Spicy Video Extend
+      security:
+      - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              description: ''
+              properties:
+                model:
+                  description: APIPod 公开模型 ID。
+                  title: Model ID
+                  type: string
+                  const: happywan-spicy-extend
+                prompt:
+                  description: 生成或编辑指令。 最大字符串长度：25000。 最小字符串长度：0。
+                  title: Prompt
+                  type: string
+                video_urls:
+                  description: 可公开访问的参考视频 URL。
+                  title: Reference Videos
+                  type: array
+                  items:
+                    type: string
+                duration:
+                  default: -1
+                  description: 视频时长，单位为秒。 最小值：2。 最大值：45。
+                  title: Duration
+                  type: integer
+                resolution:
+                  default: 1080P
+                  description: 输出分辨率档位。
+                  enum:
+                  - 480P
+                  - 720P
+                  - 1080P
+                  title: Resolution
+                  type: string
+                output_format:
+                  default: mp4
+                  description: 输出图片格式。
+                  enum:
+                  - mp4
+                  - mov
+                  title: Output Format
+                  type: string
+                generate_audio:
+                  default: true
+                  description: 为视频生成同步音频。
+                  title: Generate Audio
+                  type: boolean
+                return_last_frame:
+                  default: false
+                  description: 在返回视频的同时返回尾帧图片（JPEG 格式，无水印）。
+                  title: Return Last Frame
+                  type: boolean
+                watermark:
+                  default: false
+                  description: 添加上游水印。
+                  title: Watermark
+                  type: boolean
+              required:
+              - model
+              title: HappyWan Spicy Video Extend
+              type: object
+            example:
+              model: happywan-spicy-extend
+              prompt: A cinematic tracking shot through a rain-soaked neon street, realistic motion, synchronized
+                ambient sound.
+              duration: -1
+              resolution: 1080P
+              generate_audio: true
+      responses:
+        '200':
+          description: 任务已受理
+          content:
+            application/json:
+              schema:
+                description: Standard response for task submission
+                example:
+                  code: 200
+                  data:
+                    task_id: video-task-abc123
+                  message: success
+                properties:
+                  code:
+                    description: HTTP 状态码。
+                    example: 200
+                    type: integer
+                  data:
+                    description: 响应数据。
+                    properties:
+                      task_id:
+                        description: 用于查询任务状态的 APIPod 任务 ID。
+                        example: video-task-abc123
+                        type: string
+                    required:
+                    - task_id
+                    title: Task Submit Data
+                    type: object
+                  message:
+                    description: 响应消息。
+                    example: success
+                    type: string
+                required:
+                - code
+                - message
+                - data
+                title: Task Submit Response
+                type: object
+              example:
+                code: 200
+                message: success
+                data:
+                  task_id: vid_task_01JEXAMPLE
+      x-codeSamples:
+      - lang: Shell
+        label: cURL
+        source: "curl https://api.apipod.ai/v1/videos/generations \\\n  -H \"Authorization: Bearer $APIPOD_API_KEY\"\
+          \ \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\n  \"model\": \"happywan-spicy-extend\"\
+          ,\n  \"prompt\": \"A cinematic tracking shot through a rain-soaked neon street, realistic motion,\
+          \ synchronized ambient sound.\",\n  \"duration\": -1,\n  \"resolution\": \"1080P\",\n  \"generate_audio\"\
+          : true\n}'"
+      - lang: Python
+        label: Python
+        source: "import os\nimport requests\n\npayload = {\n  \"model\": \"happywan-spicy-extend\",\n\
+          \  \"prompt\": \"A cinematic tracking shot through a rain-soaked neon street, realistic motion,\
+          \ synchronized ambient sound.\",\n  \"duration\": -1,\n  \"resolution\": \"1080P\",\n  \"generate_audio\"\
+          : True\n}\n\nresponse = requests.post(\n    \"https://api.apipod.ai/v1/videos/generations\"\
+          ,\n    headers={\n        \"Authorization\": f\"Bearer {os.environ['APIPOD_API_KEY']}\",\n \
+          \       \"Content-Type\": \"application/json\",\n    },\n    json=payload,\n    timeout=60,\n\
+          )\nresponse.raise_for_status()\nprint(response.json())"
+      - lang: Go
+        label: Go
+        source: "package main\n\nimport (\n    \"bytes\"\n    \"encoding/json\"\n    \"fmt\"\n    \"net/http\"\
+          \n    \"os\"\n)\n\nfunc main() {\n    payload := map[string]any{}\n    if err := json.Unmarshal([]byte(`{\n\
+          \  \"model\": \"happywan-spicy-extend\",\n  \"prompt\": \"A cinematic tracking shot through\
+          \ a rain-soaked neon street, realistic motion, synchronized ambient sound.\",\n  \"duration\"\
+          : -1,\n  \"resolution\": \"1080P\",\n  \"generate_audio\": true\n}`), &payload); err != nil\
+          \ {\n        panic(err)\n    }\n    body, err := json.Marshal(payload)\n    if err != nil {\n\
+          \        panic(err)\n    }\n\n    req, err := http.NewRequest(http.MethodPost, \"https://api.apipod.ai/v1/videos/generations\"\
+          , bytes.NewReader(body))\n    if err != nil {\n        panic(err)\n    }\n    req.Header.Set(\"\
+          Authorization\", \"Bearer \"+os.Getenv(\"APIPOD_API_KEY\"))\n    req.Header.Set(\"Content-Type\"\
+          , \"application/json\")\n\n    resp, err := http.DefaultClient.Do(req)\n    if err != nil {\n\
+          \        panic(err)\n    }\n    defer resp.Body.Close()\n    fmt.Println(resp.Status)\n}"
+      - lang: Rust
+        label: Rust
+        source: "use reqwest::Client;\nuse serde_json::json;\nuse std::env;\n\n#[tokio::main]\nasync fn\
+          \ main() -> Result<(), Box<dyn std::error::Error>> {\n    let payload = json!({\n  \"model\"\
+          : \"happywan-spicy-extend\",\n  \"prompt\": \"A cinematic tracking shot through a rain-soaked\
+          \ neon street, realistic motion, synchronized ambient sound.\",\n  \"duration\": -1,\n  \"resolution\"\
+          : \"1080P\",\n  \"generate_audio\": true\n});\n    let response = Client::new()\n        .post(\"\
+          https://api.apipod.ai/v1/videos/generations\")\n        .bearer_auth(env::var(\"APIPOD_API_KEY\"\
+          )?)\n        .json(&payload)\n        .send()\n        .await?\n        .error_for_status()?;\n\
+          \n    println!(\"{}\", response.text().await?);\n    Ok(())\n}"
+      - lang: JavaScript
+        label: JavaScript
+        source: "const response = await fetch(\"https://api.apipod.ai/v1/videos/generations\", {\n  method:\
+          \ \"POST\",\n  headers: {\n    Authorization: `Bearer ${process.env.APIPOD_API_KEY}`,\n    \"\
+          Content-Type\": \"application/json\",\n  },\n  body: JSON.stringify(\n  {\n    \"model\": \"\
+          happywan-spicy-extend\",\n    \"prompt\": \"A cinematic tracking shot through a rain-soaked\
+          \ neon street, realistic motion, synchronized ambient sound.\",\n    \"duration\": -1,\n   \
+          \ \"resolution\": \"1080P\",\n    \"generate_audio\": true\n  }\n  ),\n});\n\nif (!response.ok)\
+          \ {\n  throw new Error(`APIPod request failed: ${response.status} ${await response.text()}`);\n\
+          }\n\nconsole.log(await response.json());"
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: APIPod API key
+      description: 在 Authorization 请求头中使用 Bearer APIPod_API_KEY。
