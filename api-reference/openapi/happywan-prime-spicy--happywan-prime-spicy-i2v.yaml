@@ -2,34 +2,26 @@ openapi: 3.1.0
 info:
   title: HappyWan Prime Spicy Image to Video API
   version: 1.0.0
-  description: Fast tier of HappyWan Image to Video supporting first-frame, last-frame-only, and first+last
-    frame generation with accelerated turnaround. In APIPod, the public model ID is happywan-prime-spicy-i2v.
-    It supports image-to-video, accepts text and image inputs, and returns results through asynchronous
-    video tasks. Routed through a relaxed-moderation pipeline for adult audiences (18+); not available
-    in mainland China, Hong Kong, or Macau.
+  description: "Fast tier of HappyWan Image to Video supporting first-frame, last-frame-only, and first+last frame generation with accelerated turnaround. In APIPod, the public model ID is happywan-prime-spicy-i2v. It supports image-to-video, accepts text and image inputs, and returns results through asynchronous video tasks. Routed through a relaxed-moderation pipeline for adult audiences (18+); not available in mainland China, Hong Kong, or Macau."
 servers:
-- url: https://api.apipod.ai
-  description: Production
+  - url: https://api.apipod.ai
+    description: Production
 paths:
   /v1/videos/generations:
     post:
       summary: Create Generation Task
-      description: Fast tier of HappyWan Image to Video supporting first-frame, last-frame-only, and first+last
-        frame generation with accelerated turnaround. In APIPod, the public model ID is happywan-prime-spicy-i2v.
-        It supports image-to-video, accepts text and image inputs, and returns results through asynchronous
-        video tasks. Routed through a relaxed-moderation pipeline for adult audiences (18+); not available
-        in mainland China, Hong Kong, or Macau.
+      description: "Fast tier of HappyWan Image to Video supporting first-frame, last-frame-only, and first+last frame generation with accelerated turnaround. In APIPod, the public model ID is happywan-prime-spicy-i2v. It supports image-to-video, accepts text and image inputs, and returns results through asynchronous video tasks. Routed through a relaxed-moderation pipeline for adult audiences (18+); not available in mainland China, Hong Kong, or Macau."
       operationId: create-happywan-prime-spicy-happywan-prime-spicy-i2v
       tags:
-      - HappyWan Prime Spicy Image to Video
+        - HappyWan Prime Spicy Image to Video
       security:
-      - bearerAuth: []
+        - bearerAuth: []
       requestBody:
         required: true
         content:
           application/json:
             schema:
-              description: ''
+              description: ""
               properties:
                 model:
                   description: Public APIPod model ID.
@@ -37,88 +29,87 @@ paths:
                   type: string
                   const: happywan-prime-spicy-i2v
                 prompt:
-                  description: ''
+                  description: ""
                   maxLength: 25000
                   minLength: 0
                   title: Prompt
                   type: string
-                first_frame_image:
-                  description: Explicit first frame image URL or base64 data URI.
-                  title: First Frame Image
-                  type: string
-                last_frame_image:
-                  default: false
-                  description: Explicit last frame image URL or base64 data URI. Can be passed alone for
-                    last-frame-only generation.
-                  title: Last Frame Image
-                  type: string
+                image_urls:
+                  type: array
+                  title: Start & End Frames
+                  description: "1 image for first-frame animation, 2 images [first, last] for first+last frame transition, or [\"\", last] for last-frame-only generation. Legacy first_frame_image and last_frame_image remain accepted for backward compatibility."
+                  minItems: 1
+                  maxItems: 2
+                  items:
+                    type: string
                 duration:
                   default: -1
-                  description: Output video duration in seconds. Default -1 (smart duration in [2, 45]s),
-                    or an integer between 2 and 45.
+                  description: "Output video duration in seconds. Default -1 (smart duration in [2, 45]s), or an integer between 2 and 45."
                   maximum: 45
                   minimum: 2
                   title: Duration
                   type: integer
                 aspect_ratio:
                   default: adaptive
-                  description: ''
+                  description: ""
                   enum:
-                  - adaptive
-                  - 1269
-                  - 969
-                  - 243
-                  - 61
-                  - 184
-                  - 556
+                    - adaptive
+                    - 21:9
+                    - 16:9
+                    - 4:3
+                    - 1:1
+                    - 3:4
+                    - 9:16
                   title: Aspect Ratio
                   type: string
                 resolution:
                   default: 1080P
-                  description: ''
+                  description: ""
                   enum:
-                  - 480P
-                  - 720P
-                  - 1080P
+                    - 480P
+                    - 720P
+                    - 1080P
                   title: Resolution
                   type: string
                 output_format:
                   default: mp4
-                  description: 'Output video container format: mp4 (default) or mov.'
+                  description: "Output video container format: mp4 (default) or mov."
                   enum:
-                  - mp4
-                  - mov
+                    - mp4
+                    - mov
                   title: Output Format
                   type: string
                 generate_audio:
                   default: true
-                  description: ''
+                  description: ""
                   title: Generate Audio
                   type: boolean
                 return_last_frame:
                   default: false
-                  description: Return the last frame image (JPEG, no watermark) alongside the video.
+                  description: "Return the last frame image (JPEG, no watermark) alongside the video."
                   title: Return Last Frame
                   type: boolean
                 watermark:
                   default: false
-                  description: ''
+                  description: ""
                   title: Watermark
                   type: boolean
               required:
-              - model
+                - model
+                - image_urls
               title: HappyWan Prime Spicy Image to Video
               type: object
             example:
               model: happywan-prime-spicy-i2v
-              prompt: Animate the subject with a slow camera push-in, natural motion, and soft cinematic
-                lighting.
+              prompt: "Animate the subject with a slow camera push-in, natural motion, and soft cinematic lighting."
+              image_urls:
+                - https://cdn.example.com/first-frame.jpg
               duration: -1
               aspect_ratio: adaptive
               resolution: 1080P
               generate_audio: true
       responses:
-        '200':
+        "200":
           description: Task accepted
           content:
             application/json:
@@ -131,7 +122,7 @@ paths:
                   message: success
                 properties:
                   code:
-                    description: ''
+                    description: ""
                     example: 200
                     type: integer
                   data:
@@ -142,17 +133,17 @@ paths:
                         example: video-task-abc123
                         type: string
                     required:
-                    - task_id
+                      - task_id
                     title: Task Submit Data
                     type: object
                   message:
-                    description: ''
+                    description: ""
                     example: success
                     type: string
                 required:
-                - code
-                - message
-                - data
+                  - code
+                  - message
+                  - data
                 title: Task Submit Response
                 type: object
               example:
@@ -161,56 +152,21 @@ paths:
                 data:
                   task_id: vid_task_01JEXAMPLE
       x-codeSamples:
-      - lang: Shell
-        label: cURL
-        source: "curl https://api.apipod.ai/v1/videos/generations \\\n  -H \"Authorization: Bearer $APIPOD_API_KEY\"\
-          \ \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\n  \"model\": \"happywan-prime-spicy-i2v\"\
-          ,\n  \"prompt\": \"Animate the subject with a slow camera push-in, natural motion, and soft\
-          \ cinematic lighting.\",\n  \"duration\": -1,\n  \"aspect_ratio\": \"adaptive\",\n  \"resolution\"\
-          : \"1080P\",\n  \"generate_audio\": true\n}'"
-      - lang: Python
-        label: Python
-        source: "import os\nimport requests\n\npayload = {\n  \"model\": \"happywan-prime-spicy-i2v\"\
-          ,\n  \"prompt\": \"Animate the subject with a slow camera push-in, natural motion, and soft\
-          \ cinematic lighting.\",\n  \"duration\": -1,\n  \"aspect_ratio\": \"adaptive\",\n  \"resolution\"\
-          : \"1080P\",\n  \"generate_audio\": True\n}\n\nresponse = requests.post(\n    \"https://api.apipod.ai/v1/videos/generations\"\
-          ,\n    headers={\n        \"Authorization\": f\"Bearer {os.environ['APIPOD_API_KEY']}\",\n \
-          \       \"Content-Type\": \"application/json\",\n    },\n    json=payload,\n    timeout=60,\n\
-          )\nresponse.raise_for_status()\nprint(response.json())"
-      - lang: Go
-        label: Go
-        source: "package main\n\nimport (\n    \"bytes\"\n    \"encoding/json\"\n    \"fmt\"\n    \"net/http\"\
-          \n    \"os\"\n)\n\nfunc main() {\n    payload := map[string]any{}\n    if err := json.Unmarshal([]byte(`{\n\
-          \  \"model\": \"happywan-prime-spicy-i2v\",\n  \"prompt\": \"Animate the subject with a slow\
-          \ camera push-in, natural motion, and soft cinematic lighting.\",\n  \"duration\": -1,\n  \"\
-          aspect_ratio\": \"adaptive\",\n  \"resolution\": \"1080P\",\n  \"generate_audio\": true\n}`),\
-          \ &payload); err != nil {\n        panic(err)\n    }\n    body, err := json.Marshal(payload)\n\
-          \    if err != nil {\n        panic(err)\n    }\n\n    req, err := http.NewRequest(http.MethodPost,\
-          \ \"https://api.apipod.ai/v1/videos/generations\", bytes.NewReader(body))\n    if err != nil\
-          \ {\n        panic(err)\n    }\n    req.Header.Set(\"Authorization\", \"Bearer \"+os.Getenv(\"\
-          APIPOD_API_KEY\"))\n    req.Header.Set(\"Content-Type\", \"application/json\")\n\n    resp,\
-          \ err := http.DefaultClient.Do(req)\n    if err != nil {\n        panic(err)\n    }\n    defer\
-          \ resp.Body.Close()\n    fmt.Println(resp.Status)\n}"
-      - lang: Rust
-        label: Rust
-        source: "use reqwest::Client;\nuse serde_json::json;\nuse std::env;\n\n#[tokio::main]\nasync fn\
-          \ main() -> Result<(), Box<dyn std::error::Error>> {\n    let payload = json!({\n  \"model\"\
-          : \"happywan-prime-spicy-i2v\",\n  \"prompt\": \"Animate the subject with a slow camera push-in,\
-          \ natural motion, and soft cinematic lighting.\",\n  \"duration\": -1,\n  \"aspect_ratio\":\
-          \ \"adaptive\",\n  \"resolution\": \"1080P\",\n  \"generate_audio\": true\n});\n    let response\
-          \ = Client::new()\n        .post(\"https://api.apipod.ai/v1/videos/generations\")\n        .bearer_auth(env::var(\"\
-          APIPOD_API_KEY\")?)\n        .json(&payload)\n        .send()\n        .await?\n        .error_for_status()?;\n\
-          \n    println!(\"{}\", response.text().await?);\n    Ok(())\n}"
-      - lang: JavaScript
-        label: JavaScript
-        source: "const response = await fetch(\"https://api.apipod.ai/v1/videos/generations\", {\n  method:\
-          \ \"POST\",\n  headers: {\n    Authorization: `Bearer ${process.env.APIPOD_API_KEY}`,\n    \"\
-          Content-Type\": \"application/json\",\n  },\n  body: JSON.stringify(\n  {\n    \"model\": \"\
-          happywan-prime-spicy-i2v\",\n    \"prompt\": \"Animate the subject with a slow camera push-in,\
-          \ natural motion, and soft cinematic lighting.\",\n    \"duration\": -1,\n    \"aspect_ratio\"\
-          : \"adaptive\",\n    \"resolution\": \"1080P\",\n    \"generate_audio\": true\n  }\n  ),\n});\n\
-          \nif (!response.ok) {\n  throw new Error(`APIPod request failed: ${response.status} ${await\
-          \ response.text()}`);\n}\n\nconsole.log(await response.json());"
+        - lang: Shell
+          label: cURL
+          source: "curl https://api.apipod.ai/v1/videos/generations \\\n  -H \"Authorization: Bearer $APIPOD_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\n  \"model\": \"happywan-prime-spicy-i2v\",\n  \"prompt\": \"Animate the subject with a slow camera push-in, natural motion, and soft cinematic lighting.\",\n  \"image_urls\": [\n    \"https://cdn.example.com/first-frame.jpg\"\n  ],\n  \"duration\": -1,\n  \"aspect_ratio\": \"adaptive\",\n  \"resolution\": \"1080P\",\n  \"generate_audio\": true\n}'"
+        - lang: Python
+          label: Python
+          source: "import os\nimport requests\n\npayload = {\n  \"model\": \"happywan-prime-spicy-i2v\",\n  \"prompt\": \"Animate the subject with a slow camera push-in, natural motion, and soft cinematic lighting.\",\n  \"image_urls\": [\n    \"https://cdn.example.com/first-frame.jpg\"\n  ],\n  \"duration\": -1,\n  \"aspect_ratio\": \"adaptive\",\n  \"resolution\": \"1080P\",\n  \"generate_audio\": True\n}\n\nresponse = requests.post(\n    \"https://api.apipod.ai/v1/videos/generations\",\n    headers={\n        \"Authorization\": f\"Bearer {os.environ['APIPOD_API_KEY']}\",\n        \"Content-Type\": \"application/json\",\n    },\n    json=payload,\n    timeout=60,\n)\nresponse.raise_for_status()\nprint(response.json())"
+        - lang: Go
+          label: Go
+          source: "package main\n\nimport (\n    \"bytes\"\n    \"encoding/json\"\n    \"fmt\"\n    \"net/http\"\n    \"os\"\n)\n\nfunc main() {\n    payload := map[string]any{}\n    if err := json.Unmarshal([]byte(`{\n  \"model\": \"happywan-prime-spicy-i2v\",\n  \"prompt\": \"Animate the subject with a slow camera push-in, natural motion, and soft cinematic lighting.\",\n  \"image_urls\": [\n    \"https://cdn.example.com/first-frame.jpg\"\n  ],\n  \"duration\": -1,\n  \"aspect_ratio\": \"adaptive\",\n  \"resolution\": \"1080P\",\n  \"generate_audio\": true\n}`), &payload); err != nil {\n        panic(err)\n    }\n    body, err := json.Marshal(payload)\n    if err != nil {\n        panic(err)\n    }\n\n    req, err := http.NewRequest(http.MethodPost, \"https://api.apipod.ai/v1/videos/generations\", bytes.NewReader(body))\n    if err != nil {\n        panic(err)\n    }\n    req.Header.Set(\"Authorization\", \"Bearer \"+os.Getenv(\"APIPOD_API_KEY\"))\n    req.Header.Set(\"Content-Type\", \"application/json\")\n\n    resp, err := http.DefaultClient.Do(req)\n    if err != nil {\n        panic(err)\n    }\n    defer resp.Body.Close()\n    fmt.Println(resp.Status)\n}"
+        - lang: Rust
+          label: Rust
+          source: "use reqwest::Client;\nuse serde_json::json;\nuse std::env;\n\n#[tokio::main]\nasync fn main() -> Result<(), Box<dyn std::error::Error>> {\n    let payload = json!({\n  \"model\": \"happywan-prime-spicy-i2v\",\n  \"prompt\": \"Animate the subject with a slow camera push-in, natural motion, and soft cinematic lighting.\",\n  \"image_urls\": [\n    \"https://cdn.example.com/first-frame.jpg\"\n  ],\n  \"duration\": -1,\n  \"aspect_ratio\": \"adaptive\",\n  \"resolution\": \"1080P\",\n  \"generate_audio\": true\n});\n    let response = Client::new()\n        .post(\"https://api.apipod.ai/v1/videos/generations\")\n        .bearer_auth(env::var(\"APIPOD_API_KEY\")?)\n        .json(&payload)\n        .send()\n        .await?\n        .error_for_status()?;\n\n    println!(\"{}\", response.text().await?);\n    Ok(())\n}"
+        - lang: JavaScript
+          label: JavaScript
+          source: "const response = await fetch(\"https://api.apipod.ai/v1/videos/generations\", {\n  method: \"POST\",\n  headers: {\n    Authorization: `Bearer ${process.env.APIPOD_API_KEY}`,\n    \"Content-Type\": \"application/json\",\n  },\n  body: JSON.stringify(\n  {\n    \"model\": \"happywan-prime-spicy-i2v\",\n    \"prompt\": \"Animate the subject with a slow camera push-in, natural motion, and soft cinematic lighting.\",\n    \"image_urls\": [\n      \"https://cdn.example.com/first-frame.jpg\"\n    ],\n    \"duration\": -1,\n    \"aspect_ratio\": \"adaptive\",\n    \"resolution\": \"1080P\",\n    \"generate_audio\": true\n  }\n  ),\n});\n\nif (!response.ok) {\n  throw new Error(`APIPod request failed: ${response.status} ${await response.text()}`);\n}\n\nconsole.log(await response.json());"
 components:
   securitySchemes:
     bearerAuth:
