@@ -144,6 +144,7 @@ function modelSlug(modelID) {
   if (modelID.startsWith("z-image-")) return `z-image/${modelID}`;
   if (modelID.startsWith("qwen-image-")) return `qwen-image/${modelID}`;
   if (modelID.startsWith("midjourney-")) return `midjourney/${modelID}`;
+  if (modelID === "ai-influencer") return "ai-influencer/ai-influencer";
   if (modelID === "motion-control-m1") return "motion-control/motion-control-m1";
   // gemini-omni-flash-1.2-t2v → gemini-omni-flash-1.2/gemini-omni-flash-1.2-t2v（与 1.1 / Lite 目录保持一致）
   const omniFlash = modelID.match(/^(gemini-omni-flash-[\d.]+(?:-lite)?)-[a-z0-9]+$/);

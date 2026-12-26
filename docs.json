@@ -87,6 +87,13 @@
                     ]
                   },
                   {
+                    "group": "AI Influencer",
+                    "icon": "user-round",
+                    "pages": [
+                      "ai-influencer/ai-influencer"
+                    ]
+                  },
+                  {
                     "group": "Midjourney",
                     "icon": "palette",
                     "pages": [
@@ -798,6 +805,13 @@
                       "zh-CN/gpt-image-2.6/gpt-image-2.6-sunburst-hd",
                       "zh-CN/gpt-image-2.6/gpt-image-2.6-flare-saver",
                       "zh-CN/gpt-image-2.6/gpt-image-2.6-sunburst-saver"
+                    ]
+                  },
+                  {
+                    "group": "AI Influencer",
+                    "icon": "user-round",
+                    "pages": [
+                      "zh-CN/ai-influencer/ai-influencer"
                     ]
                   },
                   {
@@ -2029,6 +2043,8 @@
       "api-reference/openapi/video-upscaler--video-upscaler-lite.zh.yaml",
       "api-reference/openapi/video-upscaler--video-upscaler-pro.yaml",
       "api-reference/openapi/video-upscaler--video-upscaler-pro.zh.yaml",
+      "api-reference/openapi/ai-influencer--ai-influencer.yaml",
+      "api-reference/openapi/ai-influencer--ai-influencer.zh.yaml",
       "api-reference/openapi/happywan-spicy--happywan-spicy-t2v.yaml",
       "api-reference/openapi/happywan-spicy--happywan-spicy-t2v.zh.yaml",
       "api-reference/openapi/happywan-spicy--happywan-spicy-i2v.yaml",
@@ -5372,6 +5388,16 @@
     {
       "source": "/zh/video-upscaler/video-upscaler-pro",
       "destination": "/zh-CN/video-upscaler/video-upscaler-pro",
+      "permanent": true
+    },
+    {
+      "source": "/en/ai-influencer/ai-influencer",
+      "destination": "/ai-influencer/ai-influencer",
+      "permanent": true
+    },
+    {
+      "source": "/zh/ai-influencer/ai-influencer",
+      "destination": "/zh-CN/ai-influencer/ai-influencer",
       "permanent": true
     },
     {

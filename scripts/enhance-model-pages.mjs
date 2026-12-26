@@ -26,6 +26,7 @@ const sources = {
   kling: ["Kling AI model documentation", "https://app.klingai.com/global/dev/document-api"],
   motionControl: ["APIPod motion control model contract", "https://docs.apipod.ai/models"],
   apipod: ["APIPod Video Upscaler model series", "https://www.apipod.ai/models/video-upscaler"],
+  higgsfield: ["Higgsfield AI Influencer model series", "https://www.apipod.ai/models/ai-influencer"],
 };
 
 function profile(page) {
@@ -42,6 +43,7 @@ function profile(page) {
       minimax: sources.minimax,
       kling: sources.kling,
       apipod: sources.apipod,
+      higgsfield: sources.higgsfield,
     };
     return {
       source: providerSources[page.modelInfo?.providerId] || sources.motionControl,
@@ -214,7 +216,10 @@ function exampleValue(name, schema, page) {
   if (configuredExample !== undefined && configuredExample !== "") {
     return normalizeConfiguredValue(configuredExample, schema.type);
   }
-  if (name === "prompt") return slug.includes("image-to") || slug.endsWith("i2v") ? "Animate the subject with a slow camera push-in, natural motion, and soft cinematic lighting." : slug.includes("image") || slug.includes("nano") || slug.includes("seedream") || slug.startsWith("wan/") || slug.startsWith("gpt-") ? "A premium product photograph on a dark studio set, precise typography, soft rim lighting, highly detailed." : "A cinematic tracking shot through a rain-soaked neon street, realistic motion, synchronized ambient sound.";
+  if (name === "prompt") {
+    if (slug.startsWith("ai-influencer/")) return "Editorial studio lighting, minimalist beige tailoring, relaxed natural expression.";
+    return slug.includes("image-to") || slug.endsWith("i2v") ? "Animate the subject with a slow camera push-in, natural motion, and soft cinematic lighting." : slug.includes("image") || slug.includes("nano") || slug.includes("seedream") || slug.startsWith("wan/") || slug.startsWith("gpt-") ? "A premium product photograph on a dark studio set, precise typography, soft rim lighting, highly detailed." : "A cinematic tracking shot through a rain-soaked neon street, realistic motion, synchronized ambient sound.";
+  }
   if (name === "image_url") return "https://cdn.example.com/reference.jpg";
   if (name === "image_urls") return ["https://cdn.example.com/reference-1.jpg"];
   if (name === "video_url") return "https://cdn.example.com/source.mp4";
@@ -257,6 +262,12 @@ function requestExample(schema, spec, page) {
     important.add("preset");
     important.add("fps");
     important.add("keep_original_sound");
+  }
+  if (slug.startsWith("ai-influencer/")) {
+    important.add("prompt");
+    important.add("style");
+    important.add("image_urls");
+    important.add("seed");
   }
   if (slug.endsWith("gemini-omni-extend")) important.add("video_url");
   if (slug.endsWith("minimax-h3-r2v") || slug.includes("reference-to-video") || /r2v/.test(modelID)) {
@@ -499,6 +510,12 @@ const zhDescriptionTranslations = {
   "Data content for task submission": "任务提交响应数据。",
   "generation task id": "用于查询任务状态的 APIPod 任务 ID。",
   "Standalone voice references used only for this task. Up to 3 items. Mention them in the prompt as @name. Audio bound on a subject via voice_url is separate and does not count toward this quota.": "仅用于本次任务的独立音色参考，最多 3 项，在提示词中用 @name 引用。通过 voice_url 绑定在主体上的音频独立计算，不占用此配额。",
+  "Generate a 2K 16:9 studio character reference sheet (close-up portrait + full-body view) across 9 human and animal styles ($0.05 flat per sheet).": "单次请求生成一张 2K 16:9 棚拍角色设定表（近景人像特写 + 全身视图），支持 9 种人类与动物风格，统一 $0.05 / 张。",
+  "Create a 2K 16:9 character reference sheet with a close-up portrait and a full-body view across 9 human and animal character styles ($0.05 flat per sheet).": "创建包含近景特写与全身视图的 2K 16:9 角色设定表，支持 9 种人类与动物角色类型，统一 $0.05 / 张。",
+  "Optional character direction (up to 4,000 characters). Mapped to upstream brief.": "可选角色方向描述（最多 4,000 字符），将映射到上游 brief 字段。",
+  "Character type: human (normal=Average, freak=Bold, total=Extreme) or animal (insects, frogs, cats, dogs, capybaras, birds).": "角色类型：人类 3 档（normal=自然、freak=个性、total=极致）或动物 6 档（insects、frogs、cats、dogs、capybaras、birds）。",
+  "Optional up to 4 public JPEG/PNG/WebP URLs: 1st image guides character identity, 2nd to 4th guide clothing, footwear, or items.": "可选最多 4 张公网非动图 JPEG/PNG/WebP URL：第 1 张用于锁定人物身份脸型，第 2–4 张用于参考服饰、鞋履或道具。",
+  "Optional character-selection seed from 0 to 1,000,000 (0 = auto random seed).": "可选角色选择种子，范围 0–1,000,000（传 0 时由后台自动生成 1–1,000,000 的随机种子）。",
 };
 
 function localizedSchema(schema, language, context = "request") {

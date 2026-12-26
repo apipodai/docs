@@ -1,0 +1,43 @@
+---
+title: "AI Influencer"
+description: "Generate one 2K 16:9 studio character sheet (close-up portrait + full-body view) with structured appearance options, optional identity photo, and up to 3 item..."
+openapi: "api-reference/openapi/ai-influencer--ai-influencer.yaml POST /v1/images/generations"
+---
+
+## Output & Pricing
+
+- **Fixed output**: One 2K `16:9` character reference sheet pairing a close-up portrait and a full-body view (`Medium` quality). Resolution, aspect ratio, and `n=1` are fixed by upstream.
+- **Flat pricing**: `$0.05` per sheet across all 9 human (`normal`, `freak`, `total`) and animal (`insects`, `frogs`, `cats`, `dogs`, `capybaras`, `birds`) styles. Failed, NSFW, or canceled tasks are not charged.
+- **Random seed**: Pass `seed: 0` (or omit `seed`) to let APIPod generate a random seed in `1–1,000,000` on the backend.
+
+## Reference Image Mapping (`image_urls`)
+
+Supply up to **4** publicly accessible JPEG, PNG, or WebP URLs (non-animated, <= 64 MiB each):
+
+- `image_urls[0]`: Identity reference photo (guides facial likeness).
+- `image_urls[1..3]`: Up to 3 clothing, footwear, or item references in order.
+
+For item-only references without an identity photo, pass `item_image_urls` (up to 3 URLs) directly.
+
+## Discovering Structured Trait Options
+
+To populate visual trait menus or validate category/option keys for `selection`, query the cached options proxy:
+
+```bash
+curl "https://api.apipod.ai/v1/models/ai-influencer/options?style=normal"
+```
+
+- Returns `config_revision` and `categories` (each with `key`, `label`, `tiers`, `max`, and `options`).
+- Pass selected keys in the optional `selection` object (`map[string][]string`, up to 18 categories) alongside `style`.
+
+## Advanced Passthrough Parameters
+
+In addition to the core fields above, `POST /v1/images/generations` accepts these optional upstream parameters for deep integrations:
+
+| Field | Type | Notes |
+| --- | --- | --- |
+| `selection` | `object` | Category keys mapped to arrays of option keys (up to 18 categories). |
+| `variation_index` | `integer` | `0–2,147,483,647`. Increment (`0, 1, 2...`) with a fixed `seed` to cycle non-repeating animal species. Human styles require `0`. |
+| `body_color` | `string` | Optional `#RRGGBB` hex color for animal styles only. Rejected for human styles. |
+| `pinned_species` | `string` | `1–64` chars insect species ID; only supported with `style="insects"`. |
+| `trait_variants` | `object` | `{ "version": "appearance-v2", "choices": {...}, "animal_choices": {...} }` advanced overrides. |

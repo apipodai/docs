@@ -61,6 +61,7 @@ const apiGroups = [
       { en: "GPT Image 2", zh: "GPT Image 2", icon: "wand-sparkles", prefix: "gpt-image-2/" },
       { en: "GPT Image 2.5", zh: "GPT Image 2.5", icon: "wand-sparkles", prefix: "gpt-image-2.5/" },
       { en: "GPT Image 2.6", zh: "GPT Image 2.6", icon: "wand-sparkles", prefix: "gpt-image-2.6/" },
+      { en: "AI Influencer", zh: "AI Influencer", icon: "user-round", slugs: ["ai-influencer/ai-influencer"] },
       {
         en: "Midjourney",
         zh: "Midjourney",

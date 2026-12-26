@@ -1,0 +1,43 @@
+---
+title: "AI Influencer"
+description: "单次请求生成一张包含近景特写与全身视图的 2K 16:9 角色设定表，支持人类 3 档与动物 6 档、实时选项目录、身份参考照与最多 3 张服饰参考图。"
+openapi: "api-reference/openapi/ai-influencer--ai-influencer.zh.yaml POST /v1/images/generations"
+---
+
+## 规格与计费
+
+- **固定规格**：单次请求稳定产出 1 张 `2K / 16:9 / Medium` 棚拍角色设定表（近景人像特写 + 全身定妆视图）；分辨率、画幅与 `n=1` 由上游锁定。
+- **统一单价**：全部 9 种人类（`normal` / `freak` / `total`）与动物（`insects` / `frogs` / `cats` / `dogs` / `capybaras` / `birds`）角色类型统一 **`$0.05` / 张**；任务失败、触发内容审核或取消均不计费。
+- **随机种子**：`seed` 传 `0`（或省略）时，由 APIPod 后台自动生成 `1–1,000,000` 之间的随机正整数。
+
+## 参考图槽位说明（`image_urls`）
+
+最多可传入 **4 张** 可公网访问的非动图 JPEG / PNG / WebP 图片（单张 <= 64 MiB）：
+
+- `image_urls[0]`：身份参考照（用于锁定人物面部特征）。
+- `image_urls[1..3]`：最多 3 张服饰、鞋履或随身道具参考图（按顺序传入）。
+
+如仅需传服饰/物品参考图而不需要身份照，可直接传 `item_image_urls`（最多 3 张）。
+
+## 获取实时外貌选项目录（Options 代理）
+
+可通过 APIPod 内置的缓存代理接口实时获取全部 28 组类目与选项定义，用于构建 `selection` 参数：
+
+```bash
+curl "https://api.apipod.ai/v1/models/ai-influencer/options?style=normal"
+```
+
+- 响应包含 `config_revision` 与 `categories`（每组含 `key`、`label`、`tiers`、`max` 及带预览图/色块的 `options`）。
+- 将选中的类目与选项键以 `map[string][]string` 形式传入 `selection`（最多 18 组）。
+
+## 高级透传参数
+
+除标准表单字段外，`POST /v1/images/generations` 还支持按需透传以下高级参数：
+
+| 参数 | 类型 | 说明 |
+| --- | --- | --- |
+| `selection` | `object` | 外貌选项映射（类目键 -> 选项键数组，最多 18 组）。 |
+| `variation_index` | `integer` | `0–2,147,483,647`。动物角色保持 `seed` 不变并递增（`0, 1, 2...`）可循环产出同周期不重复物种；人类角色必须为 `0`。 |
+| `body_color` | `string` | 动物体色（`#RRGGBB` 十六进制），仅动物角色支持，人类角色传入将报错。 |
+| `pinned_species` | `string` | `1–64` 字符昆虫物种 ID，仅在 `style="insects"` 时支持。 |
+| `trait_variants` | `object` | `{ "version": "appearance-v2", "choices": {...}, "animal_choices": {...} }` 高级特征变体覆盖。 |

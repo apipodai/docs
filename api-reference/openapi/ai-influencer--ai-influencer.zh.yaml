@@ -1,0 +1,288 @@
+openapi: 3.1.0
+info:
+  title: AI Influencer API
+  version: 1.0.0
+  description: 单次请求生成一张包含近景特写与全身视图的 2K 16:9 角色设定表，支持人类 3 档与动物 6 档、实时选项目录、身份参考照与最多
+    3 张服饰参考图。在 APIPod 中，公开模型 ID 为
+    ai-influencer，支持文生图、图片生成与编辑；接受文本、图片输入，并通过异步图片任务返回结果。
+servers:
+  - url: https://api.apipod.ai
+    description: 生产环境
+paths:
+  /v1/images/generations:
+    post:
+      summary: 创建生成任务
+      description: 单次请求生成一张包含近景特写与全身视图的 2K 16:9 角色设定表，支持人类 3 档与动物 6 档、实时选项目录、身份参考照与最多
+        3 张服饰参考图。在 APIPod 中，公开模型 ID 为
+        ai-influencer，支持文生图、图片生成与编辑；接受文本、图片输入，并通过异步图片任务返回结果。
+      operationId: create-ai-influencer-ai-influencer
+      tags:
+        - AI Influencer
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              description: 单次请求生成一张 2K 16:9 棚拍角色设定表（近景人像特写 + 全身视图），支持 9 种人类与动物风格，统一 $0.05 / 张。
+              properties:
+                model:
+                  description: APIPod 公开模型 ID。
+                  title: Model ID
+                  type: string
+                  const: ai-influencer
+                prompt:
+                  description: 可选角色方向描述（最多 4,000 字符），将映射到上游 brief 字段。 最大字符串长度：4000。
+                  title: Prompt
+                  type: string
+                style:
+                  default: normal
+                  description: 角色类型：人类 3 档（normal=自然、freak=个性、total=极致）或动物 6
+                    档（insects、frogs、cats、dogs、capybaras、birds）。
+                  enum:
+                    - normal
+                    - freak
+                    - total
+                    - insects
+                    - frogs
+                    - cats
+                    - dogs
+                    - capybaras
+                    - birds
+                  title: Character Type
+                  type: string
+                image_urls:
+                  description: 可选最多 4 张公网非动图 JPEG/PNG/WebP URL：第 1 张用于锁定人物身份脸型，第 2–4
+                    张用于参考服饰、鞋履或道具。 最多项目数：4。
+                  items:
+                    format: uri
+                    type: string
+                  title: Reference Images
+                  type: array
+                seed:
+                  default: 0
+                  description: 可选角色选择种子，范围 0–1,000,000（传 0 时由后台自动生成 1–1,000,000 的随机种子）。 最小值：0。
+                    最大值：1000000。
+                  title: Seed
+                  type: integer
+              required:
+                - model
+              title: AI Influencer
+              type: object
+            example:
+              model: ai-influencer
+              prompt: Editorial studio lighting, minimalist beige tailoring, relaxed natural
+                expression.
+              style: normal
+              image_urls:
+                - https://cdn.example.com/reference-1.jpg
+              seed: 0
+      responses:
+        "200":
+          description: 任务已受理
+          content:
+            application/json:
+              schema:
+                description: 异步任务提交标准响应。
+                example:
+                  code: 200
+                  data:
+                    task_id: ea481e2e-4900-4f68-bf6b-f32416ff10b3
+                  message: success
+                properties:
+                  code:
+                    description: HTTP 状态码。
+                    example: 200
+                    type: integer
+                  data:
+                    description: 任务提交响应数据。
+                    properties:
+                      task_id:
+                        description: 用于查询任务状态的 APIPod 任务 ID。
+                        example: ea481e2e-4900-4f68-bf6b-f32416ff10b3
+                        type: string
+                    required:
+                      - task_id
+                    title: Task Submit Data
+                    type: object
+                  message:
+                    description: 响应消息。
+                    example: success
+                    type: string
+                required:
+                  - code
+                  - message
+                  - data
+                title: Task Submit Response
+                type: object
+              example:
+                code: 200
+                message: success
+                data:
+                  task_id: img_task_01JEXAMPLE
+      x-codeSamples:
+        - lang: Shell
+          label: cURL
+          source: >-
+            curl https://api.apipod.ai/v1/images/generations \
+              -H "Authorization: Bearer $APIPOD_API_KEY" \
+              -H "Content-Type: application/json" \
+              -d '{
+              "model": "ai-influencer",
+              "prompt": "Editorial studio lighting, minimalist beige tailoring, relaxed natural expression.",
+              "style": "normal",
+              "image_urls": [
+                "https://cdn.example.com/reference-1.jpg"
+              ],
+              "seed": 0
+            }'
+        - lang: Python
+          label: Python
+          source: >-
+            import os
+
+            import requests
+
+
+            payload = {
+              "model": "ai-influencer",
+              "prompt": "Editorial studio lighting, minimalist beige tailoring, relaxed natural expression.",
+              "style": "normal",
+              "image_urls": [
+                "https://cdn.example.com/reference-1.jpg"
+              ],
+              "seed": 0
+            }
+
+
+            response = requests.post(
+                "https://api.apipod.ai/v1/images/generations",
+                headers={
+                    "Authorization": f"Bearer {os.environ['APIPOD_API_KEY']}",
+                    "Content-Type": "application/json",
+                },
+                json=payload,
+                timeout=60,
+            )
+
+            response.raise_for_status()
+
+            print(response.json())
+        - lang: Go
+          label: Go
+          source: >-
+            package main
+
+
+            import (
+                "bytes"
+                "encoding/json"
+                "fmt"
+                "net/http"
+                "os"
+            )
+
+
+            func main() {
+                payload := map[string]any{}
+                if err := json.Unmarshal([]byte(`{
+              "model": "ai-influencer",
+              "prompt": "Editorial studio lighting, minimalist beige tailoring, relaxed natural expression.",
+              "style": "normal",
+              "image_urls": [
+                "https://cdn.example.com/reference-1.jpg"
+              ],
+              "seed": 0
+            }`), &payload); err != nil {
+                    panic(err)
+                }
+                body, err := json.Marshal(payload)
+                if err != nil {
+                    panic(err)
+                }
+
+                req, err := http.NewRequest(http.MethodPost, "https://api.apipod.ai/v1/images/generations", bytes.NewReader(body))
+                if err != nil {
+                    panic(err)
+                }
+                req.Header.Set("Authorization", "Bearer "+os.Getenv("APIPOD_API_KEY"))
+                req.Header.Set("Content-Type", "application/json")
+
+                resp, err := http.DefaultClient.Do(req)
+                if err != nil {
+                    panic(err)
+                }
+                defer resp.Body.Close()
+                fmt.Println(resp.Status)
+            }
+        - lang: Rust
+          label: Rust
+          source: >-
+            use reqwest::Client;
+
+            use serde_json::json;
+
+            use std::env;
+
+
+            #[tokio::main]
+
+            async fn main() -> Result<(), Box<dyn std::error::Error>> {
+                let payload = json!({
+              "model": "ai-influencer",
+              "prompt": "Editorial studio lighting, minimalist beige tailoring, relaxed natural expression.",
+              "style": "normal",
+              "image_urls": [
+                "https://cdn.example.com/reference-1.jpg"
+              ],
+              "seed": 0
+            });
+                let response = Client::new()
+                    .post("https://api.apipod.ai/v1/images/generations")
+                    .bearer_auth(env::var("APIPOD_API_KEY")?)
+                    .json(&payload)
+                    .send()
+                    .await?
+                    .error_for_status()?;
+
+                println!("{}", response.text().await?);
+                Ok(())
+            }
+        - lang: JavaScript
+          label: JavaScript
+          source: >-
+            const response = await
+            fetch("https://api.apipod.ai/v1/images/generations", {
+              method: "POST",
+              headers: {
+                Authorization: `Bearer ${process.env.APIPOD_API_KEY}`,
+                "Content-Type": "application/json",
+              },
+              body: JSON.stringify(
+              {
+                "model": "ai-influencer",
+                "prompt": "Editorial studio lighting, minimalist beige tailoring, relaxed natural expression.",
+                "style": "normal",
+                "image_urls": [
+                  "https://cdn.example.com/reference-1.jpg"
+                ],
+                "seed": 0
+              }
+              ),
+            });
+
+
+            if (!response.ok) {
+              throw new Error(`APIPod request failed: ${response.status} ${await response.text()}`);
+            }
+
+
+            console.log(await response.json());
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: APIPod API key
+      description: 在 Authorization 请求头中使用 Bearer APIPod_API_KEY。
