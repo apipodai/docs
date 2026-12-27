@@ -270,6 +270,13 @@ for (const file of files) {
   if (fenceCount % 2) errors.push(`Unbalanced code fence: ${path.relative(root, file)}`);
   if (/translate-placeholder|APIPOD\s*(?:TOKEN|令牌|TOK)/i.test(source)) errors.push(`Translation placeholder leaked: ${path.relative(root, file)}`);
   if (/^＃/m.test(source)) errors.push(`Full-width Markdown heading: ${path.relative(root, file)}`);
+  const mdxProse = source
+    .replace(/^---[\s\S]*?---\r?\n?/, "")
+    .replace(/```[\s\S]*?```/g, "")
+    .replace(/`[^`\n]+`/g, "");
+  if (/(?<!\\)<[=0-9]/.test(mdxProse)) {
+    errors.push(`Unescaped MDX JSX-breaking "<" (use ≤ or &lt;) in ${path.relative(root, file)}`);
+  }
   for (const component of ["ParamField", "ResponseField", "RequestExample", "Steps", "Step", "Card", "Tip", "Warning", "Tabs", "Tab"]) {
     const opens = (source.match(new RegExp(`<${component}(?:\\s|>)`, "g")) || []).length;
     const closes = (source.match(new RegExp(`</${component}>`, "g")) || []).length;
