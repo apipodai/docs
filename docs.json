@@ -135,6 +135,12 @@
                     "icon": "sparkles",
                     "pages": [
                       {
+                        "group": "Qwen Image 3.5",
+                        "pages": [
+                          "qwen-image/qwen-image-3.5"
+                        ]
+                      },
+                      {
                         "group": "Qwen Image 3.0",
                         "pages": [
                           "qwen-image/qwen-image-3.0",
@@ -646,6 +652,7 @@
                     "pages": [
                       "kling-4.5/kling-4.5-preview-t2v",
                       "kling-4.5/kling-4.5-preview-i2v",
+                      "kling-4.5/kling-4.5-preview-r2v",
                       "kling-4.5/kling-4.5-preview-draft",
                       "kling-4.5/kling-4.5-preview-lite-t2v",
                       "kling-4.5/kling-4.5-preview-lite-i2v"
@@ -871,6 +878,12 @@
                     "group": "Qwen Image",
                     "icon": "sparkles",
                     "pages": [
+                      {
+                        "group": "Qwen Image 3.5",
+                        "pages": [
+                          "zh-CN/qwen-image/qwen-image-3.5"
+                        ]
+                      },
                       {
                         "group": "Qwen Image 3.0",
                         "pages": [
@@ -1383,6 +1396,7 @@
                     "pages": [
                       "zh-CN/kling-4.5/kling-4.5-preview-t2v",
                       "zh-CN/kling-4.5/kling-4.5-preview-i2v",
+                      "zh-CN/kling-4.5/kling-4.5-preview-r2v",
                       "zh-CN/kling-4.5/kling-4.5-preview-draft",
                       "zh-CN/kling-4.5/kling-4.5-preview-lite-t2v",
                       "zh-CN/kling-4.5/kling-4.5-preview-lite-i2v"
@@ -1693,6 +1707,8 @@
       "api-reference/openapi/kling-4.5--kling-4.5-preview-t2v.zh.yaml",
       "api-reference/openapi/kling-4.5--kling-4.5-preview-i2v.yaml",
       "api-reference/openapi/kling-4.5--kling-4.5-preview-i2v.zh.yaml",
+      "api-reference/openapi/kling-4.5--kling-4.5-preview-r2v.yaml",
+      "api-reference/openapi/kling-4.5--kling-4.5-preview-r2v.zh.yaml",
       "api-reference/openapi/kling-4.5--kling-4.5-preview-draft.yaml",
       "api-reference/openapi/kling-4.5--kling-4.5-preview-draft.zh.yaml",
       "api-reference/openapi/motion-control--motion-control-m1.yaml",
@@ -1879,6 +1895,8 @@
       "api-reference/openapi/qwen-image--qwen-image-2.1-pro.zh.yaml",
       "api-reference/openapi/qwen-image--qwen-image-2.1-turbo.yaml",
       "api-reference/openapi/qwen-image--qwen-image-2.1-turbo.zh.yaml",
+      "api-reference/openapi/qwen-image--qwen-image-3.5.yaml",
+      "api-reference/openapi/qwen-image--qwen-image-3.5.zh.yaml",
       "api-reference/openapi/qwen-image--qwen-image-3.0.yaml",
       "api-reference/openapi/qwen-image--qwen-image-3.0.zh.yaml",
       "api-reference/openapi/qwen-image--qwen-image-3.0-pro.yaml",
@@ -3456,6 +3474,16 @@
       "permanent": true
     },
     {
+      "source": "/en/kling-4.5/kling-4.5-preview-r2v",
+      "destination": "/kling-4.5/kling-4.5-preview-r2v",
+      "permanent": true
+    },
+    {
+      "source": "/zh/kling-4.5/kling-4.5-preview-r2v",
+      "destination": "/zh-CN/kling-4.5/kling-4.5-preview-r2v",
+      "permanent": true
+    },
+    {
       "source": "/en/kling-4.5/kling-4.5-preview-draft",
       "destination": "/kling-4.5/kling-4.5-preview-draft",
       "permanent": true
@@ -4383,6 +4411,16 @@
     {
       "source": "/zh/qwen-image/qwen-image-2.1-turbo",
       "destination": "/zh-CN/qwen-image/qwen-image-2.1-turbo",
+      "permanent": true
+    },
+    {
+      "source": "/en/qwen-image/qwen-image-3.5",
+      "destination": "/qwen-image/qwen-image-3.5",
+      "permanent": true
+    },
+    {
+      "source": "/zh/qwen-image/qwen-image-3.5",
+      "destination": "/zh-CN/qwen-image/qwen-image-3.5",
       "permanent": true
     },
     {

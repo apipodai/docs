@@ -10,7 +10,7 @@ openapi: "api-reference/openapi/kling-4.5--kling-4.5-preview-t2v.yaml POST /v1/v
 - **Duration & framing**: `duration` accepts any integer from `3` to `45` seconds (defaults to `5`). `aspect_ratio` supports `16:9` (default), `9:16`, `21:9`, `4:3`, `1:1`, `3:4`, and `adaptive` (automatically chooses framing from the prompt).
 - **Two-stage 480p Draft workflow**: set `resolution` to `480p` (`$0.055/s`) to iterate cheaply on composition, motion, and dialogue, then pass the completed `task_id` to [Kling 4.5 Preview Draft to Video](/kling-4.5/kling-4.5-preview-draft) within **14 days** to render the matching `1080p` final video (`$0.220/s`), or render `1080p` directly (`default`).
 - **Native stereo audio & watermark**: every clip is generated with synchronized stereo audio, so `generate_audio` is not accepted. An optional boolean `watermark` (defaults to `false`) controls whether the watermarked output stream is returned.
-- **Not supported**: image, video, audio, element, or voice inputs (use [Kling 4.5 Preview Image to Video](/kling-4.5/kling-4.5-preview-i2v) for first/last frames, or [Kling 4.0 Reference to Video](/kling-4.0/kling-4.0-r2v) for Omni references), `720p` / `4k`, `negative_prompt`, `multi_shot` / `multi_prompt`, `draft`, and `precision_mode`.
+- **Not supported**: image, video, audio, element, or voice inputs (use [Kling 4.5 Preview Image to Video](/kling-4.5/kling-4.5-preview-i2v) for first/last frames, [Kling 4.5 Preview Reference to Video](/kling-4.5/kling-4.5-preview-r2v) for 1–6 reference images, or [Kling 4.0 Reference to Video](/kling-4.0/kling-4.0-r2v) for video/element Omni references), `720p` / `4k`, `negative_prompt`, `multi_shot` / `multi_prompt`, `draft`, and `precision_mode`.
 
 ## Billing
 

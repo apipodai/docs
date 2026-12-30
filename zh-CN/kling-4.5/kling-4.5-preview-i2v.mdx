@@ -10,7 +10,7 @@ openapi: "api-reference/openapi/kling-4.5--kling-4.5-preview-i2v.zh.yaml POST /v
 - **超长脚本与时长**：`prompt` 必填（支持纯英文最高 **52,000 字符**或中文等非英文最高 **22,000 字符**）；`duration` 支持 `3`–`45` 秒任意连续整数（默认 `5` 秒）。
 - **480p 样片 → 14 天内转 1080p 正片工作流**：可先传 `resolution: "480p"`（`$0.055/秒`）验证角色动作与首尾帧过渡，满意后在 **14 天内**通过 [Kling 4.5 Preview 草稿转正](/zh-CN/kling-4.5/kling-4.5-preview-draft) 升维渲染 `1080p` 成片（`$0.220/秒`），也可直接默认出 `1080p`。
 - **原生立体声与水印**：始终同步生成双声道立体声对白、配乐与环境音（传入 `generate_audio` 会被拒绝）；可选布尔参数 `watermark`（默认 `false`）控制是否返回带水印视频。
-- **不支持**：中间关键帧 `keyframe_urls`、`reference_images`、`video_urls`、`audio_urls`、`kling_elements`、`voices`（多关键帧或 Omni 参考请使用 [Kling 4.0 图生视频](/zh-CN/kling-4.0/kling-4.0-i2v) 或 [Kling 4.0 参考生视频](/zh-CN/kling-4.0/kling-4.0-r2v)），以及 `aspect_ratio`、`720p` / `4k`、`negative_prompt`、`draft` 与 `precision_mode`。
+- **不支持**：中间关键帧 `keyframe_urls`、`reference_images`（1–6 张参考图请用 [Kling 4.5 Preview 参考生视频](/zh-CN/kling-4.5/kling-4.5-preview-r2v)）、`video_urls`、`audio_urls`、`kling_elements`、`voices`（多关键帧、参考视频或主体分组请使用 [Kling 4.0 图生视频](/zh-CN/kling-4.0/kling-4.0-i2v) 或 [Kling 4.0 参考生视频](/zh-CN/kling-4.0/kling-4.0-r2v)），以及 `aspect_ratio`、`720p` / `4k`、`negative_prompt`、`draft` 与 `precision_mode`。
 
 ## 计费
 

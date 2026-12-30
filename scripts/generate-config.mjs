@@ -78,6 +78,7 @@ const apiGroups = [
         zh: "Qwen Image",
         icon: "sparkles",
         groups: [
+          { en: "Qwen Image 3.5", zh: "Qwen Image 3.5", slugs: ["qwen-image/qwen-image-3.5"] },
           { en: "Qwen Image 3.0", zh: "Qwen Image 3.0", slugs: ["qwen-image/qwen-image-3.0", "qwen-image/qwen-image-3.0-pro"] },
           { en: "Qwen Image 2.1", zh: "Qwen Image 2.1", slugs: ["qwen-image/qwen-image-2.1-pro", "qwen-image/qwen-image-2.1-turbo"] },
         ],
@@ -392,6 +393,7 @@ const apiGroups = [
         slugs: [
           "kling-4.5/kling-4.5-preview-t2v",
           "kling-4.5/kling-4.5-preview-i2v",
+          "kling-4.5/kling-4.5-preview-r2v",
           "kling-4.5/kling-4.5-preview-draft",
           "kling-4.5/kling-4.5-preview-lite-t2v",
           "kling-4.5/kling-4.5-preview-lite-i2v",

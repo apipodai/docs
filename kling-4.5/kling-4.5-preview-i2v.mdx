@@ -10,7 +10,7 @@ openapi: "api-reference/openapi/kling-4.5--kling-4.5-preview-i2v.yaml POST /v1/v
 - **Long screenplay prompts & duration**: `prompt` is required (up to **52,000 English** or **22,000 non-English** weighted characters). `duration` accepts any integer from `3` to `45` seconds (defaults to `5`).
 - **Two-stage 480p Draft workflow**: preview motion trajectories at `resolution: "480p"` (`$0.055/s`), then promote any approved `task_id` to `1080p` (`$0.220/s`) within **14 days** via [Kling 4.5 Preview Draft to Video](/kling-4.5/kling-4.5-preview-draft), or render `1080p` directly (`default`).
 - **Native stereo audio & watermark**: stereo dialogue, score, and sound effects are always generated (`generate_audio` is rejected). Optional boolean `watermark` (defaults to `false`) selects watermarked output when enabled.
-- **Not supported**: middle keyframes `keyframe_urls`, `reference_images`, `video_urls`, `audio_urls`, `kling_elements`, `voices` (use [Kling 4.0 Image to Video](/kling-4.0/kling-4.0-i2v) or [Kling 4.0 Reference to Video](/kling-4.0/kling-4.0-r2v) during Preview), `aspect_ratio`, `720p` / `4k`, `negative_prompt`, `draft`, and `precision_mode`.
+- **Not supported**: middle keyframes `keyframe_urls`, `reference_images` (use [Kling 4.5 Preview Reference to Video](/kling-4.5/kling-4.5-preview-r2v) for 1–6 reference images), `video_urls`, `audio_urls`, `kling_elements`, `voices` (use [Kling 4.0 Image to Video](/kling-4.0/kling-4.0-i2v) or [Kling 4.0 Reference to Video](/kling-4.0/kling-4.0-r2v) for reference videos/elements), `aspect_ratio`, `720p` / `4k`, `negative_prompt`, `draft`, and `precision_mode`.
 
 ## Billing
 

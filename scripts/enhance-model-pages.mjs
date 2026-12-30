@@ -550,6 +550,11 @@ const zhDescriptionTranslations = {
   "Up to 50 public HTTPS reference images.": "最多 50 张公开 HTTPS 参考图片链接。",
   "Up to 10 public HTTPS reference videos (billed at output + total reference video duration).": "最多 10 段公开 HTTPS 参考视频链接（计费时长 = 输出时长 + 所有参考视频时长之和）。",
   "Up to 10 public HTTPS reference audio clips (audio-only reference supported).": "最多 10 段公开 HTTPS 参考音频链接（支持仅传音频参考）。",
+  "Required prompt (up to 8,000 characters). Cite reference images in order as @image_1 to @image_6 (each @image_N counts as 13 characters).": "必填提示词（最长 8,000 字符），按传入顺序使用 @image_1 至 @image_6 引用参考图（每个 @image_N 按 13 个字符计）。",
+  "1 to 6 public HTTPS reference image URLs (reference_images is also accepted as an alias).": "1 至 6 张公开 HTTPS 参考图片链接（兼容 reference_images 别名）。",
+  "Output video duration in integer seconds (3-45, default 5).": "输出视频时长（整数秒），支持 3–45 秒，默认 5 秒。",
+  "480p preview resolution or 1080p Full HD output (default 1080p; draft promotion is not supported for reference-to-video).": "480p 预览分辨率或 1080p 全高清成片（默认 1080p；参考生视频不支持 480p 草稿转正）。",
+  "Output aspect ratio (default 16:9; auto or adaptive lets the model decide).": "输出画幅比例（默认 16:9；auto 或 adaptive 由模型自动决定，不跟随参考图）。",
 };
 
 function localizedSchema(schema, language, context = "request") {
