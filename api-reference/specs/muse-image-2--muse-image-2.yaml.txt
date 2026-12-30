@@ -1,0 +1,398 @@
+{
+  "components": {
+    "schemas": {
+      "Input": {
+        "description": "Generate or edit one image with Meta Muse Image 2. Supports quoted typography, up to 10 reference images (@Image1-@Image10), 1K/2K presets, and exact WxH pixel sizes.",
+        "properties": {
+          "aspect_ratio": {
+            "default": "auto",
+            "description": "Output aspect ratio. Use auto to match the prompt or reference image. Ignored when size is set.",
+            "enum": [
+              "auto",
+              "1:1",
+              "16:9",
+              "9:16",
+              "3:2",
+              "2:3",
+              "4:3",
+              "3:4",
+              "5:4",
+              "4:5",
+              "21:9",
+              "4:1",
+              "1:4"
+            ],
+            "title": "Aspect Ratio",
+            "type": "string",
+            "x-apipod-ui": {
+              "component": "select"
+            }
+          },
+          "image_urls": {
+            "description": "Optional 1 to 10 public JPEG/PNG/WebP image URLs. Send 1 to edit or up to 10 to blend using @Image1-@Image10 tags.",
+            "items": {
+              "format": "uri",
+              "type": "string"
+            },
+            "maxItems": 10,
+            "title": "Reference Images",
+            "type": "array",
+            "x-apipod-ui": {
+              "component": "image-upload",
+              "maxCount": 10
+            }
+          },
+          "model": {
+            "description": "模型标识符",
+            "title": "Model ID",
+            "type": "string",
+            "x-apipod-ui": {
+              "component": "hidden",
+              "value": "{modelId}"
+            }
+          },
+          "output_format": {
+            "default": "webp",
+            "description": "Image file format: webp (default), png, or jpeg.",
+            "enum": [
+              "webp",
+              "png",
+              "jpeg"
+            ],
+            "title": "Output Format",
+            "type": "string",
+            "x-apipod-ui": {
+              "component": "select"
+            }
+          },
+          "prompt": {
+            "description": "What to generate or change (1-32,000 characters). Enclose exact text to render in quotes; reference uploaded images as @Image1 through @Image10.",
+            "maxLength": 32000,
+            "minLength": 1,
+            "title": "Prompt",
+            "type": "string",
+            "x-apipod-ui": {
+              "component": "textarea"
+            }
+          },
+          "resolution": {
+            "default": "1K",
+            "description": "Output detail tier (1K or 2K). Applies with a specific aspect_ratio; ignored when size is set.",
+            "enum": [
+              "1K",
+              "2K"
+            ],
+            "title": "Resolution",
+            "type": "string",
+            "x-apipod-ui": {
+              "component": "select"
+            }
+          },
+          "size": {
+            "description": "Optional exact output pixels such as 1280x720 (ratio 1:4 to 4:1, 16-aligned total pixels 262,144 to 4,608,000). Overrides aspect_ratio and resolution. Sizes above 1,069,056 aligned pixels are billed at the 2K tier.",
+            "title": "Exact Pixel Size (WxH)",
+            "type": "string",
+            "x-apipod-ui": {
+              "component": "text",
+              "placeholder": "1280x720"
+            }
+          }
+        },
+        "required": [
+          "model",
+          "prompt"
+        ],
+        "title": "Muse Image 2",
+        "type": "object",
+        "x-apipod-order-properties": [
+          "model",
+          "prompt",
+          "image_urls",
+          "aspect_ratio",
+          "resolution",
+          "size",
+          "output_format"
+        ]
+      },
+      "Output": {
+        "x-apipod-display": {
+          "component": "image",
+          "streaming": false
+        }
+      },
+      "SubmitResponse": {
+        "description": "Standard response for task submission",
+        "example": {
+          "code": 200,
+          "data": {
+            "task_id": "ea481e2e-4900-4f68-bf6b-f32416ff10b3"
+          },
+          "message": "success"
+        },
+        "properties": {
+          "code": {
+            "description": "",
+            "example": 200,
+            "type": "integer"
+          },
+          "data": {
+            "description": "Data content for task submission",
+            "properties": {
+              "task_id": {
+                "description": "generation task id",
+                "example": "ea481e2e-4900-4f68-bf6b-f32416ff10b3",
+                "type": "string"
+              }
+            },
+            "required": [
+              "task_id"
+            ],
+            "title": "Task Submit Data",
+            "type": "object"
+          },
+          "message": {
+            "description": "",
+            "example": "success",
+            "type": "string"
+          }
+        },
+        "required": [
+          "code",
+          "message",
+          "data"
+        ],
+        "title": "Task Submit Response",
+        "type": "object"
+      },
+      "TaskStatusResponse": {
+        "description": "Standard response for task status polling",
+        "example": {
+          "code": 200,
+          "data": {
+            "completed_at": 1798187840,
+            "result": [
+              "https://s.apipod.ai/images/2026/12/26/muse-image-2.webp"
+            ],
+            "status": "completed",
+            "task_id": "ea481e2e-4900-4f68-bf6b-f32416ff10b3"
+          },
+          "message": "success"
+        },
+        "properties": {
+          "code": {
+            "description": "",
+            "example": 200,
+            "type": "integer"
+          },
+          "data": {
+            "description": "Data content for task status",
+            "properties": {
+              "completed_at": {
+                "description": "completed timestamp",
+                "example": 1798187840,
+                "type": "integer"
+              },
+              "result": {
+                "description": "generated image url list",
+                "items": {
+                  "description": "image url",
+                  "example": "https://s.apipod.ai/images/2026/12/26/muse-image-2.webp",
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "status": {
+                "description": "task status",
+                "enum": [
+                  "pending",
+                  "processing",
+                  "completed",
+                  "failed"
+                ],
+                "example": "completed",
+                "type": "string"
+              },
+              "task_id": {
+                "description": "generation task id",
+                "example": "ea481e2e-4900-4f68-bf6b-f32416ff10b3",
+                "type": "string"
+              }
+            },
+            "required": [
+              "task_id",
+              "status"
+            ],
+            "title": "Task Status Data",
+            "type": "object"
+          },
+          "message": {
+            "description": "",
+            "example": "success",
+            "type": "string"
+          }
+        },
+        "required": [
+          "code",
+          "message",
+          "data"
+        ],
+        "title": "Task Status Response",
+        "type": "object"
+      }
+    },
+    "securitySchemes": {
+      "apiKeyAuth": {
+        "description": "APIPod API Key",
+        "in": "header",
+        "name": "Authorization",
+        "type": "apiKey"
+      }
+    }
+  },
+  "info": {
+    "description": "Meta flagship image generation and editing model with crisp typography, up to 10-image compositing (@Image1-@Image10), 1K/2K presets, and exact WxH pixel sizing.",
+    "title": "Muse Image 2",
+    "version": "2.0.0",
+    "x-apipod-metadata": {
+      "category": "text_to_image",
+      "modelId": "muse-image-2",
+      "modelType": "image",
+      "provider": "meta"
+    }
+  },
+  "openapi": "3.0.4",
+  "paths": {
+    "/v1/images/generations": {
+      "post": {
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Input"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SubmitResponse"
+                }
+              }
+            },
+            "description": "Success"
+          }
+        },
+        "security": [
+          {
+            "apiKeyAuth": []
+          }
+        ],
+        "summary": "Muse Image 2 Generation & Editing",
+        "x-apipod-async": {
+          "polling": {
+            "completedValues": [
+              "completed"
+            ],
+            "failedValues": [
+              "failed",
+              "error"
+            ],
+            "interval": 3000,
+            "maxAttempts": 600,
+            "outputField": "data.result",
+            "statusField": "data.status"
+          },
+          "statusMethod": "GET",
+          "statusPath": "/v1/images/status/{task_id}",
+          "statusResponseFields": [
+            {
+              "description": "generation task id",
+              "example": "ea481e2e-4900-4f68-bf6b-f32416ff10b3",
+              "name": "task_id",
+              "required": true,
+              "type": "string"
+            },
+            {
+              "description": "task status",
+              "enumValues": [
+                "pending",
+                "processing",
+                "completed",
+                "failed"
+              ],
+              "example": "completed",
+              "name": "status",
+              "required": true,
+              "type": "string"
+            },
+            {
+              "description": "generated image url list",
+              "items": {
+                "description": "image url",
+                "example": "https://s.apipod.ai/images/2026/12/26/muse-image-2.webp",
+                "name": "url",
+                "type": "string"
+              },
+              "name": "result",
+              "type": "array"
+            },
+            {
+              "description": "completed timestamp",
+              "example": 1798187840,
+              "name": "completed_at",
+              "type": "integer"
+            }
+          ],
+          "submitResponseFields": [
+            {
+              "description": "generation task id",
+              "example": "ea481e2e-4900-4f68-bf6b-f32416ff10b3",
+              "name": "task_id",
+              "required": true,
+              "type": "string"
+            }
+          ],
+          "taskIdField": "data.task_id"
+        },
+        "x-apipod-mode": "async"
+      }
+    },
+    "/v1/images/status/{task_id}": {
+      "get": {
+        "parameters": [
+          {
+            "in": "path",
+            "name": "task_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TaskStatusResponse"
+                }
+              }
+            },
+            "description": "Task status"
+          }
+        },
+        "security": [
+          {
+            "apiKeyAuth": []
+          }
+        ],
+        "summary": "Muse Image 2 Task Status",
+        "x-apipod-mode": "async-status"
+      }
+    }
+  }
+}

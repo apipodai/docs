@@ -1,0 +1,9 @@
+---
+title: "MAGI-2.5 Image to Video"
+description: "Sand AI MAGI-2.5 图生视频支持首帧或首尾帧图片输入（1-2 张公开 HTTPS 帧图），单次生成 4-30 秒固定 1080p 原生有声视频，支持最长 15,000 字提示词、六档固定画幅与可选 prompt_extend。"
+openapi: "api-reference/openapi/magi-2-5--magi-2-5-i2v.zh.yaml POST /v1/videos/generations"
+---
+
+<Note>
+通过 `image_urls` 传入 1–2 张公开 HTTPS 帧图（或显式使用 `first_frame_image` 与可选 `last_frame_image`，传尾帧时须同时提供首帧）。固定输出 **1080p**、**4–30 秒**（默认 `4` 秒），提示词上限 **15,000 字**，支持 `generate_audio` 与 `prompt_extend`。画幅支持六档固定比例（`21:9`、`16:9`、`4:3`、`1:1`、`3:4`、`9:16`），省略 `aspect_ratio` 时平台将按首帧图片比例自动匹配最接近的支持画幅。图生视频按生成时长按秒计费（`生成时长 × 单价`）。
+</Note>

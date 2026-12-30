@@ -1,0 +1,303 @@
+openapi: 3.1.0
+info:
+  title: Muse Image 2 API
+  version: 1.0.0
+  description: Meta 旗舰图像生成与编辑模型，单一异步接口统一支持文生图、自然语言局部编辑与最多 10
+    张参考图融合（@Image1–@Image10），支持双引号精准文字排版、1:4 至 4:1 画幅、1K/2K 预设及最高 4.6MP 精确 WxH
+    像素输出。在 APIPod 中，公开模型 ID 为
+    muse-image-2，支持文生图、图片生成与编辑；接受文本、图片输入，并通过异步图片任务返回结果。
+servers:
+  - url: https://api.apipod.ai
+    description: 生产环境
+paths:
+  /v1/images/generations:
+    post:
+      summary: 创建生成任务
+      description: Meta 旗舰图像生成与编辑模型，单一异步接口统一支持文生图、自然语言局部编辑与最多 10
+        张参考图融合（@Image1–@Image10），支持双引号精准文字排版、1:4 至 4:1 画幅、1K/2K 预设及最高 4.6MP 精确
+        WxH 像素输出。在 APIPod 中，公开模型 ID 为
+        muse-image-2，支持文生图、图片生成与编辑；接受文本、图片输入，并通过异步图片任务返回结果。
+      operationId: create-muse-image-2-muse-image-2
+      tags:
+        - Muse Image 2
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              description: 使用 Meta Muse Image 2 生成或编辑单张高清图片，支持双引号精准文字排版、最多 10
+                张参考图融合（@Image1–@Image10）、1K/2K 比例预设及精确 WxH 像素尺寸。
+              properties:
+                model:
+                  description: APIPod 公开模型 ID。
+                  title: Model ID
+                  type: string
+                  const: muse-image-2
+                prompt:
+                  description: 要生成或修改的画面描述（1–32,000 字符）。需在画面中准确呈现的文字请用英文双引号括起；可通过 @Image1 至
+                    @Image10 引用已上传的参考图。 最大字符串长度：32000。 最小字符串长度：1。
+                  title: Prompt
+                  type: string
+                image_urls:
+                  description: 可选 1 至 10 张公网可访问的 JPEG/PNG/WebP 图片 URL。传 1 张进入自然语言局部编辑，传 2–10 张可搭配
+                    @Image1–@Image10 标签进行多图融合合成。 最多项目数：10。
+                  items:
+                    format: uri
+                    type: string
+                  title: Reference Images
+                  type: array
+                aspect_ratio:
+                  default: auto
+                  description: 输出画幅比例；设为 auto 时由模型按提示词或参考图自动决定。设置 size 时本字段被忽略。
+                  enum:
+                    - auto
+                    - 1:1
+                    - 16:9
+                    - 9:16
+                    - 3:2
+                    - 2:3
+                    - 4:3
+                    - 3:4
+                    - 5:4
+                    - 4:5
+                    - 21:9
+                    - 4:1
+                    - 1:4
+                  title: Aspect Ratio
+                  type: string
+                resolution:
+                  default: 1K
+                  description: 输出清晰度档位（1K 或 2K），搭配 aspect_ratio 使用；设置 size 时本字段被忽略。
+                  enum:
+                    - 1K
+                    - 2K
+                  title: Resolution
+                  type: string
+                size:
+                  description: 可选精确输出像素（如 1280x720），要求宽高比在 1:4 至 4:1 之间，且每边向上对齐到 16 倍数后的总像素位于
+                    262,144 至 4,608,000 之间。优先级高于 aspect_ratio 与 resolution；16px
+                    对齐后总像素超过 1,069,056 按 2K 档计费。
+                  title: Exact Pixel Size (WxH)
+                  type: string
+                output_format:
+                  default: webp
+                  description: 输出图片格式：webp（默认）、png 或 jpeg。
+                  enum:
+                    - webp
+                    - png
+                    - jpeg
+                  title: Output Format
+                  type: string
+              required:
+                - model
+                - prompt
+              title: Muse Image 2
+              type: object
+            example:
+              model: muse-image-2
+              prompt: A retro travel poster of a harbour town at dusk, with the words "PORT
+                ELLIS" in bold serif type, a white lighthouse on a cliff, flat
+                screen-print colours with paper grain.
+              aspect_ratio: auto
+              resolution: 1K
+              output_format: webp
+      responses:
+        "200":
+          description: 任务已受理
+          content:
+            application/json:
+              schema:
+                description: 异步任务提交标准响应。
+                example:
+                  code: 200
+                  data:
+                    task_id: ea481e2e-4900-4f68-bf6b-f32416ff10b3
+                  message: success
+                properties:
+                  code:
+                    description: HTTP 状态码。
+                    example: 200
+                    type: integer
+                  data:
+                    description: 任务提交响应数据。
+                    properties:
+                      task_id:
+                        description: 用于查询任务状态的 APIPod 任务 ID。
+                        example: ea481e2e-4900-4f68-bf6b-f32416ff10b3
+                        type: string
+                    required:
+                      - task_id
+                    title: Task Submit Data
+                    type: object
+                  message:
+                    description: 响应消息。
+                    example: success
+                    type: string
+                required:
+                  - code
+                  - message
+                  - data
+                title: Task Submit Response
+                type: object
+              example:
+                code: 200
+                message: success
+                data:
+                  task_id: img_task_01JEXAMPLE
+      x-codeSamples:
+        - lang: Shell
+          label: cURL
+          source: >-
+            curl https://api.apipod.ai/v1/images/generations \
+              -H "Authorization: Bearer $APIPOD_API_KEY" \
+              -H "Content-Type: application/json" \
+              -d '{
+              "model": "muse-image-2",
+              "prompt": "A retro travel poster of a harbour town at dusk, with the words \"PORT ELLIS\" in bold serif type, a white lighthouse on a cliff, flat screen-print colours with paper grain.",
+              "aspect_ratio": "auto",
+              "resolution": "1K",
+              "output_format": "webp"
+            }'
+        - lang: Python
+          label: Python
+          source: >-
+            import os
+
+            import requests
+
+
+            payload = {
+              "model": "muse-image-2",
+              "prompt": "A retro travel poster of a harbour town at dusk, with the words \"PORT ELLIS\" in bold serif type, a white lighthouse on a cliff, flat screen-print colours with paper grain.",
+              "aspect_ratio": "auto",
+              "resolution": "1K",
+              "output_format": "webp"
+            }
+
+
+            response = requests.post(
+                "https://api.apipod.ai/v1/images/generations",
+                headers={
+                    "Authorization": f"Bearer {os.environ['APIPOD_API_KEY']}",
+                    "Content-Type": "application/json",
+                },
+                json=payload,
+                timeout=60,
+            )
+
+            response.raise_for_status()
+
+            print(response.json())
+        - lang: Go
+          label: Go
+          source: >-
+            package main
+
+
+            import (
+                "bytes"
+                "encoding/json"
+                "fmt"
+                "net/http"
+                "os"
+            )
+
+
+            func main() {
+                payload := map[string]any{}
+                if err := json.Unmarshal([]byte(`{
+              "model": "muse-image-2",
+              "prompt": "A retro travel poster of a harbour town at dusk, with the words \"PORT ELLIS\" in bold serif type, a white lighthouse on a cliff, flat screen-print colours with paper grain.",
+              "aspect_ratio": "auto",
+              "resolution": "1K",
+              "output_format": "webp"
+            }`), &payload); err != nil {
+                    panic(err)
+                }
+                body, err := json.Marshal(payload)
+                if err != nil {
+                    panic(err)
+                }
+
+                req, err := http.NewRequest(http.MethodPost, "https://api.apipod.ai/v1/images/generations", bytes.NewReader(body))
+                if err != nil {
+                    panic(err)
+                }
+                req.Header.Set("Authorization", "Bearer "+os.Getenv("APIPOD_API_KEY"))
+                req.Header.Set("Content-Type", "application/json")
+
+                resp, err := http.DefaultClient.Do(req)
+                if err != nil {
+                    panic(err)
+                }
+                defer resp.Body.Close()
+                fmt.Println(resp.Status)
+            }
+        - lang: Rust
+          label: Rust
+          source: >-
+            use reqwest::Client;
+
+            use serde_json::json;
+
+            use std::env;
+
+
+            #[tokio::main]
+
+            async fn main() -> Result<(), Box<dyn std::error::Error>> {
+                let payload = json!({
+              "model": "muse-image-2",
+              "prompt": "A retro travel poster of a harbour town at dusk, with the words \"PORT ELLIS\" in bold serif type, a white lighthouse on a cliff, flat screen-print colours with paper grain.",
+              "aspect_ratio": "auto",
+              "resolution": "1K",
+              "output_format": "webp"
+            });
+                let response = Client::new()
+                    .post("https://api.apipod.ai/v1/images/generations")
+                    .bearer_auth(env::var("APIPOD_API_KEY")?)
+                    .json(&payload)
+                    .send()
+                    .await?
+                    .error_for_status()?;
+
+                println!("{}", response.text().await?);
+                Ok(())
+            }
+        - lang: JavaScript
+          label: JavaScript
+          source: >-
+            const response = await
+            fetch("https://api.apipod.ai/v1/images/generations", {
+              method: "POST",
+              headers: {
+                Authorization: `Bearer ${process.env.APIPOD_API_KEY}`,
+                "Content-Type": "application/json",
+              },
+              body: JSON.stringify(
+              {
+                "model": "muse-image-2",
+                "prompt": "A retro travel poster of a harbour town at dusk, with the words \"PORT ELLIS\" in bold serif type, a white lighthouse on a cliff, flat screen-print colours with paper grain.",
+                "aspect_ratio": "auto",
+                "resolution": "1K",
+                "output_format": "webp"
+              }
+              ),
+            });
+
+
+            if (!response.ok) {
+              throw new Error(`APIPod request failed: ${response.status} ${await response.text()}`);
+            }
+
+
+            console.log(await response.json());
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: APIPod API key
+      description: 在 Authorization 请求头中使用 Bearer APIPod_API_KEY。

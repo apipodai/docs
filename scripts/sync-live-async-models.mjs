@@ -125,6 +125,7 @@ function modelSlug(modelID) {
   if (modelID === "seedance-2.6-spicy-edit") return "seedance/2-6-spicy-video-edit";
   if (modelID === "seedance-2.6-spicy-extend") return "seedance/2-6-spicy-video-extend";
   if (modelID.startsWith("seedance-") || modelID.startsWith("doubao-seedance-")) return `seedance/${modelID.replaceAll(".", "-")}`;
+  if (modelID.startsWith("magi-2.5-")) return `magi-2-5/${modelID.replaceAll(".", "-")}`;
   if (modelID.startsWith("magi-2-lite-")) return `magi-2-lite/${modelID}`;
   if (modelID.startsWith("magi-2-")) return `magi-2/${modelID}`;
   if (modelID.startsWith("muse-video-2-")) return `muse-video-2/${modelID}`;
@@ -145,6 +146,7 @@ function modelSlug(modelID) {
   if (modelID.startsWith("qwen-image-")) return `qwen-image/${modelID}`;
   if (modelID.startsWith("midjourney-")) return `midjourney/${modelID}`;
   if (modelID === "ai-influencer") return "ai-influencer/ai-influencer";
+  if (modelID === "muse-image-2") return "muse-image-2/muse-image-2";
   if (modelID === "motion-control-m1") return "motion-control/motion-control-m1";
   // gemini-omni-flash-1.2-t2v → gemini-omni-flash-1.2/gemini-omni-flash-1.2-t2v（与 1.1 / Lite 目录保持一致）
   const omniFlash = modelID.match(/^(gemini-omni-flash-[\d.]+(?:-lite)?)-[a-z0-9]+$/);

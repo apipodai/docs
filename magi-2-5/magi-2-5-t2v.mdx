@@ -1,0 +1,9 @@
+---
+title: "MAGI-2.5 Text to Video"
+description: "Sand AI MAGI-2.5 Text to Video generates 4-30 second fixed 1080p clips with synchronized native audio from screenplay prompts up to 15,000 characters across six..."
+openapi: "api-reference/openapi/magi-2-5--magi-2-5-t2v.yaml POST /v1/videos/generations"
+---
+
+<Note>
+MAGI-2.5 renders fixed **1080p** native audio-video clips from **4 to 30 seconds** (default `4`) with prompts up to **15,000 characters** and optional `prompt_extend`. Only six fixed aspect ratios are supported (`21:9`, `16:9`, `4:3`, `1:1`, `3:4`, `9:16`; `adaptive` and `auto` are rejected). Text-to-video requests bill per requested output second (`duration × rate`). Use `callback_url` or poll `GET /v1/videos/status/{task_id}`.
+</Note>

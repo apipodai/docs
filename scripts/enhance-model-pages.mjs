@@ -27,6 +27,8 @@ const sources = {
   motionControl: ["APIPod motion control model contract", "https://docs.apipod.ai/models"],
   apipod: ["APIPod Video Upscaler model series", "https://www.apipod.ai/models/video-upscaler"],
   higgsfield: ["Higgsfield AI Influencer model series", "https://www.apipod.ai/models/ai-influencer"],
+  meta: ["Meta Muse Image 2 model series", "https://www.apipod.ai/models/muse-image-2"],
+  sandAi: ["Sand AI MAGI-2.5 model series", "https://www.apipod.ai/models/magi-2.5"],
 };
 
 function profile(page) {
@@ -44,6 +46,8 @@ function profile(page) {
       kling: sources.kling,
       apipod: sources.apipod,
       higgsfield: sources.higgsfield,
+      meta: sources.meta,
+      "sand-ai": sources.sandAi,
     };
     return {
       source: providerSources[page.modelInfo?.providerId] || sources.motionControl,
@@ -218,6 +222,7 @@ function exampleValue(name, schema, page) {
   }
   if (name === "prompt") {
     if (slug.startsWith("ai-influencer/")) return "Editorial studio lighting, minimalist beige tailoring, relaxed natural expression.";
+    if (slug.startsWith("muse-image-2/")) return 'A retro travel poster of a harbour town at dusk, with the words "PORT ELLIS" in bold serif type, a white lighthouse on a cliff, flat screen-print colours with paper grain.';
     return slug.includes("image-to") || slug.endsWith("i2v") ? "Animate the subject with a slow camera push-in, natural motion, and soft cinematic lighting." : slug.includes("image") || slug.includes("nano") || slug.includes("seedream") || slug.startsWith("wan/") || slug.startsWith("gpt-") ? "A premium product photograph on a dark studio set, precise typography, soft rim lighting, highly detailed." : "A cinematic tracking shot through a rain-soaked neon street, realistic motion, synchronized ambient sound.";
   }
   if (name === "image_url") return "https://cdn.example.com/reference.jpg";
@@ -231,7 +236,7 @@ function exampleValue(name, schema, page) {
   if (name === "quality") return schema.default || schema.enum?.find((v) => /2K|auto/i.test(String(v))) || schema.enum?.[0];
   if (name === "aspect_ratio") return schema.default === "adaptive" ? "adaptive" : schema.enum?.includes("16:9") ? "16:9" : schema.default || schema.enum?.[0];
   if (name === "fps" && slug.startsWith("video-upscaler/")) return 60;
-  if (name === "size") return schema.default || "2K";
+  if (name === "size") return slug.startsWith("muse-image-2/") ? "1280x720" : schema.default || "2K";
   if (name === "n") return 1;
   if (schema.enum?.length) return schema.enum[0];
   if (schema.type === "boolean") return name === "generate_audio";
@@ -268,6 +273,12 @@ function requestExample(schema, spec, page) {
     important.add("style");
     important.add("image_urls");
     important.add("seed");
+  }
+  if (slug.startsWith("muse-image-2/")) {
+    important.add("output_format");
+  }
+  if (slug.startsWith("magi-2-5/")) {
+    important.add("prompt_extend");
   }
   if (slug.endsWith("gemini-omni-extend")) important.add("video_url");
   if (slug.endsWith("minimax-h3-r2v") || slug.includes("reference-to-video") || /r2v/.test(modelID)) {
@@ -516,6 +527,29 @@ const zhDescriptionTranslations = {
   "Character type: human (normal=Average, freak=Bold, total=Extreme) or animal (insects, frogs, cats, dogs, capybaras, birds).": "角色类型：人类 3 档（normal=自然、freak=个性、total=极致）或动物 6 档（insects、frogs、cats、dogs、capybaras、birds）。",
   "Optional up to 4 public JPEG/PNG/WebP URLs: 1st image guides character identity, 2nd to 4th guide clothing, footwear, or items.": "可选最多 4 张公网非动图 JPEG/PNG/WebP URL：第 1 张用于锁定人物身份脸型，第 2–4 张用于参考服饰、鞋履或道具。",
   "Optional character-selection seed from 0 to 1,000,000 (0 = auto random seed).": "可选角色选择种子，范围 0–1,000,000（传 0 时由后台自动生成 1–1,000,000 的随机种子）。",
+  "Generate or edit one image with Meta Muse Image 2. Supports quoted typography, up to 10 reference images (@Image1-@Image10), 1K/2K presets, and exact WxH pixel sizes.": "使用 Meta Muse Image 2 生成或编辑单张高清图片，支持双引号精准文字排版、最多 10 张参考图融合（@Image1–@Image10）、1K/2K 比例预设及精确 WxH 像素尺寸。",
+  "What to generate or change (1-32,000 characters). Enclose exact text to render in quotes; reference uploaded images as @Image1 through @Image10.": "要生成或修改的画面描述（1–32,000 字符）。需在画面中准确呈现的文字请用英文双引号括起；可通过 @Image1 至 @Image10 引用已上传的参考图。",
+  "Optional 1 to 10 public JPEG/PNG/WebP image URLs. Send 1 to edit or up to 10 to blend using @Image1-@Image10 tags.": "可选 1 至 10 张公网可访问的 JPEG/PNG/WebP 图片 URL。传 1 张进入自然语言局部编辑，传 2–10 张可搭配 @Image1–@Image10 标签进行多图融合合成。",
+  "Output aspect ratio. Use auto to match the prompt or reference image. Ignored when size is set.": "输出画幅比例；设为 auto 时由模型按提示词或参考图自动决定。设置 size 时本字段被忽略。",
+  "Output detail tier (1K or 2K). Applies with a specific aspect_ratio; ignored when size is set.": "输出清晰度档位（1K 或 2K），搭配 aspect_ratio 使用；设置 size 时本字段被忽略。",
+  "Optional exact output pixels such as 1280x720 (ratio 1:4 to 4:1, 16-aligned total pixels 262,144 to 4,608,000). Overrides aspect_ratio and resolution. Sizes above 1,069,056 aligned pixels are billed at the 2K tier.": "可选精确输出像素（如 1280x720），要求宽高比在 1:4 至 4:1 之间，且每边向上对齐到 16 倍数后的总像素位于 262,144 至 4,608,000 之间。优先级高于 aspect_ratio 与 resolution；16px 对齐后总像素超过 1,069,056 按 2K 档计费。",
+  "Image file format: webp (default), png, or jpeg.": "输出图片格式：webp（默认）、png 或 jpeg。",
+  "Required non-empty prompt up to 15,000 characters.": "必填非空提示词，最长 15,000 字符。",
+  "Required non-empty prompt describing motion and transition (up to 15,000 characters).": "必填非空提示词，用于描述运动与镜头过渡（最长 15,000 字符）。",
+  "Required non-empty prompt coordinating your multimodal references (up to 15,000 characters).": "必填非空提示词，用于协同调度多模态参考素材（最长 15,000 字符）。",
+  "Output video duration in seconds (4-30, default 4).": "输出视频时长（秒），支持 4–30 秒整数，默认 4 秒。",
+  "Fixed 1080p Full HD output.": "固定输出 1080p 全高清分辨率。",
+  "Six fixed aspect ratios (adaptive and auto are not supported).": "六档固定画幅比例（21:9 / 16:9 / 4:3 / 1:1 / 3:4 / 9:16），不支持 adaptive 与 auto。",
+  "Optional fixed aspect ratio. Omit to auto-match the closest ratio from the first frame.": "可选固定画幅比例；省略时自动按首帧图片尺寸匹配最接近的支持画幅。",
+  "Generate synchronized native audio alongside the video.": "随视频同步生成原生音轨（对白、拟音与环境声）。",
+  "Enable intelligent prompt rewriting.": "是否开启提示词智能改写。",
+  "Optional webhook URL notified on task completion.": "可选回调地址，任务完成时接收 Webhook 通知。",
+  "1 public HTTPS image for first frame, or 2 images for first + last frame.": "1 张公开 HTTPS 首帧图片，或 2 张公开 HTTPS 首尾帧图片。",
+  "Explicit first-frame public HTTPS image URL.": "显式首帧公开 HTTPS 图片链接。",
+  "Optional last-frame public HTTPS image URL (must be paired with first frame).": "可选尾帧公开 HTTPS 图片链接（须搭配首帧传入）。",
+  "Up to 50 public HTTPS reference images.": "最多 50 张公开 HTTPS 参考图片链接。",
+  "Up to 10 public HTTPS reference videos (billed at output + total reference video duration).": "最多 10 段公开 HTTPS 参考视频链接（计费时长 = 输出时长 + 所有参考视频时长之和）。",
+  "Up to 10 public HTTPS reference audio clips (audio-only reference supported).": "最多 10 段公开 HTTPS 参考音频链接（支持仅传音频参考）。",
 };
 
 function localizedSchema(schema, language, context = "request") {

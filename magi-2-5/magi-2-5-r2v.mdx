@@ -1,0 +1,11 @@
+---
+title: "MAGI-2.5 Reference to Video"
+description: "Sand AI MAGI-2.5 Reference to Video fuses up to 70 multimodal references per request (up to 50 images, 10 videos, and 10 audio tracks, including audio-only..."
+openapi: "api-reference/openapi/magi-2-5--magi-2-5-r2v.yaml POST /v1/videos/generations"
+---
+
+<Note>
+Combine **1–70** public HTTPS multimodal references across `image_urls` (`0–50`), `video_urls` (`0–10`), and `audio_urls` (`0–10`; audio-only requests are supported). Fixed **1080p** output, **4–30 seconds** (default `4`), prompts up to **15,000 characters**, six fixed aspect ratios (`21:9`, `16:9`, `4:3`, `1:1`, `3:4`, `9:16`; no `adaptive`/`auto`), and optional `prompt_extend`.
+
+**Billing**: Requests **without** reference videos (`image_urls` and/or `audio_urls` only) are billed on `output_duration × standard_rate`. Requests **with** 1–10 reference videos (`video_urls`) are billed on `(output_duration + sum(reference_video_durations)) × reference_rate` (strict 1:1 duration accumulation).
+</Note>

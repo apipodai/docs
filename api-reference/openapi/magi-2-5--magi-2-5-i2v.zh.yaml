@@ -1,0 +1,333 @@
+openapi: 3.1.0
+info:
+  title: MAGI-2.5 Image to Video API
+  version: 1.0.0
+  description: Sand AI MAGI-2.5 图生视频支持首帧或首尾帧图片输入（1-2 张公开 HTTPS 帧图），单次生成 4-30 秒固定
+    1080p 原生有声视频，支持最长 15,000 字提示词、六档固定画幅与可选 prompt_extend。在 APIPod 中，公开模型 ID 为
+    magi-2.5-i2v，支持图生视频；接受文本、图片输入，并通过异步视频任务返回结果。
+servers:
+  - url: https://api.apipod.ai
+    description: 生产环境
+paths:
+  /v1/videos/generations:
+    post:
+      summary: 创建生成任务
+      description: Sand AI MAGI-2.5 图生视频支持首帧或首尾帧图片输入（1-2 张公开 HTTPS 帧图），单次生成 4-30 秒固定
+        1080p 原生有声视频，支持最长 15,000 字提示词、六档固定画幅与可选 prompt_extend。在 APIPod 中，公开模型 ID
+        为 magi-2.5-i2v，支持图生视频；接受文本、图片输入，并通过异步视频任务返回结果。
+      operationId: create-magi-2-5-magi-2-5-i2v
+      tags:
+        - MAGI-2.5 Image to Video
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              title: MAGI-2.5 Image to Video
+              description: Sand AI MAGI-2.5 图生视频，支持 1 张首帧或 2 张首尾帧图片生成 4–30 秒 1080p 原生有声视频。
+              required:
+                - model
+                - prompt
+                - image_urls
+              properties:
+                model:
+                  type: string
+                  title: Model ID
+                  description: APIPod 公开模型 ID。
+                  const: magi-2.5-i2v
+                prompt:
+                  type: string
+                  title: Prompt
+                  description: 必填非空提示词，用于描述运动与镜头过渡（最长 15,000 字符）。 最大字符串长度：15000。 最小字符串长度：1。
+                image_urls:
+                  type: array
+                  title: Frame Images
+                  items:
+                    type: string
+                    format: uri
+                  description: 1 张公开 HTTPS 首帧图片，或 2 张公开 HTTPS 首尾帧图片。 最少项目数：1。 最多项目数：2。
+                duration:
+                  type: integer
+                  title: Duration
+                  default: 4
+                  description: 输出视频时长（秒），支持 4–30 秒整数，默认 4 秒。 最小值：4。 最大值：30。
+                resolution:
+                  type: string
+                  title: Resolution
+                  enum:
+                    - 1080p
+                  default: 1080p
+                  description: 固定输出 1080p 全高清分辨率。
+                aspect_ratio:
+                  type: string
+                  title: Aspect Ratio
+                  enum:
+                    - 21:9
+                    - 16:9
+                    - 4:3
+                    - 1:1
+                    - 3:4
+                    - 9:16
+                  description: 可选固定画幅比例；省略时自动按首帧图片尺寸匹配最接近的支持画幅。
+                generate_audio:
+                  type: boolean
+                  title: Generate Audio
+                  default: true
+                  description: 随视频同步生成原生音轨（对白、拟音与环境声）。
+                prompt_extend:
+                  type: boolean
+                  title: Prompt Extend
+                  default: false
+                  description: 是否开启提示词智能改写。
+                callback_url:
+                  type: string
+                  format: uri
+                  title: Callback URL
+                  description: 可选回调地址，任务完成时接收 Webhook 通知。
+                first_frame_image:
+                  type: string
+                  format: uri
+                  title: First Frame Image
+                  description: 显式首帧公开 HTTPS 图片链接。
+                last_frame_image:
+                  type: string
+                  format: uri
+                  title: Last Frame Image
+                  description: 可选尾帧公开 HTTPS 图片链接（须搭配首帧传入）。
+            example:
+              model: magi-2.5-i2v
+              prompt: Animate the subject with a slow camera push-in, natural motion, and soft
+                cinematic lighting.
+              image_urls:
+                - https://cdn.example.com/reference-1.jpg
+              duration: 4
+              resolution: 1080p
+              aspect_ratio: 16:9
+              generate_audio: true
+              prompt_extend: false
+      responses:
+        "200":
+          description: 任务已受理
+          content:
+            application/json:
+              schema:
+                type: object
+                title: Task Submit Response
+                example:
+                  code: 200
+                  data:
+                    task_id: video-task-abc123
+                  message: success
+                required:
+                  - code
+                  - message
+                  - data
+                properties:
+                  code:
+                    type: integer
+                    example: 200
+                    description: HTTP 状态码。
+                  data:
+                    type: object
+                    title: Task Submit Data
+                    required:
+                      - task_id
+                    properties:
+                      task_id:
+                        type: string
+                        example: video-task-abc123
+                        description: 用于查询任务状态的 APIPod 任务 ID。
+                    description: 任务提交响应数据。
+                  message:
+                    type: string
+                    example: success
+                    description: 响应消息。
+                description: 异步任务提交标准响应。
+              example:
+                code: 200
+                message: success
+                data:
+                  task_id: vid_task_01JEXAMPLE
+      x-codeSamples:
+        - lang: Shell
+          label: cURL
+          source: >-
+            curl https://api.apipod.ai/v1/videos/generations \
+              -H "Authorization: Bearer $APIPOD_API_KEY" \
+              -H "Content-Type: application/json" \
+              -d '{
+              "model": "magi-2.5-i2v",
+              "prompt": "Animate the subject with a slow camera push-in, natural motion, and soft cinematic lighting.",
+              "image_urls": [
+                "https://cdn.example.com/reference-1.jpg"
+              ],
+              "duration": 4,
+              "resolution": "1080p",
+              "aspect_ratio": "16:9",
+              "generate_audio": true,
+              "prompt_extend": false
+            }'
+        - lang: Python
+          label: Python
+          source: >-
+            import os
+
+            import requests
+
+
+            payload = {
+              "model": "magi-2.5-i2v",
+              "prompt": "Animate the subject with a slow camera push-in, natural motion, and soft cinematic lighting.",
+              "image_urls": [
+                "https://cdn.example.com/reference-1.jpg"
+              ],
+              "duration": 4,
+              "resolution": "1080p",
+              "aspect_ratio": "16:9",
+              "generate_audio": True,
+              "prompt_extend": False
+            }
+
+
+            response = requests.post(
+                "https://api.apipod.ai/v1/videos/generations",
+                headers={
+                    "Authorization": f"Bearer {os.environ['APIPOD_API_KEY']}",
+                    "Content-Type": "application/json",
+                },
+                json=payload,
+                timeout=60,
+            )
+
+            response.raise_for_status()
+
+            print(response.json())
+        - lang: Go
+          label: Go
+          source: >-
+            package main
+
+
+            import (
+                "bytes"
+                "encoding/json"
+                "fmt"
+                "net/http"
+                "os"
+            )
+
+
+            func main() {
+                payload := map[string]any{}
+                if err := json.Unmarshal([]byte(`{
+              "model": "magi-2.5-i2v",
+              "prompt": "Animate the subject with a slow camera push-in, natural motion, and soft cinematic lighting.",
+              "image_urls": [
+                "https://cdn.example.com/reference-1.jpg"
+              ],
+              "duration": 4,
+              "resolution": "1080p",
+              "aspect_ratio": "16:9",
+              "generate_audio": true,
+              "prompt_extend": false
+            }`), &payload); err != nil {
+                    panic(err)
+                }
+                body, err := json.Marshal(payload)
+                if err != nil {
+                    panic(err)
+                }
+
+                req, err := http.NewRequest(http.MethodPost, "https://api.apipod.ai/v1/videos/generations", bytes.NewReader(body))
+                if err != nil {
+                    panic(err)
+                }
+                req.Header.Set("Authorization", "Bearer "+os.Getenv("APIPOD_API_KEY"))
+                req.Header.Set("Content-Type", "application/json")
+
+                resp, err := http.DefaultClient.Do(req)
+                if err != nil {
+                    panic(err)
+                }
+                defer resp.Body.Close()
+                fmt.Println(resp.Status)
+            }
+        - lang: Rust
+          label: Rust
+          source: >-
+            use reqwest::Client;
+
+            use serde_json::json;
+
+            use std::env;
+
+
+            #[tokio::main]
+
+            async fn main() -> Result<(), Box<dyn std::error::Error>> {
+                let payload = json!({
+              "model": "magi-2.5-i2v",
+              "prompt": "Animate the subject with a slow camera push-in, natural motion, and soft cinematic lighting.",
+              "image_urls": [
+                "https://cdn.example.com/reference-1.jpg"
+              ],
+              "duration": 4,
+              "resolution": "1080p",
+              "aspect_ratio": "16:9",
+              "generate_audio": true,
+              "prompt_extend": false
+            });
+                let response = Client::new()
+                    .post("https://api.apipod.ai/v1/videos/generations")
+                    .bearer_auth(env::var("APIPOD_API_KEY")?)
+                    .json(&payload)
+                    .send()
+                    .await?
+                    .error_for_status()?;
+
+                println!("{}", response.text().await?);
+                Ok(())
+            }
+        - lang: JavaScript
+          label: JavaScript
+          source: >-
+            const response = await
+            fetch("https://api.apipod.ai/v1/videos/generations", {
+              method: "POST",
+              headers: {
+                Authorization: `Bearer ${process.env.APIPOD_API_KEY}`,
+                "Content-Type": "application/json",
+              },
+              body: JSON.stringify(
+              {
+                "model": "magi-2.5-i2v",
+                "prompt": "Animate the subject with a slow camera push-in, natural motion, and soft cinematic lighting.",
+                "image_urls": [
+                  "https://cdn.example.com/reference-1.jpg"
+                ],
+                "duration": 4,
+                "resolution": "1080p",
+                "aspect_ratio": "16:9",
+                "generate_audio": true,
+                "prompt_extend": false
+              }
+              ),
+            });
+
+
+            if (!response.ok) {
+              throw new Error(`APIPod request failed: ${response.status} ${await response.text()}`);
+            }
+
+
+            console.log(await response.json());
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: APIPod API key
+      description: 在 Authorization 请求头中使用 Bearer APIPod_API_KEY。

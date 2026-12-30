@@ -94,6 +94,13 @@
                     ]
                   },
                   {
+                    "group": "Muse Image 2",
+                    "icon": "aperture",
+                    "pages": [
+                      "muse-image-2/muse-image-2"
+                    ]
+                  },
+                  {
                     "group": "Midjourney",
                     "icon": "palette",
                     "pages": [
@@ -406,6 +413,15 @@
                     "icon": "aperture",
                     "pages": [
                       "sora-2/sora-2-vip"
+                    ]
+                  },
+                  {
+                    "group": "MAGI-2.5",
+                    "icon": "film",
+                    "pages": [
+                      "magi-2-5/magi-2-5-t2v",
+                      "magi-2-5/magi-2-5-i2v",
+                      "magi-2-5/magi-2-5-r2v"
                     ]
                   },
                   {
@@ -815,6 +831,13 @@
                     ]
                   },
                   {
+                    "group": "Muse Image 2",
+                    "icon": "aperture",
+                    "pages": [
+                      "zh-CN/muse-image-2/muse-image-2"
+                    ]
+                  },
+                  {
                     "group": "Midjourney",
                     "icon": "palette",
                     "pages": [
@@ -1127,6 +1150,15 @@
                     "icon": "aperture",
                     "pages": [
                       "zh-CN/sora-2/sora-2-vip"
+                    ]
+                  },
+                  {
+                    "group": "MAGI-2.5",
+                    "icon": "film",
+                    "pages": [
+                      "zh-CN/magi-2-5/magi-2-5-t2v",
+                      "zh-CN/magi-2-5/magi-2-5-i2v",
+                      "zh-CN/magi-2-5/magi-2-5-r2v"
                     ]
                   },
                   {
@@ -2045,6 +2077,14 @@
       "api-reference/openapi/video-upscaler--video-upscaler-pro.zh.yaml",
       "api-reference/openapi/ai-influencer--ai-influencer.yaml",
       "api-reference/openapi/ai-influencer--ai-influencer.zh.yaml",
+      "api-reference/openapi/muse-image-2--muse-image-2.yaml",
+      "api-reference/openapi/muse-image-2--muse-image-2.zh.yaml",
+      "api-reference/openapi/magi-2-5--magi-2-5-t2v.yaml",
+      "api-reference/openapi/magi-2-5--magi-2-5-t2v.zh.yaml",
+      "api-reference/openapi/magi-2-5--magi-2-5-i2v.yaml",
+      "api-reference/openapi/magi-2-5--magi-2-5-i2v.zh.yaml",
+      "api-reference/openapi/magi-2-5--magi-2-5-r2v.yaml",
+      "api-reference/openapi/magi-2-5--magi-2-5-r2v.zh.yaml",
       "api-reference/openapi/happywan-spicy--happywan-spicy-t2v.yaml",
       "api-reference/openapi/happywan-spicy--happywan-spicy-t2v.zh.yaml",
       "api-reference/openapi/happywan-spicy--happywan-spicy-i2v.yaml",
@@ -2373,6 +2413,51 @@
     {
       "source": "/zh-CN/muse-video-2/muse-video-2-lite-r2v",
       "destination": "/zh-CN/muse-video-2/muse-video-2-saver-r2v",
+      "permanent": true
+    },
+    {
+      "source": "/muse-image-2",
+      "destination": "/muse-image-2/muse-image-2",
+      "permanent": true
+    },
+    {
+      "source": "/en/muse-image-2",
+      "destination": "/muse-image-2/muse-image-2",
+      "permanent": true
+    },
+    {
+      "source": "/zh/muse-image-2",
+      "destination": "/zh-CN/muse-image-2/muse-image-2",
+      "permanent": true
+    },
+    {
+      "source": "/zh-CN/muse-image-2",
+      "destination": "/zh-CN/muse-image-2/muse-image-2",
+      "permanent": true
+    },
+    {
+      "source": "/magi-2-5",
+      "destination": "/magi-2-5/magi-2-5-t2v",
+      "permanent": true
+    },
+    {
+      "source": "/magi-2.5",
+      "destination": "/magi-2-5/magi-2-5-t2v",
+      "permanent": true
+    },
+    {
+      "source": "/en/magi-2-5",
+      "destination": "/magi-2-5/magi-2-5-t2v",
+      "permanent": true
+    },
+    {
+      "source": "/zh/magi-2-5",
+      "destination": "/zh-CN/magi-2-5/magi-2-5-t2v",
+      "permanent": true
+    },
+    {
+      "source": "/zh-CN/magi-2-5",
+      "destination": "/zh-CN/magi-2-5/magi-2-5-t2v",
       "permanent": true
     },
     {
@@ -5398,6 +5483,46 @@
     {
       "source": "/zh/ai-influencer/ai-influencer",
       "destination": "/zh-CN/ai-influencer/ai-influencer",
+      "permanent": true
+    },
+    {
+      "source": "/en/muse-image-2/muse-image-2",
+      "destination": "/muse-image-2/muse-image-2",
+      "permanent": true
+    },
+    {
+      "source": "/zh/muse-image-2/muse-image-2",
+      "destination": "/zh-CN/muse-image-2/muse-image-2",
+      "permanent": true
+    },
+    {
+      "source": "/en/magi-2-5/magi-2-5-t2v",
+      "destination": "/magi-2-5/magi-2-5-t2v",
+      "permanent": true
+    },
+    {
+      "source": "/zh/magi-2-5/magi-2-5-t2v",
+      "destination": "/zh-CN/magi-2-5/magi-2-5-t2v",
+      "permanent": true
+    },
+    {
+      "source": "/en/magi-2-5/magi-2-5-i2v",
+      "destination": "/magi-2-5/magi-2-5-i2v",
+      "permanent": true
+    },
+    {
+      "source": "/zh/magi-2-5/magi-2-5-i2v",
+      "destination": "/zh-CN/magi-2-5/magi-2-5-i2v",
+      "permanent": true
+    },
+    {
+      "source": "/en/magi-2-5/magi-2-5-r2v",
+      "destination": "/magi-2-5/magi-2-5-r2v",
+      "permanent": true
+    },
+    {
+      "source": "/zh/magi-2-5/magi-2-5-r2v",
+      "destination": "/zh-CN/magi-2-5/magi-2-5-r2v",
       "permanent": true
     },
     {

@@ -1,0 +1,34 @@
+---
+title: "Muse Image 2"
+description: "Meta 旗舰图像生成与编辑模型，单一异步接口统一支持文生图、自然语言局部编辑与最多 10 张参考图融合（@Image1–@Image10），支持双引号精准文字排版、1:4 至 4:1 画幅、1K/2K 预设及最高 4.6MP 精确 WxH 像素输出。"
+openapi: "api-reference/openapi/muse-image-2--muse-image-2.zh.yaml POST /v1/images/generations"
+---
+
+## 尺寸控制与分档计费
+
+Muse Image 2 在 `POST /v1/images/generations` 上支持两种尺寸模式（单次固定产出 `n=1` 张图）：
+
+- **比例预设（`aspect_ratio` + `resolution`）**：支持 `auto` 与 12 档官方比例（`1:1`、`16:9`、`9:16`、`3:2`、`2:3`、`4:3`、`3:4`、`5:4`、`4:5`、`21:9`、`4:1`、`1:4`），搭配 `1K`（默认）或 `2K` 清晰度档位。
+- **精确像素（`size`）**：传入 `WIDTHxHEIGHT` 格式的精确像素（如 `"1280x720"`）。要求宽高比在 `1:4`–`4:1` 之间，每边向上对齐到 16 倍数后总像素须位于 `262,144`–`4,608,000` 之间。
+- **优先级与计费口径**：设置 `size` 时优先级最高，自动忽略 `aspect_ratio` 与 `resolution`。16px 向上对齐后总像素面积 `≤ 1,069,056`（覆盖全部 12 档官方 1K 预设及 `1280x720`）按 **1K** 档计费；超过该面积的精确像素请求按 **2K** 档计费（不受同时传入的 `resolution` 影响）。任务失败或触发安全策略拦截自动全额退款。
+
+### 精确像素请求示例
+
+```bash
+curl https://api.apipod.ai/v1/images/generations \
+  -H "Authorization: Bearer $APIPOD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "muse-image-2",
+    "prompt": "A wooden cabin in snowy mountains at sunrise, wide shot, no people.",
+    "size": "1280x720",
+    "output_format": "png"
+  }'
+```
+
+## 多参考图合成与文字排版
+
+- **单一端点自动切换模式**：不传 `image_urls` 为文生图；传 1 张公网 HTTP(S) JPEG/PNG/WebP 图片为自然语言局部编辑；传 2–10 张进入多参考融合合成。
+- **参考图标签**：在 `prompt`（最长 32,000 字符）中按数组顺序使用区分大小写的 `@Image1` 至 `@Image10` 指定每张参考图的角色。
+- **双引号精准排版**：将需要准确渲染在海报、包装或招牌上的文字原样放入英文双引号（例如 `"PORT ELLIS"`）。
+- **不支持的参数**：上游不接受的参数（`seed`、`quality`、`style`、`mask_url`、`background`、`watermark`、`n > 1`）会在入口校验阶段直接拒绝，避免静默失效。

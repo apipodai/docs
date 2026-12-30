@@ -1,0 +1,9 @@
+---
+title: "MAGI-2.5 Image to Video"
+description: "Sand AI MAGI-2.5 Image to Video animates a first frame or paired first and last frames into 4-30 second fixed 1080p clips with synchronized native audio,..."
+openapi: "api-reference/openapi/magi-2-5--magi-2-5-i2v.yaml POST /v1/videos/generations"
+---
+
+<Note>
+Pass 1–2 public HTTPS image URLs via `image_urls` (or `first_frame_image` with optional `last_frame_image`; `last_frame_image` requires a first frame). Fixed **1080p** output, **4–30 seconds** (default `4`), prompts up to **15,000 characters**, and optional `prompt_extend`. Six fixed aspect ratios are supported (`21:9`, `16:9`, `4:3`, `1:1`, `3:4`, `9:16`); if `aspect_ratio` is omitted, APIPod automatically matches the closest supported ratio from your first frame. Image-to-video requests bill per requested output second (`duration × rate`).
+</Note>

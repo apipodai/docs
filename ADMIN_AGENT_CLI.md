@@ -57,6 +57,8 @@ apipod-admin growth channels --days 30
 apipod-admin growth channels --days 30 --json
 apipod-admin growth geo --days 30
 apipod-admin growth geo --days 14 --surface markdown_mirror --category ai_user_fetch --json
+apipod-admin growth anomalies
+apipod-admin growth anomalies --json
 apipod-admin models list --classification video --fields id,model_id,display_name,enabled
 apipod-admin channels list --provider openai --fields id,name,adapter_type,enabled,health_status
 apipod-admin feedback list --status pending

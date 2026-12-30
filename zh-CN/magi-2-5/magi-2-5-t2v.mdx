@@ -1,0 +1,9 @@
+---
+title: "MAGI-2.5 Text to Video"
+description: "Sand AI MAGI-2.5 文生视频支持最长 15,000 字分镜提示词与可选 prompt_extend 智能改写，单次生成 4-30 秒固定 1080p 原生有声视频，提供六档固定画幅（21:9、16:9、4:3、1:1、3:4、9:16）。"
+openapi: "api-reference/openapi/magi-2-5--magi-2-5-t2v.zh.yaml POST /v1/videos/generations"
+---
+
+<Note>
+MAGI-2.5 固定输出 **1080p** 原生有声视频，时长支持 **4–30 秒**整数（默认 `4` 秒），提示词上限 **15,000 字**，支持 `generate_audio` 与 `prompt_extend` 智能改写。画幅仅支持六档固定比例（`21:9`、`16:9`、`4:3`、`1:1`、`3:4`、`9:16`，不支持 `adaptive` 与 `auto`）。文生视频按生成时长按秒计费（`生成时长 × 单价`），建议配合 `callback_url` 或轮询 `GET /v1/videos/status/{task_id}` 获取结果。
+</Note>

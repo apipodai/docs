@@ -1,0 +1,34 @@
+---
+title: "Muse Image 2"
+description: "Meta flagship image generation and editing model supporting text-to-image, plain-language editing, up to 10 reference images (@Image1-@Image10), clean quoted..."
+openapi: "api-reference/openapi/muse-image-2--muse-image-2.yaml POST /v1/images/generations"
+---
+
+## Sizing Modes & Tier Billing
+
+Muse Image 2 accepts two mutually overriding sizing modes on `POST /v1/images/generations` (`n=1` fixed per request):
+
+- **Ratio preset (`aspect_ratio` + `resolution`)**: Choose `auto` or any of the 12 official aspect ratios (`1:1`, `16:9`, `9:16`, `3:2`, `2:3`, `4:3`, `3:4`, `5:4`, `4:5`, `21:9`, `4:1`, `1:4`) with `1K` (default) or `2K`.
+- **Exact pixels (`size`)**: Pass explicit `WIDTHxHEIGHT` pixels such as `"1280x720"`. The aspect ratio must stay within `1:4`–`4:1`, and after rounding each side up to a multiple of 16, total pixels must be between `262,144` and `4,608,000`.
+- **Precedence & billing**: When `size` is set, it overrides `aspect_ratio` and `resolution`. Requests whose 16-pixel aligned area is `≤ 1,069,056` pixels (covering all 12 official 1K presets and `1280x720`) bill at the **1K** tier; larger exact pixel sizes bill at the **2K** tier regardless of any `resolution` field sent alongside `size`. Failed or safety-blocked tasks are refunded automatically.
+
+### Exact Pixel Request Example
+
+```bash
+curl https://api.apipod.ai/v1/images/generations \
+  -H "Authorization: Bearer $APIPOD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "muse-image-2",
+    "prompt": "A wooden cabin in snowy mountains at sunrise, wide shot, no people.",
+    "size": "1280x720",
+    "output_format": "png"
+  }'
+```
+
+## Multi-Reference Compositing & Typography
+
+- **Unified modes**: Omit `image_urls` for text-to-image, pass 1 URL for plain-language local editing, or pass 2–10 public HTTP(S) JPEG/PNG/WebP URLs for multi-reference compositing.
+- **Reference tags**: Address uploaded images in order with case-sensitive `@Image1` through `@Image10` tags inside `prompt` (up to 32,000 characters).
+- **Quoted lettering**: Enclose exact text to render on posters, signs, or packaging in double quotes (for example, `"PORT ELLIS"`).
+- **Unsupported parameters**: Parameters not accepted by upstream (`seed`, `quality`, `style`, `mask_url`, `background`, `watermark`, `n > 1`) are rejected at validation instead of being silently ignored.

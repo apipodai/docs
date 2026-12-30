@@ -1,0 +1,6 @@
+# Internal engineering, CLI, and growth decision documents (never publish as Mintlify routes)
+decisions.md
+ADMIN_AGENT_CLI.md
+README.md
+migration-manifest.json
+scripts/

@@ -97,7 +97,7 @@
     "/16809456d0",
     "/16809458d0"
   ],
-  "publicPageCount": 291,
+  "publicPageCount": 295,
   "schemaOnlyCount": 36,
   "schemaPaths": [
     "/14024404d0",
@@ -8758,6 +8758,128 @@
       "introduction": {
         "en": "Generate one 2K 16:9 studio character sheet (close-up portrait + full-body view) with structured appearance options, optional identity photo, and up to 3 item references. In APIPod, the public model ID is ai-influencer. It supports text-to-image and image generation and editing, accepts text and image inputs, and returns results through asynchronous image tasks.",
         "zh": "单次请求生成一张包含近景特写与全身视图的 2K 16:9 角色设定表，支持人类 3 档与动物 6 档、实时选项目录、身份参考照与最多 3 张服饰参考图。在 APIPod 中，公开模型 ID 为 ai-influencer，支持文生图、图片生成与编辑；接受文本、图片输入，并通过异步图片任务返回结果。"
+      }
+    },
+    {
+      "slug": "muse-image-2/muse-image-2",
+      "title": "Muse Image 2",
+      "legacy": "/muse-image-2/muse-image-2",
+      "schema": true,
+      "modelId": "muse-image-2",
+      "classifications": [
+        "text_to_image",
+        "image_to_image"
+      ],
+      "source": "localhost:8080/public/schemas/muse-image-2",
+      "modelInfo": {
+        "providerId": "meta",
+        "inputTypes": [
+          "text",
+          "image"
+        ],
+        "outputTypes": [
+          "image"
+        ],
+        "lifecycle": "ga",
+        "displayName": {
+          "en": "Muse Image 2",
+          "zh": "Muse Image 2"
+        }
+      },
+      "introduction": {
+        "en": "Meta flagship image generation and editing model supporting text-to-image, plain-language editing, up to 10 reference images (@Image1-@Image10), clean quoted typography, 1:4-4:1 aspect ratios, 1K/2K presets, and exact WxH pixel sizing up to 4.6MP. In APIPod, the public model ID is muse-image-2. It supports text-to-image and image generation and editing, accepts text and image inputs, and returns results through asynchronous image tasks.",
+        "zh": "Meta 旗舰图像生成与编辑模型，单一异步接口统一支持文生图、自然语言局部编辑与最多 10 张参考图融合（@Image1–@Image10），支持双引号精准文字排版、1:4 至 4:1 画幅、1K/2K 预设及最高 4.6MP 精确 WxH 像素输出。在 APIPod 中，公开模型 ID 为 muse-image-2，支持文生图、图片生成与编辑；接受文本、图片输入，并通过异步图片任务返回结果。"
+      }
+    },
+    {
+      "slug": "magi-2-5/magi-2-5-t2v",
+      "title": "MAGI-2.5 Text to Video",
+      "legacy": "/magi-2-5/magi-2-5-t2v",
+      "schema": true,
+      "modelId": "magi-2.5-t2v",
+      "classifications": [
+        "text_to_video"
+      ],
+      "source": "localhost:8080/public/schemas/magi-2.5-t2v",
+      "modelInfo": {
+        "providerId": "sand-ai",
+        "inputTypes": [
+          "text"
+        ],
+        "outputTypes": [
+          "video"
+        ],
+        "lifecycle": "ga",
+        "displayName": {
+          "en": "MAGI-2.5 Text to Video",
+          "zh": "MAGI-2.5 文生视频"
+        }
+      },
+      "introduction": {
+        "en": "Sand AI MAGI-2.5 Text to Video generates 4-30 second fixed 1080p clips with synchronized native audio from screenplay prompts up to 15,000 characters across six fixed aspect ratios (21:9, 16:9, 4:3, 1:1, 3:4, 9:16), with optional prompt_extend. In APIPod, the public model ID is magi-2.5-t2v. It supports text-to-video, accepts text inputs, and returns results through asynchronous video tasks.",
+        "zh": "Sand AI MAGI-2.5 文生视频支持最长 15,000 字分镜提示词与可选 prompt_extend 智能改写，单次生成 4-30 秒固定 1080p 原生有声视频，提供六档固定画幅（21:9、16:9、4:3、1:1、3:4、9:16）。在 APIPod 中，公开模型 ID 为 magi-2.5-t2v，支持文生视频；接受文本输入，并通过异步视频任务返回结果。"
+      }
+    },
+    {
+      "slug": "magi-2-5/magi-2-5-i2v",
+      "title": "MAGI-2.5 Image to Video",
+      "legacy": "/magi-2-5/magi-2-5-i2v",
+      "schema": true,
+      "modelId": "magi-2.5-i2v",
+      "classifications": [
+        "image_to_video"
+      ],
+      "source": "localhost:8080/public/schemas/magi-2.5-i2v",
+      "modelInfo": {
+        "providerId": "sand-ai",
+        "inputTypes": [
+          "text",
+          "image"
+        ],
+        "outputTypes": [
+          "video"
+        ],
+        "lifecycle": "ga",
+        "displayName": {
+          "en": "MAGI-2.5 Image to Video",
+          "zh": "MAGI-2.5 图生视频"
+        }
+      },
+      "introduction": {
+        "en": "Sand AI MAGI-2.5 Image to Video animates a first frame or paired first and last frames into 4-30 second fixed 1080p clips with synchronized native audio, prompts up to 15,000 characters, six fixed aspect ratios, and optional prompt_extend. In APIPod, the public model ID is magi-2.5-i2v. It supports image-to-video, accepts text and image inputs, and returns results through asynchronous video tasks.",
+        "zh": "Sand AI MAGI-2.5 图生视频支持首帧或首尾帧图片输入（1-2 张公开 HTTPS 帧图），单次生成 4-30 秒固定 1080p 原生有声视频，支持最长 15,000 字提示词、六档固定画幅与可选 prompt_extend。在 APIPod 中，公开模型 ID 为 magi-2.5-i2v，支持图生视频；接受文本、图片输入，并通过异步视频任务返回结果。"
+      }
+    },
+    {
+      "slug": "magi-2-5/magi-2-5-r2v",
+      "title": "MAGI-2.5 Reference to Video",
+      "legacy": "/magi-2-5/magi-2-5-r2v",
+      "schema": true,
+      "modelId": "magi-2.5-r2v",
+      "classifications": [
+        "reference_to_video"
+      ],
+      "source": "localhost:8080/public/schemas/magi-2.5-r2v",
+      "modelInfo": {
+        "providerId": "sand-ai",
+        "inputTypes": [
+          "text",
+          "image",
+          "video",
+          "audio"
+        ],
+        "outputTypes": [
+          "video"
+        ],
+        "lifecycle": "ga",
+        "displayName": {
+          "en": "MAGI-2.5 Reference to Video",
+          "zh": "MAGI-2.5 全能参考生视频"
+        }
+      },
+      "introduction": {
+        "en": "Sand AI MAGI-2.5 Reference to Video fuses up to 70 multimodal references per request (up to 50 images, 10 videos, and 10 audio tracks, including audio-only inputs) into 4-30 second fixed 1080p native audio-video clips. Requests with reference videos are billed on (output duration + total reference video duration). In APIPod, the public model ID is magi-2.5-r2v. It supports reference-to-video, accepts text, image, video and audio inputs, and returns results through asynchronous video tasks.",
+        "zh": "Sand AI MAGI-2.5 全能参考生视频单次支持最多 70 份多模态参考（最多 50 张图片、10 段视频与 10 段音频，支持纯音频驱动），生成 4-30 秒固定 1080p 原生有声视频。携带参考视频时按（生成时长 + 所有参考视频时长之和）计费。在 APIPod 中，公开模型 ID 为 magi-2.5-r2v，支持参考生视频；接受文本、图片、视频、音频输入，并通过异步视频任务返回结果。"
       }
     }
   ]

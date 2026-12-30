@@ -62,6 +62,7 @@ const apiGroups = [
       { en: "GPT Image 2.5", zh: "GPT Image 2.5", icon: "wand-sparkles", prefix: "gpt-image-2.5/" },
       { en: "GPT Image 2.6", zh: "GPT Image 2.6", icon: "wand-sparkles", prefix: "gpt-image-2.6/" },
       { en: "AI Influencer", zh: "AI Influencer", icon: "user-round", slugs: ["ai-influencer/ai-influencer"] },
+      { en: "Muse Image 2", zh: "Muse Image 2", icon: "aperture", slugs: ["muse-image-2/muse-image-2"] },
       {
         en: "Midjourney",
         zh: "Midjourney",
@@ -181,6 +182,16 @@ const apiGroups = [
         ],
       },
       { en: "Sora 2", zh: "Sora 2", icon: "aperture", prefix: "sora-2/" },
+      {
+        en: "MAGI-2.5",
+        zh: "MAGI-2.5",
+        icon: "film",
+        slugs: [
+          "magi-2-5/magi-2-5-t2v",
+          "magi-2-5/magi-2-5-i2v",
+          "magi-2-5/magi-2-5-r2v",
+        ],
+      },
       {
         en: "MAGI-2",
         zh: "MAGI-2",
@@ -591,6 +602,15 @@ const redirects = [
   { source: "/en/muse-video-2/muse-video-2-lite-r2v", destination: "/muse-video-2/muse-video-2-saver-r2v", permanent: true },
   { source: "/zh/muse-video-2/muse-video-2-lite-r2v", destination: "/zh-CN/muse-video-2/muse-video-2-saver-r2v", permanent: true },
   { source: "/zh-CN/muse-video-2/muse-video-2-lite-r2v", destination: "/zh-CN/muse-video-2/muse-video-2-saver-r2v", permanent: true },
+  { source: "/muse-image-2", destination: "/muse-image-2/muse-image-2", permanent: true },
+  { source: "/en/muse-image-2", destination: "/muse-image-2/muse-image-2", permanent: true },
+  { source: "/zh/muse-image-2", destination: "/zh-CN/muse-image-2/muse-image-2", permanent: true },
+  { source: "/zh-CN/muse-image-2", destination: "/zh-CN/muse-image-2/muse-image-2", permanent: true },
+  { source: "/magi-2-5", destination: "/magi-2-5/magi-2-5-t2v", permanent: true },
+  { source: "/magi-2.5", destination: "/magi-2-5/magi-2-5-t2v", permanent: true },
+  { source: "/en/magi-2-5", destination: "/magi-2-5/magi-2-5-t2v", permanent: true },
+  { source: "/zh/magi-2-5", destination: "/zh-CN/magi-2-5/magi-2-5-t2v", permanent: true },
+  { source: "/zh-CN/magi-2-5", destination: "/zh-CN/magi-2-5/magi-2-5-t2v", permanent: true },
   ...manifest.pages
     .filter((page) => Boolean(page.legacy))
     .map((page) => ({ source: page.legacy, destination: `/${page.slug}`, permanent: true }))
