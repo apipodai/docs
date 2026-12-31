@@ -1,0 +1,95 @@
+---
+title: "Claude Code"
+description: "Set ANTHROPIC_BASE_URL and your API key to run Claude Code through APIPod discounted routes."
+icon: "terminal"
+---
+
+APIPod natively supports Anthropic Messages (`/v1/messages`). Add the environment block to `~/.claude/settings.json` or export shell variables to run Claude Code across macOS, Linux, and Windows on official or discounted routes.
+
+| Setting | Value |
+| --- | --- |
+| Protocol | Anthropic Messages |
+| Base URL | `https://api.apipod.ai` |
+| Config path | `~/.claude/settings.json` |
+| Example model | `claude-max/claude-opus-5-6` ([browse live routes](https://www.apipod.ai/llm)) |
+
+<Note>
+  **Prerequisites:** Node.js 18+, Claude Code CLI (`npm install -g @anthropic-ai/claude-code`), and an [APIPod API key](https://www.apipod.ai/console/api-keys).
+</Note>
+
+## Configuration
+
+<Tabs>
+  <Tab title="settings.json (Recommended)">
+
+```json ~/.claude/settings.json
+{
+  "env": {
+    "ANTHROPIC_BASE_URL": "https://api.apipod.ai",
+    "ANTHROPIC_AUTH_TOKEN": "YOUR_APIPOD_API_KEY",
+    "ANTHROPIC_MODEL": "claude-max/claude-opus-5-6"
+  }
+}
+```
+
+  </Tab>
+  <Tab title="macOS / Linux Shell">
+
+```bash ~/.zshrc or ~/.bashrc
+export ANTHROPIC_BASE_URL="https://api.apipod.ai"
+export ANTHROPIC_AUTH_TOKEN="YOUR_APIPOD_API_KEY"
+export ANTHROPIC_MODEL="claude-max/claude-opus-5-6"
+claude
+```
+
+  </Tab>
+  <Tab title="Windows PowerShell">
+
+```bash PowerShell
+$env:ANTHROPIC_BASE_URL="https://api.apipod.ai"
+$env:ANTHROPIC_AUTH_TOKEN="YOUR_APIPOD_API_KEY"
+$env:ANTHROPIC_MODEL="claude-max/claude-opus-5-6"
+claude
+```
+
+  </Tab>
+</Tabs>
+
+## Verify connection
+
+```bash Terminal
+claude -p "Reply with OK if the connection works."
+```
+
+## Setup steps
+
+<Steps>
+  <Step title="Create an API key">
+    Sign in to the [APIPod Console](https://www.apipod.ai/console/api-keys) and create a key under API Keys. One APIPod key unlocks every LLM model and discount route.
+  </Step>
+  <Step title="Write settings.json or export env vars">
+    Save the JSON above to `~/.claude/settings.json` (omit `/v1` from `ANTHROPIC_BASE_URL` because Claude Code appends `/v1/messages` automatically) and replace `YOUR_APIPOD_API_KEY`.
+  </Step>
+  <Step title="Restart terminal and verify">
+    Open a fresh shell or run the verification command above. Once it replies, run `claude` inside any repository.
+  </Step>
+</Steps>
+
+## Tips
+
+<Tip>
+  **Do not append `/v1` to `ANTHROPIC_BASE_URL`.** Claude Code automatically calls `/v1/messages`. Point `ANTHROPIC_BASE_URL` to `https://api.apipod.ai`; adding `/v1` produces `/v1/v1/messages` and returns `404`.
+</Tip>
+
+<Tip>
+  **Switch routes anytime via model prefix.** Change `ANTHROPIC_MODEL` (or run `/model` inside a session) to route through `claude-max/*` or other channels using the same API key.
+</Tip>
+
+<CardGroup cols={2}>
+  <Card title="Browse live LLM models" icon="sparkles" href="https://www.apipod.ai/llm">
+    Compare real-time token pricing and copy route keys for Anthropic and other providers.
+  </Card>
+  <Card title="Create an API key" icon="key-round" href="https://www.apipod.ai/console/api-keys">
+    Manage keys and monitor request logs in the APIPod Console.
+  </Card>
+</CardGroup>

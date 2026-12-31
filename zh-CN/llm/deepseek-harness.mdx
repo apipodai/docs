@@ -1,0 +1,76 @@
+---
+title: "DeepSeek Harness"
+description: "将 DeepSeek Harness 指向 APIPod 端点，支持 DeepSeek V4 Pro / Flash 与原生插件。"
+icon: "cpu"
+---
+
+通过自定义模型端点，将 DeepSeek Harness 连接到 APIPod，直接调用 `deepseek-v4-pro`、`deepseek-v4-flash` 等高性价比模型，并可安装 `@apipod/dsh-plugin` 扩展媒体能力。
+
+| 配置项 | 值 |
+| --- | --- |
+| 协议 | OpenAI Compatible |
+| Base URL | `https://api.apipod.ai/v1` |
+| 配置方式 | Shell / `dsh` 配置 |
+| 示例模型 | `deepseek/deepseek-v4-pro`（[查看实时模型与折扣](https://www.apipod.ai/zh-CN/llm)） |
+
+<Note>
+  **前置条件：** 已安装 DeepSeek Harness（`dsh`）以及 [APIPod API Key](https://www.apipod.ai/zh-CN/console/api-keys)。
+</Note>
+
+## 配置
+
+<Tabs>
+  <Tab title="环境变量接入">
+
+```bash Terminal
+export OPENAI_BASE_URL="https://api.apipod.ai/v1"
+export OPENAI_API_KEY="YOUR_APIPOD_API_KEY"
+export DEEPSEEK_MODEL="deepseek/deepseek-v4-pro"
+```
+
+  </Tab>
+  <Tab title="安装 APIPod 官方插件">
+
+```bash Terminal
+dsh plugin --profile web add @apipod/dsh-plugin
+export APIPOD_API_KEY="YOUR_APIPOD_API_KEY"
+dsh web
+```
+
+  </Tab>
+</Tabs>
+
+## 验证连通性
+
+```bash Terminal
+curl https://api.apipod.ai/v1/chat/completions \
+  -H "Authorization: Bearer $OPENAI_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"model":"deepseek/deepseek-v4-pro","messages":[{"role":"user","content":"OK"}]}'
+```
+
+## 接入步骤
+
+<Steps>
+  <Step title="配置自定义 API 端点">
+    将 OpenAI 兼容地址设为 `https://api.apipod.ai/v1`，模型填入 `deepseek/deepseek-v4-pro`。
+  </Step>
+  <Step title="按需启用原生插件">
+    在工作台中安装 `@apipod/dsh-plugin` 即可在对话中无缝联动 APIPod 媒体生成接口。
+  </Step>
+</Steps>
+
+## 使用提示
+
+<Tip>
+  **多模型随时切换：** 同一套 Base URL 与 API Key 同样支持调用 GPT、Claude、Gemini、Kimi 与 GLM。
+</Tip>
+
+<CardGroup cols={2}>
+  <Card title="查看实时 LLM 模型目录" icon="sparkles" href="https://www.apipod.ai/zh-CN/llm">
+    实时查看 DeepSeek 与其他主流模型的渠道价格。
+  </Card>
+  <Card title="管理 API Key" icon="key-round" href="https://www.apipod.ai/zh-CN/console/api-keys">
+    在控制台创建密钥并追踪每次请求的真实消耗日志。
+  </Card>
+</CardGroup>

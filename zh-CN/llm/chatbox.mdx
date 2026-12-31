@@ -1,0 +1,66 @@
+---
+title: "Chatbox"
+description: "在 Chatbox 新建自定义提供方，跨桌面、移动与 Web 端调用 APIPod 全部大模型。"
+icon: "messages-square"
+---
+
+Chatbox 支持 macOS、Windows、iOS、Android 与 Web 端。新建自定义提供方并核对 API 路径后，即可在多端同步使用 APIPod 的全部大模型。
+
+| 配置项 | 值 |
+| --- | --- |
+| 协议 | OpenAI Compatible |
+| Base URL | `https://api.apipod.ai/v1` |
+| 配置路径 | `设置 → 模型提供方 → 添加自定义提供方` |
+| 示例模型 | `codex/gpt-6.3-astra`（[查看实时模型与折扣](https://www.apipod.ai/zh-CN/llm)） |
+
+<Note>
+  **前置条件：** Chatbox 客户端与 [APIPod API Key](https://www.apipod.ai/zh-CN/console/api-keys)。
+</Note>
+
+## 配置
+
+```json Chatbox → Custom Provider
+{
+  "API Mode": "OpenAI API Compatible",
+  "Name": "APIPod",
+  "API Host": "https://api.apipod.ai/v1",
+  "API Path": "/chat/completions",
+  "API Key": "YOUR_APIPOD_API_KEY",
+  "Model": "codex/gpt-6.3-astra"
+}
+```
+
+## 验证连通性
+
+```bash Endpoint Check
+curl https://api.apipod.ai/v1/chat/completions \
+  -H "Authorization: Bearer $APIPOD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"model":"codex/gpt-6.3-astra","messages":[{"role":"user","content":"OK"}]}'
+```
+
+## 接入步骤
+
+<Steps>
+  <Step title="添加自定义提供方">
+    在 **Chatbox 设置 → 模型提供方** 中选择 **添加自定义提供方**，API 模式选 **OpenAI API Compatible**。
+  </Step>
+  <Step title="确认完整请求地址">
+    确保预览拼接出的完整地址为 `https://api.apipod.ai/v1/chat/completions`（不要出现 `/v1/v1/chat/completions`）。
+  </Step>
+</Steps>
+
+## 使用提示
+
+<Tip>
+  **Host 与 Path 分开填更稳妥：** 如果 Chatbox 默认把 **API Path** 填成 `/v1/chat/completions`，则 **API Host** 只需填 `https://api.apipod.ai`。
+</Tip>
+
+<CardGroup cols={2}>
+  <Card title="查看实时 LLM 模型目录" icon="sparkles" href="https://www.apipod.ai/zh-CN/llm">
+    复制模型 ID 与折扣渠道 `route_key` 填入 Chatbox。
+  </Card>
+  <Card title="管理 API Key" icon="key-round" href="https://www.apipod.ai/zh-CN/console/api-keys">
+    在控制台创建密钥并追踪每次请求的真实消耗日志。
+  </Card>
+</CardGroup>

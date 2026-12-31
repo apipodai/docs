@@ -1,0 +1,109 @@
+---
+title: "API / SDK"
+description: "可复制的 cURL、Python OpenAI SDK 与 Anthropic SDK 示例，一次覆盖四套原生 LLM 协议。"
+icon: "braces"
+---
+
+只需把官方 SDK 的 `base_url` 指向 APIPod，无需引入任何私有 SDK。同一把 API Key 即可调用 OpenAI Chat、OpenAI Responses、Anthropic Messages 与 Google Gemini 四套协议。
+
+| 协议 | Base URL | 官方 SDK |
+| --- | --- | --- |
+| OpenAI Chat / Responses | `https://api.apipod.ai/v1` | `openai`（Python / Node.js） |
+| Anthropic Messages | `https://api.apipod.ai` | `anthropic`（Python / Node.js） |
+| Google Gemini Native | `https://api.apipod.ai/v1beta` | `google-genai` |
+
+<Note>
+  **前置条件：** Python 3.10+（`pip install openai anthropic`）或 Node.js 20+，以及 [APIPod API Key](https://www.apipod.ai/zh-CN/console/api-keys)。
+</Note>
+
+## 配置与代码示例
+
+<Tabs>
+  <Tab title="cURL (Chat)">
+
+```bash Terminal
+curl https://api.apipod.ai/v1/chat/completions \
+  -H "Authorization: Bearer $APIPOD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "codex/gpt-6.3-astra",
+    "messages": [{"role": "user", "content": "Hello from APIPod"}]
+  }'
+```
+
+  </Tab>
+  <Tab title="Python (OpenAI SDK)">
+
+```python example.py
+import os
+from openai import OpenAI
+
+client = OpenAI(
+    base_url="https://api.apipod.ai/v1",
+    api_key=os.environ["APIPOD_API_KEY"],
+)
+
+res = client.chat.completions.create(
+    model="codex/gpt-6.3-astra",
+    messages=[{"role": "user", "content": "Explain prompt caching in one sentence."}],
+)
+print(res.choices[0].message.content)
+```
+
+  </Tab>
+  <Tab title="Python (Anthropic SDK)">
+
+```python anthropic_example.py
+import os
+from anthropic import Anthropic
+
+client = Anthropic(
+    base_url="https://api.apipod.ai",
+    api_key=os.environ["APIPOD_API_KEY"],
+)
+
+msg = client.messages.create(
+    model="claude-max/claude-sonnet-5-6",
+    max_tokens=1024,
+    messages=[{"role": "user", "content": "Write a haiku about clean APIs."}],
+)
+print(msg.content[0].text)
+```
+
+  </Tab>
+</Tabs>
+
+## 验证连通性
+
+```bash Quick Test
+curl -sS https://api.apipod.ai/v1/chat/completions \
+  -H "Authorization: Bearer $APIPOD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"model":"codex/gpt-6.3-astra","messages":[{"role":"user","content":"OK"}]}'
+```
+
+## 接入步骤
+
+<Steps>
+  <Step title="安装官方 SDK">
+    继续使用你熟悉的 `openai`、`anthropic` 或 `google-genai` 官方库，无需锁定私有 SDK。
+  </Step>
+  <Step title="替换 base_url 与 model">
+    OpenAI / Responses 指向 `https://api.apipod.ai/v1`，Anthropic 指向 `https://api.apipod.ai`，Gemini 指向 `https://api.apipod.ai/v1beta`。
+  </Step>
+</Steps>
+
+## 使用提示
+
+<Tip>
+  **换模型只需改一个字符串：** 在 OpenAI Chat 接口下，直接传入 `claude-max/claude-opus-5-6`、`codex/gpt-6.3-astra` 或 `deepseek/deepseek-v4-pro` 即可无缝跨厂商对比效果与成本。
+</Tip>
+
+<CardGroup cols={2}>
+  <Card title="查看实时 LLM 模型目录" icon="sparkles" href="https://www.apipod.ai/zh-CN/llm">
+    查看实时百万 Token 单价、协议支持与折扣渠道 `route_key`。
+  </Card>
+  <Card title="管理 API Key" icon="key-round" href="https://www.apipod.ai/zh-CN/console/api-keys">
+    在控制台创建密钥并查看实时 LLM 调用日志。
+  </Card>
+</CardGroup>

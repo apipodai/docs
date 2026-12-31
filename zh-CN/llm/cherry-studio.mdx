@@ -1,0 +1,67 @@
+---
+title: "Cherry Studio"
+description: "在 Cherry Studio 添加一个 OpenAI 兼容服务商，一键拉取并切换全部前沿大模型。"
+icon: "message-square"
+---
+
+Cherry Studio 是备受欢迎的跨平台 AI 桌面客户端。添加 APIPod 服务商后，你可以直接在侧边栏拉取模型列表或手动填入折扣渠道 `route_key`，按量付费无月租。
+
+| 配置项 | 值 |
+| --- | --- |
+| 协议 | OpenAI Compatible |
+| Base URL | `https://api.apipod.ai/v1` |
+| 配置路径 | `设置 → 模型服务 → 添加` |
+| 示例模型 | `claude-max/claude-sonnet-5-6`（[查看实时模型与折扣](https://www.apipod.ai/zh-CN/llm)） |
+
+<Note>
+  **前置条件：** 已安装 Cherry Studio 桌面客户端（macOS / Windows / Linux）与 [APIPod API Key](https://www.apipod.ai/zh-CN/console/api-keys)。
+</Note>
+
+## 配置
+
+```json Cherry Studio → Model Providers
+{
+  "Provider Name": "APIPod",
+  "Provider Type": "OpenAI",
+  "API Key": "YOUR_APIPOD_API_KEY",
+  "API Host": "https://api.apipod.ai/v1",
+  "Recommended Models": [
+    "claude-max/claude-sonnet-5-6",
+    "codex/gpt-6.3-astra",
+    "agy/gemini-helium",
+    "deepseek/deepseek-v4-pro"
+  ]
+}
+```
+
+## 验证连通性
+
+```bash List Models Check
+curl https://api.apipod.ai/v1/models -H "Authorization: Bearer $APIPOD_API_KEY"
+```
+
+## 接入步骤
+
+<Steps>
+  <Step title="新建自定义提供商">
+    进入 **设置 → 模型服务**，点击左下角 **添加**，名称填 `APIPod`，提供商类型选 **OpenAI**。
+  </Step>
+  <Step title="填入 API Host 与密钥">
+    **API Host** 填入 `https://api.apipod.ai/v1`（Cherry Studio 会自动补齐 `/chat/completions`），粘贴 API Key 后点击 **检测**。
+  </Step>
+</Steps>
+
+## 使用提示
+
+<Tip>
+  **支持直接添加渠道前缀模型：** 点击 **添加模型** 直接输入如 `claude-max/claude-opus-5-6` 或 `codex/gpt-6.3-astra`，即可强制命中对应折扣渠道。
+</Tip>
+
+<CardGroup cols={2}>
+  <Card title="查看实时 LLM 模型目录" icon="sparkles" href="https://www.apipod.ai/zh-CN/llm">
+    查看全部可用模型与折扣渠道 `route_key`，快速添加到 Cherry Studio。
+  </Card>
+  <Card title="管理 API Key" icon="key-round" href="https://www.apipod.ai/zh-CN/console/api-keys">
+    在控制台创建密钥并追踪每次请求的真实消耗日志。
+  </Card>
+</CardGroup>

@@ -2,7 +2,7 @@
   "$schema": "https://mintlify.com/docs.json",
   "theme": "mint",
   "name": "APIPod Docs",
-  "description": "APIPod API documentation for image and video generation models.",
+  "description": "APIPod API documentation for LLM gateways, image, video, and audio generation models.",
   "colors": {
     "primary": "#7F22FE",
     "light": "#A684FF",
@@ -43,6 +43,48 @@
                   "asynchronous-tasks",
                   "webhooks",
                   "error-codes"
+                ]
+              }
+            ]
+          },
+          {
+            "tab": "LLM Guides",
+            "groups": [
+              {
+                "group": "Overview",
+                "icon": "compass",
+                "pages": [
+                  "llm/overview"
+                ]
+              },
+              {
+                "group": "Coding Agents",
+                "icon": "terminal",
+                "pages": [
+                  "llm/claude-code",
+                  "llm/codex",
+                  "llm/gemini-cli",
+                  "llm/opencode",
+                  "llm/openclaw",
+                  "llm/deepseek-harness"
+                ]
+              },
+              {
+                "group": "IDE & Extensions",
+                "icon": "code-2",
+                "pages": [
+                  "llm/cursor",
+                  "llm/cline",
+                  "llm/trae-solo"
+                ]
+              },
+              {
+                "group": "Chat Clients & SDK",
+                "icon": "messages-square",
+                "pages": [
+                  "llm/cherry-studio",
+                  "llm/chatbox",
+                  "llm/api-sdk"
                 ]
               }
             ]
@@ -787,6 +829,48 @@
                   "zh-CN/asynchronous-tasks",
                   "zh-CN/webhooks",
                   "zh-CN/error-codes"
+                ]
+              }
+            ]
+          },
+          {
+            "tab": "LLM 指南",
+            "groups": [
+              {
+                "group": "概览",
+                "icon": "compass",
+                "pages": [
+                  "zh-CN/llm/overview"
+                ]
+              },
+              {
+                "group": "终端编程代理",
+                "icon": "terminal",
+                "pages": [
+                  "zh-CN/llm/claude-code",
+                  "zh-CN/llm/codex",
+                  "zh-CN/llm/gemini-cli",
+                  "zh-CN/llm/opencode",
+                  "zh-CN/llm/openclaw",
+                  "zh-CN/llm/deepseek-harness"
+                ]
+              },
+              {
+                "group": "IDE 与编辑器插件",
+                "icon": "code-2",
+                "pages": [
+                  "zh-CN/llm/cursor",
+                  "zh-CN/llm/cline",
+                  "zh-CN/llm/trae-solo"
+                ]
+              },
+              {
+                "group": "聊天客户端与 SDK",
+                "icon": "messages-square",
+                "pages": [
+                  "zh-CN/llm/cherry-studio",
+                  "zh-CN/llm/chatbox",
+                  "zh-CN/llm/api-sdk"
                 ]
               }
             ]
@@ -2162,6 +2246,156 @@
       "source": "/",
       "destination": "/introduction",
       "permanent": false
+    },
+    {
+      "source": "/llm",
+      "destination": "/llm/overview",
+      "permanent": false
+    },
+    {
+      "source": "/en/llm",
+      "destination": "/llm/overview",
+      "permanent": true
+    },
+    {
+      "source": "/zh/llm",
+      "destination": "/zh-CN/llm/overview",
+      "permanent": true
+    },
+    {
+      "source": "/zh-CN/llm",
+      "destination": "/zh-CN/llm/overview",
+      "permanent": false
+    },
+    {
+      "source": "/en/llm/overview",
+      "destination": "/llm/overview",
+      "permanent": true
+    },
+    {
+      "source": "/zh/llm/overview",
+      "destination": "/zh-CN/llm/overview",
+      "permanent": true
+    },
+    {
+      "source": "/en/llm/claude-code",
+      "destination": "/llm/claude-code",
+      "permanent": true
+    },
+    {
+      "source": "/zh/llm/claude-code",
+      "destination": "/zh-CN/llm/claude-code",
+      "permanent": true
+    },
+    {
+      "source": "/en/llm/codex",
+      "destination": "/llm/codex",
+      "permanent": true
+    },
+    {
+      "source": "/zh/llm/codex",
+      "destination": "/zh-CN/llm/codex",
+      "permanent": true
+    },
+    {
+      "source": "/en/llm/gemini-cli",
+      "destination": "/llm/gemini-cli",
+      "permanent": true
+    },
+    {
+      "source": "/zh/llm/gemini-cli",
+      "destination": "/zh-CN/llm/gemini-cli",
+      "permanent": true
+    },
+    {
+      "source": "/en/llm/opencode",
+      "destination": "/llm/opencode",
+      "permanent": true
+    },
+    {
+      "source": "/zh/llm/opencode",
+      "destination": "/zh-CN/llm/opencode",
+      "permanent": true
+    },
+    {
+      "source": "/en/llm/openclaw",
+      "destination": "/llm/openclaw",
+      "permanent": true
+    },
+    {
+      "source": "/zh/llm/openclaw",
+      "destination": "/zh-CN/llm/openclaw",
+      "permanent": true
+    },
+    {
+      "source": "/en/llm/deepseek-harness",
+      "destination": "/llm/deepseek-harness",
+      "permanent": true
+    },
+    {
+      "source": "/zh/llm/deepseek-harness",
+      "destination": "/zh-CN/llm/deepseek-harness",
+      "permanent": true
+    },
+    {
+      "source": "/en/llm/cursor",
+      "destination": "/llm/cursor",
+      "permanent": true
+    },
+    {
+      "source": "/zh/llm/cursor",
+      "destination": "/zh-CN/llm/cursor",
+      "permanent": true
+    },
+    {
+      "source": "/en/llm/cline",
+      "destination": "/llm/cline",
+      "permanent": true
+    },
+    {
+      "source": "/zh/llm/cline",
+      "destination": "/zh-CN/llm/cline",
+      "permanent": true
+    },
+    {
+      "source": "/en/llm/trae-solo",
+      "destination": "/llm/trae-solo",
+      "permanent": true
+    },
+    {
+      "source": "/zh/llm/trae-solo",
+      "destination": "/zh-CN/llm/trae-solo",
+      "permanent": true
+    },
+    {
+      "source": "/en/llm/cherry-studio",
+      "destination": "/llm/cherry-studio",
+      "permanent": true
+    },
+    {
+      "source": "/zh/llm/cherry-studio",
+      "destination": "/zh-CN/llm/cherry-studio",
+      "permanent": true
+    },
+    {
+      "source": "/en/llm/chatbox",
+      "destination": "/llm/chatbox",
+      "permanent": true
+    },
+    {
+      "source": "/zh/llm/chatbox",
+      "destination": "/zh-CN/llm/chatbox",
+      "permanent": true
+    },
+    {
+      "source": "/en/llm/api-sdk",
+      "destination": "/llm/api-sdk",
+      "permanent": true
+    },
+    {
+      "source": "/zh/llm/api-sdk",
+      "destination": "/zh-CN/llm/api-sdk",
+      "permanent": true
     },
     {
       "source": "/seedance/asset-upload",

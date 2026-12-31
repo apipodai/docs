@@ -1,0 +1,78 @@
+---
+title: "Gemini CLI"
+description: "Export GOOGLE_GEMINI_BASE_URL and GEMINI_API_KEY to run Gemini CLI through APIPod native /v1beta routes."
+icon: "sparkles"
+---
+
+APIPod exposes native Gemini `/v1beta` endpoints. Point `GOOGLE_GEMINI_BASE_URL` to `https://api.apipod.ai` with your APIPod key to run Gemini CLI on official or discounted `agy/*` routes.
+
+| Setting | Value |
+| --- | --- |
+| Protocol | Google Gemini Native |
+| Base URL | `https://api.apipod.ai` (auto-appends `/v1beta`) |
+| Config path | Shell Environment |
+| Example model | `agy/gemini-helium` ([browse live routes](https://www.apipod.ai/llm)) |
+
+<Note>
+  **Prerequisites:** Gemini CLI installed (`npm install -g @google/gemini-cli`) and an [APIPod API key](https://www.apipod.ai/console/api-keys).
+</Note>
+
+## Configuration
+
+<Tabs>
+  <Tab title="macOS / Linux">
+
+```bash ~/.zshrc or ~/.bashrc
+export GOOGLE_GEMINI_BASE_URL="https://api.apipod.ai"
+export GEMINI_API_KEY="YOUR_APIPOD_API_KEY"
+export GEMINI_MODEL="agy/gemini-helium"
+gemini
+```
+
+  </Tab>
+  <Tab title="Windows PowerShell">
+
+```bash PowerShell
+$env:GOOGLE_GEMINI_BASE_URL="https://api.apipod.ai"
+$env:GEMINI_API_KEY="YOUR_APIPOD_API_KEY"
+$env:GEMINI_MODEL="agy/gemini-helium"
+gemini
+```
+
+  </Tab>
+</Tabs>
+
+## Verify connection
+
+```bash Terminal
+gemini -m "agy/gemini-helium" -p "Reply with OK"
+```
+
+## Setup steps
+
+<Steps>
+  <Step title="Install Gemini CLI">
+    Install the official CLI via `npm install -g @google/gemini-cli`.
+  </Step>
+  <Step title="Export base URL and API key">
+    Set `GOOGLE_GEMINI_BASE_URL="https://api.apipod.ai"` (no `/v1beta` suffix needed) and `GEMINI_API_KEY`.
+  </Step>
+  <Step title="Launch and verify">
+    Run the check command above and switch between `agy/*` (60% off) and `google/*` anytime with `-m`.
+  </Step>
+</Steps>
+
+## Tips
+
+<Tip>
+  **Choose API Key auth on first launch.** If Gemini CLI prompts for an authentication method on first run, select **Use Gemini API Key** so it reads `GEMINI_API_KEY` and routes through APIPod.
+</Tip>
+
+<CardGroup cols={2}>
+  <Card title="Browse live LLM models" icon="sparkles" href="https://www.apipod.ai/llm">
+    Check available `agy/*` and `google/*` Gemini models and live pricing.
+  </Card>
+  <Card title="Create an API key" icon="key-round" href="https://www.apipod.ai/console/api-keys">
+    Manage keys and monitor request logs in the APIPod Console.
+  </Card>
+</CardGroup>

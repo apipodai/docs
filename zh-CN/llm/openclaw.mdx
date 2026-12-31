@@ -1,0 +1,84 @@
+---
+title: "OpenClaw"
+description: "为 OpenClaw 添加自定义 APIPod 模型提供方，同时支持 Claude、Codex 与 MCP 媒体工具。"
+icon: "bot"
+---
+
+在 OpenClaw 中将 APIPod 配置为自定义 OpenAI 或 Anthropic 兼容提供方，即可用单一钱包驱动 7×24 小时运行的 Agent 任务，并可叠加 APIPod MCP 赋予生图生视频能力。
+
+| 配置项 | 值 |
+| --- | --- |
+| 协议 | Anthropic / OpenAI |
+| Base URL | `https://api.apipod.ai/v1`（OpenAI）或 `https://api.apipod.ai`（Anthropic） |
+| 配置文件 | `~/.openclaw/openclaw.json` |
+| 示例模型 | `claude-max/claude-sonnet-5-6`（[查看实时模型与折扣](https://www.apipod.ai/zh-CN/llm)） |
+
+<Note>
+  **前置条件：** 已安装 OpenClaw，并准备好 [APIPod API Key](https://www.apipod.ai/zh-CN/console/api-keys)。
+</Note>
+
+## 配置
+
+<Tabs>
+  <Tab title="models.providers 配置">
+
+```json ~/.openclaw/openclaw.json
+{
+  "models": {
+    "providers": {
+      "apipod": {
+        "baseUrl": "https://api.apipod.ai/v1",
+        "apiKey": "${APIPOD_API_KEY}",
+        "api": "openai-completions",
+        "models": [
+          { "id": "claude-max/claude-sonnet-5-6", "name": "claude-max/claude-sonnet-5-6" },
+          { "id": "codex/gpt-6.3-astra", "name": "GPT 6.3 Astra (Codex)" }
+        ]
+      }
+    }
+  }
+}
+```
+
+  </Tab>
+  <Tab title="可选：同时接入生图/视频 MCP">
+
+```bash Terminal
+openclaw mcp set apipod '{"url":"https://api.apipod.ai/mcp","transport":"streamable-http","auth":"oauth"}'
+openclaw mcp login apipod
+```
+
+  </Tab>
+</Tabs>
+
+## 验证连通性
+
+```bash Terminal
+openclaw agent --message "Reply with OK"
+```
+
+## 接入步骤
+
+<Steps>
+  <Step title="写入 provider 配置">
+    在 `~/.openclaw/openclaw.json` 的 `models.providers` 下加入 `apipod`，并将默认模型设为 `apipod/<route_key>`。
+  </Step>
+  <Step title="重启 Gateway 并验证">
+    导出 `APIPOD_API_KEY` 后重启 OpenClaw 服务，发送一条简短消息确认返回正常。
+  </Step>
+</Steps>
+
+## 使用提示
+
+<Tip>
+  **LLM + 多模态一鱼两吃：** 除了文本推理，OpenClaw 还能通过上面的 `openclaw mcp set` 命令一键接入 APIPod 远程 MCP，让机器人直接生成图片、视频和音频。
+</Tip>
+
+<CardGroup cols={2}>
+  <Card title="查看实时 LLM 模型目录" icon="sparkles" href="https://www.apipod.ai/zh-CN/llm">
+    挑选适合常驻 Agent 的高性价比模型与折扣渠道。
+  </Card>
+  <Card title="APIPod 远程 MCP" icon="plug" href="https://www.apipod.ai/zh-CN/agent">
+    查看如何为编程与自主 Agent 接入 APIPod 远程 MCP 媒体能力。
+  </Card>
+</CardGroup>

@@ -1,0 +1,109 @@
+---
+title: "API / SDK"
+description: "Copy-paste cURL, Python OpenAI SDK, and Python Anthropic SDK examples covering all four native APIPod LLM protocols."
+icon: "braces"
+---
+
+Point your existing official SDKs at APIPod — no proprietary wrapper required. One API key unlocks OpenAI Chat, OpenAI Responses, Anthropic Messages, and native Google Gemini endpoints.
+
+| Protocol | Base URL | Official SDK |
+| --- | --- | --- |
+| OpenAI Chat / Responses | `https://api.apipod.ai/v1` | `openai` (Python / Node.js) |
+| Anthropic Messages | `https://api.apipod.ai` | `anthropic` (Python / Node.js) |
+| Google Gemini Native | `https://api.apipod.ai/v1beta` | `google-genai` |
+
+<Note>
+  **Prerequisites:** Python 3.10+ (`pip install openai anthropic`) or Node.js 20+, and an [APIPod API key](https://www.apipod.ai/console/api-keys).
+</Note>
+
+## Configuration
+
+<Tabs>
+  <Tab title="cURL (Chat)">
+
+```bash Terminal
+curl https://api.apipod.ai/v1/chat/completions \
+  -H "Authorization: Bearer $APIPOD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "codex/gpt-6.3-astra",
+    "messages": [{"role": "user", "content": "Hello from APIPod"}]
+  }'
+```
+
+  </Tab>
+  <Tab title="Python (OpenAI SDK)">
+
+```python example.py
+import os
+from openai import OpenAI
+
+client = OpenAI(
+    base_url="https://api.apipod.ai/v1",
+    api_key=os.environ["APIPOD_API_KEY"],
+)
+
+res = client.chat.completions.create(
+    model="codex/gpt-6.3-astra",
+    messages=[{"role": "user", "content": "Explain prompt caching in one sentence."}],
+)
+print(res.choices[0].message.content)
+```
+
+  </Tab>
+  <Tab title="Python (Anthropic SDK)">
+
+```python anthropic_example.py
+import os
+from anthropic import Anthropic
+
+client = Anthropic(
+    base_url="https://api.apipod.ai",
+    api_key=os.environ["APIPOD_API_KEY"],
+)
+
+msg = client.messages.create(
+    model="claude-max/claude-sonnet-5-6",
+    max_tokens=1024,
+    messages=[{"role": "user", "content": "Write a haiku about clean APIs."}],
+)
+print(msg.content[0].text)
+```
+
+  </Tab>
+</Tabs>
+
+## Verify connection
+
+```bash Quick Test
+curl -sS https://api.apipod.ai/v1/chat/completions \
+  -H "Authorization: Bearer $APIPOD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"model":"codex/gpt-6.3-astra","messages":[{"role":"user","content":"OK"}]}'
+```
+
+## Setup steps
+
+<Steps>
+  <Step title="Install official SDK">
+    Keep using the official `openai`, `anthropic`, or `google-genai` libraries with zero vendor lock-in.
+  </Step>
+  <Step title="Swap base_url and model">
+    Use `/v1` for OpenAI & Responses, the API root (`https://api.apipod.ai`) for Anthropic Messages, and `/v1beta` for native Gemini.
+  </Step>
+</Steps>
+
+## Tips
+
+<Tip>
+  **Swap models with one string:** Pass `claude-max/claude-opus-5-6`, `codex/gpt-6.3-astra`, or `deepseek/deepseek-v4-pro` on the same OpenAI endpoint to A/B test quality and cost across vendors.
+</Tip>
+
+<CardGroup cols={2}>
+  <Card title="Browse live LLM models" icon="sparkles" href="https://www.apipod.ai/llm">
+    Compare real-time token pricing, supported protocols, and discounted route keys.
+  </Card>
+  <Card title="Create an API key" icon="key-round" href="https://www.apipod.ai/console/api-keys">
+    Manage keys and inspect live LLM request logs in the APIPod Console.
+  </Card>
+</CardGroup>

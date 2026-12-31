@@ -14,8 +14,8 @@ https://api.apipod.ai
   <Card title="快速开始" icon="rocket" href="/zh-CN/quickstart">
     使用完整可运行的请求创建并轮询 GPT Image 2 任务。
   </Card>
-  <Card title="身份认证" icon="key-round" href="/zh-CN/authentication">
-    创建 API Key、检查账户访问权限并安全发送凭据。
+  <Card title="LLM 接入指南" icon="terminal" href="/zh-CN/llm/overview">
+    将 Claude Code、Codex CLI、Gemini CLI、Cursor、Cline 与官方 SDK 接入 APIPod。
   </Card>
   <Card title="图片模型" icon="image" href="/zh-CN/gpt-image-2/gpt-image-2">
     浏览图片生成与编辑模型，并查看每个模型的准确请求 Schema。
@@ -29,6 +29,7 @@ https://api.apipod.ai
 
 | 工作负载 | APIPod 入口 | 请求行为 |
 | --- | --- | --- |
+| LLM 对话与编程代理 | `/v1/chat/completions`、`/v1/responses`、`/v1/messages`、`/v1beta` | 原生同步与流式 LLM 协议（详见 [LLM 指南](/zh-CN/llm/overview)） |
 | 图片生成 | `POST /v1/images/generations` | 接受请求并返回用于轮询的 `task_id` |
 | 视频生成 | `POST /v1/videos/generations` | 接受请求并返回用于轮询的 `task_id` |
 | 价格估算 | `POST /v1/pricing/estimate` | 执行前估算请求成本 |

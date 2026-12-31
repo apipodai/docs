@@ -1,0 +1,70 @@
+---
+title: "Cursor"
+description: "在 Cursor Settings → Models 中覆写 OpenAI Base URL，用自有 Key 按量调用任意前沿模型。"
+icon: "mouse-pointer-click"
+---
+
+无需更换编辑器，只需在 Cursor 设置中开启 **Override OpenAI Base URL** 并填写 `https://api.apipod.ai/v1`，添加你想用的模型 ID，即可按真实 Token 用量结算。
+
+| 配置项 | 值 |
+| --- | --- |
+| 协议 | OpenAI Compatible |
+| Base URL | `https://api.apipod.ai/v1` |
+| 配置路径 | `Settings → Models` |
+| 示例模型 | `claude-max/claude-sonnet-5-6`（[查看实时模型与折扣](https://www.apipod.ai/zh-CN/llm)） |
+
+<Note>
+  **前置条件：** Cursor 桌面端与一个 [APIPod API Key](https://www.apipod.ai/zh-CN/console/api-keys)。
+</Note>
+
+## 配置
+
+```json Cursor → Settings → Models
+{
+  "OpenAI API Key": "YOUR_APIPOD_API_KEY",
+  "Override OpenAI Base URL": "https://api.apipod.ai/v1",
+  "Custom Model IDs": [
+    "claude-max/claude-sonnet-5-6",
+    "codex/gpt-6.3-astra",
+    "agy/gemini-helium"
+  ]
+}
+```
+
+## 验证连通性
+
+```bash cURL Check
+curl https://api.apipod.ai/v1/chat/completions \
+  -H "Authorization: Bearer $APIPOD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"model":"claude-max/claude-sonnet-5-6","messages":[{"role":"user","content":"OK"}]}'
+```
+
+## 接入步骤
+
+<Steps>
+  <Step title="打开 Models 设置面板">
+    在 Cursor 中按下 `Cmd/Ctrl + Shift + J` 打开设置，切到 **Models** 标签页，展开 **OpenAI API Key** 区域。
+  </Step>
+  <Step title="填写 Key 与 Base URL">
+    填入你的 APIPod API Key，打开 **Override OpenAI Base URL** 开关并填入 `https://api.apipod.ai/v1`，点击 **Verify** 测试通过。
+  </Step>
+  <Step title="添加自定义模型名">
+    在上方模型列表中点击 **Add model**，填入从 [APIPod LLM 目录](https://www.apipod.ai/zh-CN/llm) 复制的 `model_id` 或 `route_key`，即可在对话中选用。
+  </Step>
+</Steps>
+
+## 使用提示
+
+<Tip>
+  **顺手连上 APIPod MCP？** 如需在 Cursor Agent 中直接生图/生视频，可在 `.cursor/mcp.json` 中添加 APIPod 远程 MCP（详见 [APIPod Agent & MCP](https://www.apipod.ai/zh-CN/agent)）。
+</Tip>
+
+<CardGroup cols={2}>
+  <Card title="查看实时 LLM 模型目录" icon="sparkles" href="https://www.apipod.ai/zh-CN/llm">
+    一键复制可在 Cursor 中使用的模型 ID 与折扣渠道 `route_key`。
+  </Card>
+  <Card title="管理 API Key" icon="key-round" href="https://www.apipod.ai/zh-CN/console/api-keys">
+    在控制台创建密钥并追踪每次请求的真实消耗日志。
+  </Card>
+</CardGroup>

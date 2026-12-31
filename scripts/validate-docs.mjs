@@ -105,9 +105,25 @@ const guidePages = [
   "webhooks",
   "error-codes",
 ];
+const llmGuidePages = [
+  "llm/overview",
+  "llm/claude-code",
+  "llm/codex",
+  "llm/gemini-cli",
+  "llm/opencode",
+  "llm/openclaw",
+  "llm/deepseek-harness",
+  "llm/cursor",
+  "llm/cline",
+  "llm/trae-solo",
+  "llm/cherry-studio",
+  "llm/chatbox",
+  "llm/api-sdk",
+];
 const expectedPagePaths = new Set([
   ...manifest.pages.flatMap((page) => [pagePath("en", page.slug), pagePath("zh", page.slug)]),
   ...guidePages.flatMap((slug) => [pagePath("en", slug), pagePath("zh", slug)]),
+  ...llmGuidePages.flatMap((slug) => [pagePath("en", slug), pagePath("zh", slug)]),
 ]);
 const navigationPages = [...new Set(collectPages(config.navigation.languages).filter((page) => expectedPagePaths.has(page)))];
 if (JSON.stringify(config.colors) !== JSON.stringify(expectedBrandColors)) {
@@ -122,19 +138,23 @@ if (JSON.stringify(config.navbar?.links?.map((link) => link.label)) !== JSON.str
   errors.push("Unexpected header navigation links");
 }
 for (const language of ["en", "zh"]) {
-  for (const slug of guidePages) {
+  for (const slug of [...guidePages, ...llmGuidePages]) {
     const target = pagePath(language, slug);
     if (!(await exists(target))) errors.push(`Guide page missing: ${target}`);
     if (!navigationPages.includes(target)) errors.push(`Guide page not in navigation: ${target}`);
   }
   const languageConfig = config.navigation.languages.find((item) => item.language === (language === "en" ? "en" : "zh-CN"));
   const tabs = languageConfig?.tabs || [];
-  const expectedTabs = language === "en" ? ["Get Started", "API Reference"] : ["开始使用", "API 参考"];
+  const expectedTabs = language === "en" ? ["Get Started", "LLM Guides", "API Reference"] : ["开始使用", "LLM 指南", "API 参考"];
   if (JSON.stringify(tabs.map((item) => item.tab)) !== JSON.stringify(expectedTabs)) {
     errors.push(`Unexpected navigation tabs for ${language}`);
   }
+  const llmGroups = tabs.find((item) => item.tab === expectedTabs[1])?.groups || [];
+  for (const group of llmGroups) {
+    if (!group.icon) errors.push(`Navigation icon missing for ${language}/${group.group}`);
+  }
   const expectedApiGroups = language === "en" ? ["Images", "Videos", "Audio", "Tools", "Tasks"] : ["图片", "视频", "音频", "工具", "任务"];
-  const apiGroups = tabs.find((item) => item.tab === expectedTabs[1])?.groups || [];
+  const apiGroups = tabs.find((item) => item.tab === expectedTabs[2])?.groups || [];
   if (JSON.stringify(apiGroups.map((item) => item.group)) !== JSON.stringify(expectedApiGroups)) {
     errors.push(`Unexpected API navigation groups for ${language}`);
   }

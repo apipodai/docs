@@ -1,0 +1,85 @@
+---
+title: "LLM Guides Overview"
+description: "Connect Claude Code, Codex CLI, Gemini CLI, Cursor, Cline, OpenCode, and official SDKs to APIPod with one API key."
+icon: "compass"
+---
+
+APIPod provides one unified LLM gateway across four native protocols. Create a single API key, point your coding agent, IDE, desktop chat client, or SDK to APIPod, and route requests to official or discounted channels on a single pay-as-you-go balance.
+
+## Supported native protocols
+
+| Protocol | Base URL | Typical clients |
+| --- | --- | --- |
+| OpenAI Chat Completions | `https://api.apipod.ai/v1` | Cursor, Cline / Roo Code, OpenCode, TRAE SOLO, Cherry Studio, Chatbox, OpenAI SDK |
+| OpenAI Responses (SSE & WebSocket) | `https://api.apipod.ai/v1` | Codex CLI, OpenAI Responses SDK |
+| Anthropic Messages (`/v1/messages`) | `https://api.apipod.ai` | Claude Code, OpenClaw, Anthropic SDK |
+| Google Gemini (`/v1beta`) | `https://api.apipod.ai/v1beta` | Gemini CLI, Google GenAI SDK |
+
+<Note>
+  Anthropic clients (`ANTHROPIC_BASE_URL`) and Gemini CLI (`GOOGLE_GEMINI_BASE_URL`) automatically append `/v1/messages` or `/v1beta`. Point them to the API root `https://api.apipod.ai` without adding a version suffix.
+</Note>
+
+## Three-step setup
+
+<Steps>
+  <Step title="Create an API key">
+    Sign in to the [APIPod Console](https://www.apipod.ai/console/api-keys) and create an API key. One key works across all LLM models, channels, and protocols.
+  </Step>
+  <Step title="Pick a model or discounted route">
+    Browse live models, per-million token rates, and channel discounts (such as `claude-max/*`, `codex/*`, `agy/*`, and `deepseek/*`) in the [APIPod LLM Catalog](https://www.apipod.ai/llm).
+  </Step>
+  <Step title="Point your client to APIPod">
+    Choose your tool below, paste the configuration snippet or environment variables, and run the quick connectivity check.
+  </Step>
+</Steps>
+
+## Coding Agents
+
+<CardGroup cols={2}>
+  <Card title="Claude Code" icon="terminal" href="/llm/claude-code">
+    Set `ANTHROPIC_BASE_URL` and run Claude Code over native Anthropic Messages and `claude-max/*` routes.
+  </Card>
+  <Card title="Codex CLI" icon="terminal" href="/llm/codex">
+    Configure `~/.codex/config.toml` with `wire_api = "responses"` for `codex/*` routes at up to 80% off.
+  </Card>
+  <Card title="Gemini CLI" icon="sparkles" href="/llm/gemini-cli">
+    Export `GOOGLE_GEMINI_BASE_URL` and `GEMINI_API_KEY` for native Gemini `/v1beta` and `agy/*` channels.
+  </Card>
+  <Card title="OpenCode" icon="code" href="/llm/opencode">
+    Register APIPod once in `opencode.json` and switch across GPT, Claude, Gemini, and DeepSeek.
+  </Card>
+  <Card title="OpenClaw" icon="bot" href="/llm/openclaw">
+    Add APIPod as a custom model provider in OpenClaw, with optional remote MCP for image and video tools.
+  </Card>
+  <Card title="DeepSeek Harness" icon="cpu" href="/llm/deepseek-harness">
+    Point DeepSeek Harness to APIPod for DeepSeek V4 Pro / Flash and optional `@apipod/dsh-plugin` media tools.
+  </Card>
+</CardGroup>
+
+## IDE & Extensions
+
+<CardGroup cols={3}>
+  <Card title="Cursor" icon="mouse-pointer-click" href="/llm/cursor">
+    Override the OpenAI Base URL in Cursor Settings to call any APIPod route pay-as-you-go.
+  </Card>
+  <Card title="Cline / Roo Code" icon="blocks" href="/llm/cline">
+    Connect VS Code coding extensions via OpenAI Compatible or native Anthropic mode.
+  </Card>
+  <Card title="TRAE SOLO" icon="laptop" href="/llm/trae-solo">
+    Add custom OpenAI Compatible or Anthropic models in TRAE IDE.
+  </Card>
+</CardGroup>
+
+## Chat Clients & SDK
+
+<CardGroup cols={3}>
+  <Card title="Cherry Studio" icon="message-square" href="/llm/cherry-studio">
+    Add APIPod as an OpenAI provider in Cherry Studio to chat across all frontier models.
+  </Card>
+  <Card title="Chatbox" icon="messages-square" href="/llm/chatbox">
+    Configure a custom OpenAI-compatible provider across desktop, mobile, and web.
+  </Card>
+  <Card title="API / SDK" icon="braces" href="/llm/api-sdk">
+    Copy-paste cURL, Python OpenAI SDK, and Python Anthropic SDK examples.
+  </Card>
+</CardGroup>

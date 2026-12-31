@@ -14,8 +14,8 @@ https://api.apipod.ai
   <Card title="Quickstart" icon="rocket" href="/quickstart">
     Create and poll a GPT Image 2 task with a complete working request.
   </Card>
-  <Card title="Authentication" icon="key-round" href="/authentication">
-    Create an API key, check account access, and send credentials safely.
+  <Card title="LLM Guides" icon="terminal" href="/llm/overview">
+    Connect Claude Code, Codex CLI, Gemini CLI, Cursor, Cline, and official SDKs to APIPod.
   </Card>
   <Card title="Image models" icon="image" href="/gpt-image-2/gpt-image-2">
     Browse image-generation and image-editing models with their exact request schemas.
@@ -29,6 +29,7 @@ https://api.apipod.ai
 
 | Workload | APIPod entry point | Request behavior |
 | --- | --- | --- |
+| LLM chat & coding agents | `/v1/chat/completions`, `/v1/responses`, `/v1/messages`, `/v1beta` | Synchronous & streaming native LLM protocols ([LLM Guides](/llm/overview)) |
 | Image generation | `POST /v1/images/generations` | Accepts a request and returns a `task_id` for polling |
 | Video generation | `POST /v1/videos/generations` | Accepts a request and returns a `task_id` for polling |
 | Price estimate | `POST /v1/pricing/estimate` | Estimates a request cost before execution |

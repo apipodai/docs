@@ -1,0 +1,64 @@
+---
+title: "Cline / Roo Code"
+description: "Pick OpenAI Compatible in Cline or Roo Code and paste the APIPod Base URL and API key."
+icon: "blocks"
+---
+
+Both Cline and Roo Code support OpenAI Compatible providers with tool calling, long context, and streaming. Pair them with APIPod discount channels to keep autonomous coding costs predictable.
+
+| Setting | Value |
+| --- | --- |
+| Protocol | OpenAI Compatible (or Anthropic Native) |
+| Base URL | `https://api.apipod.ai/v1` |
+| Config path | VS Code Extension Settings |
+| Example model | `claude-max/claude-sonnet-5-6` ([browse live routes](https://www.apipod.ai/llm)) |
+
+<Note>
+  **Prerequisites:** Cline or Roo Code installed in VS Code and an [APIPod API key](https://www.apipod.ai/console/api-keys).
+</Note>
+
+## Configuration
+
+```json Cline / Roo Code → Settings
+{
+  "API Provider": "OpenAI Compatible",
+  "Base URL": "https://api.apipod.ai/v1",
+  "API Key": "YOUR_APIPOD_API_KEY",
+  "Model ID": "claude-max/claude-sonnet-5-6"
+}
+```
+
+## Verify connection
+
+```bash cURL Check
+curl https://api.apipod.ai/v1/chat/completions \
+  -H "Authorization: Bearer $APIPOD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"model":"claude-max/claude-sonnet-5-6","messages":[{"role":"user","content":"Say OK"}]}'
+```
+
+## Setup steps
+
+<Steps>
+  <Step title="Select OpenAI Compatible">
+    Open the extension settings gear icon and set **API Provider** to **OpenAI Compatible**.
+  </Step>
+  <Step title="Fill Base URL, Key, and Model ID">
+    Set **Base URL** to `https://api.apipod.ai/v1`, enter any model or route key (for example `claude-max/claude-sonnet-5-6`), save, and test with a read-only prompt.
+  </Step>
+</Steps>
+
+## Tips
+
+<Tip>
+  **Anthropic provider mode also works.** For native Anthropic prompt caching, choose **Anthropic** as provider, enable **Use custom base URL**, and set `https://api.apipod.ai` (without `/v1`).
+</Tip>
+
+<CardGroup cols={2}>
+  <Card title="Browse live LLM models" icon="sparkles" href="https://www.apipod.ai/llm">
+    Compare real-time token pricing and copy route keys for Cline / Roo Code.
+  </Card>
+  <Card title="Create an API key" icon="key-round" href="https://www.apipod.ai/console/api-keys">
+    Manage keys and monitor request logs in the APIPod Console.
+  </Card>
+</CardGroup>

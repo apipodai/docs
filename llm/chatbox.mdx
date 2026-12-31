@@ -1,0 +1,66 @@
+---
+title: "Chatbox"
+description: "Create a custom OpenAI-compatible provider in Chatbox across desktop, mobile, and web."
+icon: "messages-square"
+---
+
+Chatbox runs across desktop, mobile, and web. Add APIPod as a custom OpenAI-compatible provider and double-check that the resolved endpoint has a single `/v1`.
+
+| Setting | Value |
+| --- | --- |
+| Protocol | OpenAI Compatible |
+| Base URL | `https://api.apipod.ai/v1` |
+| Config path | `Settings → Model Provider → Add Custom Provider` |
+| Example model | `codex/gpt-6.3-astra` ([browse live routes](https://www.apipod.ai/llm)) |
+
+<Note>
+  **Prerequisites:** Chatbox app and an [APIPod API key](https://www.apipod.ai/console/api-keys).
+</Note>
+
+## Configuration
+
+```json Chatbox → Custom Provider
+{
+  "API Mode": "OpenAI API Compatible",
+  "Name": "APIPod",
+  "API Host": "https://api.apipod.ai/v1",
+  "API Path": "/chat/completions",
+  "API Key": "YOUR_APIPOD_API_KEY",
+  "Model": "codex/gpt-6.3-astra"
+}
+```
+
+## Verify connection
+
+```bash Endpoint Check
+curl https://api.apipod.ai/v1/chat/completions \
+  -H "Authorization: Bearer $APIPOD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"model":"codex/gpt-6.3-astra","messages":[{"role":"user","content":"OK"}]}'
+```
+
+## Setup steps
+
+<Steps>
+  <Step title="Add custom provider">
+    In **Chatbox Settings → Model Provider**, click **Add Custom Provider** and select **OpenAI API Compatible**.
+  </Step>
+  <Step title="Confirm resolved URL">
+    Verify the preview URL reads `https://api.apipod.ai/v1/chat/completions` with no duplicate `/v1`.
+  </Step>
+</Steps>
+
+## Tips
+
+<Tip>
+  **Split Host and Path cleanly:** If Chatbox defaults **API Path** to `/v1/chat/completions`, set **API Host** to `https://api.apipod.ai` instead so `/v1` is not duplicated.
+</Tip>
+
+<CardGroup cols={2}>
+  <Card title="Browse live LLM models" icon="sparkles" href="https://www.apipod.ai/llm">
+    Copy model IDs and discounted route keys for Chatbox.
+  </Card>
+  <Card title="Create an API key" icon="key-round" href="https://www.apipod.ai/console/api-keys">
+    Manage keys and monitor request logs in the APIPod Console.
+  </Card>
+</CardGroup>

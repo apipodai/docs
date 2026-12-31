@@ -1,0 +1,84 @@
+---
+title: "OpenClaw"
+description: "Configure APIPod as a custom model provider in OpenClaw for Claude, GPT, and optional remote MCP media tools."
+icon: "bot"
+---
+
+Add APIPod as a custom OpenAI or Anthropic provider in OpenClaw to run always-on agents on a single pay-as-you-go balance, with optional APIPod Remote MCP support for image, video, and audio generation.
+
+| Setting | Value |
+| --- | --- |
+| Protocol | Anthropic / OpenAI |
+| Base URL | `https://api.apipod.ai/v1` (OpenAI) or `https://api.apipod.ai` (Anthropic) |
+| Config path | `~/.openclaw/openclaw.json` |
+| Example model | `claude-max/claude-sonnet-5-6` ([browse live routes](https://www.apipod.ai/llm)) |
+
+<Note>
+  **Prerequisites:** OpenClaw installed and an [APIPod API key](https://www.apipod.ai/console/api-keys).
+</Note>
+
+## Configuration
+
+<Tabs>
+  <Tab title="models.providers config">
+
+```json ~/.openclaw/openclaw.json
+{
+  "models": {
+    "providers": {
+      "apipod": {
+        "baseUrl": "https://api.apipod.ai/v1",
+        "apiKey": "${APIPOD_API_KEY}",
+        "api": "openai-completions",
+        "models": [
+          { "id": "claude-max/claude-sonnet-5-6", "name": "claude-max/claude-sonnet-5-6" },
+          { "id": "codex/gpt-6.3-astra", "name": "GPT 6.3 Astra (Codex)" }
+        ]
+      }
+    }
+  }
+}
+```
+
+  </Tab>
+  <Tab title="Optional: Add Media MCP">
+
+```bash Terminal
+openclaw mcp set apipod '{"url":"https://api.apipod.ai/mcp","transport":"streamable-http","auth":"oauth"}'
+openclaw mcp login apipod
+```
+
+  </Tab>
+</Tabs>
+
+## Verify connection
+
+```bash Terminal
+openclaw agent --message "Reply with OK"
+```
+
+## Setup steps
+
+<Steps>
+  <Step title="Add provider block">
+    Merge the `apipod` block under `models.providers` in `~/.openclaw/openclaw.json` and set your default model to `apipod/<route_key>`.
+  </Step>
+  <Step title="Restart gateway and test">
+    Export `APIPOD_API_KEY`, restart OpenClaw, and send a short test message.
+  </Step>
+</Steps>
+
+## Tips
+
+<Tip>
+  **Combine LLM + media tools:** Run the optional `openclaw mcp set` command above so your OpenClaw agent can also generate images, videos, and audio from the same APIPod account balance.
+</Tip>
+
+<CardGroup cols={2}>
+  <Card title="Browse live LLM models" icon="sparkles" href="https://www.apipod.ai/llm">
+    Pick discounted route keys for always-on OpenClaw agents.
+  </Card>
+  <Card title="APIPod Remote MCP" icon="plug" href="https://www.apipod.ai/agent">
+    Explore APIPod's remote MCP setup for coding and autonomous agents.
+  </Card>
+</CardGroup>

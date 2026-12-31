@@ -1,0 +1,89 @@
+---
+title: "Codex CLI"
+description: "写入 ~/.codex/config.toml 接入 OpenAI Responses 接口，畅享低至 2 折的 codex 专属渠道。"
+icon: "terminal"
+---
+
+APIPod 完整实现 OpenAI Responses API（含流式 SSE 与 WebSocket 传输），直接适配 Codex CLI 与桌面端。选用 `codex/*` 渠道可比官方标准价节省高达 80%。
+
+| 配置项 | 值 |
+| --- | --- |
+| 协议 | OpenAI Responses |
+| Base URL | `https://api.apipod.ai/v1` |
+| 配置文件 | `~/.codex/config.toml` |
+| 示例模型 | `codex/gpt-6.3-astra`（[查看实时模型与折扣](https://www.apipod.ai/zh-CN/llm)） |
+
+<Note>
+  **前置条件：** 已安装 Codex CLI（`npm install -g @openai/codex`），并准备好 [APIPod API Key](https://www.apipod.ai/zh-CN/console/api-keys)。
+</Note>
+
+## 配置
+
+<Tabs>
+  <Tab title="config.toml（推荐）">
+
+```toml ~/.codex/config.toml
+model_provider = "apipod"
+model = "codex/gpt-6.3-astra"
+model_reasoning_effort = "high"
+
+[model_providers.apipod]
+name = "APIPod"
+base_url = "https://api.apipod.ai/v1"
+wire_api = "responses"
+env_key = "APIPOD_API_KEY"
+```
+
+  </Tab>
+  <Tab title="macOS / Linux 环境变量">
+
+```bash ~/.zshrc or ~/.bashrc
+export APIPOD_API_KEY="YOUR_APIPOD_API_KEY"
+codex
+```
+
+  </Tab>
+  <Tab title="Windows PowerShell">
+
+```bash PowerShell
+$env:APIPOD_API_KEY="YOUR_APIPOD_API_KEY"
+codex
+```
+
+  </Tab>
+</Tabs>
+
+## 验证连通性
+
+```bash Terminal
+codex exec "Reply with OK and nothing else."
+```
+
+## 接入步骤
+
+<Steps>
+  <Step title="编辑 ~/.codex/config.toml">
+    将上方的 TOML 配置添加到 `~/.codex/config.toml`，确保 `base_url` 指向 `https://api.apipod.ai/v1` 且 `wire_api` 为 `"responses"`。
+  </Step>
+  <Step title="配置环境变量 APIPOD_API_KEY">
+    把密钥写入 shell 环境变量而非明文写进配置文件，避免误提交到 dotfiles 仓库。
+  </Step>
+  <Step title="执行连通测试">
+    运行 `codex exec` 验证响应正常后，即可在项目目录执行 `codex` 启动交互式编程代理。
+  </Step>
+</Steps>
+
+## 使用提示
+
+<Tip>
+  **`codex/*` 与 `openai/*` 怎么选？** `codex/*` 通道倍率低至 `0.2x`（2 折），最适合日常 Codex CLI 重度编码；`openai/*` 为官方直连通道（`0.85x`），适合需要官方高稳定 SLA 的生产任务。
+</Tip>
+
+<CardGroup cols={2}>
+  <Card title="查看实时 LLM 模型目录" icon="sparkles" href="https://www.apipod.ai/zh-CN/llm">
+    实时查看 `codex/*` 与 `openai/*` 渠道定价并一键复制模型 ID。
+  </Card>
+  <Card title="管理 API Key" icon="key-round" href="https://www.apipod.ai/zh-CN/console/api-keys">
+    在控制台创建密钥并追踪每次请求的真实消耗日志。
+  </Card>
+</CardGroup>

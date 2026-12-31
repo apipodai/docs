@@ -1,0 +1,64 @@
+---
+title: "Cline / Roo Code"
+description: "在 Cline 或 Roo Code 中选择 OpenAI Compatible，填写 APIPod Base URL 即可自由选用全部大模型。"
+icon: "blocks"
+---
+
+Cline 与 Roo Code 均原生支持 OpenAI Compatible 提供商，支持工具调用、长上下文与流式输出，搭配 APIPod 折扣渠道可显著降低自动化重构成本。
+
+| 配置项 | 值 |
+| --- | --- |
+| 协议 | OpenAI Compatible（或 Anthropic 原生） |
+| Base URL | `https://api.apipod.ai/v1` |
+| 配置路径 | VS Code 插件设置 |
+| 示例模型 | `claude-max/claude-sonnet-5-6`（[查看实时模型与折扣](https://www.apipod.ai/zh-CN/llm)） |
+
+<Note>
+  **前置条件：** VS Code 中已安装 Cline 或 Roo Code 插件，并拥有 [APIPod API Key](https://www.apipod.ai/zh-CN/console/api-keys)。
+</Note>
+
+## 配置
+
+```json Cline / Roo Code → Settings
+{
+  "API Provider": "OpenAI Compatible",
+  "Base URL": "https://api.apipod.ai/v1",
+  "API Key": "YOUR_APIPOD_API_KEY",
+  "Model ID": "claude-max/claude-sonnet-5-6"
+}
+```
+
+## 验证连通性
+
+```bash cURL Check
+curl https://api.apipod.ai/v1/chat/completions \
+  -H "Authorization: Bearer $APIPOD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"model":"claude-max/claude-sonnet-5-6","messages":[{"role":"user","content":"Say OK"}]}'
+```
+
+## 接入步骤
+
+<Steps>
+  <Step title="选择 OpenAI Compatible">
+    点击 Cline / Roo Code 面板右上角齿轮图标，将 **API Provider** 下拉框改为 **OpenAI Compatible**。
+  </Step>
+  <Step title="填入 Base URL、Key 与 Model ID">
+    **Base URL** 填写 `https://api.apipod.ai/v1`，**Model ID** 填写任意模型或渠道 ID（如 `claude-max/claude-sonnet-5-6`），保存后先发一句只读提问测试。
+  </Step>
+</Steps>
+
+## 使用提示
+
+<Tip>
+  **Anthropic 模式同样可用：** 如需启用 Anthropic 原生 Prompt Caching，也可把 Provider 设为 **Anthropic**、开启 **Use custom base URL** 并填入 `https://api.apipod.ai`（不带 `/v1`）。
+</Tip>
+
+<CardGroup cols={2}>
+  <Card title="查看实时 LLM 模型目录" icon="sparkles" href="https://www.apipod.ai/zh-CN/llm">
+    对比实时 Token 单价并复制适合 Cline / Roo Code 的渠道 `route_key`。
+  </Card>
+  <Card title="管理 API Key" icon="key-round" href="https://www.apipod.ai/zh-CN/console/api-keys">
+    在控制台创建密钥并追踪每次请求的真实消耗日志。
+  </Card>
+</CardGroup>

@@ -52,6 +52,37 @@ const guideGroups = [
   { en: "Core concepts", zh: "核心概念", icon: "blocks", slugs: ["asynchronous-tasks", "webhooks", "error-codes"] },
 ];
 
+const llmGuideGroups = [
+  { en: "Overview", zh: "概览", icon: "compass", slugs: ["llm/overview"] },
+  {
+    en: "Coding Agents",
+    zh: "终端编程代理",
+    icon: "terminal",
+    slugs: [
+      "llm/claude-code",
+      "llm/codex",
+      "llm/gemini-cli",
+      "llm/opencode",
+      "llm/openclaw",
+      "llm/deepseek-harness",
+    ],
+  },
+  {
+    en: "IDE & Extensions",
+    zh: "IDE 与编辑器插件",
+    icon: "code-2",
+    slugs: ["llm/cursor", "llm/cline", "llm/trae-solo"],
+  },
+  {
+    en: "Chat Clients & SDK",
+    zh: "聊天客户端与 SDK",
+    icon: "messages-square",
+    slugs: ["llm/cherry-studio", "llm/chatbox", "llm/api-sdk"],
+  },
+];
+
+const llmGuideSlugs = llmGuideGroups.flatMap((group) => group.slugs);
+
 const apiGroups = [
   {
     en: "Images",
@@ -541,6 +572,10 @@ function localizedTabs(language) {
       groups: localizedGroups(language, guideGroups),
     },
     {
+      tab: language === "en" ? "LLM Guides" : "LLM 指南",
+      groups: localizedGroups(language, llmGuideGroups),
+    },
+    {
       tab: language === "en" ? "API Reference" : "API 参考",
       groups: localizedGroups(language, apiGroups),
     },
@@ -549,6 +584,14 @@ function localizedTabs(language) {
 
 const redirects = [
   { source: "/", destination: "/introduction", permanent: false },
+  { source: "/llm", destination: "/llm/overview", permanent: false },
+  { source: "/en/llm", destination: "/llm/overview", permanent: true },
+  { source: "/zh/llm", destination: "/zh-CN/llm/overview", permanent: true },
+  { source: "/zh-CN/llm", destination: "/zh-CN/llm/overview", permanent: false },
+  ...llmGuideSlugs.flatMap((slug) => [
+    { source: `/en/${slug}`, destination: `/${slug}`, permanent: true },
+    { source: `/zh/${slug}`, destination: `/zh-CN/${slug}`, permanent: true },
+  ]),
   // 素材库接口已下线：assetId 引用不再对外开放，生成请求只接受公网媒体 URL。
   { source: "/seedance/asset-upload", destination: "/seedance/2-0-reference-to-video", permanent: true },
   { source: "/en/seedance/asset-upload", destination: "/seedance/2-0-reference-to-video", permanent: true },
@@ -637,7 +680,7 @@ const config = {
   $schema: "https://mintlify.com/docs.json",
   theme: "mint",
   name: "APIPod Docs",
-  description: "APIPod API documentation for image and video generation models.",
+  description: "APIPod API documentation for LLM gateways, image, video, and audio generation models.",
   colors: brandColors,
   favicon: "/favicon.ico",
   logo: { light: "/logo.svg", dark: "/logo.svg", href: "https://www.apipod.ai" },

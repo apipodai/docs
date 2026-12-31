@@ -1,0 +1,88 @@
+---
+title: "OpenCode"
+description: "Register APIPod once in opencode.json and switch across GPT, Claude, Gemini, and DeepSeek."
+icon: "code"
+---
+
+OpenCode supports `@ai-sdk/openai-compatible` providers out of the box. Configure APIPod once to switch across all models and discounted routes while keeping your API key in an environment variable.
+
+| Setting | Value |
+| --- | --- |
+| Protocol | OpenAI Compatible |
+| Base URL | `https://api.apipod.ai/v1` |
+| Config path | `~/.config/opencode/opencode.json` |
+| Example model | `codex/gpt-6.3-astra` ([browse live routes](https://www.apipod.ai/llm)) |
+
+<Note>
+  **Prerequisites:** OpenCode CLI installed and an [APIPod API key](https://www.apipod.ai/console/api-keys).
+</Note>
+
+## Configuration
+
+<Tabs>
+  <Tab title="opencode.json">
+
+```json ~/.config/opencode/opencode.json
+{
+  "$schema": "https://opencode.ai/config.json",
+  "provider": {
+    "apipod": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "APIPod",
+      "options": {
+        "baseURL": "https://api.apipod.ai/v1",
+        "apiKey": "{env:APIPOD_API_KEY}"
+      },
+      "models": {
+        "codex/gpt-6.3-astra": { "name": "codex/gpt-6.3-astra" },
+        "claude-max/claude-opus-5-6": { "name": "Claude Opus 5.6 (Max)" },
+        "deepseek/deepseek-v4-pro": { "name": "DeepSeek V4 Pro" }
+      }
+    }
+  },
+  "model": "apipod/codex/gpt-6.3-astra"
+}
+```
+
+  </Tab>
+  <Tab title="Export key & launch">
+
+```bash Terminal
+export APIPOD_API_KEY="YOUR_APIPOD_API_KEY"
+opencode
+```
+
+  </Tab>
+</Tabs>
+
+## Verify connection
+
+```bash Terminal
+opencode run "Reply with OK"
+```
+
+## Setup steps
+
+<Steps>
+  <Step title="Create opencode.json">
+    Save the config to `~/.config/opencode/opencode.json` (or project root) and list any `route_key` entries you want in the switcher.
+  </Step>
+  <Step title="Set APIPOD_API_KEY">
+    Using `{env:APIPOD_API_KEY}` lets you commit project configs safely without exposing secrets.
+  </Step>
+</Steps>
+
+## Tips
+
+<Tip>
+  **How to reference slashed route keys:** The leading `apipod/` selects the provider block; keep the full `route_key` right after it (for example, `apipod/codex/gpt-6.3-astra`).
+</Tip>
+
+<CardGroup cols={2}>
+  <Card title="Browse live LLM models" icon="sparkles" href="https://www.apipod.ai/llm">
+    Copy any model ID or discounted route key to add into `opencode.json`.
+  </Card>
+  <Card title="Create an API key" icon="key-round" href="https://www.apipod.ai/console/api-keys">
+    Manage keys and monitor request logs in the APIPod Console.
+  </Card>
+</CardGroup>

@@ -1,0 +1,85 @@
+---
+title: "LLM 接入指南概览"
+description: "用一把 APIPod API Key 将 Claude Code、Codex CLI、Gemini CLI、Cursor、Cline、OpenCode 与官方 SDK 接入全部前沿大模型与折扣渠道。"
+icon: "compass"
+---
+
+APIPod 提供覆盖四套原生协议的统一 LLM 网关。只需创建一把 API Key，将你的编程代理、IDE、桌面聊天客户端或官方 SDK 指向 APIPod，即可用同一账户余额按量调用全部前沿大模型与折扣渠道。
+
+## 支持的四套原生协议
+
+| 协议 | Base URL | 常见客户端 |
+| --- | --- | --- |
+| OpenAI Chat Completions | `https://api.apipod.ai/v1` | Cursor、Cline / Roo Code、OpenCode、TRAE SOLO、Cherry Studio、Chatbox、OpenAI SDK |
+| OpenAI Responses（SSE & WebSocket） | `https://api.apipod.ai/v1` | Codex CLI、OpenAI Responses SDK |
+| Anthropic Messages（`/v1/messages`） | `https://api.apipod.ai` | Claude Code、OpenClaw、Anthropic SDK |
+| Google Gemini（`/v1beta`） | `https://api.apipod.ai/v1beta` | Gemini CLI、Google GenAI SDK |
+
+<Note>
+  Anthropic 客户端（`ANTHROPIC_BASE_URL`）与 Gemini CLI（`GOOGLE_GEMINI_BASE_URL`）会自动拼接 `/v1/messages` 或 `/v1beta`，因此只需填写根域名 `https://api.apipod.ai`，不要重复添加版本后缀。
+</Note>
+
+## 三步完成接入
+
+<Steps>
+  <Step title="创建 API Key">
+    登录 [APIPod 控制台](https://www.apipod.ai/zh-CN/console/api-keys)创建一把 API Key。单把密钥即可调用全部 LLM 模型、协议与折扣渠道。
+  </Step>
+  <Step title="选择模型或折扣渠道">
+    前往 [APIPod LLM 模型目录](https://www.apipod.ai/zh-CN/llm)查看实时模型列表、百万 Token 单价及折扣渠道（如 `claude-max/*`、`codex/*`、`agy/*`、`deepseek/*`）。
+  </Step>
+  <Step title="粘贴配置并验证连通">
+    在下方选择你的客户端工具，复制配置文件或环境变量，运行验证命令即可开始使用。
+  </Step>
+</Steps>
+
+## 终端编程代理
+
+<CardGroup cols={2}>
+  <Card title="Claude Code" icon="terminal" href="/zh-CN/llm/claude-code">
+    配置 `ANTHROPIC_BASE_URL` 与 API Key，用折扣渠道直连 Claude Opus / Sonnet 编码。
+  </Card>
+  <Card title="Codex CLI" icon="terminal" href="/zh-CN/llm/codex">
+    写入 `~/.codex/config.toml` 接入 OpenAI Responses 接口，畅享低至 2 折的 `codex/*` 渠道。
+  </Card>
+  <Card title="Gemini CLI" icon="sparkles" href="/zh-CN/llm/gemini-cli">
+    导出 `GOOGLE_GEMINI_BASE_URL` 与 `GEMINI_API_KEY`，直连原生 Gemini `/v1beta` 与 `agy/*` 折扣渠道。
+  </Card>
+  <Card title="OpenCode" icon="code" href="/zh-CN/llm/opencode">
+    在 `opencode.json` 注册 APIPod 自定义 Provider，同一配置自由切换 GPT、Claude、DeepSeek。
+  </Card>
+  <Card title="OpenClaw" icon="bot" href="/zh-CN/llm/openclaw">
+    为 OpenClaw 添加自定义 APIPod 模型提供方，并可选叠加远程 MCP 媒体生成能力。
+  </Card>
+  <Card title="DeepSeek Harness" icon="cpu" href="/zh-CN/llm/deepseek-harness">
+    将 DeepSeek Harness 指向 APIPod 端点，支持 DeepSeek V4 Pro / Flash 与原生插件。
+  </Card>
+</CardGroup>
+
+## IDE 与编辑器插件
+
+<CardGroup cols={3}>
+  <Card title="Cursor" icon="mouse-pointer-click" href="/zh-CN/llm/cursor">
+    在 Cursor Settings → Models 中覆写 OpenAI Base URL，用自有 Key 按量调用任意模型。
+  </Card>
+  <Card title="Cline / Roo Code" icon="blocks" href="/zh-CN/llm/cline">
+    在 VS Code 插件中选择 OpenAI Compatible 或 Anthropic 原生模式直连 APIPod。
+  </Card>
+  <Card title="TRAE SOLO" icon="laptop" href="/zh-CN/llm/trae-solo">
+    在 TRAE IDE 中添加自定义 OpenAI 兼容或 Anthropic 模型接口。
+  </Card>
+</CardGroup>
+
+## 聊天客户端与 SDK
+
+<CardGroup cols={3}>
+  <Card title="Cherry Studio" icon="message-square" href="/zh-CN/llm/cherry-studio">
+    添加 OpenAI 兼容服务商，一键拉取并切换全部前沿大模型。
+  </Card>
+  <Card title="Chatbox" icon="messages-square" href="/zh-CN/llm/chatbox">
+    在 macOS、Windows、iOS、Android 与 Web 端配置自定义 OpenAI 提供方。
+  </Card>
+  <Card title="API / SDK" icon="braces" href="/zh-CN/llm/api-sdk">
+    可复制的 cURL、Python OpenAI SDK 与 Anthropic SDK 示例，覆盖四套原生协议。
+  </Card>
+</CardGroup>

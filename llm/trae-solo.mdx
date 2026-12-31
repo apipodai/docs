@@ -1,0 +1,82 @@
+---
+title: "TRAE SOLO"
+description: "Add custom Claude or GPT models in TRAE SOLO using your APIPod endpoint and API key."
+icon: "laptop"
+---
+
+TRAE SOLO lets you bring your own API endpoints. Point custom models to APIPod to access Claude, GPT, and Gemini routes with full tool calling.
+
+| Setting | Value |
+| --- | --- |
+| Protocol | OpenAI Compatible / Anthropic |
+| Base URL | `https://api.apipod.ai/v1` (OpenAI) or `https://api.apipod.ai` (Anthropic) |
+| Config path | `TRAE → Models → Add Custom Model` |
+| Example model | `claude-max/claude-sonnet-5-6` ([browse live routes](https://www.apipod.ai/llm)) |
+
+<Note>
+  **Prerequisites:** TRAE IDE installed and an [APIPod API key](https://www.apipod.ai/console/api-keys).
+</Note>
+
+## Configuration
+
+<Tabs>
+  <Tab title="OpenAI Compatible">
+
+```json TRAE → Settings → Models
+{
+  "Provider": "OpenAI Compatible",
+  "Base URL": "https://api.apipod.ai/v1",
+  "API Key": "YOUR_APIPOD_API_KEY",
+  "Model": "claude-max/claude-sonnet-5-6"
+}
+```
+
+  </Tab>
+  <Tab title="Anthropic Format">
+
+```json TRAE → Settings → Models
+{
+  "Provider": "Anthropic",
+  "Base URL": "https://api.apipod.ai",
+  "API Key": "YOUR_APIPOD_API_KEY",
+  "Model": "claude-max/claude-opus-5-6"
+}
+```
+
+  </Tab>
+</Tabs>
+
+## Verify connection
+
+```bash cURL Check
+curl https://api.apipod.ai/v1/chat/completions \
+  -H "Authorization: Bearer $APIPOD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"model":"claude-max/claude-sonnet-5-6","messages":[{"role":"user","content":"OK"}]}'
+```
+
+## Setup steps
+
+<Steps>
+  <Step title="Add custom model">
+    Go to **Settings → Models → Add Model** in TRAE and pick **OpenAI Compatible** or **Anthropic**.
+  </Step>
+  <Step title="Verify URL and save">
+    Use `https://api.apipod.ai/v1` for OpenAI format or `https://api.apipod.ai` for Anthropic format, paste your API key and model ID, then save.
+  </Step>
+</Steps>
+
+## Tips
+
+<Tip>
+  **Avoid duplicate `/v1` segments.** If a test returns `404`, check whether the client appends `/v1` automatically; Anthropic always uses the root URL `https://api.apipod.ai`.
+</Tip>
+
+<CardGroup cols={2}>
+  <Card title="Browse live LLM models" icon="sparkles" href="https://www.apipod.ai/llm">
+    Compare real-time token pricing and copy route keys for TRAE SOLO.
+  </Card>
+  <Card title="Create an API key" icon="key-round" href="https://www.apipod.ai/console/api-keys">
+    Manage keys and monitor request logs in the APIPod Console.
+  </Card>
+</CardGroup>

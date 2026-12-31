@@ -1,0 +1,70 @@
+---
+title: "Cursor"
+description: "Override the OpenAI Base URL in Cursor Settings → Models to call any APIPod route pay-as-you-go."
+icon: "mouse-pointer-click"
+---
+
+Keep your existing Cursor workflow. Enable **Override OpenAI Base URL**, point it to `https://api.apipod.ai/v1`, and add any model or discounted route key on pay-as-you-go token pricing.
+
+| Setting | Value |
+| --- | --- |
+| Protocol | OpenAI Compatible |
+| Base URL | `https://api.apipod.ai/v1` |
+| Config path | `Settings → Models` |
+| Example model | `claude-max/claude-sonnet-5-6` ([browse live routes](https://www.apipod.ai/llm)) |
+
+<Note>
+  **Prerequisites:** Cursor IDE installed and an [APIPod API key](https://www.apipod.ai/console/api-keys).
+</Note>
+
+## Configuration
+
+```json Cursor → Settings → Models
+{
+  "OpenAI API Key": "YOUR_APIPOD_API_KEY",
+  "Override OpenAI Base URL": "https://api.apipod.ai/v1",
+  "Custom Model IDs": [
+    "claude-max/claude-sonnet-5-6",
+    "codex/gpt-6.3-astra",
+    "agy/gemini-helium"
+  ]
+}
+```
+
+## Verify connection
+
+```bash cURL Check
+curl https://api.apipod.ai/v1/chat/completions \
+  -H "Authorization: Bearer $APIPOD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"model":"claude-max/claude-sonnet-5-6","messages":[{"role":"user","content":"OK"}]}'
+```
+
+## Setup steps
+
+<Steps>
+  <Step title="Open Models settings">
+    Press `Cmd/Ctrl + Shift + J` in Cursor, open the **Models** tab, and expand the **OpenAI API Key** section.
+  </Step>
+  <Step title="Enter Key and Base URL">
+    Paste your APIPod key, toggle **Override OpenAI Base URL** on, set `https://api.apipod.ai/v1`, and click **Verify**.
+  </Step>
+  <Step title="Add custom model IDs">
+    Click **Add model** and paste any `model_id` or `route_key` copied from the [APIPod LLM Catalog](https://www.apipod.ai/llm).
+  </Step>
+</Steps>
+
+## Tips
+
+<Tip>
+  **Also want image & video generation in Cursor?** Visit the [APIPod Agent & MCP page](https://www.apipod.ai/agent) to add APIPod Remote MCP to `.cursor/mcp.json` for image, video, and audio generation.
+</Tip>
+
+<CardGroup cols={2}>
+  <Card title="Browse live LLM models" icon="sparkles" href="https://www.apipod.ai/llm">
+    Copy model IDs and discounted route keys for Cursor.
+  </Card>
+  <Card title="Create an API key" icon="key-round" href="https://www.apipod.ai/console/api-keys">
+    Manage keys and monitor request logs in the APIPod Console.
+  </Card>
+</CardGroup>

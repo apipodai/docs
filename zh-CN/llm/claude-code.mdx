@@ -1,0 +1,95 @@
+---
+title: "Claude Code"
+description: "配置 ANTHROPIC_BASE_URL 与 API Key，用 APIPod 折扣渠道直连 Claude Opus / Sonnet 编码。"
+icon: "terminal"
+---
+
+APIPod 原生兼容 Anthropic Messages（`/v1/messages`）协议。写入 `~/.claude/settings.json` 或导出环境变量后，即可在 macOS、Linux、Windows 上直接运行 Claude Code，并按需选择不同折扣渠道。
+
+| 配置项 | 值 |
+| --- | --- |
+| 协议 | Anthropic Messages |
+| Base URL | `https://api.apipod.ai` |
+| 配置文件 | `~/.claude/settings.json` |
+| 示例模型 | `claude-max/claude-opus-5-6`（[查看实时模型与折扣](https://www.apipod.ai/zh-CN/llm)） |
+
+<Note>
+  **前置条件：** Node.js 18+、已安装的 Claude Code CLI（`npm install -g @anthropic-ai/claude-code`），以及一个 [APIPod API Key](https://www.apipod.ai/zh-CN/console/api-keys)。
+</Note>
+
+## 配置
+
+<Tabs>
+  <Tab title="settings.json（推荐）">
+
+```json ~/.claude/settings.json
+{
+  "env": {
+    "ANTHROPIC_BASE_URL": "https://api.apipod.ai",
+    "ANTHROPIC_AUTH_TOKEN": "YOUR_APIPOD_API_KEY",
+    "ANTHROPIC_MODEL": "claude-max/claude-opus-5-6"
+  }
+}
+```
+
+  </Tab>
+  <Tab title="macOS / Linux 终端">
+
+```bash ~/.zshrc or ~/.bashrc
+export ANTHROPIC_BASE_URL="https://api.apipod.ai"
+export ANTHROPIC_AUTH_TOKEN="YOUR_APIPOD_API_KEY"
+export ANTHROPIC_MODEL="claude-max/claude-opus-5-6"
+claude
+```
+
+  </Tab>
+  <Tab title="Windows PowerShell">
+
+```bash PowerShell
+$env:ANTHROPIC_BASE_URL="https://api.apipod.ai"
+$env:ANTHROPIC_AUTH_TOKEN="YOUR_APIPOD_API_KEY"
+$env:ANTHROPIC_MODEL="claude-max/claude-opus-5-6"
+claude
+```
+
+  </Tab>
+</Tabs>
+
+## 验证连通性
+
+```bash Terminal
+claude -p "Reply with OK if the connection works."
+```
+
+## 接入步骤
+
+<Steps>
+  <Step title="创建 API Key">
+    登录 [APIPod 控制台](https://www.apipod.ai/zh-CN/console/api-keys)创建一个新密钥。APIPod 单把密钥即可调用全部 LLM 渠道与模型，无需按分组重复建 Key。
+  </Step>
+  <Step title="写入配置文件或环境变量">
+    将上方 JSON 写入 `~/.claude/settings.json`（注意 `ANTHROPIC_BASE_URL` 不要加 `/v1` 后缀，Claude Code 会自动拼接 `/v1/messages`），并替换 `YOUR_APIPOD_API_KEY`。
+  </Step>
+  <Step title="重启终端并验证连通性">
+    重新打开终端或运行上方验证命令。看到正常回复后，即可进入任意代码仓库运行 `claude` 开始编码。
+  </Step>
+</Steps>
+
+## 使用提示
+
+<Tip>
+  **`BASE_URL` 勿加 `/v1`：** Anthropic SDK 与 Claude Code 会自动请求 `/v1/messages`，填入 `https://api.apipod.ai` 即可；若多写 `/v1` 会变成 `/v1/v1/messages` 返回 `404`。
+</Tip>
+
+<Tip>
+  **随时按需切换模型与渠道：** 通过修改 `ANTHROPIC_MODEL`（或在会话内输入 `/model`）即可自由切换到 `claude-max/*` 等高性价比渠道，无需更换 API Key。
+</Tip>
+
+<CardGroup cols={2}>
+  <Card title="查看实时 LLM 模型目录" icon="sparkles" href="https://www.apipod.ai/zh-CN/llm">
+    对比实时 Token 单价并一键复制 Anthropic 等各厂商模型 route_key。
+  </Card>
+  <Card title="管理 API Key" icon="key-round" href="https://www.apipod.ai/zh-CN/console/api-keys">
+    在控制台创建密钥并追踪每次请求的真实消耗日志。
+  </Card>
+</CardGroup>

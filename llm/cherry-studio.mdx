@@ -1,0 +1,67 @@
+---
+title: "Cherry Studio"
+description: "Add APIPod as an OpenAI provider in Cherry Studio to chat with every frontier model pay-as-you-go."
+icon: "message-square"
+---
+
+Add APIPod once in Cherry Studio to fetch available models or pin specific discounted route keys — no monthly subscription required.
+
+| Setting | Value |
+| --- | --- |
+| Protocol | OpenAI Compatible |
+| Base URL | `https://api.apipod.ai/v1` |
+| Config path | `Settings → Model Providers → Add` |
+| Example model | `claude-max/claude-sonnet-5-6` ([browse live routes](https://www.apipod.ai/llm)) |
+
+<Note>
+  **Prerequisites:** Cherry Studio installed on macOS, Windows, or Linux, and an [APIPod API key](https://www.apipod.ai/console/api-keys).
+</Note>
+
+## Configuration
+
+```json Cherry Studio → Model Providers
+{
+  "Provider Name": "APIPod",
+  "Provider Type": "OpenAI",
+  "API Key": "YOUR_APIPOD_API_KEY",
+  "API Host": "https://api.apipod.ai/v1",
+  "Recommended Models": [
+    "claude-max/claude-sonnet-5-6",
+    "codex/gpt-6.3-astra",
+    "agy/gemini-helium",
+    "deepseek/deepseek-v4-pro"
+  ]
+}
+```
+
+## Verify connection
+
+```bash List Models Check
+curl https://api.apipod.ai/v1/models -H "Authorization: Bearer $APIPOD_API_KEY"
+```
+
+## Setup steps
+
+<Steps>
+  <Step title="Add a custom provider">
+    Open **Settings → Model Providers**, click **Add**, name it `APIPod`, and select **OpenAI** as the provider type.
+  </Step>
+  <Step title="Enter API Host and Key">
+    Set **API Host** to `https://api.apipod.ai/v1`, paste your API key, and click **Check**.
+  </Step>
+</Steps>
+
+## Tips
+
+<Tip>
+  **Pin discounted routes by ID:** Click **Add Model** and paste a route key such as `claude-max/claude-opus-5-6` or `codex/gpt-6.3-astra` to guarantee that discounted channel.
+</Tip>
+
+<CardGroup cols={2}>
+  <Card title="Browse live LLM models" icon="sparkles" href="https://www.apipod.ai/llm">
+    Browse live models and discounted route keys to add into Cherry Studio.
+  </Card>
+  <Card title="Create an API key" icon="key-round" href="https://www.apipod.ai/console/api-keys">
+    Manage keys and monitor request logs in the APIPod Console.
+  </Card>
+</CardGroup>

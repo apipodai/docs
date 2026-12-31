@@ -1,0 +1,78 @@
+---
+title: "Gemini CLI"
+description: "导出 GOOGLE_GEMINI_BASE_URL 与 GEMINI_API_KEY，直连原生 Gemini /v1beta 与 agy 折扣渠道。"
+icon: "sparkles"
+---
+
+APIPod 挂载了原生 Gemini `/v1beta` 接口。只需设置 `GOOGLE_GEMINI_BASE_URL` 指向 `https://api.apipod.ai` 并填入你的 API Key，即可在终端畅享 Gemini 全系列与 `agy/*` 折扣渠道。
+
+| 配置项 | 值 |
+| --- | --- |
+| 协议 | Google Gemini Native |
+| Base URL | `https://api.apipod.ai`（自动拼接 `/v1beta`） |
+| 配置方式 | Shell 环境变量 |
+| 示例模型 | `agy/gemini-helium`（[查看实时模型与折扣](https://www.apipod.ai/zh-CN/llm)） |
+
+<Note>
+  **前置条件：** 已安装 Gemini CLI（`npm install -g @google/gemini-cli`）以及 [APIPod API Key](https://www.apipod.ai/zh-CN/console/api-keys)。
+</Note>
+
+## 配置
+
+<Tabs>
+  <Tab title="macOS / Linux">
+
+```bash ~/.zshrc or ~/.bashrc
+export GOOGLE_GEMINI_BASE_URL="https://api.apipod.ai"
+export GEMINI_API_KEY="YOUR_APIPOD_API_KEY"
+export GEMINI_MODEL="agy/gemini-helium"
+gemini
+```
+
+  </Tab>
+  <Tab title="Windows PowerShell">
+
+```bash PowerShell
+$env:GOOGLE_GEMINI_BASE_URL="https://api.apipod.ai"
+$env:GEMINI_API_KEY="YOUR_APIPOD_API_KEY"
+$env:GEMINI_MODEL="agy/gemini-helium"
+gemini
+```
+
+  </Tab>
+</Tabs>
+
+## 验证连通性
+
+```bash Terminal
+gemini -m "agy/gemini-helium" -p "Reply with OK"
+```
+
+## 接入步骤
+
+<Steps>
+  <Step title="安装并准备 Gemini CLI">
+    执行 `npm install -g @google/gemini-cli` 安装官方命令行工具。
+  </Step>
+  <Step title="导出 Gemini 端点与密钥">
+    设置 `GOOGLE_GEMINI_BASE_URL="https://api.apipod.ai"`（无需附带 `/v1beta`，CLI 会自动拼接）和 `GEMINI_API_KEY`。
+  </Step>
+  <Step title="启动并测试">
+    运行验证命令确认连通，通过 `-m` 参数可随时在 `agy/*`（4 折）与 `google/*`（官方）间切换。
+  </Step>
+</Steps>
+
+## 使用提示
+
+<Tip>
+  **选择 API Key 登录方式：** 首次启动 Gemini CLI 若弹出登录方式选择，请选择 **Use Gemini API Key**，即可直接读取 `GEMINI_API_KEY` 走 APIPod 路由。
+</Tip>
+
+<CardGroup cols={2}>
+  <Card title="查看实时 LLM 模型目录" icon="sparkles" href="https://www.apipod.ai/zh-CN/llm">
+    查看可用的 `agy/*` 与 `google/*` Gemini 模型与实时单价。
+  </Card>
+  <Card title="管理 API Key" icon="key-round" href="https://www.apipod.ai/zh-CN/console/api-keys">
+    在控制台创建密钥并追踪每次请求的真实消耗日志。
+  </Card>
+</CardGroup>

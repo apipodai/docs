@@ -1,0 +1,89 @@
+---
+title: "Codex CLI"
+description: "Configure ~/.codex/config.toml with wire_api = \"responses\" to run Codex CLI through APIPod codex/* routes at up to 80% off."
+icon: "terminal"
+---
+
+APIPod implements the OpenAI Responses API (including streaming SSE and WebSocket mode) for Codex CLI and Desktop. Route through `codex/*` to cut token spend by up to 80%.
+
+| Setting | Value |
+| --- | --- |
+| Protocol | OpenAI Responses |
+| Base URL | `https://api.apipod.ai/v1` |
+| Config path | `~/.codex/config.toml` |
+| Example model | `codex/gpt-6.3-astra` ([browse live routes](https://www.apipod.ai/llm)) |
+
+<Note>
+  **Prerequisites:** Codex CLI installed (`npm install -g @openai/codex`) and an [APIPod API key](https://www.apipod.ai/console/api-keys).
+</Note>
+
+## Configuration
+
+<Tabs>
+  <Tab title="config.toml (Recommended)">
+
+```toml ~/.codex/config.toml
+model_provider = "apipod"
+model = "codex/gpt-6.3-astra"
+model_reasoning_effort = "high"
+
+[model_providers.apipod]
+name = "APIPod"
+base_url = "https://api.apipod.ai/v1"
+wire_api = "responses"
+env_key = "APIPOD_API_KEY"
+```
+
+  </Tab>
+  <Tab title="macOS / Linux Env">
+
+```bash ~/.zshrc or ~/.bashrc
+export APIPOD_API_KEY="YOUR_APIPOD_API_KEY"
+codex
+```
+
+  </Tab>
+  <Tab title="Windows PowerShell">
+
+```bash PowerShell
+$env:APIPOD_API_KEY="YOUR_APIPOD_API_KEY"
+codex
+```
+
+  </Tab>
+</Tabs>
+
+## Verify connection
+
+```bash Terminal
+codex exec "Reply with OK and nothing else."
+```
+
+## Setup steps
+
+<Steps>
+  <Step title="Edit ~/.codex/config.toml">
+    Add the TOML provider block above to `~/.codex/config.toml`, pointing `base_url` to `https://api.apipod.ai/v1` with `wire_api = "responses"`.
+  </Step>
+  <Step title="Export APIPOD_API_KEY">
+    Store your key in the `APIPOD_API_KEY` shell variable so your config file stays safe to version-control.
+  </Step>
+  <Step title="Run a quick check">
+    Run `codex exec` to verify connectivity, then launch `codex` in your workspace.
+  </Step>
+</Steps>
+
+## Tips
+
+<Tip>
+  **`codex/*` vs `openai/*` routes:** `codex/*` routes run as low as `0.2x` (80% off) for heavy agentic coding; `openai/*` routes (`0.85x`) hit official endpoints for strict production workloads.
+</Tip>
+
+<CardGroup cols={2}>
+  <Card title="Browse live LLM models" icon="sparkles" href="https://www.apipod.ai/llm">
+    Compare real-time `codex/*` and `openai/*` token pricing and copy route keys.
+  </Card>
+  <Card title="Create an API key" icon="key-round" href="https://www.apipod.ai/console/api-keys">
+    Manage keys and monitor request logs in the APIPod Console.
+  </Card>
+</CardGroup>

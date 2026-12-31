@@ -1,0 +1,88 @@
+---
+title: "OpenCode"
+description: "在 opencode.json 注册 APIPod 自定义 Provider，同一配置自由切换 GPT、Claude、DeepSeek。"
+icon: "code"
+---
+
+OpenCode 原生支持 `@ai-sdk/openai-compatible` 自定义提供方。配置好 APIPod 后，可以在一个终端会话中自由切换全部大模型与折扣渠道，同时通过环境变量读取密钥不入库。
+
+| 配置项 | 值 |
+| --- | --- |
+| 协议 | OpenAI Compatible |
+| Base URL | `https://api.apipod.ai/v1` |
+| 配置文件 | `~/.config/opencode/opencode.json` |
+| 示例模型 | `codex/gpt-6.3-astra`（[查看实时模型与折扣](https://www.apipod.ai/zh-CN/llm)） |
+
+<Note>
+  **前置条件：** 已安装 OpenCode CLI，并准备好 [APIPod API Key](https://www.apipod.ai/zh-CN/console/api-keys)。
+</Note>
+
+## 配置
+
+<Tabs>
+  <Tab title="opencode.json">
+
+```json ~/.config/opencode/opencode.json
+{
+  "$schema": "https://opencode.ai/config.json",
+  "provider": {
+    "apipod": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "APIPod",
+      "options": {
+        "baseURL": "https://api.apipod.ai/v1",
+        "apiKey": "{env:APIPOD_API_KEY}"
+      },
+      "models": {
+        "codex/gpt-6.3-astra": { "name": "codex/gpt-6.3-astra" },
+        "claude-max/claude-opus-5-6": { "name": "Claude Opus 5.6 (Max)" },
+        "deepseek/deepseek-v4-pro": { "name": "DeepSeek V4 Pro" }
+      }
+    }
+  },
+  "model": "apipod/codex/gpt-6.3-astra"
+}
+```
+
+  </Tab>
+  <Tab title="设置密钥并启动">
+
+```bash Terminal
+export APIPOD_API_KEY="YOUR_APIPOD_API_KEY"
+opencode
+```
+
+  </Tab>
+</Tabs>
+
+## 验证连通性
+
+```bash Terminal
+opencode run "Reply with OK"
+```
+
+## 接入步骤
+
+<Steps>
+  <Step title="写入 opencode.json">
+    将配置保存到 `~/.config/opencode/opencode.json`（或项目根目录 `opencode.json`），`models` 中可按需列出常用 `route_key`。
+  </Step>
+  <Step title="通过环境变量注入 API Key">
+    使用 `{env:APIPOD_API_KEY}` 占位符即可安全提交项目配置而不泄露密钥。
+  </Step>
+</Steps>
+
+## 使用提示
+
+<Tip>
+  **模型 ID 含斜杠如何写？** 在 OpenCode 的 `model` 字段中，第一段 `apipod/` 是 Provider ID，后面完整保留 `route_key`（如 `apipod/codex/gpt-6.3-astra`）。
+</Tip>
+
+<CardGroup cols={2}>
+  <Card title="查看实时 LLM 模型目录" icon="sparkles" href="https://www.apipod.ai/zh-CN/llm">
+    复制任意模型 ID 或折扣渠道 `route_key` 填入 `opencode.json`。
+  </Card>
+  <Card title="管理 API Key" icon="key-round" href="https://www.apipod.ai/zh-CN/console/api-keys">
+    在控制台创建密钥并追踪每次请求的真实消耗日志。
+  </Card>
+</CardGroup>
