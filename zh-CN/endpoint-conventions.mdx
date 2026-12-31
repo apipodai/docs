@@ -24,7 +24,7 @@ https://api.apipod.ai
 https://api-sync.apipod.ai
 ```
 
-两个域名提供相同的路径与鉴权方式。只要请求可能运行超过两分钟，请选用 `https://api-sync.apipod.ai`；短请求、流式请求与异步任务请求使用 `https://api.apipod.ai`。
+`https://api-sync.apipod.ai` 仅提供模型推理 API 前缀（`/v1`、`/v1beta`、`/openai/v1`、`/newapi`、`/api/v3`）并使用相同的 API Key 鉴权方式。只要同步模型推理请求可能运行超过两分钟，请选用 `https://api-sync.apipod.ai`；短请求、流式请求、异步任务请求以及账号认证、控制台、OAuth 与 MCP 接口均须使用 `https://api.apipod.ai`。
 
 ## 媒体端点
 

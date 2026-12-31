@@ -24,7 +24,7 @@ The default host `https://api.apipod.ai` applies a **120-second read timeout** a
 https://api-sync.apipod.ai
 ```
 
-The same paths and authentication are served on both hosts. Choose `https://api-sync.apipod.ai` whenever the request can run longer than two minutes; use `https://api.apipod.ai` for short, streaming, or asynchronous task requests.
+`https://api-sync.apipod.ai` only serves model inference API prefixes (`/v1`, `/v1beta`, `/openai/v1`, `/newapi`, `/api/v3`) using the same API key authentication. Choose `https://api-sync.apipod.ai` whenever a synchronous inference request can run longer than two minutes; use `https://api.apipod.ai` for short, streaming, asynchronous task requests, as well as account, console, OAuth, and MCP endpoints.
 
 ## Media endpoints
 
